@@ -20,4 +20,5 @@ Geprüft gegen OWASP Top 10 (2021) und die passenden Punkte aus ASVS Level 1. Da
 - Wer den eigenen Spielstand im Browser ändert, kann schummeln. Betroffen ist nur das eigene Gerät.
 - CSP erlaubt Inline-Stile (`style-src 'unsafe-inline'`), Skripte nicht.
 - Keine Begrenzung der Anfragen pro Nutzer im Dateiserver. Das muss bei Bedarf die Plattform übernehmen.
-- Auf reinem Webspace ohne `server.mjs` fehlen die Kopfzeilen. Dort selbst setzen.
+- Auf GitHub Pages läuft `server.mjs` nicht. CSP und Referrer-Policy stehen deshalb zusätzlich in `index.html` und gelten überall. Kopfzeilen wie `frame-ancestors`, `nosniff` und Permissions-Policy lassen sich dort nicht setzen, das Spiel kann also in fremde Seiten eingebettet werden. Ohne Login und Serverdaten ist das Risiko klein.
+- Andere Projekte unter derselben Adresse `gersee.github.io` teilen sich den Browser-Speicher und könnten den Spielstand lesen. Dort keine vertraulichen Daten speichern.

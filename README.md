@@ -37,7 +37,8 @@ Alles, was erzählt oder ausbalanciert wird, liegt in `daten/`. Jede Datei erkl�
 
 ## Veröffentlichen
 
-- **Als Dateien:** `index.html`, `js/`, `css/`, `daten/`, `fonts/`, `icon.svg`, `manifest.webmanifest` auf irgendeinen Webspace legen, zum Beispiel GitHub Pages.
+- **GitHub Pages (aktuell live):** https://gersee.github.io/elternzeit/ wird bei jedem Push auf `main` automatisch aktualisiert. Eingestellt unter Settings → Pages: „Deploy from a branch“, `main`, `/ (root)`.
+- **Als Dateien:** `index.html`, `js/`, `css/`, `daten/`, `fonts/`, `icon.svg`, `manifest.webmanifest` auf irgendeinen Webspace legen.
 - **Mit Docker (Railway, Fly …):** Das `Dockerfile` startet `server.mjs` auf `$PORT` mit Sicherheitskopfzeilen. Healthcheck: `/gesund`.
 
 Der Spielstand liegt nur im Browser des Geräts. Die Rechercheliste steht in [docs/RECHERCHE.md](docs/RECHERCHE.md), der Sicherheitscheck in [SECURITY.md](SECURITY.md).
