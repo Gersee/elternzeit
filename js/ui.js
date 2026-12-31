@@ -1,0 +1,82 @@
+// Oberfläche: Anzeigen, Meldungen, Dialoge. Texte landen immer über textContent im Dokument.
+import { G, BEDARF, KINDBEDARF, fuelle, uhr, klemme } from './zustand.js';
+import { iconEl } from './icons.js';
+import { ton } from './ton.js';
+import { eingabeStopp } from './eingabe.js';
+import cfg from '../daten/einstellungen.js';
+
+export const $ = (id) => document.getElementById(id);
+export function el(name, attrs = {}, ...kinder) {
+  const e = document.createElement(name);
+  for (const [k, v] of Object.entries(attrs)) k === 'class' ? (e.className = v) : k.startsWith('on') ? e.addEventListener(k.slice(2), v) : v === true ? e.setAttribute(k, '') : v !== false && v != null && e.setAttribute(k, v);
+  e.append(...kinder.flat().filter((x) => x != null && x !== false)); return e;
+}
+export const warte = (ms) => new Promise((r) => setTimeout(r, ms));
+export function mess(v) { const b = el('b'); b.style.width = klemme(v) + '%'; return el('i', { class: 'mess' + (v < 25 ? ' tief' : v < 50 ? ' mittel' : '') }, b); }
+export function zeigeFarbe(e, f) { e.style.background = f; return e; }
+
+// ---- Anzeige oben
+let messer = null, kindBau = '';
+export function hudStart() {
+  messer = {};
+  $('beduerfnisse').replaceChildren(...Object.entries(BEDARF).map(([k, [n, i]]) => { const b = el('b'), m = el('i', { class: 'mess', role: 'meter', 'aria-label': n, 'aria-valuemin': 0, 'aria-valuemax': 100 }, b); messer[k] = [m, b]; return el('div', { title: n }, iconEl(i, 22), m); }));
+  $('menue').replaceChildren(iconEl('buch', 34)); kindBau = '';
+  $('hud').hidden = false;
+}
+export function hudNeu(ziel) {
+  const S = G.S; if (!S) return;
+  $('uhr').textContent = uhr(S.min); $('tag').textContent = G.kapitel.fest ? G.kapitel.titel : G.kapitel.alter; $('geld').textContent = `${Math.round(S.geld)} €`;
+  for (const k in messer) { const v = S.b[k], [m, b] = messer[k]; b.style.width = v + '%'; m.className = 'mess' + (v < 25 ? ' tief' : v < 50 ? ' mittel' : ''); m.setAttribute('aria-valuenow', Math.round(v)); }
+  const box = $('kindleiste'); box.hidden = !!G.schau; $('herz').hidden = !!G.schau; $('herz').style.setProperty('--v', S.herz + '%'); $('herz').classList.toggle('not', S.herz < 25); $('herz').title = `Herz ${Math.round(S.herz)}`;
+  const bau = S.kind.name + (S.baby?.name || '') + G.kapitel.titel;
+  if (bau !== kindBau) {
+    kindBau = bau;
+    const teil = (name, k, wer) => el('section', {}, el('h3', {}, name), Object.keys(k).filter((x) => x !== 'luft' || G.kapitel.bedarf.luft).map((x) => el('div', { class: 'ring', 'data-k': x, 'data-wer': wer, title: KINDBEDARF[x][0] }, iconEl(x === 'windel' && wer === 'kind' && G.kapitel.stufe >= 8 ? 'tuch' : KINDBEDARF[x][1], 26))));
+    box.replaceChildren(teil(S.kind.name, S.k, 'kind'), S.baby ? teil(S.baby.name, S.baby.k, 'baby') : '');
+  }
+  if (!G.schau) for (const r of box.querySelectorAll('.ring')) {
+    const v = (r.dataset.wer === 'baby' ? S.baby.k : S.k)[r.dataset.k], weg = r.dataset.wer === 'kind' && S.kindOrt !== 'dabei' || S.kindOrt === 'partner';
+    r.style.setProperty('--v', Math.max(3, v)); r.style.setProperty('--f', v < 25 ? '#ff6b61' : v < 50 ? '#ffc93c' : '#7cc95a'); r.classList.toggle('not', v < 25 && !weg); r.style.opacity = weg ? 0.4 : 1;
+  }
+  const z = $('ziel');
+  if (G.schau) return;
+  if (!ziel) { z.hidden = true; z._t = ''; return; }
+  const t = ziel.icon + ziel.text; if (z._t !== t) { z._t = t; z.replaceChildren(iconEl(ziel.icon, 26), el('span', {}, ziel.text)); } z.hidden = false;
+}
+
+// ---- Meldungen
+const ICON = { level: 'stern', skill: 'stern', gut: 'herz', schlecht: 'ausruf', info: 'reden', quest: 'ausruf' };
+export function melde(art, titel, text = '', dauer) {
+  if (G.schau && (art === 'level' || art === 'skill')) { text = ''; dauer = 1700; } // auf Schauplätzen kurz fassen
+  const m = el('div', { class: art }, iconEl(ICON[art] || art, 30), el('h3', {}, fuelle(titel)), text ? el('p', {}, fuelle(text)) : null), box = $('meldungen');
+  box.append(m); while (box.children.length > 2) box.firstChild.remove();
+  ton(art === 'level' || art === 'skill' ? 'level' : art === 'schlecht' ? 'schlecht' : 'hinweis');
+  setTimeout(() => m.remove(), dauer || 2600 + (titel.length + text.length) * 38);
+}
+
+// ---- Dialoge: genau einer zur Zeit
+export function oeffne(inhalt, titel) {
+  const d = $('dlg'); eingabeStopp(); G.halt++;
+  d.replaceChildren(inhalt); d.setAttribute('aria-label', titel || 'Dialog'); d.oncancel = (e) => e.preventDefault();
+  if (!d.open) d.showModal(); d.scrollTop = 0;
+}
+export function schliesse() { const d = $('dlg'); G.halt--; if (d.open) d.close(); d.replaceChildren(); }
+export function dialog({ titel, text, chips = [], optionen = [{ text: 'Weiter' }], icon = 'reden', inhalt }) {
+  return new Promise((fertig) => {
+    const start = performance.now(), knoepfe = optionen.map((o, i) => el('button', { class: 'knopf' + (optionen.length === 1 ? ' haupt' : ''), type: 'button', disabled: !!o.aus, onclick: () => { if (performance.now() - start < 280) return; ton('klick'); schliesse(); fertig(i); } },
+      el('span', {}, fuelle(o.text)), o.zusatz ? el('small', { class: o.zusatzArt || '' }, fuelle(o.zusatz)) : null));
+    oeffne(el('div', { class: 'dlg' }, el('header', {}, iconEl(icon, 38), el('h2', { id: 'dlgtitel' }, fuelle(titel))), text ? el('p', {}, fuelle(text)) : null, inhalt, chips.length ? el('div', { class: 'chips' }, chips.map(([t, gut]) => el('span', { class: gut ? '' : 'minus' }, t))) : null, el('div', { class: 'optionen' }, knoepfe)), titel);
+    knoepfe.find((k) => !k.disabled)?.focus({ preventScroll: true });
+  });
+}
+
+// ---- Große Einblendungen
+export async function blende(titel, text, ms = 1900, art = '') {
+  const b = $('blende'); G.halt++; eingabeStopp();
+  b.className = art; b.firstElementChild.replaceChildren(el('h1', {}, fuelle(titel)), text ? el('p', {}, fuelle(text)) : ''); b.hidden = false;
+  await new Promise((r) => { const t = setTimeout(r, ms); b.onclick = () => { clearTimeout(t); r(); }; });
+  b.hidden = true; b.onclick = null; G.halt--;
+}
+export function schirm(inhalt, durch = false) { const s = $('schirm'); s.className = durch ? 'durch' : ''; s.replaceChildren(inhalt); s.hidden = false; s.scrollTop = 0; }
+export function schirmWeg() { $('schirm').hidden = true; $('schirm').replaceChildren(); }
+export const tempoSek = (t) => cfg.tempo[t].sekundenProStunde;

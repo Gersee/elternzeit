@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Elternzeit</title>
+<meta name="claude:search" content="Ein Browser-Rollenspiel in Pixelgrafik mit Blick von oben, auf Deutsch. Man spielt Mama oder Papa von der Geburt bis zur Einschulung: wickeln, kochen, trösten, Quests lösen, Skills hochleveln und die eigenen Bedürfnisse nicht vergessen. Erinnert an klassische Zelda- und GTA-Spiele, läuft auf Handy und Computer.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#243b4a">
+<meta name="description" content="Das Rollenspiel für Eltern. Von der Geburt bis zur Einschulung, mit viel Stress und noch mehr Herz.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/stil.css">
+</head>
+<body>
+<canvas id="welt" aria-label="Spielwelt"></canvas>
+<div id="hud" hidden>
+  <div id="oben">
+    <div id="status" class="karte"><b id="uhr">06:00</b><span id="tag"></span><span id="geld"></span></div>
+    <div id="beduerfnisse" class="karte" aria-label="Deine Bedürfnisse"></div>
+    <button id="menue" class="karte rund" type="button" aria-label="Menü und Skills"></button>
+  </div>
+  <div id="links"><div id="herz" role="img" aria-label="Herzanzeige"><i></i></div>
+  <div id="kindleiste" aria-label="Bedürfnisse des Kindes"></div></div>
+  <div id="ziel" class="karte" hidden></div>
+</div>
+<div id="stick" hidden><i></i></div>
+<button id="aktion" type="button" hidden><span></span></button>
+<div id="balken" class="karte" hidden><span></span><i><b></b></i></div>
+<div id="meldungen" role="status" aria-live="polite"></div>
+<main id="schirm" hidden></main>
+<div id="blende" hidden><div></div></div>
+<dialog id="dlg" aria-labelledby="dlgtitel"></dialog>
+<noscript>Dieses Spiel braucht JavaScript.</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

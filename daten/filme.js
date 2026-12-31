@@ -1,0 +1,53 @@
+// Kleine Filme zwischendurch. Laufen vor einem Tag (tag: Kapitel 1-13), nach einem Ereignis (id) und sind überspringbar.
+// buehne:  wohnung | schlafzimmer | strasse | park | strand | kita | auto | zelle | nacht
+// akteure: wer (ich, partner, kind, baby oder Name aus kinder.js), von / nach: 0 (links) bis 100 (rechts), huepft, bauch, traegt, flach
+// dinge:   Icon-Name, x / y in Prozent (y: 0 = Boden, 100 = oben), fliegt = steigt auf, faellt = fällt herunter
+// wenn:    nur zeigen, wenn dieses Merkmal gesetzt ist (siehe merke bei Quests), Eigenschaft des Kindes oder Elterntyp
+export default [
+  { tag: 2, szenen: [
+    { dauer: 4, buehne: 'wohnung', text: '„Schlaf, wenn das Baby schläft“, haben sie gesagt.', akteure: [{ wer: 'ich', von: 10, nach: 45 }, { wer: 'baby', von: 70, nach: 70, flach: true }], dinge: [{ icon: 'mond', x: 70, y: 60, fliegt: true }] },
+    { dauer: 3.6, buehne: 'wohnung', text: '„Und bügle, wenn das Baby bügelt.“', akteure: [{ wer: 'ich', von: 45, nach: 45, huepft: true }, { wer: 'baby', von: 70, nach: 70, flach: true, huepft: true }], dinge: [{ icon: 'ausruf', x: 70, y: 60 }] } ] },
+  { tag: 3, szenen: [
+    { dauer: 4.4, buehne: 'wohnung', text: 'Eine Studie zeigt: Mütter verlieren eine Stunde Schlaf pro Nacht, Väter 13 Minuten. Die Studie wurde von jemandem mit 13 Minuten geschrieben.', akteure: [{ wer: 'ich', von: 35, nach: 35 }, { wer: 'partner', von: 62, nach: 62 }], dinge: [{ icon: 'kaffee', x: 48, y: 30 }] } ] },
+  { tag: 4, szenen: [
+    { dauer: 3.4, buehne: 'wohnung', text: 'Es krabbelt!', akteure: [{ wer: 'baby', von: 5, nach: 60 }, { wer: 'ich', von: 85, nach: 85, huepft: true }, { wer: 'partner', von: 94, nach: 94, huepft: true }] },
+    { dauer: 3.4, buehne: 'wohnung', text: 'Oh nein. Es krabbelt.', akteure: [{ wer: 'baby', von: 60, nach: 125 }, { wer: 'ich', von: 85, nach: 110 }, { wer: 'partner', von: 94, nach: 40 }], dinge: [{ icon: 'dose', x: 94, y: 6 }] } ] },
+  { tag: 5, szenen: [
+    { dauer: 4, buehne: 'kita', text: 'Kitaplatz! Du standst seit der Pubertät auf der Warteliste.', akteure: [{ wer: 'ich', von: 5, nach: 45 }, { wer: 'kind', von: -8, nach: 34 }], dinge: [{ icon: 'stern', x: 50, y: 70, fliegt: true }] } ] },
+  { tag: 6, szenen: [
+    { dauer: 3.6, buehne: 'kita', text: 'Dreizehn Kinder, dreizehn Viren. Ein Tauschbasar.', akteure: [{ wer: 'emil', von: 15, nach: 30 }, { wer: 'mia', von: 45, nach: 38 }, { wer: 'frida', von: 60, nach: 70 }, { wer: 'kind', von: 85, nach: 78 }], dinge: [{ icon: 'monster', x: 34, y: 20, fliegt: true }, { icon: 'monster', x: 74, y: 30, fliegt: true }] },
+    { dauer: 3.4, buehne: 'schlafzimmer', text: 'Du nimmst immer das, was übrig bleibt. Also alle.', akteure: [{ wer: 'ich', von: 40, nach: 40, flach: true }, { wer: 'partner', von: 62, nach: 62, flach: true }], dinge: [{ icon: 'tuch', x: 50, y: 40, faellt: true }] } ] },
+  { tag: 7, szenen: [
+    { dauer: 2.6, buehne: 'wohnung', text: '„Zieh bitte die Schuhe an.“', akteure: [{ wer: 'ich', von: 40, nach: 40 }, { wer: 'kind', von: 62, nach: 62 }], dinge: [{ icon: 'schuh', x: 52, y: 4 }] },
+    { dauer: 3.6, buehne: 'wohnung', text: 'Vierzig Minuten später.', akteure: [{ wer: 'ich', von: 40, nach: 40, flach: true }, { wer: 'kind', von: 62, nach: 62, huepft: true }], dinge: [{ icon: 'schuh', x: 52, y: 80, faellt: true }] } ] },
+  { tag: 8, szenen: [
+    { dauer: 4, buehne: 'park', text: 'Der Ratgeber sagt: „Das Kind zeigt Ihnen, wenn es so weit ist.“ Es zeigt dir gerade eine Ente.', akteure: [{ wer: 'ich', von: 40, nach: 40 }, { wer: 'kind', von: 55, nach: 62, huepft: true }], dinge: [{ icon: 'ente', x: 80, y: 4 }] } ] },
+  { tag: 9, szenen: [
+    { dauer: 4, buehne: 'nacht', text: 'Herr Möhrle, Hase, Baujahr unbekannt. Er weiß alles. Er sagt nichts.', akteure: [{ wer: 'kind', von: 50, nach: 50 }], dinge: [{ icon: 'hase', x: 64, y: 4 }, { icon: 'mond', x: 80, y: 85 }] } ] },
+  { tag: 10, szenen: [
+    { dauer: 4.4, buehne: 'strasse', text: 'Ein vierjähriges Kind stellt über 300 Fragen am Tag. Es ist 6:04 Uhr. Ihr seid bei 41.', akteure: [{ wer: 'ich', von: 10, nach: 75 }, { wer: 'kind', von: 0, nach: 64, huepft: true }], dinge: [{ icon: 'frage', x: 40, y: 50, fliegt: true }, { icon: 'frage', x: 58, y: 40, fliegt: true }, { icon: 'frage', x: 25, y: 45, fliegt: true }] } ] },
+  { tag: 11, szenen: [
+    { dauer: 3.8, buehne: 'park', text: '„Wir laden nur ganz wenige ein“, hast du gesagt.', akteure: [{ wer: 'mia', von: -10, nach: 90 }, { wer: 'frida', von: -25, nach: 80 }, { wer: 'anton', von: -40, nach: 60 }, { wer: 'lotte', von: -55, nach: 45 }, { wer: 'emil', von: -70, nach: 30 }, { wer: 'mats', von: -90, nach: 14 }], dinge: [{ icon: 'bonbon', x: 50, y: 90, faellt: true }] } ] },
+  { tag: 12, szenen: [
+    { dauer: 3.8, buehne: 'auto', text: 'Zwei Wochen Erholung. Der Kofferraum wiegt mehr als das Auto.', akteure: [{ wer: 'ich', von: 30, nach: 30 }, { wer: 'partner', von: 74, nach: 74 }, { wer: 'kind', von: 52, nach: 52, huepft: true }], dinge: [{ icon: 'hut', x: 50, y: 90, faellt: true }] } ] },
+  { tag: 13, szenen: [
+    { dauer: 3.4, buehne: 'nacht', text: '„Die Tage sind lang, aber die Jahre kurz.“ Du wolltest jeden erwürgen, der das sagt.', akteure: [{ wer: 'ich', von: 46, nach: 46 }, { wer: 'partner', von: 58, nach: 58 }], dinge: [{ icon: 'mond', x: 80, y: 85 }] },
+    { dauer: 3.6, buehne: 'strasse', text: 'Sie hatten recht. Mist.', akteure: [{ wer: 'kind', von: 30, nach: 110 }, { wer: 'ich', von: 14, nach: 20 }, { wer: 'partner', von: 4, nach: 10 }], dinge: [{ icon: 'herz', x: 18, y: 60, fliegt: true }] } ] },
+  { id: 'erwartet', szenen: [
+    { dauer: 3.2, buehne: 'nacht', text: 'Ihr hattet Zeit füreinander.', akteure: [{ wer: 'ich', von: 25, nach: 46 }, { wer: 'partner', von: 78, nach: 57 }], dinge: [{ icon: 'herz', x: 51, y: 50, fliegt: true }] },
+    { dauer: 3.4, buehne: 'wohnung', text: 'Die Biologie hatte auch Zeit.', akteure: [{ wer: 'ich', von: 42, nach: 42, bauchFrau: true }, { wer: 'partner', von: 58, nach: 58, bauchFrau: true }], dinge: [{ icon: 'ausruf', x: 50, y: 60 }] } ] },
+  { id: 'geschwister', szenen: [
+    { dauer: 3.6, buehne: 'wohnung', text: 'Neues Familienmitglied. Der Lärm verdoppelt sich, die Arme nicht.', akteure: [{ wer: 'ich', von: 40, nach: 40, traegt: true }, { wer: 'partner', von: 54, nach: 54 }, { wer: 'kind', von: 74, nach: 66 }], dinge: [{ icon: 'schnuller', x: 40, y: 60, fliegt: true }] } ] },
+  { id: 'knast', szenen: [
+    { dauer: 3.4, buehne: 'zelle', text: 'So hattest du dir die Elternzeit nicht vorgestellt.', akteure: [{ wer: 'ich', von: 50, nach: 50 }], dinge: [{ icon: 'hase', x: 70, y: 55, fliegt: true }] } ] },
+  { id: 'beute', szenen: [
+    { dauer: 3.4, buehne: 'nacht', text: 'Auftrag erfüllt. Kein Gericht der Welt würde dich verurteilen. Hoffentlich.', akteure: [{ wer: 'ich', von: 5, nach: 105 }], dinge: [{ icon: 'hase', x: 50, y: 20, fliegt: true }, { icon: 'mond', x: 80, y: 85 }] } ] },
+  { id: 'fest_weihnachten', szenen: [
+    { dauer: 3.8, buehne: 'nacht', text: 'Heiligabend. Seit Oktober hört {kind} jedes Geräusch auf dem Dach.', akteure: [{ wer: 'kind', von: 50, nach: 50, huepft: true }], dinge: [{ icon: 'stern', x: 62, y: 80 }, { icon: 'mond', x: 82, y: 85 }] },
+    { dauer: 3.8, buehne: 'wohnung', text: '„Nächstes Jahr machen wir es ganz ruhig.“ Sagt ihr. Jedes Jahr. Im Laufen.', akteure: [{ wer: 'ich', von: -5, nach: 105 }, { wer: 'partner', von: 105, nach: -5 }], dinge: [{ icon: 'baum', x: 50, y: 18 }] } ] },
+  { id: 'fest_geburtstag', szenen: [
+    { dauer: 3.4, buehne: 'schlafzimmer', text: '4:48 Uhr. „BIN ICH SCHON DREI?“', akteure: [{ wer: 'ich', von: 38, nach: 38, flach: true }, { wer: 'kind', von: 52, nach: 52, huepft: true }, { wer: 'partner', von: 68, nach: 68, flach: true }], dinge: [{ icon: 'ausruf', x: 52, y: 60 }] },
+    { dauer: 3.8, buehne: 'wohnung', text: 'Vor drei Jahren passte es in eine Armbeuge. Jetzt passt es kaum noch in den Tag.', akteure: [{ wer: 'ich', von: 38, nach: 38 }, { wer: 'kind', von: 62, nach: 50, huepft: true }], dinge: [{ icon: 'bonbon', x: 46, y: 90, faellt: true }, { icon: 'herz', x: 44, y: 45, fliegt: true }] } ] },
+  { id: 'weihnachten', szenen: [
+    { dauer: 4.6, buehne: 'wohnung', text: 'Drei Menschen in einem Pappkarton. Kurs: Grönland. Sicht: hervorragend.', akteure: [{ wer: 'ich', von: 38, nach: 42 }, { wer: 'kind', von: 50, nach: 54, huepft: true }, { wer: 'partner', von: 62, nach: 66 }], dinge: [{ icon: 'baum', x: 84, y: 18 }, { icon: 'herz', x: 52, y: 60, fliegt: true }, { icon: 'stern', x: 84, y: 52 }] } ] },
+];

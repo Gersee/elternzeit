@@ -1,0 +1,1 @@
+{ "name": "Elternzeit", "short_name": "Elternzeit", "lang": "de", "start_url": "./", "display": "fullscreen", "orientation": "any", "background_color": "#243b4a", "theme_color": "#243b4a", "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }] }

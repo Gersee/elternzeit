@@ -1,0 +1,171 @@
+// Spielstand, Skills und Wirkungen. Alles in G.S ist reines JSON und wird im Browser gespeichert.
+import cfg from '../daten/einstellungen.js';
+import skills from '../daten/skills.js';
+import { typen, eigenschaften } from '../daten/charaktere.js';
+import kapitel, { festtage } from '../daten/kapitel.js';
+import { regeln } from '../daten/herz.js';
+import { kind as kindSkills, partner as partnerSkills } from '../daten/familie.js';
+
+export const G = { S: null, halt: 0, schau: null, karte: null, folge: null, melde: () => {}, teleport: () => {} };
+const KEY = 'elternzeit-spielstand', OPT = 'elternzeit-optionen';
+export const BEDARF = { schlaf: ['Schlaf', 'bett'], ruhe: ['Ruhe', 'ruhe'], ich: ['Me-Time', 'stern'], paar: ['Partnerschaft', 'paar'], freunde: ['Freunde', 'reden'] };
+export const HERZ = ['Herz', 'herz'];
+export const KINDBEDARF = { hunger: ['Hunger', 'flasche'], windel: ['Windel', 'windel'], muede: ['Müdigkeit', 'mond'], naehe: ['Nähe', 'herz'], luft: ['Abwechslung', 'baum'] };
+export const VORRAT = { windeln: ['Windeln', 'windel'], tuecher: ['Feuchttücher', 'tuch'], essen: ['Essen', 'moehre'] };
+
+export const klemme = (v, a = 0, b = 100) => Math.max(a, Math.min(b, v));
+export const wahl = (a) => a[Math.floor(Math.random() * a.length)];
+const zufall = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+
+export const opt = { ton: true, musik: true, tempo: 'normal', wackeln: true };
+const lies = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
+const schreib = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } };
+export function optionenLaden() {
+  const o = lies(OPT);
+  if (!o || typeof o !== 'object') return;
+  for (const k of ['ton', 'musik', 'wackeln']) if (typeof o[k] === 'boolean') opt[k] = o[k];
+  if (Object.hasOwn(cfg.tempo, o.tempo)) opt.tempo = o.tempo;
+}
+export const optionenSpeichern = () => schreib(OPT, opt);
+
+const auslosen = () => { const a = Object.keys(eigenschaften), e = wahl(a), rest = a.filter((x) => x !== e && eigenschaften[e].nicht !== x && eigenschaften[x].nicht !== e); return [e, wahl(rest)]; };
+export const eigen = () => G.S.eigen.map((e) => eigenschaften[e]);
+export const faktor = (feld, k) => eigen().reduce((f, e) => f * (k ? e[feld]?.[k] ?? 1 : e[feld] ?? 1), 1);
+export const verlustFaktor = (k) => typen[G.S.typ]?.verlust?.[k] ?? 1;
+
+// Reihenfolge der Tage: '1' bis '13', dazwischen die Festtage an ausgeloster Stelle
+export function planen() {
+  const p = kapitel.map((_, i) => String(i + 1));
+  for (const id in festtage) p.splice(p.indexOf(String(wahl(festtage[id].nach))) + 1, 0, id);
+  return p;
+}
+// Der heutige Tag mit allen Werten. stufe = Kapitelnummer 1-13, auf die sich ab / bis überall beziehen
+export function tagDaten(S = G.S) {
+  const id = S.plan[S.kap]; let i = S.kap; while (!/^\d+$/.test(S.plan[i])) i--;
+  const stufe = Number(S.plan[i]), basis = kapitel[stufe - 1];
+  return Object.hasOwn(festtage, id) ? { ...basis, quests: [], ...festtage[id], stufe } : { ...basis, stufe };
+}
+export const herz = (n) => { G.S.herz = klemme(G.S.herz + n); };
+
+// start = { typ: Elterntyp aus charaktere.js, punkte: { wickeln: 1, ... } }
+export function neu(ich, partner, kind, start = {}) {
+  const typ = Object.hasOwn(typen, start.typ) ? start.typ : wahl(Object.keys(typen)), eigenArt = auslosen();
+  const xp = {}, kxp = {}, pxp = {};
+  for (const [id, s] of Object.entries(skills)) xp[id] = cfg.levelXp[klemme((typen[typ].skills[id] ?? zufall(...s.start)) + (start.punkte?.[id] || 0), 1, 6) - 1];
+  for (const id in kindSkills) { const fest = eigenArt.map((e) => eigenschaften[e].kind?.[id]).filter(Boolean); kxp[id] = cfg.levelXp[(fest.length ? Math.round(fest.reduce((a, b) => a + b) / fest.length) : zufall(1, 3)) - 1]; }
+  for (const id in partnerSkills) pxp[id] = cfg.levelXp[zufall(1, 2) - 1];
+  G.S = { v: 1, ich, partner, kind, typ, eigen: eigenArt, eigenBekannt: 1, gewicht: { supermarkt: 0.4 + Math.random() * 1.2, spielplatz: 0.4 + Math.random() * 1.2, garderobe: 0.4 + Math.random() * 1.2 }, plan: planen(), kap: 0, herz: regeln.start, album: [], min: cfg.tagBeginn, geld: cfg.startgeld,
+    b: { schlaf: 55, ruhe: 70, ich: 60, paar: 75, freunde: 70 }, k: { hunger: 60, windel: 55, muede: 90, naehe: 80, luft: 100 },
+    kindOrt: 'dabei', kindBis: 0, kita: 'zu', imBett: false, inv: { ...cfg.vorratStart }, xp, kxp, pxp,
+    bekannt: Object.keys(skills).filter((k) => skills[k].sichtbar), x: 0, y: 0, rad: false, quest: null, fertig: [], quests: [], letzteQuest: 0,
+    flags: {}, sperre: {}, tag: tagLeer(), gesamt: { taten: {}, quests: 0, knast: 0, sterne: 0, schau: 0 }, buch: null, buecher: [], partnerBis: 0, paarAbende: 0, babyAb: 0, baby: null };
+  return G.S;
+}
+export const tagLeer = () => ({ schrei: 0, taten: 0, gut: 0, kollaps: 0, bettUm: 0, stoer: 0, schau: [] });
+export const speichern = () => !!G.S && schreib(KEY, G.S);
+export const loeschen = () => { try { localStorage.removeItem(KEY); } catch { /* kein Speicher */ } };
+
+// Der Spielstand kommt aus dem Browser und kann verändert sein: nur bekannte Felder mit passendem Typ übernehmen.
+export function laden() {
+  const d = lies(KEY);
+  if (!d || d.v !== 1 || !Number.isInteger(d.kap) || d.kap < 0 || d.kap > 20 || !d.ich || !d.partner || !d.kind) return null;
+  const alt = G.S, s = neu(saubereFigur(d.ich), saubereFigur(d.partner), saubereFigur(d.kind));
+  const misch = (z, q) => {
+    for (const k of Object.keys(z)) {
+      if (!q || !Object.hasOwn(q, k) || k === 'ich' && z === s) continue;
+      const a = z[k], b = q[k];
+      if (a && typeof a === 'object' && !Array.isArray(a)) misch(a, b);
+      else if (typeof a === 'number' ? Number.isFinite(b) : typeof a === typeof b && Array.isArray(a) === Array.isArray(b) && a !== null) z[k] = b;
+    }
+  };
+  const { ich, partner, kind } = s;
+  misch(s, d);
+  Object.assign(s, { ich, partner, kind });
+  const texte = (a) => Array.isArray(a) ? a.filter((x) => typeof x === 'string').slice(0, 200) : [];
+  s.fertig = texte(d.fertig); s.bekannt = texte(d.bekannt).filter((k) => Object.hasOwn(skills, k)); s.buecher = texte(d.buecher);
+  s.quests = Array.isArray(d.quests) ? d.quests.filter((q) => q && typeof q.id === 'string' && Number.isFinite(q.ab)).map((q) => ({ id: q.id, ab: q.ab })) : [];
+  s.quest = d.quest && typeof d.quest.id === 'string' && typeof d.quest.szene === 'string' ? { id: d.quest.id, szene: d.quest.szene } : null;
+  s.buch = d.buch && Number.isInteger(d.buch.nr) && Number.isFinite(d.buch.x) && Number.isFinite(d.buch.y) ? { nr: d.buch.nr, x: d.buch.x, y: d.buch.y } : null;
+  s.album = texte(d.album); const plan = texte(d.plan); const soll = planen(); s.plan = [...plan].sort().join() === [...soll].sort().join() && plan[0] === '1' ? plan : soll;
+  s.kap = Math.min(s.kap, s.plan.length - 1); s.herz = klemme(s.herz);
+  s.tag.schau = texte(d.tag?.schau);
+  s.eigen = texte(d.eigen).filter((e) => Object.hasOwn(eigenschaften, e)).slice(0, 2); if (s.eigen.length < 2) s.eigen = auslosen();
+  if (!Object.hasOwn(typen, s.typ)) s.typ = 'ruhepol';
+  const zahlen = (o) => Object.fromEntries(Object.entries(o || {}).filter(([k, v]) => /^[a-z_]{1,30}$/.test(k) && (Number.isFinite(v) || v === true)));
+  const by = d.baby;
+  s.baby = by && typeof by === 'object' && by.k ? { name: saubereFigur(by).name, k: Object.fromEntries(['hunger', 'windel', 'naehe'].map((k) => [k, klemme(Number(by.k[k]) || 0)])) } : null;
+  s.flags = zahlen(d.flags); s.sperre = zahlen(d.sperre); s.gesamt.taten = zahlen(d.gesamt?.taten);
+  G.S = alt;
+  return s;
+}
+const farbe = (f, e) => /^#[0-9a-f]{6}$/i.test(f) ? f : e;
+export function saubereFigur(f) {
+  return { name: String(f.name || '').replace(/[^\p{L}\p{M}\p{N} .'-]/gu, '').trim().slice(0, 14) || 'Alex', w: !!f.w, haut: farbe(f.haut, '#f2c49b'), haar: farbe(f.haar, '#6b4226'),
+    frisur: ['kurz', 'lang', 'dutt', 'locken', 'glatze'].includes(f.frisur) ? f.frisur : 'kurz', oben: farbe(f.oben, '#3d7ea6'), hose: farbe(f.hose, '#3b4a63'), bart: !!f.bart };
+}
+
+// ---- Texte: {ich} {kind} {partner} {w:Mama|Papa} {p:sie|er}
+export function fuelle(t) {
+  const s = G.S;
+  return String(t).replace(/\{w:([^|}]*)\|([^}]*)\}/g, (_, a, b) => s.ich.w ? a : b).replace(/\{p:([^|}]*)\|([^}]*)\}/g, (_, a, b) => s.partner.w ? a : b)
+    .replace(/\{(ich|kind|partner|baby)\}/g, (_, k) => s[k]?.name || 'das Baby');
+}
+
+// ---- Skills
+const topf = (id) => id.startsWith('kind:') ? ['kxp', id.slice(5), kindSkills] : id.startsWith('partner:') ? ['pxp', id.slice(8), partnerSkills] : ['xp', id, skills];
+export const skillName = (id) => { const [t, k, d] = topf(id); return d[k].name + (t === 'kxp' ? ' (' + G.S.kind.name + ')' : t === 'pxp' ? ' (' + G.S.partner.name + ')' : ''); };
+export function level(id) {
+  const [t, k] = topf(id), xp = G.S[t][k] || 0;
+  let l = 0; while (l < 10 && xp >= cfg.levelXp[l]) l++;
+  return l;
+}
+export function fortschritt(id) {
+  const l = level(id); if (l >= 10) return 1;
+  const [t, k] = topf(id);
+  return (G.S[t][k] - cfg.levelXp[l - 1]) / (cfg.levelXp[l] - cfg.levelXp[l - 1]);
+}
+export const bekannt = (id) => id.includes(':') || G.S.bekannt.includes(id);
+export function lerne(id, n) {
+  if (!n) return;
+  const [t, k] = topf(id), vorher = level(id);
+  if (t === 'xp' && !bekannt(id)) {
+    G.S.bekannt.push(k); G.S[t][k] += n;
+    G.melde('skill', `Neuer Skill entdeckt: ${skillName(id)}`, `Level ${level(id)}. ${skills[k].text}`); return;
+  }
+  G.S[t][k] += n;
+  if (level(id) > vorher) G.melde('level', `${skillName(id)} ist jetzt Level ${level(id)}`, t === 'xp' ? skills[k].text : topf(id)[2][k].text);
+}
+export const chance = ([id, wert]) => klemme(cfg.probe.basis + (level(id) - wert) * cfg.probe.proLevel, cfg.probe.min, cfg.probe.max);
+
+// ---- Wirkungen anwenden. Gibt eine Liste für die Anzeige zurück: [text, gut?]
+export function wirke(e = {}) {
+  const S = G.S, aus = [];
+  const zeig = (n, v, einheit = '') => { const r = Math.round(v); if (r) aus.push([`${n} ${r > 0 ? '+' : '−'}${Math.abs(r)}${einheit}`, r > 0]); };
+  for (const [k, v] of Object.entries(e)) {
+    if (BEDARF[k]) { S.b[k] = klemme(S.b[k] + v); zeig(BEDARF[k][0], v); }
+    else if (KINDBEDARF[k]) { S.k[k] = klemme(S.k[k] + v); }
+    else if (VORRAT[k]) { const a = S.inv[k]; S.inv[k] = klemme(a + v, 0, 20); zeig(VORRAT[k][0], S.inv[k] - a); }
+    else if (k === 'geld') { S.geld += v; zeig('Geld', v, ' €'); }
+    else if (k === 'zeit') { if (!G.schau) { vergeht(v); aus.push([`${v} Minuten`, false]); } }
+    else if (k === 'xp') for (const [i, n] of Object.entries(v)) lerne(i, n);
+    else if (k === 'kxp') for (const [i, n] of Object.entries(v)) { lerne('kind:' + i, n); aus.push([`${S.kind.name}: ${kindSkills[i].name} +${n}`, true]); }
+    else if (k === 'pxp') for (const [i, n] of Object.entries(v)) { lerne('partner:' + i, n); aus.push([`${S.partner.name}: ${partnerSkills[i].name} +${n}`, true]); }
+    else if (k === 'merke') S.flags[v] = true;
+    else if (k === 'film') G.film = v;
+    else if (k === 'teleport') { G.teleport(v); if (v === 'zelle') S.gesamt.knast++; }
+    else if (k === 'kind') { S.kindOrt = v; if (v === 'dabei' && S.kita === 'dort') S.kita = 'fertig'; if (v === 'partner') S.kindBis = S.min + 180; if (v === 'schlaeft') { S.imBett = true; S.kindBis = 9999; S.tag.bettUm ||= S.min; } }
+    else if (k === 'chaos' && G.schau) { G.schau.chaos = klemme(G.schau.chaos + v); aus.push([`Chaos ${v > 0 ? '+' : '−'}${Math.abs(v)}`, v < 0]); }
+    else if (k === 'sek' && G.schau) { G.schau.rest += v; aus.push([`${v} Sekunden`, v > 0]); }
+  }
+  return aus;
+}
+// Übersprungene Zeit kostet halb so viel wie erlebte
+export function vergeht(min, kapitel = G.kapitel) {
+  const S = G.S, h = min / 60;
+  S.min += min;
+  if (S.kindOrt === 'dabei' && kapitel) for (const k in S.k) S.k[k] = klemme(S.k[k] - kapitel.bedarf[k] * faktor('bedarf', k) * h * 0.5);
+  if (S.baby && S.kindOrt !== 'partner') for (const k in S.baby.k) S.baby.k[k] = klemme(S.baby.k[k] - cfg.zweites.bedarf[k] * h * 0.5);
+  for (const k in S.b) S.b[k] = klemme(S.b[k] - cfg.verlust[k] * verlustFaktor(k) * h * 0.5);
+}
+export const uhr = (m) => { m = Math.floor(m) % 1440; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(Math.floor(m % 60)).padStart(2, '0'); };
+export const minuten = (t) => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
