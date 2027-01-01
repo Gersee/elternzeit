@@ -11,7 +11,7 @@ import ausfluege from '../daten/ausfluege.js';
 import { speisekarte, partnerTexte, partner as partnerSkills } from '../daten/familie.js';
 import { eigenschaften, typen } from '../daten/charaktere.js';
 import { regeln, momente, freuden } from '../daten/herz.js';
-import { G, babysBrauchen, babyLaeuft, platzFuerKind, paarMoment, geburtKap, BEDARF, KINDBEDARF, opt, klemme, wahl, eigen, faktor, verlustFaktor, tqLeer, tqAktiv, skillName, skillStand, level, lerne, bekannt, chance, wirke, vergeht, uhr, minuten, speichern, tagLeer, tagDaten, herz, fuelle } from './zustand.js';
+import { G, babysBrauchen, babyLaeuft, platzFuerKind, paarMoment, geburtKap, BEDARF, KINDBEDARF, opt, klemme, wahl, eigen, faktor, verlustFaktor, tqLeer, tqAktiv, tqGeschafft, skillName, skillStand, level, lerne, bekannt, chance, wirke, vergeht, uhr, minuten, speichern, tagLeer, tagDaten, herz, fuelle } from './zustand.js';
 import { $, el, warte, melde, dialog, blende, hudStart, hudNeu, tempoSek } from './ui.js';
 import { stadt } from './karte.js';
 import { eingabe } from './eingabe.js';
@@ -347,11 +347,11 @@ async function tqSchritt() {
   melde('gut', 'Etappe geschafft', `Weiter mit Etappe ${S.tq.schritt + 1} von ${q.schritte.length}${S.min < tqVon(q) ? `, ab ${uhr(tqVon(q))}` : ''}.`);
 }
 async function tqSieg(q) {
-  const S = G.S; S.tq = tqLeer(); S.fertig.push('tg_' + q.id); S.tag.gut++; S.gesamt.quests++; herz(20); streue('stern', R.p, 12); ton('aufstieg'); vibriere([40, 60, 40, 60, 120]);
+  const S = G.S; S.siege[q.id] = { stufe: G.kapitel.stufe, pannen: S.tq.pannen }; S.tag.tq = q.id; S.tq = tqLeer(); S.fertig.push('tg_' + q.id); S.tag.gut++; S.gesamt.quests++; herz(20); streue('stern', R.p, 12); ton('aufstieg'); vibriere([40, 60, 40, 60, 120]);
   // Zwei Fähigkeiten steigen um genau ein Level. Wer dort schon Legende ist, bekommt eine andere
   const hoch = [...q.belohnung.skills.filter((k) => level(k) < 10), ...ziehe(Object.keys(skills).filter((k) => !q.belohnung.skills.includes(k) && level(k) < 10).map((k) => [k, 1]), 2)].slice(0, 2);
   const chips = wirke(q.belohnung.effekt); for (const k of hoch) { const s = skillStand(k); lerne(k, s.braucht - s.hat); }
-  await grosseFeier({ titel: 'Tagesquest geschafft!', icon: q.icon, gross: q.sieg.gross, was: `Neuer Titel: ${q.sieg.titel}`, spruch: q.sieg.spruch, klein: `${chips.filter(([, g]) => g).map(([t]) => t).join(', ')}. ${hoch.map((k) => `${skillName(k)}: +1 Level`).join(', ')}.`, optionen: [{ text: 'Verbeugen' }] });
+  await grosseFeier({ titel: 'Tagesquest geschafft!', icon: q.icon, gross: q.sieg.gross, was: `Neuer Titel: ${q.sieg.titel}`, spruch: q.sieg.spruch, klein: `Neu im Album: „${q.album.titel}“. ${chips.filter(([, g]) => g).map(([t]) => t).join(', ')}. ${hoch.map((k) => `${skillName(k)}: +1 Level`).join(', ')}.`, optionen: [{ text: 'Verbeugen' }] });
 }
 export async function zeigeTq() {
   const S = G.S, q = tqAktiv(); if (!q || G.halt) return; G.halt++; const n = q.schritte.length, ab = Math.max(tqVon(q), S.tq.ab);
@@ -501,9 +501,9 @@ function tagesende(erzwungen) {
     const S = G.S, K = G.kapitel; R.pause = null; $('balken').hidden = true; if (S.quest) { S.quest = null; melde('schlecht', 'Quest vertagt', 'Morgen ist auch noch ein Tag. Leider.'); }
     const l = sterne(), n = l.filter(([ok]) => ok).length; S.gesamt.sterne += n; S.gesamt.herz = (S.gesamt.herz || 0) + (S.tag.herz || 0);
     if (S.b.paar >= cfg.zweites.partnerschaft) S.paarAbende++; else S.paarAbende = 0;
-    const heute = momente.find((m) => m.id === S.album.at(-1)), warHerz = S.tag.herz && heute;
+    const heute = momente.find((m) => m.id === S.album.at(-1)), warHerz = S.tag.herz && heute, tat = tqGeschafft().find((q) => q.id === S.tag.tq);
     await blende(erzwungen ? '23:00 Uhr' : 'Feierabend', erzwungen ? 'Die Augen fallen zu. Ohne Rückfrage.' : 'Du liegst. Du liegst tatsächlich.', 2000);
-    await dialog({ titel: `${K.titel}: geschafft`, text: sprueche.tagesurteil[n], icon: 'mond', inhalt: el('div', { class: 'bilanz' }, el('div', { class: 'sterne', role: 'img', 'aria-label': `${n} von 5 Sternen` }, l.map((_, i) => { const e = iconEl('stern', 40); if (i >= n) e.classList.add('leer'); return e; })), l.map(([ok, t]) => el('div', { class: ok ? '' : 'nein' }, iconEl(ok ? 'stern' : 'ausruf', 22), el('span', {}, t))), el('p', { class: 'schoen' }, fuelle(warHerz ? `Das Schönste heute: ${heute.titel}` : wahl(['Das Schönste heute: der warme Kopf an deiner Schulter.', 'Das Schönste heute: wie {kind} gelacht hat, wegen gar nichts.', 'Das Schönste heute: diese kleine Hand in deiner.', 'Das Schönste heute: „Noch mal!“, und du hast es noch mal gemacht.'])))), optionen: [{ text: 'Noch einmal ins Kinderzimmer gucken' }] });
+    await dialog({ titel: `${K.titel}: geschafft`, text: sprueche.tagesurteil[n], icon: 'mond', inhalt: el('div', { class: 'bilanz' }, el('div', { class: 'sterne', role: 'img', 'aria-label': `${n} von 5 Sternen` }, l.map((_, i) => { const e = iconEl('stern', 40); if (i >= n) e.classList.add('leer'); return e; })), l.map(([ok, t]) => el('div', { class: ok ? '' : 'nein' }, iconEl(ok ? 'stern' : 'ausruf', 22), el('span', {}, t))), tat ? el('p', { class: 'schoen tat' }, fuelle(`Heute Geschichte geschrieben: ${tat.album.titel}.`)) : null, el('p', { class: 'schoen' }, fuelle(warHerz ? `Das Schönste heute: ${heute.titel}` : wahl(['Das Schönste heute: der warme Kopf an deiner Schulter.', 'Das Schönste heute: wie {kind} gelacht hat, wegen gar nichts.', 'Das Schönste heute: diese kleine Hand in deiner.', 'Das Schönste heute: „Noch mal!“, und du hast es noch mal gemacht.'])))), optionen: [{ text: 'Noch einmal ins Kinderzimmer gucken' }] });
     const letzter = S.kap >= S.plan.length - 1; if (!letzter) await rueckblick(K.titel);
     const stunden = Math.max(0, 23 * 60 - S.min) / 60;
     for (const [b, v] of Object.entries({ schlaf: 30 + stunden * 9, ruhe: 18, ich: 10, paar: 8, freunde: 5 })) wirkeStill(b, v);
@@ -519,12 +519,12 @@ async function finale() {
   await rueckblick('Von der Geburt bis zur Schule', true);
   const z = (a, b) => el('tr', {}, el('td', {}, a), el('td', {}, String(b))), kinder = [S.kind.name, ...S.babys.map((b) => b.name)];
   const zeugnis = () => dialog({ titel: 'Zeugnis für {ich}', text: urteil, icon: 'schere', inhalt: el('table', { class: 'zeugnis' }, el('tbody', {}, z('Gewickelt', t.wickeln || 0), z('Gekocht', (t.kochen || 0) + (t.fuettern || 0)), z('Getröstet', t.troesten || 0), z('Quests', S.gesamt.quests), z('Spontane Ausnahmezustände', S.fertig.filter((q) => q.startsWith('s_')).length), z('Ausflüge ins Chaos', S.gesamt.schau), z('Nächte im Knast', S.gesamt.knast), z('Sterne', `${S.gesamt.sterne} von ${S.plan.length * 5}`), z('Herzmomente', S.album.length), ...tagesquests.filter((q) => S.fertig.includes('tg_' + q.id)).map((q) => z('Titel', q.sieg.titel)), S.teeRekord ? z('Am längsten gezogener Tee', `${S.teeRekord} Minuten`) : null, z('Kinder', `${kinder.length} (${kinder.join(', ')})`), z('Wert', 'unbezahlbar'))), optionen: [{ text: 'Zurück' }] });
-  const dasAlbum = () => dialog({ titel: 'Dein Album', text: S.album.length ? 'Das bleibt. Nicht die Wäsche, nicht die Formulare. Das hier.' : 'Dein Herz war nie leer. Kein einziges Mal. Wie hast du das gemacht?', icon: 'herz', inhalt: album(), optionen: [{ text: 'Zurück' }] });
+  const dasAlbum = () => dialog({ titel: 'Dein Album', text: S.album.length || tqGeschafft().length ? 'Das bleibt. Nicht die Wäsche, nicht die Formulare. Das hier.' : 'Dein Herz war nie leer. Kein einziges Mal. Wie hast du das gemacht?', icon: 'herz', inhalt: album(), optionen: [{ text: 'Zurück' }] });
   ton('aufstieg');
   for (;;) {
     const i = await grosseFeier({ titel: 'Herzlichen Glückwunsch!', icon: 'schule', gross: 'Du hast {kind} erfolgreich bis in die Schule geführt.', spruch: 'Da kann ja jetzt nichts Stressiges mehr passieren. Punkt.',
       klein: S.babys.length ? S.babys.length > 1 ? '{mittel} und {baby} fragen, wann sie dran sind.' : '{baby} fragt, wann es selbst dran ist.' : '',
-      optionen: [{ text: 'Album ansehen', zusatz: `${S.album.length} Herzmomente` }, { text: 'Zeugnis ansehen' }, { text: 'Noch mal von vorn', zusatz: 'Anderes Kind, anderes Chaos' }] });
+      optionen: [{ text: 'Album ansehen', zusatz: `${tqGeschafft().length} ${tqGeschafft().length === 1 ? 'Heldentat' : 'Heldentaten'}, ${S.album.length} ${S.album.length === 1 ? 'Herzmoment' : 'Herzmomente'}` }, { text: 'Zeugnis ansehen' }, { text: 'Noch mal von vorn', zusatz: 'Anderes Kind, anderes Chaos' }] });
     if (i === 0) await dasAlbum(); else if (i === 1) await zeugnis(); else break;
   }
   S.flags.ende = true; laeuft = false; $('hud').hidden = true; $('seite').hidden = true; document.body.classList.remove('imSpiel'); $('aktion').hidden = true; musik(null); ende('ende');

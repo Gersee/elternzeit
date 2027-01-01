@@ -4,16 +4,24 @@ import skills from '../daten/skills.js';
 import { kind as kindSkills, partner as partnerSkills } from '../daten/familie.js';
 import { typen, eigenschaften } from '../daten/charaktere.js';
 import { momente } from '../daten/herz.js';
-import { G, VORRAT, opt, optionenSpeichern, bekannt, fuelle } from './zustand.js';
+import kapitel from '../daten/kapitel.js';
+import { G, tqGeschafft, VORRAT, opt, optionenSpeichern, bekannt, fuelle } from './zustand.js';
 import { el, oeffne, schliesse } from './ui.js';
-import { skillZeile } from './anzeigen.js';
+import { skillZeile, konfetti } from './anzeigen.js';
 import { iconEl } from './icons.js';
 import { ton } from './ton.js';
 
+// Das Album: oben die geschafften Tagesquests, darunter die Herzmomente
+function heldentat(q) {
+  const v = G.S.siege[q.id], seite = el('div', { class: 'feier' }, el('div', { class: 'buehne' }, el('div', { class: 'strahlen', 'aria-hidden': 'true' }), iconEl(q.icon, 80)), el('p', {}, fuelle(q.album.text)), el('p', { class: 'orden' }, iconEl('stern', 24), el('span', {}, q.sieg.titel)),
+    v ? el('p', { class: 'damals' }, fuelle(`{kind}: ${kapitel[v.stufe - 1].alter}. ${v.pannen ? `Unterwegs ${v.pannen === 1 ? 'einmal' : `${v.pannen}-mal`} unterbrochen. Trotzdem geschafft.` : 'Beim ersten Anlauf. Das glaubt dir niemand.'}`)) : null);
+  return el('details', { class: 'tat', ontoggle: (e) => { seite.querySelector('.konfetti')?.remove(); if (e.target.open) { ton('level'); seite.append(konfetti(30)); } } }, el('summary', {}, iconEl(q.icon, 40), el('b', {}, fuelle(q.album.titel))), seite);
+}
 export function album() {
-  const S = G.S, l = S.album.map((id) => momente.find((m) => m.id === id)).filter(Boolean);
-  if (!l.length) return el('p', {}, 'Noch leer. Hier landen die Herzmomente. Sie kommen, wenn du sie am nötigsten hast.');
-  return el('div', { class: 'album' }, l.map((m) => el('details', {}, el('summary', {}, iconEl(m.bild, 40), el('b', {}, fuelle(m.titel))), el('p', {}, fuelle(m.text)))));
+  const S = G.S, l = S.album.map((id) => momente.find((m) => m.id === id)).filter(Boolean), t = tqGeschafft();
+  return el('div', { class: 'album' },
+    el('h3', {}, 'Geschafft!'), t.length ? t.map(heldentat) : el('p', {}, 'Noch leer. Hier wird jede geschaffte Tagesquest gefeiert. Auch Duschen. Gerade Duschen.'),
+    el('h3', {}, 'Herzmomente'), l.length ? l.map((m) => el('details', {}, el('summary', {}, iconEl(m.bild, 40), el('b', {}, fuelle(m.titel))), el('p', {}, fuelle(m.text)))) : el('p', {}, 'Noch leer. Sie kommen, wenn du sie am nötigsten hast.'));
 }
 export function einstellungen(neuZeichnen) {
   const an = (feld, name) => el('div', { class: 'feld' }, el('span', {}, name), el('div', { class: 'wahl' }, [[true, 'An'], [false, 'Aus']].map(([v, t]) => el('button', { type: 'button', 'aria-pressed': String(opt[feld] === v), onclick: () => { opt[feld] = v; optionenSpeichern(); ton('klick'); neuZeichnen(); } }, t))));

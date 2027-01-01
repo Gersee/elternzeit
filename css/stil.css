@@ -123,6 +123,8 @@ dialog[open] { animation: rein .18s ease-out; }
 .titel { position: relative; }
 .reiter { grid-template-columns: repeat(5, minmax(0, 1fr)); } .reiter button { font-size: 15px; padding: 0 4px; text-overflow: ellipsis; white-space: nowrap; }
 .album { display: grid; gap: 10px; margin: 3px; } .album details { background: #ffe1e4; box-shadow: var(--rand); padding: 8px 12px; } .album summary { display: flex; gap: 10px; align-items: center; cursor: pointer; min-height: 44px; list-style: none; font: 700 18px/1.1 var(--pixel); } .album p { padding: 6px 0 4px; font-size: 16px; }
+.album h3 { margin-top: 4px; } .album .tat { background: #ffe9a8; } .tat .feier { position: relative; overflow: hidden; margin: 8px -12px -8px; padding: 3px 12px 10px; } .tat .feier .buehne { height: 120px; } .tat .feier .buehne .icon { position: relative; }
+.album .orden { display: flex; gap: 8px; align-items: center; width: fit-content; background: #fff; box-shadow: var(--rand); margin: 6px 3px; padding: 6px 12px; font: 700 17px/1.2 var(--pixel); } .album .damals { font-weight: 700; }
 .bilanz .schoen { background: #ffe1e4; padding: 8px 12px; font-weight: 700; margin-top: 6px; }
 #blende.warm { background: #8f3a44f2; }
 .editor { align-content: start; } .editor .unten { position: sticky; bottom: 0; background: var(--nacht); padding: 14px 3px; margin: 0 -3px; } .editor .unten .knopf { flex: 1; text-align: center; }
@@ -165,6 +167,7 @@ dialog[open] { animation: rein .18s ease-out; }
 .konfetti { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 2; } .konfetti i { position: absolute; top: -14px; width: 9px; height: 13px; animation: fall 2s ease-in forwards; } @keyframes fall { to { transform: translateY(900px) rotate(3turn); } }
 .skillzeile > p { font-size: 15px; }
 #kindleiste.viele { gap: 6px; } #kindleiste.viele section { padding: 4px; gap: 4px; } #kindleiste.viele section:not(:first-child) .ring { width: 32px; height: 32px; } #kindleiste.viele section:not(:first-child) .icon { width: 20px !important; height: 20px !important; }
+.bilanz .schoen.tat { background: #ffe9a8; }
 @media (prefers-reduced-motion: reduce) { .konfetti { display: none; } }
 @media (max-height: 480px) { .feier .buehne { height: 92px; } .feier .stufen strong { font-size: 38px; padding: 6px 16px; } }
 .was { display: block; font-size: 30px; color: var(--rot); margin-top: 6px; }

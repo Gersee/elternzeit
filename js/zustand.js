@@ -62,7 +62,7 @@ export function neu(ich, partner, kind, start = {}) {
     b: { schlaf: 55, ruhe: 70, ich: 60, paar: 75, freunde: 70 }, k: { hunger: 60, windel: 55, muede: 90, naehe: 80, luft: 100 },
     kindOrt: 'dabei', kindBis: 0, kita: 'zu', imBett: false, inv: { ...cfg.vorratStart }, xp, kxp, pxp,
     bekannt: Object.keys(skills).filter((k) => skills[k].sichtbar), vorher: null, beginn: null, x: 0, y: 0, rad: false, quest: null, fertig: [], quests: [], letzteQuest: 0,
-    flags: {}, sperre: {}, tag: tagLeer(), gesamt: { taten: {}, quests: 0, knast: 0, sterne: 0, schau: 0 }, buch: null, buecher: [], partnerBis: 0, paarAbende: 0, babyAb: 0, babySeit: 0, paarNull: 0, tee: 0, teeRekord: 0, tq: tqLeer(), tqAb: zufall(...tqRegeln.erste), arbeit: '', arbeitGefragt: 0, babys: [] };
+    flags: {}, sperre: {}, tag: tagLeer(), gesamt: { taten: {}, quests: 0, knast: 0, sterne: 0, schau: 0 }, buch: null, buecher: [], partnerBis: 0, paarAbende: 0, babyAb: 0, babySeit: 0, paarNull: 0, tee: 0, teeRekord: 0, tq: tqLeer(), tqAb: zufall(...tqRegeln.erste), arbeit: '', arbeitGefragt: 0, babys: [], siege: {} };
   G.S.vorher = abzug(G.S); G.S.beginn = abzug(G.S); G.aufstiege = [];
   return G.S;
 }
@@ -71,7 +71,9 @@ export const abzug = (s) => ({ xp: { ...s.xp }, kxp: { ...s.kxp }, pxp: { ...s.p
 // Laufende Tagesquest: id leer = heute keine
 export const tqLeer = () => ({ id: '', schritt: 0, pannen: 0, ab: 0, zeigen: 1 });
 export const tqAktiv = () => tagesquests.find((q) => q.id === G.S.tq.id) || null;
-export const tagLeer = () => ({ schrei: 0, taten: 0, gut: 0, kollaps: 0, bettUm: 0, stoer: 0, spontan: 0, arbeit: 0, anruf: 0, schau: [] });
+// Geschaffte Tagesquests fürs Album, in der Reihenfolge, in der sie gelungen sind. siege: wie alt das Kind war (Kapitel) und wie oft du unterbrochen wurdest
+export const tqGeschafft = (s = G.S) => [...new Set(s.fertig)].filter((f) => f.startsWith('tg_')).map((f) => tagesquests.find((q) => 'tg_' + q.id === f)).filter(Boolean);
+export const tagLeer = () => ({ schrei: 0, taten: 0, gut: 0, kollaps: 0, bettUm: 0, stoer: 0, spontan: 0, arbeit: 0, anruf: 0, tq: '', schau: [] });
 export const speichern = () => !!G.S && schreib(KEY, G.S);
 export const loeschen = () => { try { localStorage.removeItem(KEY); } catch { /* kein Speicher */ } };
 
@@ -106,6 +108,7 @@ export function laden() {
   const zahlen = (o) => Object.fromEntries(Object.entries(o || {}).filter(([k, v]) => /^[a-z_]{1,30}$/.test(k) && (Number.isFinite(v) || v === true)));
   // Früher gab es höchstens ein Geschwisterkind (baby), jetzt eine Liste
   { const q = tagesquests.find((q) => q.id === s.tq.id); if (!q || !Number.isInteger(s.tq.schritt) || s.tq.schritt < 0 || s.tq.schritt >= q.schritte.length) s.tq = tqLeer(); s.tq.pannen = klemme(s.tq.pannen, 0, 99); s.tqAb = klemme(Math.round(s.tqAb), 0, 20); }
+  s.siege = Object.fromEntries(tqGeschafft(s).map((q) => [q.id, d.siege?.[q.id]]).filter(([, v]) => v && Number.isInteger(v.stufe) && v.stufe >= 1 && v.stufe <= 13 && Number.isInteger(v.pannen)).map(([id, v]) => [id, { stufe: v.stufe, pannen: klemme(v.pannen, 0, 99) }]));
   s.tee = klemme(s.tee, 0, s.min); s.teeRekord = klemme(Math.round(s.teeRekord), 0, 1440); s.arbeit = ['heim', 'buero'].includes(d.arbeit) ? d.arbeit : ''; s.babyAb = klemme(Math.round(s.babyAb), 0, s.plan.length - 1); s.babySeit = klemme(s.babySeit, 0, s.kap);
   const babys = Array.isArray(d.babys) ? d.babys : d.baby ? [d.baby] : [];
   s.babys = babys.filter((b) => b && typeof b === 'object' && b.k && typeof b.k === 'object').slice(0, cfg.zweites.max).map((b) => ({ name: saubereFigur(b).name, seit: Number.isInteger(b.seit) ? klemme(b.seit, 0, s.kap) : s.kap, k: Object.fromEntries(['hunger', 'windel', 'naehe'].map((k) => [k, klemme(Number(b.k[k]) || 0)])) }));

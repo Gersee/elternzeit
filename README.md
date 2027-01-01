@@ -14,7 +14,7 @@ npm test         # prüft alle Inhalte und den Server
 ## Wie das Spiel funktioniert
 
 - **Alltag:** Das Kind hat fünf Bedürfnisse, du auch. Beides gleichzeitig geht nicht. Das ist Absicht.
-- **Herz:** Stress lässt das Herz sinken. Bevor es leer ist, kommt ein *Herzmoment*: Das Kind tut etwas, das alles aufwiegt, und das Herz ist wieder voll. Die Momente sammeln sich im Album, und das Album ist am Ende die eigentliche Bilanz.
+- **Herz:** Stress lässt das Herz sinken. Bevor es leer ist, kommt ein *Herzmoment*: Das Kind tut etwas, das alles aufwiegt, und das Herz ist wieder voll. Die Momente sammeln sich im Album, und das Album ist am Ende die eigentliche Bilanz. Auch jede geschaffte Tagesquest bekommt dort ihre gefeierte Seite.
 - **Skills:** 28 für dich (die meisten entdeckst du erst unterwegs), je 4 für Kind und Partner. Jeder Aufstieg wird gefeiert, mit Spruch und dem, was er bringt, und am Ende jedes Abschnitts siehst du deine Entwicklung. Das Kind hält dagegen: Liegestreik und Trotzphase machen Aufgaben wieder schwerer.
 - **Bedürfnisse antippen:** Jede Anzeige oben und links lässt sich antippen. Die Uhr steht, solange die Erklärung offen ist.
 - **Schauplätze:** 13 eigene Karten mit eigener Uhr: Supermarkt, Spielplatz, Garderobe, Puppentheater, Schnitzeljagd, Freundeabend, Krabbelgruppe, Abendbegleitung, Autofahrt, Zoo, Strand, Buffet, Heiligabend.
@@ -39,7 +39,7 @@ Alles, was erzählt oder ausbalanciert wird, liegt in `daten/`. Jede Datei erkl�
 | `quests/*.js` | Alle Quests, Format in `quests/index.js`, unmögliche Forderungen in `quests/unmoeglich.js`, Elternkräfte in `quests/elternkraft.js` |
 | `situationen.js` | Spontane Situationen im Alltag |
 | `arbeit.js`, `nachwuchs.js` | Arbeitsfrage und Zwischenfälle, Ankündigung und Geburt |
-| `tagesquests.js` | Große kleine Vorhaben: Ankündigung, Etappen, Belohnung |
+| `tagesquests.js` | Große kleine Vorhaben: Ankündigung, Etappen, Albumseite, Belohnung |
 | `getraenke.js` | Kaffee oder Tee: Ziehzeiten, Ablenkungen, Texte |
 | `aufstiege.js` | Sprüche zu jedem Level jeder Fähigkeit |
 | `schauplaetze.js`, `kinder.js` | Karten, Ziele, Verlockungen, andere Kinder |
