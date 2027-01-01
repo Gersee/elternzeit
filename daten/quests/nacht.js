@@ -8,7 +8,7 @@ export default [
     ertappt: { text: '„Du schnarchst nur, wenn du wach bist“, sagt {partner}.', effekt: { schlaf: -10, paar: -8 }, ende: 'schlecht' } } },
   { id: 'n_atmet_es', titel: '03:40 Uhr', ausloeser: 'nacht', ab: 2, bis: 5, szenen: {
     start: { text: '{kind} schläft seit sieben Stunden durch. Zum ersten Mal! Du liegst hellwach da. Es ist zu still.', optionen: [
-      { text: 'Nachsehen, ob es atmet', probe: ['einschlafen', 3], dann: 'atmet', sonst: 'geweckt' }, { text: 'Vertrauen und weiterschlafen', probe: ['nerven', 4], dann: 'zen', sonst: 'gruebeln' } ] },
+      { text: 'Nachsehen, ob es atmet', probe: ['einschlafen', 3], dann: 'atmet', sonst: 'geweckt' }, { text: 'Vertrauen und weiterschlafen', probe: ['entspanntheit', 4], dann: 'zen', sonst: 'gruebeln' } ] },
     atmet: { text: 'Es atmet. Du stehst noch zehn Minuten da und atmest mit.', effekt: { schlaf: -3, ruhe: 14 }, ende: 'gut' },
     geweckt: { text: 'Jetzt atmet es sehr laut. Sehr, sehr laut. Super gemacht.', effekt: { schlaf: -12, naehe: 10 }, ende: 'schlecht' },
     zen: { text: 'Du schläfst. Einfach so. Buddha wäre neidisch, der hatte aber auch die Familie verlassen.', effekt: { schlaf: 12 }, ende: 'gut' },

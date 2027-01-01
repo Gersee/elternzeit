@@ -8,7 +8,7 @@ const c = $('welt'), x = c.getContext('2d');
 let z = 3, dpr = 1, zeit = 0;
 export const kam = { x: 0, y: 0, b: 0, h: 0 };
 export function groesse() {
-  dpr = Math.min(3, devicePixelRatio || 1); const w = Math.round((c.clientWidth || innerWidth) * dpr), h = Math.round(innerHeight * dpr);
+  dpr = Math.min(3, devicePixelRatio || 1); const w = Math.round((c.clientWidth || innerWidth) * dpr), h = Math.round((c.clientHeight || innerHeight) * dpr);
   if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
   z = Math.max(1, Math.round(Math.min(w / 205, h / 205))); kam.b = w / z; kam.h = h / z;
 }

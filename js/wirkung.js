@@ -2,8 +2,11 @@
 // l = Level 1-10, s = Zuschlag für die Schwierigkeit (Quest, Alter, Liegestreik ...)
 import alltag from '../daten/alltag.js';
 import { gesten, regeln as zwei } from '../daten/beziehung.js';
+import cfg from '../daten/einstellungen.js';
 import kniffe from '../daten/kniffe.js';
 import { zubereitung as tasse } from '../daten/getraenke.js';
+// Entspanntheit: Faktor auf die Uhr, 1 = normal. Bewusst wenig pro Level
+export const uhrFaktor = (l) => 1 - (l - 1) * cfg.uhrProLevel;
 const kl = (v, a, b) => Math.max(a, Math.min(b, v));
 export const werte = {
   zeitpunkt: (l, s = 0) => ({ breite: kl(13.5 + l * 2 - s * 4, 8, 36), tempo: 100 - l * 3 + s * 9 }),
@@ -46,6 +49,7 @@ export const thermoChance = (l) => l < tasse.thermo ? 0 : (l - tasse.thermo + 1)
 export const freischaltungen = (id) => [...(id === 'beziehung' ? gesten.map((g) => [g.level, g.name]) : []), ...kniffe.filter((k) => k.skill === id).map((k) => [k.level, k.name]), ...(id === 'zubereiten' ? [[tasse.thermo, 'Deckel drauf']] : [])].sort((a, b) => a[0] - b[0]);
 const EIGEN = {
   logistik: (l) => [['Zu Fuß schneller', `${l * 2} %`]],
+  entspanntheit: (l) => [['Die Uhr läuft', l > 1 ? `${Math.round((1 - uhrFaktor(l)) * 100)} % langsamer` : 'noch ganz normal']],
   nerven: (l) => [['Geschrei kostet', `${l * 7} % weniger Ruhe`]],
   glueck: (l) => [['Gestörte Pausen', `${zahl(l * 1.5)} % seltener`]],
   magen: (l) => [['Kaltes und Bitteres wirkt zu', `${35 + l * 6} %`]],

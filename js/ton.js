@@ -1,5 +1,5 @@
 // Alle Töne werden live erzeugt, es gibt keine Audiodateien.
-import { opt } from './zustand.js';
+import { G, opt } from './zustand.js';
 let ac = null, musikAn = false, naechste = 0, schritt = 0, stimmung = 'tag';
 const f = (n) => 440 * 2 ** ((n - 69) / 12);
 export function tonBereit() { if (!ac) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return; try { ac = new A(); } catch { return; } } if (ac.state === 'suspended') ac.resume().catch(() => {}); }
@@ -20,7 +20,7 @@ export function ton(name) {
 const LIED = { tag: [[60, 64, 67, 72, 71, 67, 64, 67], [57, 60, 64, 69, 67, 64, 60, 64], [53, 57, 60, 65, 64, 60, 57, 60], [55, 59, 62, 67, 65, 62, 59, 62]], action: [[57, 69, 64, 69, 60, 72, 64, 69], [55, 67, 62, 67, 59, 71, 62, 67], [53, 65, 60, 65, 57, 69, 60, 65], [52, 64, 59, 64, 56, 68, 59, 62]], nacht: [[64, 0, 67, 0, 72, 0, 67, 0], [62, 0, 65, 0, 71, 0, 65, 0], [60, 0, 64, 0, 69, 0, 64, 0], [62, 0, 67, 0, 71, 0, 67, 0]] };
 export function musik(s) { stimmung = s; musikAn = !!s; }
 setInterval(() => {
-  if (!ac || !musikAn || !opt.musik || document.hidden || ac.state !== 'running') { naechste = 0; return; }
+  if (!ac || !musikAn || !opt.musik || document.hidden || G.pausiert || ac.state !== 'running') { naechste = 0; return; }
   if (naechste < ac.currentTime) naechste = ac.currentTime + 0.05;
   const dt = { tag: 0.23, action: 0.15, nacht: 0.4 }[stimmung];
   while (naechste < ac.currentTime + 0.3) {

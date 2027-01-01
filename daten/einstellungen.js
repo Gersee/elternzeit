@@ -6,12 +6,15 @@ export default {
   startgeld: 120,
   kindergeld: 34,             // gibt es jeden neuen Tag
 
-  // Echte Sekunden pro Spielstunde. Minispiele und Dialoge halten die Uhr an.
+  // Wie schnell das ganze Spiel läuft: Uhr, Figuren, Autos und Schauplätze zugleich. Minispiele haben ihre eigene Zeit.
+  // Die Schlüssel (gemuetlich, normal, schnell) stehen in gespeicherten Einstellungen, nur Name und Faktor ändern.
   tempo: {
-    gemuetlich: { name: 'Elternzeit', sekundenProStunde: 19 },
-    normal: { name: 'Alltag', sekundenProStunde: 14 },
-    schnell: { name: 'Zwillinge', sekundenProStunde: 10 },
+    gemuetlich: { name: 'Langsam', faktor: 0.7 },
+    normal: { name: 'Normal', faktor: 0.87 },
+    schnell: { name: 'Schnell', faktor: 1.25 },
   },
+  sekundenProStunde: 14,      // echte Sekunden pro Spielstunde bei Faktor 1. Dialoge und Minispiele halten die Uhr an
+  uhrProLevel: 0.02,          // so viel langsamer läuft die Uhr pro Level "Entspanntheit". Die Figuren laufen gleich schnell weiter
 
   // Was die eigenen Bedürfnisse pro Spielstunde verlieren
   verlust: { schlaf: 3.8, ruhe: 4.6, ich: 4.6, paar: 3.8, freunde: 3.2 },
@@ -37,7 +40,7 @@ export default {
 
   unmoeglich: 0.85,           // Chance pro Tag auf eine unmögliche Forderung (daten/quests/unmoeglich.js). Sie ersetzt eine Zufallsquest
   questAbstand: 50,           // Mindestabstand zwischen zwei Sonderquests in Spielminuten
-  gehtempo: 78,               // Pixel pro Sekunde
+  gehtempo: 78,               // Pixel pro Sekunde bei Tempo-Faktor 1
   radtempo: 138,
 
   kita: { bringenAb: 7 * 60 + 15, bringenBis: 9 * 60 + 30, abholenAb: 14 * 60 + 30, abholenBis: 16 * 60 },

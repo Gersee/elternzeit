@@ -21,3 +21,9 @@ test('App-Symbole sind da und haben die angegebene Größe', async () => {
   const lies = (p) => readFile(new URL('../' + p, import.meta.url)), m = JSON.parse(await lies('manifest.webmanifest'));
   for (const [p, g] of [['icons/app-180.png', 180], ...m.icons.filter((i) => i.type === 'image/png').map((i) => [i.src, parseInt(i.sizes, 10)])]) { const b = await lies(p); assert.equal(b.readUInt32BE(16), g, p); assert.equal(b.readUInt32BE(20), g, p); }
 });
+test('Komforthinweise: Knopf nur im Browser, nicht in der App', async () => {
+  let app = false; globalThis.addEventListener = () => {}; globalThis.matchMedia = () => ({ matches: app }); globalThis.localStorage = { getItem: () => null, setItem() {}, removeItem() {} };
+  globalThis.document = { createElement: () => ({ addEventListener() {}, setAttribute() {}, append(...t) { this.text = t.map((x) => x.text ?? x).join('|'); }, getContext: () => new Proxy({}, { get: () => () => {}, set: () => true }) }), getElementById: () => null, hidden: false };
+  const si = globalThis.setInterval; globalThis.setInterval = (...a) => { const t = si(...a); t.unref(); return t; };
+  const { hinweisKnopf } = await import('../js/installieren.js'); assert.equal(hinweisKnopf().text, 'Komforthinweise|So bleibt dein Spielstand sicher'); app = true; assert.equal(hinweisKnopf(), null);
+});

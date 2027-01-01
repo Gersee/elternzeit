@@ -99,7 +99,7 @@ export default [
     ['Nebenbei 90 E-Mails beantworten', 'multitasking', 4, '90 E-Mails, ein warmer {trank}. Du bist eine Legende der Abteilung.', 'Eine Mail endet mit „Hab dich lieb, Zähne putzen nicht vergessen“. Sie ging an den Betriebsrat.'],
     ['Ihn dem Kollegen mit Zwillingen schenken', 'charme', 2, 'Er sagt nichts. Er legt nur die Hand aufs Herz. Ihr versteht euch.', 'Er ist im Stehen eingeschlafen. Du stellst ihn leise daneben.'] ] },
   { id: 'kinderlos', wo: 'buero', text: 'Der junge Kollege gähnt. „Boah, ich bin SO müde, ich war bis zehn im Kino.“ Alle mit Kindern hören auf zu tippen.', wege: [
-    ['Milde lächeln', 'nerven', 4, 'Du lächelst wie eine Schildkröte, die schon alles gesehen hat. Er bringt dir Schokolade und weiß nicht, warum.', 'Dein Augenlid hat von allein angefangen zu zucken. Er fragt, ob du Sport machst.'],
+    ['Milde lächeln', 'entspanntheit', 4, 'Du lächelst wie eine Schildkröte, die schon alles gesehen hat. Er bringt dir Schokolade und weiß nicht, warum.', 'Dein Augenlid hat von allein angefangen zu zucken. Er fragt, ob du Sport machst.'],
     ['Interessiert fragen, was „Kino“ ist', 'haltung', 3, 'Er erklärt es. Lange. Hinter ihm beißen drei Leute in ihre Ordner.', 'Er schenkt dir einen Gutschein. Gültig bis Freitag. Das ist fast grausam.'],
     ['Von gestern Nacht erzählen', 'erzaehlen', 4, 'Nach dem Teil mit dem Eimer kündigt er seine Dating-App.', 'Er hört zu und sagt: „Mein Hund macht das auch.“'] ] },
   { id: 'tupperdose', wo: 'buero', text: 'Kundentermin. Du greifst in die Tasche nach dem Vertrag und legst auf den Tisch: einen Schnuller, eine halbe Brezel und eine kleine Socke.', wege: [

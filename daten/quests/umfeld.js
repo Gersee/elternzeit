@@ -31,7 +31,7 @@ export default [
     start: { text: 'Nachricht von {partner}: „Hatten wir eigentlich ein Geschenk für Leopolds Feier heute?“ WIR. Du spürst, wie 214 offene Aufgaben in deinem Kopf aufstehen.', optionen: [
       { text: 'Schnell selbst erledigen', dann: 'selbst' },
       { text: 'Die ganze Liste im Kopf einmal aufschreiben. Für beide.', probe: ['buerokratie', 4], dann: 'liste', sonst: 'streit' },
-      { text: '„Nein. Kümmerst du dich?“ Und dann wirklich loslassen.', probe: ['nerven', 5], dann: 'los', sonst: 'selbst' } ] },
+      { text: '„Nein. Kümmerst du dich?“ Und dann wirklich loslassen.', probe: ['entspanntheit', 5], dann: 'los', sonst: 'selbst' } ] },
     selbst: { text: 'Erledigt, eingepackt, Karte unterschrieben, von „euch allen“. Aufgabe 215: Wut verstauen.', effekt: { ruhe: -12, paar: -8, geld: -15 }, ende: 'schlecht' },
     liste: { text: 'Vier Seiten. {partner} liest. Lange. „Das machst du ALLES?“ Am Abend hängt sie zweigeteilt am Kühlschrank.', effekt: { paar: 20, ruhe: 14, pxp: { sehen: 8 } }, ende: 'gut' },
     streit: { text: 'Die Liste kommt als Vorwurf an. Sie war auch einer. Ihr klärt das. Später. Aufgabe 216.', effekt: { paar: -10, pxp: { sehen: 3 } }, ende: 'egal' },

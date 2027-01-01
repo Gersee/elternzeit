@@ -13,6 +13,7 @@ export default {
   buerokratie: { name: 'Machtbürokratie', start: [1, 2], text: 'Du liest Fußnoten. Die Fußnoten haben Angst.' },
   medizin: { name: 'Hausapotheke', start: [1, 2], text: 'Fieber messen am bewegten Objekt.' },
   basteln: { name: 'Basteln', start: [1, 3], text: 'Heißkleber ist eine Lebenseinstellung.' },
+  entspanntheit: { name: 'Entspanntheit', sichtbar: true, start: [1, 1], text: 'Wer entspannt bleibt, hat mehr vom Tag: Die Uhr läuft mit jedem Level ein klein wenig langsamer.' },
   logistik: { name: 'Logistik', start: [1, 2], text: 'Jedes Level macht dich ein wenig schneller zu Fuß.' },
   nerven: { name: 'Nerven aus Stahl', start: [1, 2], text: 'Geschrei kostet pro Level weniger Ruhe.' },
   glueck: { name: 'Glück', start: [1, 4], text: 'Einfach nichts tun und hoffen. Unterschätzt.' },

@@ -64,7 +64,7 @@ export function seitenleiste(t) {
   const k = JSON.stringify([S.xp, S.bekannt, S.inv, S.album.length, S.arbeit, S.tag.taten, S.tag.gut, S.kap]); if (k === leisteStand && box.childElementCount) return; leisteStand = k;
   const z = (i, a) => el('li', {}, iconEl(i, 22), a), ids = Object.keys(skills).filter((i) => S.bekannt.includes(i)).sort((a, b) => skillStand(b).l - skillStand(a).l);
   box.replaceChildren(el('h2', {}, S.ich.name), el('ul', { class: 'lage' }, z('windel', `${S.inv.windeln} Windeln`), z('tuch', `${S.inv.tuecher} Tücher`), z('moehre', `${S.inv.essen} Essen`), z('herz', `${S.album.length} Momente`), z('stern', `${S.tag.gut} Quests`), S.arbeit ? z('laptop', S.arbeit === 'heim' ? 'Homeoffice' : 'Büro') : null),
-    el('h3', {}, 'Fähigkeiten'), el('div', { class: 'kurz' }, ids.map((i) => { const s = skillStand(i); return el('div', {}, el('span', {}, skillName(i)), el('b', {}, String(s.l)), xpBalken(s)); })), el('p', {}, 'Laufen: Pfeiltasten, WASD oder klicken. Aktion: Leertaste.'));
+    el('h3', {}, 'Fähigkeiten'), el('div', { class: 'kurz' }, ids.map((i) => { const s = skillStand(i); return el('div', {}, el('span', {}, skillName(i)), el('b', {}, String(s.l)), xpBalken(s)); })), el('p', {}, 'Laufen: Pfeiltasten, WASD oder klicken. Aktion: Leertaste. Stadtplan: M. Pause: P.'));
 }
 
 // ---- Rückblick: vorher und nachher für jeden Skill dieses Abschnitts

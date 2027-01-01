@@ -12,8 +12,9 @@ import { ueberraschungen, regeln as zwei } from '../daten/beziehung.js';
 import buecher from '../daten/buecher.js';
 import version from '../daten/version.js';
 
-export const G = { S: null, halt: 0, schau: null, karte: null, folge: null, aufstiege: [], melde: () => {}, teleport: () => {} };
-const KEY = 'elternzeit-spielstand', OPT = 'elternzeit-optionen', HINWEIS = 'elternzeit-hinweis', SICHERUNG = 'elternzeit-sicherung';
+// halt: Zähler, solange Dialoge oder Szenen laufen. pausiert: Pause-Knopf, hält wirklich alles an (js/pause.js)
+export const G = { S: null, halt: 0, pausiert: false, schau: null, karte: null, folge: null, aufstiege: [], melde: () => {}, teleport: () => {} };
+const KEY = 'elternzeit-spielstand', OPT = 'elternzeit-optionen', SICHERUNG = 'elternzeit-sicherung';
 export const BEDARF = { schlaf: ['Schlaf', 'bett'], ruhe: ['Ruhe', 'ruhe'], ich: ['Me-Time', 'stern'], paar: ['Partnerschaft', 'paar'], freunde: ['Freunde', 'reden'] };
 export const HERZ = ['Herz', 'herz'];
 export const KINDBEDARF = { hunger: ['Hunger', 'flasche'], windel: ['Windel', 'windel'], muede: ['Müdigkeit', 'mond'], naehe: ['Nähe', 'herz'], luft: ['Abwechslung', 'baum'] };
@@ -33,8 +34,6 @@ export function optionenLaden() {
   if (Object.hasOwn(cfg.tempo, o.tempo)) opt.tempo = o.tempo;
 }
 export const optionenSpeichern = () => schreib(OPT, opt);
-export const hinweisGesehen = () => lies(HINWEIS) === true;
-export const hinweisMerken = () => schreib(HINWEIS, true);
 
 const auslosen = () => { const a = Object.keys(eigenschaften), e = wahl(a), rest = a.filter((x) => x !== e && eigenschaften[e].nicht !== x && eigenschaften[x].nicht !== e); return [e, wahl(rest)]; };
 export const eigen = () => G.S.eigen.map((e) => eigenschaften[e]);
@@ -171,6 +170,8 @@ function uebernimm(d) {
   s.babys = babys.filter((b) => b && typeof b === 'object' && b.k && typeof b.k === 'object').slice(0, cfg.zweites.max).map((b) => ({ name: saubereFigur(b).name, seit: Number.isInteger(b.seit) ? klemme(um(b.seit), 0, s.kap) : s.kap, k: Object.fromEntries(['hunger', 'windel', 'naehe'].map((k) => [k, klemme(Number(b.k[k]) || 0)])) }));
   // Vor 1.7.0 gab es "Zu zweit bleiben" noch nicht: Was ihr miteinander schon geübt habt, zählt als Startlevel
   if (!Number.isFinite(d.xp?.beziehung)) { s.xp.beziehung = cfg.levelXp[klemme(Math.round(['wickeln', 'kochen', 'einschlafen', 'sehen'].reduce((n, k) => n + levelAus(s.pxp[k]), 0) / 4), 1, 5) - 1]; s.vorher.xp.beziehung = s.xp.beziehung; }
+  // Vor 1.8.0 gab es "Entspanntheit" noch nicht: Startlevel aus Nerven und Beruhigen, fest berechnet, damit kein Zufall hineinspielt
+  if (!Number.isFinite(d.xp?.entspanntheit)) { s.xp.entspanntheit = cfg.levelXp[klemme(Math.round((levelAus(s.xp.nerven) + levelAus(s.xp.beruhigen)) / 4), 1, 4) - 1]; s.vorher.xp.entspanntheit = s.xp.entspanntheit; s.beginn.xp.entspanntheit = 0; }
   s.nachklang = klemme(s.nachklang); s.ueber = Object.fromEntries(ueberraschungen.filter((u) => Number.isInteger(d.ueber?.[u.id]) && d.ueber[u.id] > 0).map((u) => [u.id, Math.min(d.ueber[u.id], 999)]));
   if (s.kindOrt !== 'partner' || !ueberraschungen.some((u) => u.id === s.auszeit.id && u.art === 'auszeit')) s.auszeit = auszeitLeer();
   s.flags = zahlen(d.flags); if (s.flags.date) s.flags.date = s.kap + 1; // gilt immer für heute

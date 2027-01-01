@@ -6,6 +6,7 @@ import { figur, kinderwagen } from './figuren.js';
 import { iconCanvas } from './icons.js';
 import { M } from './karte.js';
 import { el, schirm, schirmWeg } from './ui.js';
+import { pauseKnopf } from './pause.js';
 import { ton, musik } from './ton.js';
 
 const BUEHNE = {
@@ -24,9 +25,9 @@ export function film(f) {
     if (!f) return fertig();
     const c = el('canvas', { id: 'intro', 'aria-hidden': 'true' }), text = el('p', { class: 'introtext', role: 'status' }), x = c.getContext('2d'), S = G.S; let n = 0, t = 0, t0 = performance.now(), an = true;
     const ende = () => { if (!an) return; an = false; G.halt--; schirmWeg(); fertig(); }, setz = () => { t = 0; text.textContent = fuelle(f.szenen[n].text); ton('klick'); }, vor = () => { if (++n >= f.szenen.length) ende(); else setz(); };
-    G.halt++; schirm(el('div', { onclick: vor }, c, text, el('button', { class: 'knopf weiter', type: 'button', onclick: (e) => { e.stopPropagation(); vor(); } }, 'Weiter'))); musik('nacht'); setz();
+    G.halt++; schirm(el('div', { onclick: vor }, c, text, pauseKnopf(), el('button', { class: 'knopf weiter', type: 'button', onclick: (e) => { e.stopPropagation(); vor(); } }, 'Weiter'))); musik('nacht'); setz();
     const bild = (jetzt) => {
-      if (!an) return; t += Math.min(0.05, (jetzt - t0) / 1000); t0 = jetzt; const s = f.szenen[n], dpr = Math.min(2, devicePixelRatio || 1), cw = c.clientWidth, ch = c.clientHeight;
+      if (!an) return; if (!G.pausiert) t += Math.min(0.05, (jetzt - t0) / 1000); t0 = jetzt; const s = f.szenen[n], dpr = Math.min(2, devicePixelRatio || 1), cw = c.clientWidth, ch = c.clientHeight;
       if (c.width !== Math.round(cw * dpr) || c.height !== Math.round(ch * dpr)) { c.width = Math.round(cw * dpr); c.height = Math.round(ch * dpr); }
       const z = Math.max(1, Math.floor(Math.min(cw / 185, ch / 200) * dpr)), B = c.width / z, H = c.height / z, m = Math.round(H * 0.5); x.setTransform(z, 0, 0, z, 0, 0); x.imageSmoothingEnabled = false;
       const p = (a, b, w, h, q) => { x.fillStyle = q; x.fillRect(Math.round(a), Math.round(b), Math.ceil(w), Math.ceil(h)); }, k = Math.min(1, t / (s.dauer * 0.75)); BUEHNE[s.buehne](p, B, H, m, x);
