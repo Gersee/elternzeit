@@ -91,3 +91,12 @@ test('Tagesquests: Aufbau, Auswege, Belohnung, jede Lebensphase, alte und manipu
   assert.deepEqual(lade({ ...s, tq: { id: 'duschen', schritt: 1, pannen: 2, ab: 5, zeigen: 1 } }).tq, { id: 'duschen', schritt: 1, pannen: 2, ab: 5, zeigen: 1 });
   for (const t of [undefined, null, 7, { id: '__proto__', schritt: 1 }, { id: 'duschen', schritt: 99 }, { id: 'duschen', schritt: 0.5 }]) assert.equal(lade({ ...s, tq: t }).tq.id, '');
 });
+test('Album: jede Tagesquest hat eine Seite, Siege überstehen Laden, alte und manipulierte Stände', async () => {
+  const { default: tq } = await import('../daten/tagesquests.js'), Zu = await import('../js/zustand.js');
+  for (const q of tq) assert.ok(/^Du (hast|bist) /.test(q.album?.titel) && q.album.text, q.id);
+  const f = Zu.saubereFigur({ name: 'A' }), s = Zu.neu(f, f, f), merk = globalThis.localStorage, lade = (o) => { globalThis.localStorage = { getItem: () => JSON.stringify(o), setItem() {}, removeItem() {} }; const l = Zu.laden(); globalThis.localStorage = merk; return l; };
+  s.fertig = ['t_buch', 'tg_grosseinkauf', 'tg_duschen', 'tg_duschen', 'tg_gibtsnicht']; s.siege = { duschen: { stufe: 2, pannen: 3 } };
+  const l = lade(s); assert.deepEqual(Zu.tqGeschafft(l).map((q) => q.id), ['grosseinkauf', 'duschen']); assert.deepEqual(l.siege, { duschen: { stufe: 2, pannen: 3 } });
+  const { siege, ...alt } = s; assert.ok(siege); assert.deepEqual(lade(alt).siege, {}); assert.equal(Zu.tqGeschafft(lade(alt)).length, 2);
+  for (const x of [null, 7, 'x', { duschen: 1 }, { duschen: { stufe: 99, pannen: 1 } }, { buch: { stufe: 2, pannen: 0 } }]) assert.deepEqual(lade({ ...s, siege: x }).siege, {});
+});
