@@ -13,6 +13,7 @@ import { spiele, verlasse, zeigeTq } from './spiel.js';
 import { menue, einstellungen } from './menue.js';
 import { zeigeBedarf } from './anzeigen.js';
 import { M } from './karte.js';
+import { alsApp } from './geraet.js';
 import { zeigeHinweis, hinweisBeimStart, speicherSchuetzen } from './installieren.js';
 
 const HAUT = ['#f9dcc0', '#f2c49b', '#d9a071', '#b57b50', '#8d5a3b', '#5f3b28'], HAAR = ['#e8c069', '#c9873f', '#a63f24', '#6b4226', '#2b2230', '#b9bec4', '#d66a9c'], OBEN = ['#3d7ea6', '#4d8f35', '#d63f45', '#ffc93c', '#9277c9', '#f58b3c', '#4fb3bf', '#3a3a48'], HOSE = ['#3b4a63', '#5a4a3a', '#2f5147', '#6d5a78', '#22262e'];
@@ -39,8 +40,8 @@ function titelbild(c) { // kleine Straßenszene: Familie läuft, Auto fährt
 function titel() {
   const alt = laden(), c = el('canvas', { class: 'titelbild', 'aria-hidden': 'true' }), los = (f) => () => { tonBereit(); ton('klick'); halt(); f(); };
   G.S = null; schirm(el('div', {}, c, el('div', { class: 'seite titel' }, el('h1', {}, 'Elternzeit'), el('p', {}, 'Absurd anstrengend. Absolut wunderbar.'), el('div', { class: 'optionen' },
-    alt ? el('button', { class: 'knopf haupt', type: 'button', onclick: los(() => { G.S = alt; G.kapitel = tagDaten(alt); schirmWeg(); starten(); }) }, 'Weiterspielen', el('small', {}, `${alt.kind.name}, ${tagDaten(alt).alter}`)) : null,
-    el('button', { class: 'knopf haupt', type: 'button', onclick: los(async () => { if (alt && await dialog({ titel: 'Neu anfangen?', text: `Der Spielstand mit ${alt.kind.name} wird dabei überschrieben.`, optionen: [{ text: 'Ja, neue Familie' }, { text: 'Lieber nicht' }] })) return titel(); editor(); }) }, alt ? 'Neue Familie' : 'Eltern werden'),
+    alt ? el('button', { class: 'knopf haupt', type: 'button', onclick: los(() => { G.S = alt; G.kapitel = tagDaten(alt); schirmWeg(); starten(); }) }, 'Fortsetzen', el('small', {}, `${alt.kind.name}, ${tagDaten(alt).alter}`)) : null,
+    el('button', { class: alt ? 'knopf' : 'knopf haupt', type: 'button', onclick: los(async () => { if (alt && !await dialog({ titel: 'Wirklich neu starten?', text: `Der Spielstand mit ${alt.kind.name} wird durch die neue Familie ersetzt. Das lässt sich nicht rückgängig machen.`, optionen: [{ text: 'Abbrechen' }, { text: 'Ja, neu starten' }] })) return titel(); editor(); }) }, alt ? 'Neu starten' : 'Eltern werden'),
     el('button', { class: 'knopf', type: 'button', onclick: los(optionenSeite) }, 'Einstellungen'))), el('button', { class: 'knopf lizenzknopf', type: 'button', onclick: los(lizenzSeite) }, 'Lizenzen')));
   const halt = titelbild(c);
 }
@@ -51,7 +52,7 @@ function lizenzSeite() {
     lizenzen.map((l) => el('section', {}, el('h2', {}, l.name), el('p', {}, `${l.art}. ${l.rechte}.`), el('p', {}, `Lizenz: ${l.lizenz}`), el('p', {}, el('a', { href: l.quelle, target: '_blank', rel: 'noopener noreferrer' }, 'Zur Quelle')), volltext(l))),
     el('p', {}, 'Das Spiel selbst steht unter der MIT-Lizenz. Copyright (c) 2026 Gersee. ', el('a', { href: 'https://github.com/Gersee/elternzeit/blob/main/LICENSE', target: '_blank', rel: 'noopener noreferrer' }, 'Zur MIT-Lizenz')), el('p', {}, 'Weitere fremde Bibliotheken sind nicht enthalten.')), el('div', { class: 'reihe' }, el('button', { class: 'knopf haupt', type: 'button', onclick: titel }, 'Zurück'))));
 }
-function optionenSeite() { schirm(el('div', { class: 'seite' }, el('h1', {}, 'Einstellungen'), el('div', { class: 'bogen' }, einstellungen(optionenSeite)), el('div', { class: 'reihe' }, el('button', { class: 'knopf haupt', type: 'button', onclick: titel }, 'Zurück'), el('button', { class: 'knopf', type: 'button', onclick: () => zeigeHinweis() }, 'Spielstand sichern'), laden() ? el('button', { class: 'knopf', type: 'button', onclick: async () => { if (!await dialog({ titel: 'Spielstand löschen?', text: 'Das lässt sich nicht rückgängig machen. Im Gegensatz zu Fingerfarbe. Nein, doch, genauso.', optionen: [{ text: 'Löschen' }, { text: 'Behalten' }] })) loeschen(); optionenSeite(); } }, 'Spielstand löschen') : null))); }
+function optionenSeite() { schirm(el('div', { class: 'seite' }, el('h1', {}, 'Einstellungen'), el('div', { class: 'bogen' }, einstellungen(optionenSeite)), el('div', { class: 'reihe' }, el('button', { class: 'knopf haupt', type: 'button', onclick: titel }, 'Zurück'), alsApp() ? null : el('button', { class: 'knopf', type: 'button', onclick: () => zeigeHinweis() }, 'Spielstand sichern'), laden() ? el('button', { class: 'knopf', type: 'button', onclick: async () => { if (!await dialog({ titel: 'Spielstand löschen?', text: 'Das lässt sich nicht rückgängig machen. Im Gegensatz zu Fingerfarbe. Nein, doch, genauso.', optionen: [{ text: 'Löschen' }, { text: 'Behalten' }] })) loeschen(); optionenSeite(); } }, 'Spielstand löschen') : null))); }
 
 function editor() {
   const ichW = Math.random() < 0.5, D = { ich: zufallsFigur(ichW), partner: zufallsFigur(!ichW), typ: wahl(Object.keys(typen)), punkte: {} }; D.kind = zufallsKind(D.ich, D.partner);

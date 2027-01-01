@@ -20,15 +20,15 @@ export function zeigeHinweis() {
     const zu = () => { zeichne = null; hinweisMerken(); schliesse(); weiter(); };
     const installiere = async () => { const e = angebot; angebot = null; ton('klick'); await e.prompt().catch(() => {}); zeichne?.(); };
     zeichne = () => {
-      const app = alsApp(), direkt = !!angebot && !app && !fertig, kopf = el('header', {}, iconEl('herz', 38), el('h2', { id: 'dlgtitel' }, T.titel));
-      const los = el('button', { class: 'knopf' + (direkt ? '' : ' haupt'), type: 'button', onclick: () => { ton('klick'); zu(); } }, app || fertig ? 'Alles klar' : direkt ? 'Erst mal so spielen' : 'Verstanden, los geht’s');
-      const mitte = app ? [el('p', {}, T.istApp)] : fertig ? [el('p', {}, T.fertig)] : [
+      const direkt = !!angebot && !fertig, kopf = el('header', {}, iconEl('herz', 38), el('h2', { id: 'dlgtitel' }, T.titel));
+      const los = el('button', { class: 'knopf' + (direkt ? '' : ' haupt'), type: 'button', onclick: () => { ton('klick'); zu(); } }, fertig ? 'Alles klar' : direkt ? 'Erst mal so spielen' : 'Verstanden, los geht’s');
+      const mitte = fertig ? [el('p', {}, T.fertig)] : [
         el('p', {}, T.speicher), el('p', { class: 'warnung' }, a.warnung),
         a.eigenerSpeicher ? el('p', {}, alt ? T.eigenerAlt.replace('{kind}', alt.kind.name) : T.eigener) : null,
         el('p', {}, direkt ? T.knopfText : a.ohneApp ? T.ohneApp : T.app),
         direkt ? null : el('section', {}, el('h3', {}, a.name), el('ol', {}, a.schritte.map((s) => el('li', {}, s))))];
       const knopf = direkt ? el('button', { class: 'knopf haupt', type: 'button', onclick: installiere }, 'Als App installieren') : null;
-      inhalt.replaceChildren(...[kopf, ...mitte, app || fertig ? null : el('small', {}, T.fuss), el('div', { class: 'optionen' }, knopf, los)].filter(Boolean));
+      inhalt.replaceChildren(...[kopf, ...mitte, fertig ? null : el('small', {}, T.fuss), el('div', { class: 'optionen' }, knopf, los)].filter(Boolean));
       (knopf || los).focus({ preventScroll: true });
     };
     oeffne(inhalt, T.titel); document.getElementById('dlg').oncancel = (e) => { e.preventDefault(); zu(); }; zeichne();

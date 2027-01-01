@@ -12,9 +12,8 @@ export const texte = {
   eigener: 'Die App hat einen eigenen Spielstand. Lege sie deshalb vor dem Spielen an.',
   eigenerAlt: 'Achtung: Die App fängt mit einer neuen Familie an. {kind} bleibt hier im Browser und zieht nicht mit um.',
   fertig: 'Geschafft! Elternzeit liegt jetzt bei deinen Apps. Starte ab jetzt am besten von dort.',
-  istApp: 'Du spielst schon in der App. Alles richtig gemacht. Dein Spielstand bleibt, solange du die App nicht entfernst.',
 };
-const SAFARI = 'Safari kann den Spielstand löschen, wenn du etwa sieben Tage nicht hier warst. In der App passiert das nicht.';
+const SAFARI = 'Browserbedingt: Safari kann den Spielstand löschen, wenn du 7 Tage nicht hier warst. In der App gilt das nicht.';
 const BROWSER = 'Der Spielstand verschwindet, wenn du Browserdaten löschst oder im privaten Fenster spielst.';
 const IOS = ['Wähle „Zum Home-Bildschirm“. Eventuell nach unten scrollen.', '„Als Web-App öffnen“ eingeschaltet lassen, dann „Hinzufügen“.', 'Öffne Elternzeit über das neue Symbol.'];
 const SYMBOL = 'Öffne Elternzeit über das neue Symbol.';
