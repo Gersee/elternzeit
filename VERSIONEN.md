@@ -7,6 +7,7 @@ Bis 1.4.0 wurden die Nummern nachträglich aus der Git-Historie vergeben, im Spi
 
 - Versionsnummer auf dem Startbildschirm und ganz unten in den Einstellungen
 - Einstellungen (Ton, Musik, Vibration, Tempo) lassen sich im Spiel direkt aus dem Menü öffnen, auch auf Schauplätzen
+- Album: Jede geschaffte Tagesquest bekommt eine gefeierte Seite, dazu Hinweise im Tagesrückblick und im Finale
 - Diese Versionshistorie
 
 ## 1.4.0 (2027-01-01)
