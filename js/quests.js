@@ -28,7 +28,7 @@ export async function waehle(o) {
   if (o.probe) {
     const c = chance(o.probe), neu = !bekannt(o.probe[0]); ok = Math.random() < c;
     lerne(o.probe[0], ok ? 2 : 1); if (!neu) ton(ok ? 'gut' : 'schlecht');
-  } else if (o.spiel) { const l = o.skill ? level(o.skill) : 1; ok = await minispiel(fuelle(o.text), o.spiel, l); if (o.skill) lerne(o.skill, ok ? 3 : 1); }
+  } else if (o.spiel) { const l = o.skill ? level(o.skill) : 1; ok = await minispiel(fuelle(o.text), o.spiel, l, o.skill); if (o.skill) lerne(o.skill, ok ? 3 : 1); }
   else if (o.schauplatz) ok = (await haken.schauplatz(o.schauplatz)) === 'gut';
   return ok ? o.dann : o.sonst;
 }

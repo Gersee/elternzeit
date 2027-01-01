@@ -39,7 +39,7 @@ const B = {
   dose: '.wwwwww./wwwwwwww/wwllllww/wllkklkw/wlkllklw/wwllllww/wwwwwwww/.wwwwww.', schnuller: '...cc.../..c..c../...cc.../.bbbbbb./bbbbbbbb/.bbbbbb./...pp.../...pp...',
   zahn: '.ww..ww./wwwwwwww/wwwwwwww/wwwwwwww/.wwwwww./.ww..ww./.ww..ww./.w....w.', wasser: '......../b.....b./bccccc b/bcccccb./bcccccb./bcccccb./bcccccb./.bbbbb..'.replace(' ', 'b').replace('bccccc bb', 'bcccccb.'),
   monster: '.v....v./.vvvvvv./vvvvvvvv/vwwvvwwv/vwkvvwkv/vvvvvvvv/vkwkwkwv/vvv..vvv', kita: '...rr.../..rrrr../.rrrrrr./rrrrrrrr/.yyyyyy./.ybyyby./.yynnyy./.yynnyy.',
-  haus: '...rr.../..rrrr../.rrrrrr./rrrrrrrr/.wwwwww./.wbwwbw./.wwnnww./.wwnnww.', pause: '......../.kk.kk../.kk.kk../.kk.kk../.kk.kk../.kk.kk../......../........', skill: '...y..../..yyy.../.yyyyy../...y..../..bbb.../.bbbbb../...b..../...b....',
+  haus: '...rr.../..rrrr../.rrrrrr./rrrrrrrr/.wwwwww./.wbwwbw./.wwnnww./.wwnnww.', pause: '......../.kk.kk../.kk.kk../.kk.kk../.kk.kk../.kk.kk../......../........', tesa: '..rrrr../.rrrrrr./rrr..rrl/rr....rl/rr....rl/rrr..rrl/.rrrrrrl/..rrrrr.', skill: '...y..../..yyy.../.yyyyy../...y..../..bbb.../.bbbbb../...b..../...b....',
 };
 const cache = new Map();
 export function iconCanvas(name) {

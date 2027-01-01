@@ -1,5 +1,6 @@
 // Oberfläche: Anzeigen, Meldungen, Dialoge. Texte landen immer über textContent im Dokument.
-import { G, BEDARF, KINDBEDARF, fuelle, uhr, klemme } from './zustand.js';
+import { G, BEDARF, KINDBEDARF, fuelle, uhr, klemme, skillName, skillStand } from './zustand.js';
+import { lesbar } from './wirkung.js';
 import { iconEl } from './icons.js';
 import { ton } from './ton.js';
 import { eingabeStopp } from './eingabe.js';
@@ -15,11 +16,21 @@ export const warte = (ms) => new Promise((r) => setTimeout(r, ms));
 export function mess(v) { const b = el('b'); b.style.width = klemme(v) + '%'; return el('i', { class: 'mess' + (v < 25 ? ' tief' : v < 50 ? ' mittel' : '') }, b); }
 export function zeigeFarbe(e, f) { e.style.background = f; return e; }
 
+// Punktebalken eines Skills: ab = Anteil zu Beginn (blau), der Rest ist neu dazugekommen (gelb)
+export function xpBalken(st, ab = st.anteil) { const a = el('b'), b = el('b', { class: 'neu' }); a.style.width = Math.min(ab, st.anteil) * 100 + '%'; b.style.width = Math.max(0, st.anteil - ab) * 100 + '%'; return el('i', { class: 'xp', role: 'img', 'aria-label': st.l >= 10 ? 'Höchstes Level' : `${st.hat} von ${st.braucht} Punkten` }, a, b); }
+// Kopfzeile der Minispiele: Skill, Level und was es gerade bringt
+let kopfDaten = null;
+export const setzeSpielKopf = (skill, l, o) => { kopfDaten = { skill, l, o }; };
+export function spielKopf() {
+  if (!kopfDaten) return null; const { skill, l, o } = kopfDaten;
+  return el('div', { class: 'spielkopf' }, skill ? el('div', {}, el('b', {}, `${skillName(skill)} Level ${l}`), el('span', {}, lesbar(o.art, l, o.schwer || 0).map(([a, b]) => `${a}: ${b}`).join(', '))) : null, o.hinweis ? el('div', { class: 'schwer' }, fuelle(o.hinweis)) : null);
+}
+
 // ---- Anzeige oben
 let messer = null, kindBau = '';
 export function hudStart() {
   messer = {};
-  $('beduerfnisse').replaceChildren(...Object.entries(BEDARF).map(([k, [n, i]]) => { const b = el('b'), m = el('i', { class: 'mess', role: 'meter', 'aria-label': n, 'aria-valuemin': 0, 'aria-valuemax': 100 }, b); messer[k] = [m, b]; return el('div', { title: n }, iconEl(i, 22), m); }));
+  $('beduerfnisse').replaceChildren(...Object.entries(BEDARF).map(([k, [n, i]]) => { const b = el('b'), m = el('i', { class: 'mess', role: 'meter', 'aria-label': n, 'aria-valuemin': 0, 'aria-valuemax': 100 }, b); messer[k] = [m, b]; return el('button', { type: 'button', 'aria-label': `${n} ansehen`, 'data-b': k }, iconEl(i, 22), m); }));
   $('menue').replaceChildren(iconEl('buch', 34)); kindBau = '';
   $('hud').hidden = false;
 }
@@ -31,7 +42,7 @@ export function hudNeu(ziel) {
   const bau = S.kind.name + (S.baby?.name || '') + G.kapitel.titel;
   if (bau !== kindBau) {
     kindBau = bau;
-    const teil = (name, k, wer) => el('section', {}, el('h3', {}, name), Object.keys(k).filter((x) => x !== 'luft' || G.kapitel.bedarf.luft).map((x) => el('div', { class: 'ring', 'data-k': x, 'data-wer': wer, title: KINDBEDARF[x][0] }, iconEl(x === 'windel' && wer === 'kind' && G.kapitel.stufe >= 8 ? 'tuch' : KINDBEDARF[x][1], 26))));
+    const teil = (name, k, wer) => el('section', {}, el('h3', {}, name), Object.keys(k).filter((x) => x !== 'luft' || G.kapitel.bedarf.luft).map((x) => el('button', { type: 'button', class: 'ring', 'data-k': x, 'data-wer': wer, 'aria-label': `${KINDBEDARF[x][0]} ansehen` }, iconEl(x === 'windel' && wer === 'kind' && G.kapitel.stufe >= 8 ? 'tuch' : KINDBEDARF[x][1], 26))));
     box.replaceChildren(teil(S.kind.name, S.k, 'kind'), S.baby ? teil(S.baby.name, S.baby.k, 'baby') : '');
   }
   if (!G.schau) for (const r of box.querySelectorAll('.ring')) {
@@ -46,9 +57,9 @@ export function hudNeu(ziel) {
 
 // ---- Meldungen
 const ICON = { level: 'stern', skill: 'stern', gut: 'herz', schlecht: 'ausruf', info: 'reden', quest: 'ausruf' };
-export function melde(art, titel, text = '', dauer) {
+export function melde(art, titel, text = '', dauer, skill) { // skill: zeigt den Punktestand darunter
   if (G.schau && (art === 'level' || art === 'skill')) { text = ''; dauer = 1700; } // auf Schauplätzen kurz fassen
-  const m = el('div', { class: art }, iconEl(ICON[art] || art, 30), el('h3', {}, fuelle(titel)), text ? el('p', {}, fuelle(text)) : null), box = $('meldungen');
+  const m = el('div', { class: art }, iconEl(ICON[art] || art, 30), el('h3', {}, fuelle(titel)), text ? el('p', {}, fuelle(text)) : null, skill ? (() => { const s = skillStand(skill); return el('div', { class: 'mxp' }, el('span', {}, `${skillName(skill)} ${s.l}`), xpBalken(s), el('span', {}, s.l >= 10 ? 'Legende' : `${s.hat}/${s.braucht}`)); })() : null), box = $('meldungen');
   box.append(m); while (box.children.length > 2) box.firstChild.remove();
   ton(art === 'level' || art === 'skill' ? 'level' : art === 'schlecht' ? 'schlecht' : 'hinweis');
   setTimeout(() => m.remove(), dauer || 2600 + (titel.length + text.length) * 38);

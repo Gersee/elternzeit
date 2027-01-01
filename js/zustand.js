@@ -6,7 +6,7 @@ import kapitel, { festtage } from '../daten/kapitel.js';
 import { regeln } from '../daten/herz.js';
 import { kind as kindSkills, partner as partnerSkills } from '../daten/familie.js';
 
-export const G = { S: null, halt: 0, schau: null, karte: null, folge: null, melde: () => {}, teleport: () => {} };
+export const G = { S: null, halt: 0, schau: null, karte: null, folge: null, aufstiege: [], melde: () => {}, teleport: () => {} };
 const KEY = 'elternzeit-spielstand', OPT = 'elternzeit-optionen';
 export const BEDARF = { schlaf: ['Schlaf', 'bett'], ruhe: ['Ruhe', 'ruhe'], ich: ['Me-Time', 'stern'], paar: ['Partnerschaft', 'paar'], freunde: ['Freunde', 'reden'] };
 export const HERZ = ['Herz', 'herz'];
@@ -57,10 +57,13 @@ export function neu(ich, partner, kind, start = {}) {
   G.S = { v: 1, ich, partner, kind, typ, eigen: eigenArt, eigenBekannt: 1, gewicht: { supermarkt: 0.4 + Math.random() * 1.2, spielplatz: 0.4 + Math.random() * 1.2, garderobe: 0.4 + Math.random() * 1.2 }, plan: planen(), kap: 0, herz: regeln.start, album: [], min: cfg.tagBeginn, geld: cfg.startgeld,
     b: { schlaf: 55, ruhe: 70, ich: 60, paar: 75, freunde: 70 }, k: { hunger: 60, windel: 55, muede: 90, naehe: 80, luft: 100 },
     kindOrt: 'dabei', kindBis: 0, kita: 'zu', imBett: false, inv: { ...cfg.vorratStart }, xp, kxp, pxp,
-    bekannt: Object.keys(skills).filter((k) => skills[k].sichtbar), x: 0, y: 0, rad: false, quest: null, fertig: [], quests: [], letzteQuest: 0,
+    bekannt: Object.keys(skills).filter((k) => skills[k].sichtbar), vorher: null, x: 0, y: 0, rad: false, quest: null, fertig: [], quests: [], letzteQuest: 0,
     flags: {}, sperre: {}, tag: tagLeer(), gesamt: { taten: {}, quests: 0, knast: 0, sterne: 0, schau: 0 }, buch: null, buecher: [], partnerBis: 0, paarAbende: 0, babyAb: 0, baby: null };
+  G.S.vorher = abzug(G.S); G.aufstiege = [];
   return G.S;
 }
+// Skill-Stand zu Beginn eines Abschnitts, für den Rückblick am Abend
+export const abzug = (s) => ({ xp: { ...s.xp }, kxp: { ...s.kxp }, pxp: { ...s.pxp }, bekannt: [...s.bekannt] });
 export const tagLeer = () => ({ schrei: 0, taten: 0, gut: 0, kollaps: 0, bettUm: 0, stoer: 0, schau: [] });
 export const speichern = () => !!G.S && schreib(KEY, G.S);
 export const loeschen = () => { try { localStorage.removeItem(KEY); } catch { /* kein Speicher */ } };
@@ -82,7 +85,9 @@ export function laden() {
   misch(s, d);
   Object.assign(s, { ich, partner, kind });
   const texte = (a) => Array.isArray(a) ? a.filter((x) => typeof x === 'string').slice(0, 200) : [];
+  for (const t of ['xp', 'kxp', 'pxp']) for (const k in s[t]) s[t][k] = klemme(Math.round(s[t][k]), 0, 9999);
   s.fertig = texte(d.fertig); s.bekannt = texte(d.bekannt).filter((k) => Object.hasOwn(skills, k)); s.buecher = texte(d.buecher);
+  if (d.vorher && typeof d.vorher === 'object') { s.vorher.bekannt = texte(d.vorher.bekannt).filter((k) => Object.hasOwn(skills, k)); for (const t of ['xp', 'kxp', 'pxp']) for (const k in s[t]) s.vorher[t][k] = klemme(s.vorher[t][k], 0, s[t][k]); } else s.vorher = abzug(s);
   s.quests = Array.isArray(d.quests) ? d.quests.filter((q) => q && typeof q.id === 'string' && Number.isFinite(q.ab)).map((q) => ({ id: q.id, ab: q.ab })) : [];
   s.quest = d.quest && typeof d.quest.id === 'string' && typeof d.quest.szene === 'string' ? { id: d.quest.id, szene: d.quest.szene } : null;
   s.buch = d.buch && Number.isInteger(d.buch.nr) && Number.isFinite(d.buch.x) && Number.isFinite(d.buch.y) ? { nr: d.buch.nr, x: d.buch.x, y: d.buch.y } : null;
@@ -113,27 +118,28 @@ export function fuelle(t) {
 
 // ---- Skills
 const topf = (id) => id.startsWith('kind:') ? ['kxp', id.slice(5), kindSkills] : id.startsWith('partner:') ? ['pxp', id.slice(8), partnerSkills] : ['xp', id, skills];
-export const skillName = (id) => { const [t, k, d] = topf(id); return d[k].name + (t === 'kxp' ? ' (' + G.S.kind.name + ')' : t === 'pxp' ? ' (' + G.S.partner.name + ')' : ''); };
-export function level(id) {
-  const [t, k] = topf(id), xp = G.S[t][k] || 0;
-  let l = 0; while (l < 10 && xp >= cfg.levelXp[l]) l++;
-  return l;
+export const skillName = (id) => { const [t, k, d] = topf(id); return (t === 'kxp' ? G.S.kind.name + ': ' : t === 'pxp' ? G.S.partner.name + ': ' : '') + d[k].name; };
+export const levelAus = (xp) => { let l = 0; while (l < 10 && xp >= cfg.levelXp[l]) l++; return Math.max(1, l); };
+export const level = (id) => { const [t, k] = topf(id); return levelAus(G.S[t][k] || 0); };
+// Wo steht ein Punktestand? hat / braucht = Punkte innerhalb des Levels, anteil 0-1
+export function stand(xp) {
+  const l = levelAus(xp); if (l >= 10) return { l, hat: 0, braucht: 0, anteil: 1 };
+  const hat = xp - cfg.levelXp[l - 1], braucht = cfg.levelXp[l] - cfg.levelXp[l - 1]; return { l, hat, braucht, anteil: hat / braucht };
 }
-export function fortschritt(id) {
-  const l = level(id); if (l >= 10) return 1;
-  const [t, k] = topf(id);
-  return (G.S[t][k] - cfg.levelXp[l - 1]) / (cfg.levelXp[l] - cfg.levelXp[l - 1]);
-}
+export const xpVon = (id, s = G.S) => { const [t, k] = topf(id); return s[t][k] || 0; };
+export const skillStand = (id) => stand(xpVon(id));
 export const bekannt = (id) => id.includes(':') || G.S.bekannt.includes(id);
+export const skillDaten = (id) => topf(id)[2][topf(id)[1]];
+// Punkte gutschreiben. Ein Gewinn hebt höchstens um ein Level: Nach 3 kommt immer 4.
+// Jeder Aufstieg landet in G.aufstiege und wird gezeigt, sobald kein Dialog mehr offen ist.
 export function lerne(id, n) {
-  if (!n) return;
-  const [t, k] = topf(id), vorher = level(id);
-  if (t === 'xp' && !bekannt(id)) {
-    G.S.bekannt.push(k); G.S[t][k] += n;
-    G.melde('skill', `Neuer Skill entdeckt: ${skillName(id)}`, `Level ${level(id)}. ${skills[k].text}`); return;
-  }
-  G.S[t][k] += n;
-  if (level(id) > vorher) G.melde('level', `${skillName(id)} ist jetzt Level ${level(id)}`, t === 'xp' ? skills[k].text : topf(id)[2][k].text);
+  if (!(n > 0)) return;
+  const [t, k] = topf(id), von = level(id), neu = !bekannt(id);
+  G.S[t][k] = Math.min(xpVon(id) + n, von <= 8 ? cfg.levelXp[von + 1] - 1 : Infinity);
+  const nach = level(id); if (neu) G.S.bekannt.push(k);
+  if (!neu && nach === von) return;
+  const alt = G.aufstiege.find((a) => a.id === id); if (alt) alt.nach = nach; else G.aufstiege.push({ id, von, nach, neu });
+  if (G.schau) G.melde('level', neu ? `Neuer Skill: ${skillName(id)}` : `${skillName(id)}: Level ${nach}`);
 }
 export const chance = ([id, wert]) => klemme(cfg.probe.basis + (level(id) - wert) * cfg.probe.proLevel, cfg.probe.min, cfg.probe.max);
 

@@ -10,6 +10,7 @@ import { iconEl } from './icons.js';
 import { intro } from './intro.js';
 import { spiele, verlasse } from './spiel.js';
 import { menue, einstellungen } from './menue.js';
+import { zeigeBedarf } from './anzeigen.js';
 import { M } from './karte.js';
 
 const HAUT = ['#f9dcc0', '#f2c49b', '#d9a071', '#b57b50', '#8d5a3b', '#5f3b28'], HAAR = ['#e8c069', '#c9873f', '#a63f24', '#6b4226', '#2b2230', '#b9bec4', '#d66a9c'], OBEN = ['#3d7ea6', '#4d8f35', '#d63f45', '#ffc93c', '#9277c9', '#f58b3c', '#4fb3bf', '#3a3a48'], HOSE = ['#3b4a63', '#5a4a3a', '#2f5147', '#6d5a78', '#22262e'];
@@ -69,5 +70,8 @@ async function starten() { const wie = await spiele(); if (wie === 'ende') loesc
 
 optionenLaden(); eingabeStart($('welt'), $('stick'));
 addEventListener('pointerdown', tonBereit); addEventListener('keydown', tonBereit);
+$('beduerfnisse').onclick = (e) => { const b = e.target.closest('[data-b]'); if (b) zeigeBedarf('ich', b.dataset.b); };
+$('kindleiste').onclick = (e) => { const b = e.target.closest('[data-k]'); if (b) zeigeBedarf(b.dataset.wer, b.dataset.k); };
+$('herz').onclick = () => zeigeBedarf('herz');
 $('menue').onclick = async () => { if (G.halt || G.schau) return; tonBereit(); if (await menue() === 'titel') verlasse(); };
 titel();

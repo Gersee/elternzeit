@@ -4,8 +4,9 @@ import skills from '../daten/skills.js';
 import { kind as kindSkills, partner as partnerSkills } from '../daten/familie.js';
 import { typen, eigenschaften } from '../daten/charaktere.js';
 import { momente } from '../daten/herz.js';
-import { G, VORRAT, opt, optionenSpeichern, bekannt, level, fortschritt, fuelle } from './zustand.js';
-import { el, oeffne, schliesse, mess } from './ui.js';
+import { G, VORRAT, opt, optionenSpeichern, bekannt, fuelle } from './zustand.js';
+import { el, oeffne, schliesse } from './ui.js';
+import { skillZeile } from './anzeigen.js';
 import { iconEl } from './icons.js';
 import { ton } from './ton.js';
 
@@ -14,7 +15,6 @@ export function album() {
   if (!l.length) return el('p', {}, 'Noch leer. Hier landen die Herzmomente. Sie kommen, wenn du sie am nötigsten hast.');
   return el('div', { class: 'album' }, l.map((m) => el('details', {}, el('summary', {}, iconEl(m.bild, 40), el('b', {}, fuelle(m.titel))), el('p', {}, fuelle(m.text)))));
 }
-const zeile = (id, name, text) => { const l = level(id), m = mess(fortschritt(id) * 100); return el('div', {}, el('b', {}, name), el('span', {}, l >= 10 ? 'Level 10, Legende' : `Level ${l}`), m, el('p', {}, text)); };
 export function einstellungen(neuZeichnen) {
   const an = (feld, name) => el('div', { class: 'feld' }, el('span', {}, name), el('div', { class: 'wahl' }, [[true, 'An'], [false, 'Aus']].map(([v, t]) => el('button', { type: 'button', 'aria-pressed': String(opt[feld] === v), onclick: () => { opt[feld] = v; optionenSpeichern(); ton('klick'); neuZeichnen(); } }, t))));
   return el('div', { class: 'einst' }, an('ton', 'Geräusche'), an('musik', 'Musik'), an('wackeln', 'Vibration'), el('div', { class: 'feld' }, el('span', {}, 'Tempo'), el('div', { class: 'wahl' }, Object.entries(cfg.tempo).map(([k, t]) => el('button', { type: 'button', 'aria-pressed': String(opt.tempo === k), onclick: () => { opt.tempo = k; optionenSpeichern(); neuZeichnen(); } }, t.name)))));
@@ -23,9 +23,9 @@ export function menue() { // liefert 'zurueck' oder 'titel'
   return new Promise((fertig) => {
     const S = G.S; let reiter = 'du'; const inhalt = el('div', {}), leiste = el('div', { class: 'reiter', role: 'tablist' }), zu = (w) => { schliesse(); fertig(w); };
     const TEILE = {
-      du: ['Du', () => { const n = Object.keys(skills).length - S.bekannt.length; return el('div', { class: 'skills' }, el('p', {}, `${typen[S.typ].name}. Vorräte: ${Object.entries(VORRAT).map(([k, [t]]) => `${S.inv[k]} ${t}`).join(', ')}.`), Object.entries(skills).filter(([k]) => bekannt(k)).map(([k, s]) => zeile(k, s.name, s.text)), n ? el('p', {}, `${n} Skills schlummern noch in dir. Manche möchtest du vielleicht gar nicht kennen.`) : null); }],
-      kind: [S.kind.name, () => el('div', { class: 'skills' }, S.eigen.slice(0, S.eigenBekannt).map((e) => el('p', {}, el('b', {}, eigenschaften[e].name), ' ' + eigenschaften[e].text)), Object.entries(kindSkills).map(([k, s]) => zeile('kind:' + k, s.name, s.text)))],
-      partner: [S.partner.name, () => el('div', { class: 'skills' }, el('p', {}, 'Trainierbar im Gespräch. Lob wirkt. Augenrollen nicht.'), Object.entries(partnerSkills).map(([k, s]) => zeile('partner:' + k, s.name, s.text)))],
+      du: ['Du', () => { const n = Object.keys(skills).length - S.bekannt.length; return el('div', { class: 'skills' }, el('h3', {}, 'Deine Fähigkeiten'), el('p', {}, `${typen[S.typ].name}. Vorräte: ${Object.entries(VORRAT).map(([k, [t]]) => `${S.inv[k]} ${t}`).join(', ')}.`), Object.entries(skills).filter(([k]) => bekannt(k)).map(([k]) => skillZeile(k)), n ? el('p', {}, `${n} Skills schlummern noch in dir. Manche möchtest du vielleicht gar nicht kennen.`) : null); }],
+      kind: [S.kind.name, () => el('div', { class: 'skills' }, S.eigen.slice(0, S.eigenBekannt).map((e) => el('p', {}, el('b', {}, eigenschaften[e].name), ' ' + eigenschaften[e].text)), Object.entries(kindSkills).map(([k]) => skillZeile('kind:' + k)))],
+      partner: [S.partner.name, () => el('div', { class: 'skills' }, el('p', {}, 'Trainierbar im Gespräch. Lob wirkt. Augenrollen nicht.'), Object.entries(partnerSkills).map(([k]) => skillZeile('partner:' + k)))],
       album: ['Album', () => album()], opt: ['Mehr', () => el('div', { class: 'einst' }, einstellungen(zeichne), el('button', { class: 'knopf', type: 'button', onclick: () => zu('titel') }, 'Speichern und zum Titel'))],
     };
     function zeichne() { leiste.replaceChildren(...Object.entries(TEILE).map(([k, [n]]) => el('button', { type: 'button', role: 'tab', 'aria-selected': String(k === reiter), onclick: () => { reiter = k; ton('klick'); zeichne(); } }, n))); inhalt.replaceChildren(TEILE[reiter][1]()); }

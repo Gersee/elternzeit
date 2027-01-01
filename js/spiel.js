@@ -20,6 +20,8 @@ import { film, filmTag, filmId } from './film.js';
 import { groesse, kam, zuWelt, folge, maleStadt, maleSchauplatz } from './zeichnen.js';
 import { ton, musik, vibriere } from './ton.js';
 import { album } from './menue.js';
+import { zeigeAufstiege, rueckblick } from './anzeigen.js';
+import { erschwernis } from './wirkung.js';
 
 setzeSchauplatz(schau.starte);
 const nah = (a, b, r = 22) => Math.hypot(a.x - b.x, a.y - b.y) < r;
@@ -139,9 +141,9 @@ function tuer([ax, ay]) {
   if (S.kindOrt === 'dabei') { const q = S.quests.find((q) => alleQuests.get(q.id)?.ausloeser === 'tuer' && q.ab <= S.min); if (q) { R.weg = null; return quest(q.id); }
     if (G.kapitel.stufe >= 5 && !S.sperre.anziehen && Math.random() < 0.5) { S.sperre.anziehen = 9999; R.weg = null; return anziehen(); } S.sperre.anziehen ||= 9999; }
 }
-async function tu(f) { if (G.halt) return; G.halt++; eingabe.tippen = null; try { await f(); } catch (e) { console.error(e); } finally { G.halt = Math.max(0, G.halt - 1); } nachlauf(); }
+async function tu(f) { if (G.halt) return; G.halt++; eingabe.tippen = null; try { await f(); if (laeuft && G.S) await zeigeAufstiege(); } catch (e) { console.error(e); } finally { G.halt = Math.max(0, G.halt - 1); } nachlauf(); }
 const quest = (id) => tu(() => starteQuest(id));
-const anziehen = () => tu(async () => { const ok = await minispiel('Anziehen', { art: 'anziehen' }, level('improvisation')); lerne('improvisation', 1); lerne('kind:selbst', 1); vergeht(ok ? 8 : 25); if (ok) herz(regeln.aufgabeGut); melde(ok ? 'gut' : 'schlecht', ok ? 'Angezogen!' : 'Teilweise angezogen', ok ? '{kind} betrachtet sich im Spiegel. „Schick.“' : 'Zwei verschiedene Schuhe, Pulli auf links. {kind} sagt: „Schick.“ Recht hat es.'); });
+const anziehen = () => tu(async () => { const ok = await minispiel('Anziehen', { art: 'anziehen' }, level('improvisation'), 'improvisation'); lerne('improvisation', 1); lerne('kind:selbst', 1); vergeht(ok ? 8 : 25); if (ok) herz(regeln.aufgabeGut); melde(ok ? 'gut' : 'schlecht', ok ? 'Angezogen!' : 'Teilweise angezogen', ok ? '{kind} betrachtet sich im Spiegel. „Schick.“' : 'Zwei verschiedene Schuhe, Pulli auf links. {kind} sagt: „Schick.“ Recht hat es.'); });
 
 // ---- Was von selbst passiert
 function nachlauf() { // offene Folgen eines Ereignisses abarbeiten
@@ -244,9 +246,9 @@ async function erledige(a, wer) {
   }
   let gericht = null, satt = 95, ok = true; const l = level(a.skill);
   if (a.id === 'kochen' && !baby && st >= 5) { const i = await dialog({ titel: 'Was kommt auf den Tisch?', icon: 'topf', optionen: speisekarte.map((g) => ({ text: g.name, zusatz: g.text + (g.probe ? ` (${Math.round(chance(g.probe) * 100)} %)` : '') })) }); gericht = speisekarte[i]; }
-  const alt = a.spielAlternative, anders = alt && st >= alt.ab && st <= alt.bis && Math.random() < alt.chance, spiel = anders ? { art: alt.art } : a.spiel;
-  if (a.id === 'schlafen' && abend() && st >= 4) { const z = await minispiel('Zähne putzen', { art: 'zaehne' }, level('verhandeln')); lerne('verhandeln', z ? 2 : 1); lerne('kind:geduld', 1); vergeht(z ? 8 : 18); if (z) herz(regeln.aufgabeGut); else melde('schlecht', 'Zähne: ungefähr geputzt', 'Vier von zwölf. Statistisch gesehen fallen die eh raus.'); }
-  if (!(l >= 7 && Math.random() < 0.45)) ok = await minispiel(baby ? `${a.name}: {baby}`.replace('{baby}', S.baby.name) : a.name, spiel, l); else melde('level', 'Im Halbschlaf erledigt', `${a.name} auf Level ${l}. Du hast nicht mal hingesehen.`);
+  const alt = a.spielAlternative, anders = alt && st >= alt.ab && st <= alt.bis && Math.random() < alt.chance, hart = baby || anders ? null : erschwernis(a, st, S.flags), spiel = anders ? { art: alt.art } : hart ? { ...a.spiel, schwer: (a.spiel.schwer || 0) + hart.schwer, wandert: hart.wandert, hinweis: hart.text } : a.spiel;
+  if (a.id === 'schlafen' && abend() && st >= 4) { const z = await minispiel('Zähne putzen', { art: 'zaehne' }, level('verhandeln'), 'verhandeln'); lerne('verhandeln', z ? 2 : 1); lerne('kind:geduld', 1); vergeht(z ? 8 : 18); if (z) herz(regeln.aufgabeGut); else melde('schlecht', 'Zähne: ungefähr geputzt', 'Die vorderen. Statistisch gesehen fallen die eh raus.'); }
+  if (!(l >= 7 && !hart?.wandert && Math.random() < 0.3)) ok = await minispiel(baby ? `${a.name}: {baby}`.replace('{baby}', S.baby.name) : a.name, spiel, l, a.skill); else melde('info', 'Im Halbschlaf erledigt', `${a.name} auf Level ${l}. Du hast nicht mal hingesehen.`);
   if (a.verbrauch) for (const [v, n] of Object.entries(a.verbrauch)) S.inv[v] -= n;
   S.tag.taten++; S.gesamt.taten[a.id] = (S.gesamt.taten[a.id] || 0) + 1; lerne(a.skill, ok ? 2 : 1);
   if (a.id === 'schlafen') return schlafGelegt(a, ok);
@@ -257,13 +259,13 @@ async function erledige(a, wer) {
   if (a.braucht && b) b[a.braucht] = klemme(Math.max(b[a.braucht], ok ? satt : Math.min(satt, 58)));
   if (a.nebenbei && !baby) for (const k in a.nebenbei) S.k[k] = klemme(S.k[k] + a.nebenbei[k]);
   if (ok) { herz(regeln.aufgabeGut); streue('herz', kindPos(), 3); }
-  melde(ok ? 'gut' : 'schlecht', baby ? `${a.name}: ${S.baby.name}` : a.name, text); await nachAktion(a.id);
+  melde(ok ? 'gut' : 'schlecht', baby ? `${a.name}: ${S.baby.name}` : a.name, text, 0, a.skill); await nachAktion(a.id);
 }
 const abend = () => G.S.min >= cfg.bettzeitAb;
 const festOffen = () => G.S.quest || G.kapitel.quests.some((q) => G.S.quests.some((x) => x.id === q.id && alleQuests.get(x.id).ausloeser === 'zeit'));
 async function schlafGelegt(a, ok) {
-  const S = G.S; if (!ok) { vergeht(25); melde('schlecht', 'Fehlstart', wahl(a.schlecht)); wirkeStill('ruhe', -4); return; }
-  vergeht(a.minuten); herz(regeln.aufgabeGut + 2); S.kindOrt = 'schlaeft'; melde('gut', 'Es schläft', wahl(a.gut));
+  const S = G.S; if (!ok) { vergeht(25); melde('schlecht', 'Fehlstart', wahl(a.schlecht), 0, a.skill); wirkeStill('ruhe', -4); return; }
+  vergeht(a.minuten); herz(regeln.aufgabeGut + 2); S.kindOrt = 'schlaeft'; melde('gut', 'Es schläft', wahl(a.gut), 0, a.skill);
   if (abend()) { S.imBett = true; S.kindBis = 9999; S.tag.bettUm = S.min; musik('nacht'); if (S.baby) S.baby.k = { hunger: 90, windel: 90, naehe: 90 }; } else S.kindBis = S.min + klemme(125 - G.kapitel.stufe * 9, 30, 120) + Math.random() * 30;
 }
 const kitaBringen = () => tu(async () => { const S = G.S; if (S.tag.schau.includes('garderobe') && Math.random() < 0.5) await schau.starte('garderobe'); S.tag.schau = S.tag.schau.filter((x) => x !== 'garderobe'); S.kindOrt = 'kita'; S.kita = 'dort'; vergeht(12); herz(2); melde('info', 'Abgegeben', wahl(sprueche.kitaGebracht)); await nachAktion('kita'); });
@@ -351,6 +353,7 @@ function tagesende(erzwungen) {
     const heute = momente.find((m) => m.id === S.album.at(-1)), warHerz = S.tag.herz && heute;
     await blende(erzwungen ? '23:00 Uhr' : 'Feierabend', erzwungen ? 'Die Augen fallen zu. Ohne Rückfrage.' : 'Du liegst. Du liegst tatsächlich.', 2000);
     await dialog({ titel: `${K.titel}: geschafft`, text: sprueche.tagesurteil[n], icon: 'mond', inhalt: el('div', { class: 'bilanz' }, el('div', { class: 'sterne', role: 'img', 'aria-label': `${n} von 5 Sternen` }, l.map((_, i) => { const e = iconEl('stern', 40); if (i >= n) e.classList.add('leer'); return e; })), l.map(([ok, t]) => el('div', { class: ok ? '' : 'nein' }, iconEl(ok ? 'stern' : 'ausruf', 22), el('span', {}, t))), el('p', { class: 'schoen' }, fuelle(warHerz ? `Das Schönste heute: ${heute.titel}` : wahl(['Das Schönste heute: der warme Kopf an deiner Schulter.', 'Das Schönste heute: wie {kind} gelacht hat, wegen gar nichts.', 'Das Schönste heute: diese kleine Hand in deiner.', 'Das Schönste heute: „Noch mal!“, und du hast es noch mal gemacht.'])))), optionen: [{ text: 'Noch einmal ins Kinderzimmer gucken' }] });
+    await rueckblick(K.titel);
     const stunden = Math.max(0, 23 * 60 - S.min) / 60;
     for (const [b, v] of Object.entries({ schlaf: 30 + stunden * 9, ruhe: 18, ich: 10, paar: 8, freunde: 5 })) wirkeStill(b, v);
     if (S.kap >= S.plan.length - 1) { R.fertig = true; await finale(); return; }

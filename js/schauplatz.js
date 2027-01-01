@@ -111,7 +111,7 @@ async function erledige(s, z) {
   if (!z.dauer && !z.szene && !z.spiel) z.dauer = 1.8; // auch Einpacken dauert
   if (z.dauer) { s.redet = z; return; }
   if (z.szene) { const e = await szene(s, z.szene); if (e === 'flucht') return; }
-  if (z.spiel) { G.halt++; const ok = await minispiel(z.name, z.spiel, level(z.skill)); G.halt--; lerne(z.skill, ok ? 2 : 1); if (!ok) { s.chaos = klemme(s.chaos + 15); melde('schlecht', 'Wieder wach', 'Noch mal von vorn.', 1600); return; } }
+  if (z.spiel) { G.halt++; const ok = await minispiel(z.name, z.spiel, level(z.skill), z.skill); G.halt--; lerne(z.skill, ok ? 2 : 1); if (!ok) { s.chaos = klemme(s.chaos + 15); melde('schlecht', 'Wieder wach', 'Noch mal von vorn.', 1600); return; } }
   geschafft(s, z);
 }
 async function geschafft(s, z) {

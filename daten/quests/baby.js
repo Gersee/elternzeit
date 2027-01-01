@@ -111,14 +111,14 @@ export default [
     schoko: { text: 'Die beste Investition des Quartals.', effekt: { ruhe: 12, ich: 6 }, ende: 'gut' } } },
 
   { id: 'liegestreik', titel: 'Liegestreik', ausloeser: 'aktion:wickeln', vorrat: true, ab: 4, bis: 6, um: '07:00', szenen: {
-    start: { text: '{kind} hat beschlossen, dass Liegen etwas für Babys ist. Sobald der Rücken die Unterlage berührt, dreht es sich wie ein Döner.', optionen: [
+    start: { text: '{kind} hat beschlossen, dass Liegen etwas für Babys ist. Sobald der Rücken die Unterlage berührt, dreht es sich wie ein Döner. Ab jetzt wird Wickeln schwerer.', effekt: { merke: 'liegestreik' }, optionen: [
       { text: 'Im Stehen wickeln', probe: ['wickeln', 4], dann: 'stehend', sonst: 'flucht' },
       { text: 'Ihm eine Tube Creme als Geisel anbieten', probe: ['verhandeln', 2], dann: 'creme', sonst: 'offen' },
       { text: 'Ein Lied erfinden, das nur beim Wickeln läuft', probe: ['improvisation', 3], dann: 'lied', sonst: 'flucht' } ] },
-    stehend: { text: 'Du kniest, es steht, ihr seht beide in die Ferne. Wie beim Hufschmied. Neue Technik freigeschaltet.', effekt: { xp: { wickeln: 5 }, ruhe: 6 }, ende: 'gut' },
+    stehend: { text: 'Du kniest, es steht, ihr seht beide in die Ferne. Wie beim Hufschmied. Neue Technik freigeschaltet.', effekt: { xp: { wickeln: 5 }, ruhe: 6, merke: 'wickeltechnik' }, ende: 'gut' },
     creme: { text: 'Die Tube fasziniert. Zwölf Sekunden lang. Zwölf Sekunden sind in deinem Beruf eine Ewigkeit.', effekt: { xp: { wickeln: 2, verhandeln: 1 } }, ende: 'gut' },
     offen: { text: 'Die Tube war offen. {kind} ist jetzt weiß. Der Teppich ist jetzt weiß. Du siehst schwarz.', effekt: { ruhe: -10, zeit: 25 }, ende: 'schlecht' },
-    lied: { text: '„Der Windelwal, der Windelwal …“ Ein Hit. Er bleibt vier Jahre in deinem Kopf und läuft auch in Besprechungen.', effekt: { ruhe: 4, xp: { beruhigen: 2, wickeln: 2 } }, ende: 'gut' },
+    lied: { text: '„Der Windelwal, der Windelwal …“ Ein Hit. Er bleibt vier Jahre in deinem Kopf und läuft auch in Besprechungen.', effekt: { ruhe: 4, xp: { beruhigen: 2, wickeln: 2 }, merke: 'wickeltechnik' }, ende: 'gut' },
     flucht: { text: 'Ein nackter Po verschwindet um die Ecke. Schneller, als Krabbeln laut Fachliteratur möglich ist.', effekt: { ruhe: -8, zeit: 15, xp: { wickeln: 2 } }, ende: 'schlecht' } } },
 
   { id: 'fernbedienung', titel: 'Wo ist die Fernbedienung?', ausloeser: 'zeit', vorrat: true, ab: 4, bis: 6, um: '16:00', szenen: {

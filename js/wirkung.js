@@ -1,0 +1,46 @@
+// Was ein Skill-Level bewirkt: eine Stelle für die Minispiele, den Aufstieg, das Menü und die Tests.
+// l = Level 1-10, s = Zuschlag für die Schwierigkeit (Quest, Alter, Liegestreik ...)
+import alltag from '../daten/alltag.js';
+const kl = (v, a, b) => Math.max(a, Math.min(b, v));
+export const werte = {
+  zeitpunkt: (l, s = 0) => ({ breite: kl(13.5 + l * 2 - s * 4, 8, 36), tempo: 100 - l * 3 + s * 9 }),
+  takt: (l, s = 0) => ({ schritte: kl(10 - Math.floor(l / 2) + s, 5, 12), fenster: 0.72 + l * 0.05 - s * 0.05 }),
+  merken: (l, s = 0) => ({ anzahl: kl(5 - (l >= 3) - (l >= 7) + s, 3, 6), zeigen: 380 + l * 25 - s * 40 }),
+  schleichen: (l, s = 0) => ({ tempo: 16 + l * 1.7, warnung: Math.max(0.3, 0.42 + l * 0.035 - s * 0.05) }),
+  formular: (l, s = 0) => ({ zeit: 9 + l * 0.8 - s }),
+  zaehne: (l) => ({ kraft: 0.016 + l * 0.0014, zeit: 26 + l }),
+  loeffel: (l) => ({ zeit: 24 + l }),
+  anziehen: (l) => ({ zeit: 24 + l }),
+  tesafilm: (l, s = 0) => ({ halt: 105 + l * 13 - s * 10, zeit: 27 + l, neu: 4.2 + l * 0.35 - s * 0.5 }),
+};
+const zahl = (v, n = 1) => v.toFixed(n).replace('.', ',');
+// Lesbar: [Bezeichnung, Wert]
+const LESBAR = {
+  zeitpunkt: (w) => [['Grüner Bereich', `${Math.round(w.breite)} %`], ['Zeigertempo', `${Math.round(w.tempo)}`]],
+  takt: (w) => [['Wiegeschritte', `${w.schritte}`], ['Zeit pro Schritt', `${zahl(w.fenster, 2)} s`]],
+  merken: (w) => [['Zu merken', `${w.anzahl} Schritte`], ['Jeder leuchtet', `${zahl(w.zeigen / 1000, 2)} s`]],
+  schleichen: (w) => [['Schleichtempo', `${Math.round(w.tempo)}`], ['Vorwarnung', `${zahl(w.warnung, 2)} s`]],
+  formular: (w) => [['Zeit pro Frage', `${zahl(w.zeit)} s`]],
+  zaehne: (w) => [['Putzkraft', `${Math.round(w.kraft * 1000)}`], ['Zeit', `${w.zeit} s`]],
+  loeffel: (w) => [['Zeit', `${w.zeit} s`]],
+  anziehen: (w) => [['Zeit', `${w.zeit} s`]],
+  tesafilm: (w) => [['Ziehtempo ohne Reißen', `${Math.round(w.halt)}`], ['Zeit', `${w.zeit} s`]],
+};
+export const lesbar = (art, l, s) => LESBAR[art](werte[art](l, s));
+// Welches Minispiel einen Skill am besten zeigt
+const ART = { verhandeln: 'zaehne', basteln: 'tesafilm', buerokratie: 'formular', einbruch: 'zeitpunkt' };
+for (const a of alltag) ART[a.skill] ||= a.spiel.art;
+const EIGEN = {
+  logistik: (l) => [['Zu Fuß schneller', `${l * 2} %`]],
+  nerven: (l) => [['Geschrei kostet', `${l * 7} % weniger Ruhe`]],
+  glueck: (l) => [['Gestörte Pausen', `${zahl(l * 1.5)} % seltener`]],
+  'kind:mut': (l) => [['Braucht Nähe', `${l * 3} % langsamer`]],
+  'partner:sehen': (l) => [['Hilft ungefragt', `${6 + l * 7} % Chance`]],
+};
+for (const k of ['wickeln', 'kochen', 'einschlafen']) EIGEN['partner:' + k] = (l) => [['Übernimmt allein', `${Math.round(50 + l * 14)} Minuten, wenn alles so sitzt`]];
+// Wirkung eines Skills auf diesem Level
+export function wirkungVon(id, l) { return EIGEN[id]?.(l) || (ART[id] ? lesbar(ART[id], l) : [['Chance bei schweren Proben', `${Math.round(Math.max(8, Math.min(95, 55 + (l - 5) * 12)))} %`]]); }
+// Was erschwert eine Alltagsaufgabe gerade? Erster passender Eintrag aus alltag.js, sonst null
+export function erschwernis(a, stufe, flags = {}) {
+  return (a.erschwert || []).find((e) => stufe >= (e.ab ?? 1) && stufe <= (e.bis ?? 13) && (!e.wenn || flags[e.wenn]) && (!e.ausser || !flags[e.ausser])) || null;
+}

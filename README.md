@@ -15,9 +15,10 @@ npm test         # prüft alle Inhalte und den Server
 
 - **Alltag:** Das Kind hat fünf Bedürfnisse, du auch. Beides gleichzeitig geht nicht. Das ist Absicht.
 - **Herz:** Stress lässt das Herz sinken. Bevor es leer ist, kommt ein *Herzmoment*: Das Kind tut etwas, das alles aufwiegt, und das Herz ist wieder voll. Die Momente sammeln sich im Album, und das Album ist am Ende die eigentliche Bilanz.
-- **Skills:** 15 für dich (die meisten entdeckst du erst unterwegs), je 4 für Kind und Partner.
+- **Skills:** 15 für dich (die meisten entdeckst du erst unterwegs), je 4 für Kind und Partner. Jeder Aufstieg zeigt, was er bringt, und am Ende jedes Abschnitts siehst du deine Entwicklung. Das Kind hält dagegen: Liegestreik und Trotzphase machen Aufgaben wieder schwerer.
+- **Bedürfnisse antippen:** Jede Anzeige oben und links lässt sich antippen. Die Uhr steht, solange die Erklärung offen ist.
 - **Schauplätze:** 13 eigene Karten mit eigener Uhr: Supermarkt, Spielplatz, Garderobe, Puppentheater, Schnitzeljagd, Freundeabend, Krabbelgruppe, Abendbegleitung, Autofahrt, Zoo, Strand, Buffet, Heiligabend.
-- **84 Quests** und 24 Herzmomente im Vorrat, pro Spiel siehst du nur einen Teil.
+- **85 Quests** und 24 Herzmomente im Vorrat, pro Spiel siehst du nur einen Teil.
 - **Jedes Spiel anders:** Elterntyp, zwei Eigenschaften des Kindes, Startlevel, Tagesquests, Schauplätze und der Weihnachtstag werden ausgelost. Hohe Partnerschaft über mehrere Abende kann Folgen haben. Eine davon wiegt 3480 Gramm.
 
 ## Inhalte anpassen
@@ -28,12 +29,15 @@ Alles, was erzählt oder ausbalanciert wird, liegt in `daten/`. Jede Datei erkl�
 | --- | --- |
 | `einstellungen.js` | Balance: Tempo, Verluste, Geld, zweites Kind |
 | `kapitel.js` | Tage, Alter, feste Quests, Weihnachten und Geburtstag |
-| `alltag.js`, `pausen.js` | Wickeln, Kochen, Trösten … und Zeit für dich |
+| `alltag.js`, `pausen.js` | Wickeln, Kochen, Trösten … (auch, was sie ab wann erschwert) und Zeit für dich |
 | `quests/*.js` | Alle Sonderquests, Format in `quests/index.js` |
 | `schauplaetze.js`, `kinder.js` | Karten, Ziele, Verlockungen, andere Kinder |
 | `herz.js` | Herzmomente und kleine Freuden |
+| `beduerfnisse.js` | Erklärungen beim Antippen der Bedürfnisse |
 | `charaktere.js`, `familie.js`, `skills.js` | Elterntypen, Eigenschaften, Skills |
 | `filme.js`, `sprueche.js`, `buecher.js`, `formulare.js`, `ausfluege.js` | Zwischensequenzen und Texte |
+
+Wie stark ein Level in den Minispielen wirkt, steht an einer Stelle: `js/wirkung.js`.
 
 ## Veröffentlichen
 

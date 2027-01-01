@@ -1,9 +1,10 @@
 // Minispiele. Jedes liefert true (geschafft) oder false. lvl = Skill-Level (1-10), schwer = Zuschlag.
+// Wie stark ein Level wirkt, steht in js/wirkung.js. hinweis = Zeile, warum es gerade schwerer ist, wandert = grüner Bereich bewegt sich.
 //   zeitpunkt   Zeiger im grünen Bereich stoppen            { schritte: ['Text', ...] }
 //   takt        abwechselnd links und rechts im Rhythmus    {}
 //   merken      Reihenfolge ansehen und nachtippen           { symbole: [4 Icon-Namen] }
 //   schleichen  gedrückt halten, bei offenen Augen loslassen { text }
-//   zaehne, loeffel, anziehen   mit dem Finger, siehe handspiele.js
+//   zaehne, loeffel, anziehen, tesafilm   mit dem Finger, siehe handspiele.js
 //   formular    knifflige Fragen auf Zeit                    { satz: Name aus daten/formulare.js }
 import formulare from '../daten/formulare.js';
 import { el, oeffne, schliesse, warte } from './ui.js';
@@ -11,9 +12,11 @@ import { iconEl } from './icons.js';
 import { ton, vibriere } from './ton.js';
 import { klemme } from './zustand.js';
 import { HAND } from './handspiele.js';
+import { werte } from './wirkung.js';
+import { spielKopf, setzeSpielKopf } from './ui.js';
 
 const mischen = (a) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
-function buehne(titel, ...teile) { const b = el('div', { class: 'spiel' }, el('h2', {}, titel), ...teile); oeffne(b, titel); return b; }
+function buehne(titel, ...teile) { const b = el('div', { class: 'spiel' }, el('h2', {}, titel), spielKopf(), ...teile); oeffne(b, titel); return b; }
 const punkte = (n) => { const e = Array.from({ length: n }, () => el('i')); return [el('div', { class: 'punkte' }, e), e]; };
 async function schluss(info, ok) { info.textContent = ok ? 'Geschafft!' : 'Daneben!'; ton(ok ? 'gut' : 'schlecht'); vibriere(ok ? 20 : 80); await warte(650); schliesse(); return ok; }
 // Bildschleife, die Tabwechsel abfängt
@@ -23,13 +26,14 @@ const taste = (f) => { const h = (e) => { if ((e.code === 'Space' || e.code === 
 const SPIELE = {
   zeitpunkt(titel, o, lvl, schwer) {
     return new Promise((fertig) => {
-      const alle = o.schritte, n = Math.max(2, alle.length - (lvl >= 4) - (lvl >= 7)), schritte = alle.slice(0, n), breite = klemme(17 + lvl * 2.6 - schwer * 4, 9, 44);
-      const zone = el('div', { class: 'zone' }), zeiger = el('div', { class: 'zeiger' }), info = el('p', { class: 'info' }), [pb, pe] = punkte(n), knopf = el('button', { class: 'drueck', type: 'button' }, 'Jetzt!');
+      const alle = o.schritte, n = Math.max(2, alle.length - (lvl >= 4) - (lvl >= 7)), schritte = alle.slice(0, n), { breite, tempo } = werte.zeitpunkt(lvl, schwer), plus = (1 - werte.zeitpunkt(1, schwer).breite / breite) * 50;
+      const zone = el('div', { class: 'zone' }, el('i'), el('i')), zeiger = el('div', { class: 'zeiger' }), info = el('p', { class: 'info' }), [pb, pe] = punkte(n), knopf = el('button', { class: 'drueck', type: 'button' }, 'Jetzt!');
       buehne(titel, info, el('div', { class: 'schiene' }, zone, zeiger), pb, knopf);
       let i = 0, fehler = 0, x = 0, r = 1, za = 0, aus = false;
       const neu = () => { za = 5 + Math.random() * (90 - breite); zone.style.left = za + '%'; zone.style.width = breite + '%'; info.textContent = schritte[i]; };
-      neu();
-      const stopp = schleife((dt) => { x += r * dt * (82 + schwer * 10 + i * 8 - lvl * 3); if (x > 100) { x = 100; r = -1; } if (x < 0) { x = 0; r = 1; } zeiger.style.left = x + '%'; });
+      for (const q of zone.children) q.style.width = plus + '%'; // heller Rand: so viel bringt dein Level
+      neu(); let wr = 1;
+      const stopp = schleife((dt) => { if (o.wandert) { za += wr * dt * 17; if (za > 97 - breite) wr = -1; if (za < 3) wr = 1; zone.style.left = za + '%'; } x += r * dt * (tempo + i * 10); if (x > 100) { x = 100; r = -1; } if (x < 0) { x = 0; r = 1; } zeiger.style.left = x + '%'; });
       const druck = async (e) => {
         e.preventDefault(); if (aus) return;
         if (x >= za - 1 && x <= za + breite + 1) { pe[i++].className = 'an'; ton('treffer'); vibriere(10); } else { fehler++; ton('daneben'); vibriere(50); info.textContent = fehler < 2 ? 'Knapp vorbei. Noch ein Versuch!' : ''; if (fehler < 2) return; }
@@ -40,7 +44,7 @@ const SPIELE = {
   },
   takt(titel, o, lvl, schwer) {
     return new Promise((fertig) => {
-      const n = klemme(10 - Math.floor(lvl / 2) + schwer, 5, 12), fenster = 0.72 + lvl * 0.05 - schwer * 0.05, info = el('p', { class: 'info' }, 'Wiegen: immer die gelbe Seite drücken'), band = el('b'), [pb, pe] = punkte(n);
+      const { schritte: n, fenster } = werte.takt(lvl, schwer), info = el('p', { class: 'info' }, 'Wiegen: immer die gelbe Seite drücken'), band = el('b'), [pb, pe] = punkte(n);
       const k = [el('button', { class: 'drueck', type: 'button', 'aria-label': 'Links' }, 'Links'), el('button', { class: 'drueck', type: 'button', 'aria-label': 'Rechts' }, 'Rechts')];
       buehne(titel, info, pb, el('div', { class: 'uhrband' }, band), el('div', { class: 'zwei' }, k));
       let i = 0, seite = Math.random() < 0.5 ? 0 : 1, rest = 1.6, fehler = 0, aus = false;
@@ -57,7 +61,7 @@ const SPIELE = {
   },
   merken(titel, o, lvl, schwer) {
     return new Promise(async (fertig) => {
-      const n = klemme(4 + schwer + (lvl < 3 ? 0 : -1) + (lvl > 6 ? -1 : 0), 2, 6), folge = Array.from({ length: n }, () => Math.floor(Math.random() * 4)), info = el('p', { class: 'info' }, 'Reihenfolge merken …'), [pb, pe] = punkte(n);
+      const { anzahl: n, zeigen } = werte.merken(lvl, schwer), folge = Array.from({ length: n }, () => Math.floor(Math.random() * 4)), info = el('p', { class: 'info' }, 'Reihenfolge merken …'), [pb, pe] = punkte(n);
       for (let i = 2; i < n; i++) if (folge[i] === folge[i - 1] && folge[i] === folge[i - 2]) folge[i] = (folge[i] + 1) % 4;
       let i = 0, bereit = false;
       const k = o.symbole.map((s, j) => el('button', { type: 'button', 'aria-label': s, onpointerdown: (e) => { e.preventDefault(); tipp(j); } }, iconEl(s, 52)));
@@ -71,7 +75,7 @@ const SPIELE = {
         if (ok) pe[i++].className = 'an';
         if (!ok || i >= n) { bereit = false; document.removeEventListener('keydown', h, true); fertig(await schluss(info, ok)); }
       }
-      await warte(500); for (const j of folge) { ton('klick'); await blitz(j, 'an', 400 + lvl * 15 - schwer * 40); await warte(130); }
+      await warte(500); for (const j of folge) { ton('klick'); await blitz(j, 'an', zeigen); await warte(130); }
       info.textContent = 'Jetzt du!'; bereit = true;
     });
   },
@@ -79,12 +83,12 @@ const SPIELE = {
     return new Promise((fertig) => {
       const info = el('p', { class: 'info' }, o.text || 'Halten zum Schleichen. Bei „Augen auf“ sofort loslassen!'), auge = el('div', { class: 'auge' }, 'z z z'), weg = el('b'), [pb, pe] = punkte(2), knopf = el('button', { class: 'drueck', type: 'button' }, 'Schleichen');
       buehne(titel, info, auge, el('div', { class: 'uhrband' }, weg), pb, knopf); weg.style.background = '#4d8f35';
-      let halt = false, strecke = 0, phase = 'schlaf', t = 1.2 + Math.random(), fehler = 0, aus = false, gnade = 0;
+      const w = werte.schleichen(lvl, schwer); let halt = false, strecke = 0, phase = 'schlaf', t = 1.2 + Math.random(), fehler = 0, aus = false, gnade = 0;
       const setz = (p, text, s) => { phase = p; auge.className = 'auge ' + p; auge.textContent = text; t = s; };
       const stopp = schleife(async (dt) => {
         if (aus) return; t -= dt; gnade -= dt;
-        if (halt) strecke += dt * (17 + lvl * 1.5); weg.style.width = klemme(strecke) + '%';
-        if (t <= 0) { if (phase === 'schlaf') setz('gleich', 'Hm?', Math.max(0.3, 0.42 + lvl * 0.035 - schwer * 0.05)); else if (phase === 'gleich') setz('wach', 'Augen auf!', 0.7 + Math.random() * 0.7); else setz('schlaf', 'z z z', 0.8 + Math.random() * 1.6); }
+        if (halt) strecke += dt * w.tempo; weg.style.width = klemme(strecke) + '%';
+        if (t <= 0) { if (phase === 'schlaf') setz('gleich', 'Hm?', w.warnung); else if (phase === 'gleich') setz('wach', 'Augen auf!', 0.7 + Math.random() * 0.7); else setz('schlaf', 'z z z', 0.8 + Math.random() * 1.6); }
         if (phase === 'wach' && halt && gnade <= 0) { pe[fehler++].className = 'aus'; ton('daneben'); vibriere(60); gnade = 0.9; strecke = Math.max(0, strecke - 12); }
         if (strecke >= 100 || fehler >= 2) { aus = true; stopp(); ab(); fertig(await schluss(info, strecke >= 100)); }
       });
@@ -97,7 +101,7 @@ const SPIELE = {
   },
   formular(titel, o, lvl, schwer) {
     return new Promise((fertig) => {
-      const n = 4, fragen = mischen(formulare[o.satz]).slice(0, n), info = el('p', { class: 'info' }, 'Zwei Fehler, und der Antrag geht zurück'), frage = el('div', { class: 'formular' }), band = el('b'), antworten = el('div', { class: 'optionen' }), [pb, pe] = punkte(n), zeit = 9 + lvl * 0.8 - schwer;
+      const n = 4, fragen = mischen(formulare[o.satz]).slice(0, n), info = el('p', { class: 'info' }, 'Zwei Fehler, und der Antrag geht zurück'), frage = el('div', { class: 'formular' }), band = el('b'), antworten = el('div', { class: 'optionen' }), [pb, pe] = punkte(n), { zeit } = werte.formular(lvl, schwer);
       buehne(titel, info, el('div', { class: 'uhrband' }, band), frage, antworten, pb);
       let i = -1, rest = 0, fehler = 0, aus = false;
       const neu = () => { const q = fragen[++i]; rest = zeit; frage.textContent = q.frage; antworten.replaceChildren(...q.antworten.map((a, j) => el('button', { class: 'knopf', type: 'button', onclick: () => ant(j === q.richtig) }, a))); };
@@ -109,4 +113,4 @@ const SPIELE = {
 };
 Object.assign(SPIELE, HAND);
 export const arten = Object.keys(SPIELE);
-export const minispiel = (titel, o, lvl) => SPIELE[o.art](titel, o, lvl, o.schwer || 0);
+export function minispiel(titel, o, lvl, skill) { setzeSpielKopf(skill, lvl, o); return SPIELE[o.art](titel, o, lvl, o.schwer || 0); }

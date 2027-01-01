@@ -36,6 +36,9 @@ export default [
   { id: 'erwartet', szenen: [
     { dauer: 3.2, buehne: 'nacht', text: 'Ihr hattet Zeit füreinander.', akteure: [{ wer: 'ich', von: 25, nach: 46 }, { wer: 'partner', von: 78, nach: 57 }], dinge: [{ icon: 'herz', x: 51, y: 50, fliegt: true }] },
     { dauer: 3.4, buehne: 'wohnung', text: 'Die Biologie hatte auch Zeit.', akteure: [{ wer: 'ich', von: 42, nach: 42, bauchFrau: true }, { wer: 'partner', von: 58, nach: 58, bauchFrau: true }], dinge: [{ icon: 'ausruf', x: 50, y: 60 }] } ] },
+  { id: 'tesafilm', szenen: [
+    { dauer: 3.4, buehne: 'wohnung', text: 'Krrrrtsch.', akteure: [{ wer: 'kind', von: -5, nach: 60, huepft: true }, { wer: 'partner', von: 74, nach: 74, flach: true }], dinge: [{ icon: 'tesa', x: 40, y: 40 }, { icon: 'tesa', x: 74, y: 30 }] },
+    { dauer: 3.4, buehne: 'wohnung', text: '„Alles repariert!“', akteure: [{ wer: 'kind', von: 50, nach: 50, huepft: true }, { wer: 'ich', von: 110, nach: 88 }], dinge: [{ icon: 'tesa', x: 20, y: 55 }, { icon: 'tesa', x: 35, y: 20 }, { icon: 'tesa', x: 66, y: 65 }, { icon: 'herz', x: 50, y: 45, fliegt: true }] } ] },
   { id: 'geschwister', szenen: [
     { dauer: 3.6, buehne: 'wohnung', text: 'Neues Familienmitglied. Der Lärm verdoppelt sich, die Arme nicht.', akteure: [{ wer: 'ich', von: 40, nach: 40, traegt: true }, { wer: 'partner', von: 54, nach: 54 }, { wer: 'kind', von: 74, nach: 66 }], dinge: [{ icon: 'schnuller', x: 40, y: 60, fliegt: true }] } ] },
   { id: 'knast', szenen: [

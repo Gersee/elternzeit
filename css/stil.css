@@ -3,7 +3,7 @@
 @font-face { font-family: "Nunito Sans"; src: url(../fonts/nunito-sans-latin-wght-normal.woff2) format("woff2"); font-weight: 200 1000; font-display: swap; }
 :root { color-scheme: light; --tinte: #22313a; --papier: #fff6dc; --papier2: #f3e4bd; --nacht: #243b4a; --rot: #d63f45; --gelb: #ffc93c; --gruen: #4d8f35; --blau: #2f6f9f; --pixel: "Pixelify Sans", ui-monospace, monospace;
   --rand: 0 -3px 0 0 var(--tinte), 0 3px 0 0 var(--tinte), -3px 0 0 0 var(--tinte), 3px 0 0 0 var(--tinte); }
-* { box-sizing: border-box; min-width: 0; }
+* { box-sizing: border-box; min-width: 0; font-variant-ligatures: none; }
 html, body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; }
 body { background: var(--nacht); color: var(--tinte); font: 16px/1.45 "Nunito Sans", system-ui, sans-serif; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; touch-action: none; }
 button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
@@ -130,3 +130,25 @@ dialog[open] { animation: rein .18s ease-out; }
 .introtext.gross { font-size: clamp(20px, 5.6vw, 34px); bottom: max(84px, 12vh); }
 .einst { display: grid; gap: 14px; } .einst .feld { grid-template-columns: 92px 1fr; align-items: center; }
 @media (max-width: 360px) { #beduerfnisse { gap: 4px; } #beduerfnisse .icon { width: 17px !important; height: 17px !important; } .einst .feld { grid-template-columns: 1fr; } }
+
+/* Bedürfnisse antippen, Skills, Aufstieg */
+#beduerfnisse { pointer-events: auto; padding: 0 3px; gap: 0; } #beduerfnisse > button { display: grid; justify-items: center; align-content: center; gap: 4px; min-height: 48px; padding: 4px 3px; border: 0; background: none; }
+#herz, .ring { border: 0; padding: 0; pointer-events: auto; } #herz { background: none; } #herz i { display: block; }
+.bedarf header { gap: 16px; } .bedarf header div { display: grid; gap: 2px; } .bedarf header span { font-weight: 700; } .bedarf header strong { font: 700 34px/1 var(--pixel); } .bedarf .lage { font: 700 19px/1.25 var(--pixel); }
+.mess.gross { height: 30px; border-width: 3px; }
+.xp { display: flex; width: 100%; height: 12px; border: 2px solid var(--tinte); background: #d8c795; overflow: hidden; } .xp b { height: 100%; background: var(--blau); } .xp .neu { background: var(--gelb); animation: wachs .9s ease-out; }
+@keyframes wachs { from { width: 0; } }
+.skillzeile { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; align-items: center; } .skillzeile > b { font: 700 19px/1.1 var(--pixel); } .skillzeile > .xp, .skillzeile > small, .skillzeile > p { grid-column: 1 / -1; } .skillzeile small { font-size: 14px; font-weight: 700; } .skillzeile .wirkt { color: var(--blau); }
+.marke { background: var(--tinte); color: #fff; font: 700 15px/1 var(--pixel); padding: 5px 8px; } .hoch { background: #ffe9a8; box-shadow: 0 0 0 6px #ffe9a8; }
+.rueckblick { display: grid; gap: 18px; padding: 4px 6px; } .rueckblick summary { font-weight: 700; min-height: 44px; align-content: center; cursor: pointer; } .rueckblick details p { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 2px solid #d8c795; }
+.aufstieg { display: grid; gap: 10px; justify-items: center; text-align: center; } .aufstieg h3 { font-size: 24px; } .aufstieg ul { list-style: none; margin: 0; padding: 0; font-weight: 600; } .stufen { display: flex; gap: 12px; align-items: center; font: 700 26px/1 var(--pixel); } .stufen strong { background: var(--gelb); box-shadow: var(--rand); padding: 10px 14px; font-size: 34px; animation: hoch .5s ease-out; } .stufen i { border: 9px solid transparent; border-left-color: var(--tinte); border-right: 0; }
+@keyframes hoch { from { transform: translateY(18px) scale(.7); } }
+.spielkopf { display: grid; gap: 6px; font-size: 14px; } .spielkopf > div:first-child:not(.schwer) { display: grid; } .spielkopf b { font: 700 17px/1.2 var(--pixel); color: var(--blau); } .spielkopf .schwer { background: #f7cfc6; color: #7c1f1c; font-weight: 700; padding: 4px 8px; }
+.schiene .zone > i { position: absolute; top: 0; bottom: 0; background: #b9e88f; } .schiene .zone > i:first-child { left: 0; } .schiene .zone > i:nth-child(2) { right: 0; }
+#meldungen .mxp { grid-column: 2; display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center; font-size: 13px; font-weight: 700; margin-top: 3px; } .mxp .xp { height: 9px; min-width: 50px; }
+.skills > h3 { font-size: 22px; } .skills .skillzeile { gap: 4px 10px; }
+@media (max-height: 480px) {
+  .spiel:has(canvas) { gap: 6px; padding-block: 8px; } .spiel:has(canvas) .spielkopf { display: flex; gap: 10px; justify-content: center; align-items: center; } .spiel:has(canvas) h2 { font-size: 18px; } .spiel:has(canvas) .info { min-height: 0; margin: 0; }
+  .spiel canvas { height: calc(100dvh - 150px); width: auto; max-width: 100%; margin-inline: auto; }
+  .dlg.bedarf { gap: 7px; padding-block: 10px; font-size: 15px; } .bedarf header .icon, .bedarf header canvas { width: 48px; height: 48px; } .bedarf header strong { font-size: 24px; } .mess.gross { height: 18px; }
+}

@@ -1,4 +1,4 @@
-// Kapitel 11 und 12: Geburtstag und Einschulung
+// Kapitel 10 bis 13: Tesafilm, Geburtstag und Einschulung
 export default [
   { id: 'geburtstagskuchen', titel: 'Der Kuchen, den alle dürfen', ausloeser: 'zeit', szenen: {
     start: { text: 'Heute feiert {kind}. Neun Gäste. Ohne Nüsse, ohne Ei, ohne Gluten, ohne Milch, ohne Rot. Und bitte in Form eines Tyrannosaurus.', optionen: [
@@ -22,6 +22,20 @@ export default [
     gefunden: { text: 'Sieben Kinder los, sieben zurück. Nur ist eines davon Mats, und den hatte niemand eingeladen. Mats bekommt auch Schokotaler.', effekt: { luft: 50, ruhe: 6, ich: 10, xp: { logistik: 3 } }, optionen: [{ text: 'Mitgebseltüten verteilen', dann: 'tueten' }] },
     chaos: { text: 'Das Sofa ist ein Schiff. Das Schiff sinkt. Jemand hat den Gartenschlauch gefunden. Drinnen.', effekt: { ruhe: -16, zeit: 20, xp: { nerven: 3 } }, optionen: [{ text: 'Mitgebseltüten verteilen. Schnell.', dann: 'tueten' }] },
     tueten: { text: 'Punkt 17 Uhr sind alle abgeholt. Ihr sitzt auf dem Boden zwischen Konfetti. {kind}: „Das war der beste Tag von meinem ganzen Leben.“ Dir ist was ins Auge geflogen.', effekt: { ruhe: 12, naehe: 40, paar: 8 }, ende: 'gut' } } },
+
+  { id: 'tesafilm', titel: 'Die Tesafilm-Phase', ausloeser: 'zeit', szenen: {
+    start: { text: 'Es ist still. Zu still. Dann hörst du es: krrrrtsch. {kind} hat den Tesafilm entdeckt. Zwölf Rollen, Familienpackung. Du hast sie gekauft. Im Angebot.', effekt: { film: 'tesafilm' }, optionen: [
+      { text: 'Ins Wohnzimmer. Ganz langsam.', dann: 'tatort' } ] },
+    tatort: { text: 'Der Fernseher klebt. Das Regal klebt. {partner} ist auf dem Sofa eingeschlafen und klebt ebenfalls. „Ich hab alles repariert!“, sagt {kind}. Es war nichts kaputt.', optionen: [
+      { text: 'Alles abziehen. Streifen für Streifen.', spiel: { art: 'tesafilm' }, skill: 'basteln', dann: 'frei', sonst: 'reste' },
+      { text: '„Tausche Tesafilm gegen Kreppband. Das ist für Profis.“', probe: ['verhandeln', 6], dann: 'krepp', sonst: 'mehr' },
+      { text: 'Ein Schild aufstellen: „Installation, Mischtechnik, unverkäuflich“', probe: ['ausreden', 6], dann: 'kunst', sonst: 'mehr' } ] },
+    mehr: { text: '{kind} hört aufmerksam zu, nickt und klebt dir dabei einen Streifen quer über die Stirn. „Damit der Gedanke nicht rausfällt.“', effekt: { ruhe: -5, naehe: 8 }, optionen: [
+      { text: 'Gut. Dann eben abziehen.', spiel: { art: 'tesafilm', schwer: 1 }, skill: 'basteln', dann: 'frei', sonst: 'reste' } ] },
+    frei: { text: 'Alles ab, und die Tapete ist noch dran! {partner} wacht auf und fragt, ob was war. Am Kühlschrank lässt du einen Streifen kleben. Er hält ein Bild: du, mit Umhang aus Tesafilm.', effekt: { ruhe: 12, ich: 8, naehe: 30, paar: 6, zeit: 25, xp: { nerven: 2 } }, ende: 'gut' },
+    reste: { text: 'Die Hälfte ist ab. Die andere Hälfte gehört jetzt zur Statik. {partner} hat eine Augenbraue weniger und trägt es mit Fassung. {kind}: „Ich kann dich wieder reparieren.“', effekt: { ruhe: -8, naehe: 20, zeit: 40, xp: { nerven: 2 } }, ende: 'egal' },
+    krepp: { text: 'Kreppband. Löst sich rückstandsfrei, klingt wichtig, kostet 3,49. {kind} markiert damit eine Baustelle im Flur. Du zahlst Maut in Küssen.', effekt: { geld: -4, ruhe: 14, naehe: 30, zeit: 15 }, ende: 'gut' },
+    kunst: { text: 'Oma ist ergriffen. Leopolds Mutter fragt nach der Galerie. Ihr wohnt jetzt in einer Ausstellung, und {kind} sitzt daneben und signiert. Mit Tesafilm.', effekt: { ruhe: 10, ich: 12, naehe: 20 }, ende: 'gut' } } },
 
   { id: 'schimpfwort', titel: 'Das Wort', ausloeser: 'zeit', vorrat: true, ab: 8, bis: 12, um: '17:30', szenen: {
     start: { text: 'Am Telefon: Oma. {kind} nimmt ab und sagt klar und deutlich das Wort, das du heute Morgen beim Legostein gesagt hast. Mit Betonung.', optionen: [
