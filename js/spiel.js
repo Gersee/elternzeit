@@ -42,6 +42,8 @@ export function spiele() { // läuft bis zum Finale oder bis zum Verlassen
   const S = G.S, frisch = !S.x && !S.y;
   R = { p: { x: S.x || 10.5 * 16, y: S.y || 9.4 * 16, r: 0 }, kind: { x: S.x || 168, y: S.y || 150, r: 0 }, spur: [], weg: null, partner: { x: 11 * 16, y: 14 * 16, r: 0, da: false, t: 3, weg: [] }, leute: [], autos: [], blasen: [], partikel: [], hinweise: [], ziel: null, pause: null, drin: true, tuer: 0,
     freude: S.min + 40, moment: 0, schreiT: 0, auto: 0, speicher: 0, hilfe: 0, nochmal: 0, erstesMal: {}, spontan: S.min + zwischen(spontan.abstand), geschwister: [] };
+  // Die Karte kann sich seit dem Speichern geändert haben: Wer jetzt in einer Wand steckt, fängt zu Hause an
+  if (G.karte.steckt(R.p.x, R.p.y)) { const o = G.karte.orte.elternbett; Object.assign(R.p, { x: o.x, y: o.y + 8 }); Object.assign(R.kind, { x: o.x - 8, y: o.y + 8 }); }
   S.x = R.p.x; S.y = R.p.y; R.drin = G.karte.innen(R.p.x, R.p.y);
   for (let i = 0; i < 7; i++) R.leute.push(mensch());
   for (const [y, dx] of [[23 * 16, -1], [25 * 16, 1]]) for (let i = 0; i < 3; i++) R.autos.push({ x: i * 400 + Math.random() * 200, y, dx, dy: 0, v: 55 + Math.random() * 25, f: wahl(['#4f9fd8', '#ffc93c', '#f4ead2', '#6bb04a', '#9277c9']) });

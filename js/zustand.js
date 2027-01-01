@@ -7,9 +7,12 @@ import { typen, eigenschaften } from '../daten/charaktere.js';
 import kapitel, { festtage } from '../daten/kapitel.js';
 import { regeln } from '../daten/herz.js';
 import { kind as kindSkills, partner as partnerSkills } from '../daten/familie.js';
+import quests from '../daten/quests/index.js';
+import buecher from '../daten/buecher.js';
+import version from '../daten/version.js';
 
 export const G = { S: null, halt: 0, schau: null, karte: null, folge: null, aufstiege: [], melde: () => {}, teleport: () => {} };
-const KEY = 'elternzeit-spielstand', OPT = 'elternzeit-optionen', HINWEIS = 'elternzeit-hinweis';
+const KEY = 'elternzeit-spielstand', OPT = 'elternzeit-optionen', HINWEIS = 'elternzeit-hinweis', SICHERUNG = 'elternzeit-sicherung';
 export const BEDARF = { schlaf: ['Schlaf', 'bett'], ruhe: ['Ruhe', 'ruhe'], ich: ['Me-Time', 'stern'], paar: ['Partnerschaft', 'paar'], freunde: ['Freunde', 'reden'] };
 export const HERZ = ['Herz', 'herz'];
 export const KINDBEDARF = { hunger: ['Hunger', 'flasche'], windel: ['Windel', 'windel'], muede: ['Müdigkeit', 'mond'], naehe: ['Nähe', 'herz'], luft: ['Abwechslung', 'baum'] };
@@ -58,7 +61,7 @@ export function neu(ich, partner, kind, start = {}) {
   for (const [id, s] of Object.entries(skills)) xp[id] = cfg.levelXp[klemme((typen[typ].skills[id] ?? zufall(...s.start)) + (start.punkte?.[id] || 0), 1, 6) - 1];
   for (const id in kindSkills) { const fest = eigenArt.map((e) => eigenschaften[e].kind?.[id]).filter(Boolean); kxp[id] = cfg.levelXp[(fest.length ? Math.round(fest.reduce((a, b) => a + b) / fest.length) : zufall(1, 3)) - 1]; }
   for (const id in partnerSkills) pxp[id] = cfg.levelXp[zufall(1, 2) - 1];
-  G.S = { v: 1, ich, partner, kind, typ, eigen: eigenArt, eigenBekannt: 1, gewicht: { supermarkt: 0.4 + Math.random() * 1.2, spielplatz: 0.4 + Math.random() * 1.2, garderobe: 0.4 + Math.random() * 1.2 }, plan: planen(), kap: 0, herz: regeln.start, album: [], min: cfg.tagBeginn, geld: cfg.startgeld,
+  G.S = { v: 1, version, ich, partner, kind, typ, eigen: eigenArt, eigenBekannt: 1, gewicht: { supermarkt: 0.4 + Math.random() * 1.2, spielplatz: 0.4 + Math.random() * 1.2, garderobe: 0.4 + Math.random() * 1.2 }, plan: planen(), kap: 0, herz: regeln.start, album: [], min: cfg.tagBeginn, geld: cfg.startgeld,
     b: { schlaf: 55, ruhe: 70, ich: 60, paar: 75, freunde: 70 }, k: { hunger: 60, windel: 55, muede: 90, naehe: 80, luft: 100 },
     kindOrt: 'dabei', kindBis: 0, kita: 'zu', imBett: false, inv: { ...cfg.vorratStart }, xp, kxp, pxp,
     bekannt: Object.keys(skills).filter((k) => skills[k].sichtbar), vorher: null, beginn: null, x: 0, y: 0, rad: false, quest: null, fertig: [], quests: [], letzteQuest: 0,
@@ -74,14 +77,61 @@ export const tqAktiv = () => tagesquests.find((q) => q.id === G.S.tq.id) || null
 // Geschaffte Tagesquests fürs Album, in der Reihenfolge, in der sie gelungen sind. siege: wie alt das Kind war (Kapitel) und wie oft du unterbrochen wurdest
 export const tqGeschafft = (s = G.S) => [...new Set(s.fertig)].filter((f) => f.startsWith('tg_')).map((f) => tagesquests.find((q) => 'tg_' + q.id === f)).filter(Boolean);
 export const tagLeer = () => ({ schrei: 0, taten: 0, gut: 0, kollaps: 0, bettUm: 0, stoer: 0, spontan: 0, arbeit: 0, anruf: 0, tq: '', schau: [] });
-export const speichern = () => !!G.S && schreib(KEY, G.S);
-export const loeschen = () => { try { localStorage.removeItem(KEY); } catch { /* kein Speicher */ } };
 
-// Der Spielstand kommt aus dem Browser und kann verändert sein: nur bekannte Felder mit passendem Typ übernehmen.
-export function laden() {
-  const d = lies(KEY);
-  if (!d || d.v !== 1 || !Number.isInteger(d.kap) || d.kap < 0 || d.kap > 20 || !d.ich || !d.partner || !d.kind) return null;
-  const alt = G.S, s = neu(saubereFigur(d.ich), saubereFigur(d.partner), saubereFigur(d.kind));
+// ---- Speichern, ohne fremde oder alte Stände zu verlieren
+// Bevor ein Stand überschrieben wird, den diese Version nicht selbst geschrieben hat (ältere oder neuere Version, unlesbar),
+// wandert er unverändert in die Sicherungen. Klappt das nicht, wird auch nicht überschrieben.
+const MAX_SICHERUNGEN = 5;
+const rohLesen = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
+const rohSchreiben = (t) => { try { localStorage.setItem(KEY, t); return true; } catch { return false; } };
+const json = (t) => { try { return JSON.parse(t); } catch { return null; } };
+let eigener = null; // zuletzt selbst geschriebener Text, damit nicht jedes Speichern neu geprüft wird
+const sicherungsListe = () => { const l = lies(SICHERUNG); return Array.isArray(l) ? l.filter((x) => x && typeof x.stand === 'string') : []; };
+function sichere(roh) {
+  const l = sicherungsListe(); if (l[0]?.stand === roh) return true;
+  const v = json(roh)?.version, neueste = { version: typeof v === 'string' ? v.slice(0, 20) : '', zeit: Date.now(), stand: roh };
+  return schreib(SICHERUNG, [neueste, ...l.filter((x) => x.stand !== roh)].slice(0, MAX_SICHERUNGEN)) || schreib(SICHERUNG, [neueste]);
+}
+export function speichern() {
+  if (!G.S) return false;
+  const text = JSON.stringify(G.S), roh = rohLesen();
+  if (roh && roh !== eigener && (json(roh)?.version !== version || !deute(roh))) { // erst prüfen, ob der neue Stand lesbar ist, dann sichern, dann schreiben
+    if (!deute(text) || !sichere(roh)) return false;
+  }
+  if (!rohSchreiben(text)) return false;
+  eigener = text; return true;
+}
+// Löscht das laufende Spiel. alles = auch die Sicherungen, nur auf ausdrücklichen Wunsch
+export const loeschen = (alles = false) => { try { localStorage.removeItem(KEY); if (alles) localStorage.removeItem(SICHERUNG); } catch { /* kein Speicher */ } };
+// Lesbare Sicherungen, die neueste zuerst: { version, zeit, stand, S }
+export const sicherungen = () => sicherungsListe().map((x) => ({ ...x, S: deute(x.stand) })).filter((x) => x.S);
+// Holt eine Sicherung zurück. Der jetzige Stand wird dafür selbst zur Sicherung, es geht also nichts verloren.
+export function zurueckholen(stand) { const roh = rohLesen(); return !!deute(stand) && (!roh || roh === stand || sichere(roh)) && rohSchreiben(stand); }
+export const unlesbar = () => { const roh = rohLesen(); return !!roh && !deute(roh); };
+// Ist der Stand unlesbar, springt die neueste lesbare Sicherung ein. Ohne Stand (Spiel beendet oder gelöscht) gibt es nichts zu laden.
+export function laden() { const roh = rohLesen(); return roh ? deute(roh) ?? sicherungen()[0]?.S ?? null : null; }
+
+// Passt ein Tagesplan nicht mehr zu kapitel.js (Tage kamen dazu oder fielen weg), bleibt so viel wie möglich erhalten: Das Kind wird nicht jünger und nicht älter.
+// Liefert den Plan und um(i): wohin ein Tag aus dem alten Plan gewandert ist. null = Plan unbrauchbar
+function planAnpassen(alt, kap) {
+  const ist = (x) => /^\d+$/.test(x), da = (x) => ist(x) ? Number(x) >= 1 && Number(x) <= kapitel.length : Object.hasOwn(festtage, x), nr = alt.filter(ist).map(Number);
+  if (alt[0] !== '1' || new Set(alt).size !== alt.length || nr.some((n, i) => i && n <= nr[i - 1])) return null;
+  const tage = alt.map((id, i) => ({ id, i })).filter((t) => da(t.id)), heute = Math.max(0, tage.findLastIndex((t) => t.i <= kap));
+  const rein = (id, hinter) => tage.splice(tage.findIndex((t) => t.id === String(hinter)) + 1, 0, { id, i: -1 }), heuteTag = tage[heute];
+  for (let n = 2; n <= kapitel.length; n++) if (!tage.some((t) => t.id === String(n))) { let p = tage.findIndex((t) => t.id === String(n - 1)) + 1; while (p < tage.length && !ist(tage[p].id)) p++; tage.splice(p, 0, { id: String(n), i: -1 }); }
+  // Neue Festtage nur, wenn sie noch kommen können. Verpasste werden nicht nachgeholt
+  for (const id in festtage) if (!tage.some((t) => t.id === id)) { const jetzt = tage.indexOf(heuteTag), geht = festtage[id].nach.filter((n) => tage.findIndex((t) => t.id === String(n)) >= jetzt); if (geht.length) rein(id, wahl(geht)); }
+  return { plan: tage.map((t) => t.id), um: (i) => { let z = 0; tage.forEach((t, p) => { if (t.i >= 0 && t.i <= i) z = p; }); return z; } };
+}
+
+// Der Spielstand kommt aus dem Browser und kann verändert sein: nur bekannte Felder mit passendem Typ übernehmen. null = nicht lesbar
+function deute(roh) {
+  const alt = G.S, auf = G.aufstiege;
+  try { return uebernimm(json(roh)); } catch { return null; } finally { G.S = alt; G.aufstiege = auf; }
+}
+function uebernimm(d) {
+  if (!d || d.v !== 1 || !Number.isInteger(d.kap) || d.kap < 0 || d.kap > 40 || !d.ich || !d.partner || !d.kind) return null;
+  const s = neu(saubereFigur(d.ich), saubereFigur(d.partner), saubereFigur(d.kind));
   const misch = (z, q) => {
     for (const k of Object.keys(z)) {
       if (!q || !Object.hasOwn(q, k) || k === 'ich' && z === s) continue;
@@ -92,15 +142,18 @@ export function laden() {
   };
   const { ich, partner, kind } = s;
   misch(s, d);
-  Object.assign(s, { ich, partner, kind });
-  const texte = (a) => Array.isArray(a) ? a.filter((x) => typeof x === 'string').slice(0, 400) : [];
+  Object.assign(s, { ich, partner, kind, version });
+  const texte = (a) => Array.isArray(a) ? a.filter((x) => typeof x === 'string').slice(0, 2000) : [];
   for (const t of ['xp', 'kxp', 'pxp']) for (const k in s[t]) s[t][k] = klemme(Math.round(s[t][k]), 0, 9999);
   s.fertig = texte(d.fertig); s.bekannt = texte(d.bekannt).filter((k) => Object.hasOwn(skills, k)); s.buecher = texte(d.buecher);
   for (const v of ['vorher', 'beginn']) if (d[v] && typeof d[v] === 'object') { s[v].bekannt = texte(d[v].bekannt).filter((k) => Object.hasOwn(skills, k)); for (const t of ['xp', 'kxp', 'pxp']) for (const k in s[t]) s[v][t][k] = klemme(s[v][t][k], 0, s[t][k]); } else s[v] = abzug(s);
-  s.quests = Array.isArray(d.quests) ? d.quests.filter((q) => q && typeof q.id === 'string' && Number.isFinite(q.ab)).map((q) => ({ id: q.id, ab: q.ab })) : [];
-  s.quest = d.quest && typeof d.quest.id === 'string' && typeof d.quest.szene === 'string' ? { id: d.quest.id, szene: d.quest.szene } : null;
-  s.buch = d.buch && Number.isInteger(d.buch.nr) && Number.isFinite(d.buch.x) && Number.isFinite(d.buch.y) ? { nr: d.buch.nr, x: d.buch.x, y: d.buch.y } : null;
+  const gibts = (id) => quests.find((q) => q.id === id);
+  s.quests = Array.isArray(d.quests) ? d.quests.filter((q) => q && gibts(q.id) && Number.isFinite(q.ab)).map((q) => ({ id: q.id, ab: q.ab })) : [];
+  { const q = d.quest && gibts(d.quest.id), sz = q && typeof d.quest.szene === 'string' && Object.hasOwn(q.szenen, d.quest.szene) && q.szenen[d.quest.szene]; s.quest = sz?.gehe ? { id: q.id, szene: d.quest.szene } : null;
+    if (q && !s.quest && !s.quests.some((x) => x.id === q.id)) s.quests.push({ id: q.id, ab: 0 }); } // Szene gibt es nicht mehr: Quest von vorn
+  s.buch = d.buch && Number.isInteger(d.buch.nr) && buecher[d.buch.nr] && Number.isFinite(d.buch.x) && Number.isFinite(d.buch.y) ? { nr: d.buch.nr, x: d.buch.x, y: d.buch.y } : null;
   s.album = texte(d.album); const plan = texte(d.plan); const soll = planen(); s.plan = [...plan].sort().join() === [...soll].sort().join() && plan[0] === '1' ? plan : soll;
+  let um = (i) => i; if (s.plan === soll) { const neuer = planAnpassen(plan, d.kap); if (neuer) { s.plan = neuer.plan; um = neuer.um; s.tqAb = Math.max(0, s.tqAb + um(d.kap) - d.kap); s.kap = um(d.kap); if (s.babyAb) s.babyAb = Math.max(s.kap + 1, um(s.babyAb)); s.babySeit = um(s.babySeit); } }
   s.kap = Math.min(s.kap, s.plan.length - 1); s.herz = klemme(s.herz);
   s.tag.schau = texte(d.tag?.schau);
   s.eigen = texte(d.eigen).filter((e) => Object.hasOwn(eigenschaften, e)).slice(0, 2); if (s.eigen.length < 2) s.eigen = auslosen();
@@ -111,9 +164,9 @@ export function laden() {
   s.siege = Object.fromEntries(tqGeschafft(s).map((q) => [q.id, d.siege?.[q.id]]).filter(([, v]) => v && Number.isInteger(v.stufe) && v.stufe >= 1 && v.stufe <= 13 && Number.isInteger(v.pannen)).map(([id, v]) => [id, { stufe: v.stufe, pannen: klemme(v.pannen, 0, 99) }]));
   s.tee = klemme(s.tee, 0, s.min); s.teeRekord = klemme(Math.round(s.teeRekord), 0, 1440); s.arbeit = ['heim', 'buero'].includes(d.arbeit) ? d.arbeit : ''; s.babyAb = klemme(Math.round(s.babyAb), 0, s.plan.length - 1); s.babySeit = klemme(s.babySeit, 0, s.kap);
   const babys = Array.isArray(d.babys) ? d.babys : d.baby ? [d.baby] : [];
-  s.babys = babys.filter((b) => b && typeof b === 'object' && b.k && typeof b.k === 'object').slice(0, cfg.zweites.max).map((b) => ({ name: saubereFigur(b).name, seit: Number.isInteger(b.seit) ? klemme(b.seit, 0, s.kap) : s.kap, k: Object.fromEntries(['hunger', 'windel', 'naehe'].map((k) => [k, klemme(Number(b.k[k]) || 0)])) }));
-  s.flags = zahlen(d.flags); s.sperre = zahlen(d.sperre); s.gesamt.taten = zahlen(d.gesamt?.taten);
-  G.S = alt;
+  s.babys = babys.filter((b) => b && typeof b === 'object' && b.k && typeof b.k === 'object').slice(0, cfg.zweites.max).map((b) => ({ name: saubereFigur(b).name, seit: Number.isInteger(b.seit) ? klemme(um(b.seit), 0, s.kap) : s.kap, k: Object.fromEntries(['hunger', 'windel', 'naehe'].map((k) => [k, klemme(Number(b.k[k]) || 0)])) }));
+  s.flags = zahlen(d.flags); if (s.flags.date) s.flags.date = s.kap + 1; // gilt immer für heute
+  s.sperre = zahlen(d.sperre); s.gesamt.taten = zahlen(d.gesamt?.taten);
   return s;
 }
 const farbe = (f, e) => /^#[0-9a-f]{6}$/i.test(f) ? f : e;

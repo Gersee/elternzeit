@@ -1,7 +1,7 @@
 // Einstieg: Titelbild, Figuren gestalten, Spiel starten.
 import skills from '../daten/skills.js';
 import { typen, startpunkte, kindernamen } from '../daten/charaktere.js';
-import { G, optionenLaden, neu, laden, loeschen, speichern, saubereFigur, wahl, tagDaten } from './zustand.js';
+import { G, optionenLaden, neu, laden, loeschen, sicherungen, zurueckholen, unlesbar, saubereFigur, wahl, tagDaten } from './zustand.js';
 import { $, el, schirm, schirmWeg, dialog } from './ui.js';
 import { figur } from './figuren.js';
 import { eingabeStart } from './eingabe.js';
@@ -39,7 +39,7 @@ function titelbild(c) { // kleine Straßenszene: Familie läuft, Auto fährt
 }
 function titel() {
   const alt = laden(), c = el('canvas', { class: 'titelbild', 'aria-hidden': 'true' }), los = (f) => () => { tonBereit(); ton('klick'); halt(); f(); };
-  G.S = null; schirm(el('div', {}, c, el('div', { class: 'seite titel' }, el('h1', {}, 'Elternzeit'), el('p', {}, 'Absurd anstrengend. Absolut wunderbar.'), el('div', { class: 'optionen' },
+  G.S = null; schirm(el('div', {}, c, el('div', { class: 'seite titel' }, el('h1', {}, 'Elternzeit'), el('p', {}, 'Absurd anstrengend. Absolut wunderbar.'), unlesbar() ? el('p', { class: 'hinweiszeile', role: 'status' }, alt ? 'Dein letzter Spielstand ließ sich nicht öffnen. „Fortsetzen“ nimmt die letzte Sicherung, der andere Stand bleibt aufgehoben.' : 'Dein Spielstand lässt sich mit dieser Version nicht öffnen. Er bleibt auf diesem Gerät aufgehoben, auch wenn du neu anfängst.') : null, el('div', { class: 'optionen' },
     alt ? el('button', { class: 'knopf haupt', type: 'button', onclick: los(() => { G.S = alt; G.kapitel = tagDaten(alt); schirmWeg(); starten(); }) }, 'Fortsetzen', el('small', {}, `${alt.kind.name}, ${tagDaten(alt).alter}`)) : null,
     el('button', { class: alt ? 'knopf' : 'knopf haupt', type: 'button', onclick: los(async () => { if (alt && !await dialog({ titel: 'Wirklich neu starten?', text: `Der Spielstand mit ${alt.kind.name} wird durch die neue Familie ersetzt. Das lässt sich nicht rückgängig machen.`, optionen: [{ text: 'Abbrechen' }, { text: 'Ja, neu starten' }] })) return titel(); editor(); }) }, alt ? 'Neu starten' : 'Eltern werden'),
     el('button', { class: 'knopf', type: 'button', onclick: los(optionenSeite) }, 'Einstellungen')), versionZeile()), el('button', { class: 'knopf lizenzknopf', type: 'button', onclick: los(lizenzSeite) }, 'Lizenzen')));
@@ -52,7 +52,13 @@ function lizenzSeite() {
     lizenzen.map((l) => el('section', {}, el('h2', {}, l.name), el('p', {}, `${l.art}. ${l.rechte}.`), el('p', {}, `Lizenz: ${l.lizenz}`), el('p', {}, el('a', { href: l.quelle, target: '_blank', rel: 'noopener noreferrer' }, 'Zur Quelle')), volltext(l))),
     el('p', {}, 'Das Spiel selbst steht unter der MIT-Lizenz. Copyright (c) 2026 Gersee. ', el('a', { href: 'https://github.com/Gersee/elternzeit/blob/main/LICENSE', target: '_blank', rel: 'noopener noreferrer' }, 'Zur MIT-Lizenz')), el('p', {}, 'Weitere fremde Bibliotheken sind nicht enthalten.')), el('div', { class: 'reihe' }, el('button', { class: 'knopf haupt', type: 'button', onclick: titel }, 'Zurück'))));
 }
-function optionenSeite() { schirm(el('div', { class: 'seite' }, el('h1', {}, 'Einstellungen'), el('div', { class: 'bogen' }, einstellungen(optionenSeite)), el('div', { class: 'reihe' }, el('button', { class: 'knopf haupt', type: 'button', onclick: titel }, 'Zurück'), alsApp() ? null : el('button', { class: 'knopf', type: 'button', onclick: () => zeigeHinweis() }, 'Spielstand sichern'), laden() ? el('button', { class: 'knopf', type: 'button', onclick: async () => { if (!await dialog({ titel: 'Spielstand löschen?', text: 'Das lässt sich nicht rückgängig machen. Im Gegensatz zu Fingerfarbe. Nein, doch, genauso.', optionen: [{ text: 'Löschen' }, { text: 'Behalten' }] })) loeschen(); optionenSeite(); } }, 'Spielstand löschen') : null), versionZeile())); }
+// Sicherungen entstehen von allein, bevor eine neue Version einen Spielstand zum ersten Mal überschreibt
+function sicherungsTeil() {
+  const l = sicherungen(); if (!l.length) return null;
+  const hole = async (s) => { if (await dialog({ titel: 'Sicherung zurückholen?', text: 'Dein jetziger Spielstand wird dafür selbst zur Sicherung. Du kannst also wieder zurück. Im echten Leben undenkbar.', optionen: [{ text: 'Abbrechen' }, { text: 'Zurückholen' }] }) !== 1) return optionenSeite(); if (zurueckholen(s.stand)) return titel(); await dialog({ titel: 'Hat nicht geklappt', text: 'Der Browser lässt gerade kein Speichern zu. Dein Spielstand ist unverändert.' }); optionenSeite(); };
+  return el('div', { class: 'bogen' }, el('h2', {}, 'Sicherungen'), el('p', {}, 'Vor jedem Update hebt das Spiel deinen Stand auf. Hier holst du ihn zurück.'), el('div', { class: 'optionen' }, l.map((s) => el('button', { class: 'knopf', type: 'button', onclick: () => hole(s) }, `${s.S.kind.name}, ${tagDaten(s.S).alter}`, el('small', {}, `${s.version ? `Version ${s.version}` : 'Vor Version 1.6.0'}, gesichert am ${new Date(s.zeit).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' })}`)))));
+}
+function optionenSeite() { schirm(el('div', { class: 'seite' }, el('h1', {}, 'Einstellungen'), el('div', { class: 'bogen' }, einstellungen(optionenSeite)), sicherungsTeil(), el('div', { class: 'reihe' }, el('button', { class: 'knopf haupt', type: 'button', onclick: titel }, 'Zurück'), alsApp() ? null : el('button', { class: 'knopf', type: 'button', onclick: () => zeigeHinweis() }, 'Spielstand sichern'), laden() || unlesbar() || sicherungen().length ? el('button', { class: 'knopf', type: 'button', onclick: async () => { if (!await dialog({ titel: 'Spielstand löschen?', text: 'Auch alle Sicherungen werden gelöscht. Das lässt sich nicht rückgängig machen. Im Gegensatz zu Fingerfarbe. Nein, doch, genauso.', optionen: [{ text: 'Löschen' }, { text: 'Behalten' }] })) loeschen(true); optionenSeite(); } }, 'Spielstand löschen') : null), versionZeile())); }
 
 function editor() {
   const ichW = Math.random() < 0.5, D = { ich: zufallsFigur(ichW), partner: zufallsFigur(!ichW), typ: wahl(Object.keys(typen)), punkte: {} }; D.kind = zufallsKind(D.ich, D.partner);

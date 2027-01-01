@@ -11,7 +11,7 @@ Geprüft gegen OWASP Top 10 (2021) und die passenden Punkte aus ASVS Level 1. Da
 | A05 Fehlkonfiguration | CSP, `nosniff`, `frame-ancestors 'none'`, Referrer- und Permissions-Policy gesetzt. Fehlermeldungen verraten keine Pfade. Der Container läuft ohne root. |
 | A06 Veraltete Komponenten | Keine npm-Abhängigkeiten. Das Basis-Image `node:22-alpine` regelmäßig neu bauen. |
 | A07 Anmeldung | Nicht vorhanden. |
-| A08 Datenintegrität | Der Spielstand aus `localStorage` (auch Nachwuchs, Arbeit, Tee und Tagesquest) wird beim Laden Feld für Feld geprüft, Unbekanntes fällt weg. Kein fremdes CDN. |
+| A08 Datenintegrität | Der Spielstand aus `localStorage` (auch Nachwuchs, Arbeit, Tee und Tagesquest) wird beim Laden Feld für Feld geprüft, Unbekanntes fällt weg. Stände anderer Versionen und unlesbare Stände werden vor dem Überschreiben unverändert gesichert. Kein fremdes CDN. |
 | A09 Protokollierung | Nichts Sicherheitsrelevantes zu protokollieren. Zugriffe protokolliert die Plattform. |
 | A10 SSRF | Der Server stellt keine Anfragen. |
 

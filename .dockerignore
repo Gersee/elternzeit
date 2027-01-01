@@ -1,5 +1,6 @@
 .git
 test
+werkzeug
 docs
 *.md
 node_modules

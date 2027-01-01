@@ -9,6 +9,7 @@ export class Karte {
   constructor(b, h) { this.b = b; this.h = h; this.fest = new Uint8Array(b * h); this.boden = Array(b * h).fill('wiese'); this.dinge = []; this.orte = {}; this.schilder = []; this.lampen = []; }
   i(x, y) { return y * this.b + x; }
   blockiert(x, y) { return x < 0 || y < 0 || x >= this.b || y >= this.h || this.fest[this.i(x, y)] === 1; }
+  steckt(x, y) { return [[-5, -5], [5, -5], [-5, 0], [5, 0]].every(([a, b]) => this.blockiert(Math.floor((x + a) / T), Math.floor((y + b) / T))); }
   flaeche(x, y, w, h, typ, fest) { for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) if (i >= 0 && j >= 0 && i < this.b && j < this.h) { this.boden[this.i(i, j)] = typ; if (fest !== undefined) this.fest[this.i(i, j)] = fest ? 1 : 0; } }
   sperre(x, y, w, h, v = 1) { for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) this.fest[this.i(i, j)] = v; }
   ding(x, y, w, h, mal, fest = true) { this.dinge.push({ x: x * T, y: y * T, w: w * T, h: h * T, sort: (y + h) * T - 2, mal }); if (fest) this.sperre(x, y, w, h); }

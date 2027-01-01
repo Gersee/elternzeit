@@ -57,7 +57,7 @@ Wie stark ein Level in den Minispielen wirkt, steht an einer Stelle: `js/wirkung
 - **Als Dateien:** `index.html`, `js/`, `css/`, `daten/`, `fonts/`, `icons/`, `icon.svg`, `manifest.webmanifest` auf irgendeinen Webspace legen.
 - **Mit Docker (Railway, Fly …):** Das `Dockerfile` startet `server.mjs` auf `$PORT` mit Sicherheitskopfzeilen. Healthcheck: `/gesund`.
 
-Der Spielstand liegt nur im Browser des Geräts. Beim ersten Aufruf erklärt ein Overlay passend zu Gerät und Browser, wie man das Spiel als App ablegt. Auf iPhone, iPad und in Safari am Mac hat die App einen eigenen Spielstand, getrennt vom Browser. Die Rechercheliste steht in [docs/RECHERCHE.md](docs/RECHERCHE.md), der Sicherheitscheck in [SECURITY.md](SECURITY.md).
+Der Spielstand liegt nur im Browser des Geräts. Beim ersten Aufruf erklärt ein Overlay passend zu Gerät und Browser, wie man das Spiel als App ablegt. Auf iPhone, iPad und in Safari am Mac hat die App einen eigenen Spielstand, getrennt vom Browser. Bevor eine neue Version einen Spielstand zum ersten Mal überschreibt, hebt sie den alten auf (bis zu fünf, zurückholen in den Einstellungen auf dem Startbildschirm). Die Rechercheliste steht in [docs/RECHERCHE.md](docs/RECHERCHE.md), der Sicherheitscheck in [SECURITY.md](SECURITY.md).
 
 Was in welcher Version neu ist, steht in [VERSIONEN.md](VERSIONEN.md). Die aktuelle Nummer steht im Spiel auf dem Startbildschirm und in den Einstellungen.
 

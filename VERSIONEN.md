@@ -3,6 +3,13 @@
 Was in welcher Version neu ist, das Neueste zuerst. Aufbau der Nummer: große Umbauten . neue Funktionen . Korrekturen.
 Bis 1.4.0 wurden die Nummern nachträglich aus der Git-Historie vergeben, im Spiel sichtbar sind sie ab 1.5.0.
 
+## 1.6.0 (2027-01-01)
+
+- Spielstände überstehen Updates: Vor dem ersten Speichern mit einer neuen Version wird der alte Stand automatisch auf dem Gerät gesichert
+- Sicherungen lassen sich auf dem Startbildschirm unter „Einstellungen“ zurückholen, der jetzige Stand bleibt dabei ebenfalls erhalten
+- Ein Spielstand, der sich nicht öffnen lässt, wird gemeldet und aufgehoben statt überschrieben
+- Kommen neue Tage oder Quests dazu oder fallen weg, geht das laufende Spiel am selben Tag weiter
+
 ## 1.5.0 (2027-01-01)
 
 - Versionsnummer auf dem Startbildschirm und ganz unten in den Einstellungen
