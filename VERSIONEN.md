@@ -3,6 +3,12 @@
 Was in welcher Version neu ist, das Neueste zuerst. Aufbau der Nummer: große Umbauten . neue Funktionen . Korrekturen.
 Bis 1.4.0 wurden die Nummern nachträglich aus der Git-Historie vergeben, im Spiel sichtbar sind sie ab 1.5.0.
 
+## 1.7.1 (2027-01-01)
+
+- Jeder Paarmoment zählt jetzt dreifach, egal ob Geste, Lob, Zeit zu zweit, Überraschung oder Quest: Er füllt die Partnerschaft, trainiert „Zu zweit bleiben“ und lässt deinen Partner in „Denkt an dich“ Schritt für Schritt aufsteigen
+- Je höher dieser Level, desto öfter und großzügiger überrascht er dich, und jede Überraschung ist selbst wieder ein Paarmoment
+- Die Punkte für euch beide stehen direkt unter dem Ereignis
+
 ## 1.7.0 (2027-01-01)
 
 - Der Partner überrascht dich: hat schon gekocht, nimmt dir das Kind ab, macht allein einen Ausflug oder hat einen Babysitter besorgt. 17 Ideen, je nach Beziehung, euren Fähigkeiten und dem, was du zuletzt für ihn getan hast

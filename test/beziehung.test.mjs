@@ -69,3 +69,12 @@ test('Update: Version lesen, vergleichen, eigene Dateien auffrischen', async () 
   assert.ok(U.neuer('1.10.0', '1.9.9')); assert.ok(U.neuer('2.0.0', '1.9.9')); assert.ok(!U.neuer('1.7.0', '1.7.0')); assert.ok(!U.neuer('1.6.9', '1.7.0'));
   assert.deepEqual(U.dateien(['https://a.de/x/js/main.js', 'https://b.de/fremd.js', 'https://a.de/x/js/main.js', 'https://a.de/x/daten/version.js?frisch'], 'https://a.de/x/#los'), ['https://a.de/x/', 'https://a.de/x/js/main.js']);
 });
+
+test('Kreislauf: Jeder Paarmoment füllt das Bedürfnis, trainiert beide und bringt mehr Überraschungen', async () => {
+  const s = neu(), m = D.regeln.moment, reset = () => { setz(s, 1, 1); s.nachklang = 0; s.b.paar = 40; s.tag = Z.tagLeer(); G.aufstiege = []; };
+  reset(); const vor = P.ideenChance(), chips = Z.wirke({ paar: 9 }); assert.equal(s.b.paar, 49); assert.equal(s.xp.beziehung, 1); assert.equal(s.pxp.aufmerksam, 1); assert.ok(s.nachklang > 0); assert.equal(chips.length, 3); assert.ok(P.ideenChance() > vor);
+  reset(); Z.wirke({ paar: 30 }); assert.equal(s.xp.beziehung, 3); assert.equal(s.pxp.aufmerksam, 2, 'große Momente zählen mehr');
+  for (const v of [-9, 0, m.ab - 1]) { reset(); Z.wirke({ paar: v }); assert.equal(s.xp.beziehung + s.pxp.aufmerksam, 0); }
+  reset(); for (let i = 0; i < 20; i++) Z.wirke({ paar: 30 }); assert.equal(s.pxp.aufmerksam, m.erProTag, 'Schritt für Schritt'); let tage = 1; while (Z.level('partner:aufmerksam') < 10) { s.tag = Z.tagLeer(); tage++; for (let i = 0; i < 5; i++) Z.wirke({ paar: 9 }); } assert.ok(tage > 8 && tage <= 15, `Level 10 nach ${tage} Tagen`);
+  for (const e of [...D.gesten, ...D.ueberraschungen, ...D.ueberraschungen.filter((u) => u.panne).map((u) => u.panne), ...kniffe.filter((k) => k.partner)].map((x) => x.effekt)) assert.ok(e.paar >= m.ab, JSON.stringify(e));
+});

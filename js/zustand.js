@@ -8,7 +8,7 @@ import kapitel, { festtage } from '../daten/kapitel.js';
 import { regeln } from '../daten/herz.js';
 import { kind as kindSkills, partner as partnerSkills } from '../daten/familie.js';
 import quests from '../daten/quests/index.js';
-import { ueberraschungen } from '../daten/beziehung.js';
+import { ueberraschungen, regeln as zwei } from '../daten/beziehung.js';
 import buecher from '../daten/buecher.js';
 import version from '../daten/version.js';
 
@@ -79,8 +79,8 @@ export const tqAktiv = () => tagesquests.find((q) => q.id === G.S.tq.id) || null
 export const tqGeschafft = (s = G.S) => [...new Set(s.fertig)].filter((f) => f.startsWith('tg_')).map((f) => tagesquests.find((q) => 'tg_' + q.id === f)).filter(Boolean);
 // {partner} ist mit dem Kind beschäftigt (Überraschung): id aus daten/beziehung.js, anruf = Uhrzeit, zu der das Telefon klingelt. 0 = heute nicht
 export const auszeitLeer = () => ({ id: '', anruf: 0 });
-// ueber: Überraschungen heute, frueh: 1 = {partner} ist heute früher zu Hause
-export const tagLeer = () => ({ schrei: 0, taten: 0, gut: 0, kollaps: 0, bettUm: 0, stoer: 0, spontan: 0, arbeit: 0, anruf: 0, tq: '', ueber: 0, frueh: 0, schau: [] });
+// paarXp: Punkte, die {partner} heute durch Paarmomente gelernt hat | ueber: Überraschungen heute, frueh: 1 = {partner} ist heute früher zu Hause
+export const tagLeer = () => ({ schrei: 0, taten: 0, gut: 0, kollaps: 0, bettUm: 0, stoer: 0, spontan: 0, arbeit: 0, anruf: 0, tq: '', ueber: 0, frueh: 0, paarXp: 0, schau: [] });
 
 // ---- Speichern, ohne fremde oder alte Stände zu verlieren
 // Bevor ein Stand überschrieben wird, den diese Version nicht selbst geschrieben hat (ältere oder neuere Version, unlesbar),
@@ -226,10 +226,10 @@ export const chance = ([id, wert]) => klemme(cfg.probe.basis + (level(id) - wert
 
 // ---- Wirkungen anwenden. Gibt eine Liste für die Anzeige zurück: [text, gut?]
 export function wirke(e = {}) {
-  const S = G.S, aus = [];
+  const S = G.S, aus = []; let gemeinsam = [];
   const zeig = (n, v, einheit = '') => { const r = Math.round(v); if (r) aus.push([`${n} ${r > 0 ? '+' : '−'}${Math.abs(r)}${einheit}`, r > 0]); };
   for (const [k, v] of Object.entries(e)) {
-    if (k === 'paar') paarMoment(v);
+    if (k === 'paar') { paarMoment(v); gemeinsam = paarLernen(v); }
     if (BEDARF[k]) { S.b[k] = klemme(S.b[k] + v); zeig(BEDARF[k][0], v); }
     else if (KINDBEDARF[k]) { S.k[k] = klemme(S.k[k] + v); }
     else if (VORRAT[k]) { const a = S.inv[k]; S.inv[k] = klemme(a + v, 0, 20); zeig(VORRAT[k][0], S.inv[k] - a); }
@@ -245,7 +245,13 @@ export function wirke(e = {}) {
     else if (k === 'chaos' && G.schau) { G.schau.chaos = klemme(G.schau.chaos + v); aus.push([`Chaos ${v > 0 ? '+' : '−'}${Math.abs(v)}`, v < 0]); }
     else if (k === 'sek' && G.schau) { G.schau.rest += v; aus.push([`${v} Sekunden`, v > 0]); }
   }
-  return aus;
+  return [...aus, ...gemeinsam];
+}
+// Jeder Paarmoment trainiert euch beide und klingt nach. Regeln in daten/beziehung.js. Liefert Zeilen für die Anzeige
+export function paarLernen(v) {
+  const S = G.S, m = zwei.moment; if (!(v >= m.ab)) return []; const punkte = (l) => l.find(([ab]) => v >= ab)[1], du = punkte(m.du), er = Math.min(punkte(m.er), Math.max(0, m.erProTag - S.tag.paarXp));
+  S.nachklang = klemme(S.nachklang + v * m.nachklang); lerne('beziehung', du); const aus = [[`${skills.beziehung.name} +${du}`, true]];
+  if (er) { S.tag.paarXp += er; lerne('partner:aufmerksam', er); aus.push([`${S.partner.name}: ${partnerSkills.aufmerksam.name} +${er}`, true]); } return aus;
 }
 // ---- Geschwister. Größere brauchen weniger und laufen selbst
 export const babyAlter = (b, S = G.S) => Math.max(0, S.kap - b.seit);

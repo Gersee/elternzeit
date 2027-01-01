@@ -10,21 +10,24 @@ export const regeln = {
   chance: { basis: 0.005, proStufe: 0.011, paarAb: 30, proPaar: 0.0006, proNachklang: 0.0006, min: 0.01, max: 0.22 },
   // Gut gemeint, aber Eltern: Chance, dass etwas dazwischenkommt
   panne: { basis: 0.5, proPartner: 0.035, proDu: 0.012, min: 0.15, max: 0.5 },
+  // Paarmoment = alles, was die Partnerschaft auf einen Schlag um mindestens "ab" füllt, egal ob Geste, Lob, Überraschung oder Quest.
+  // Er trainiert euch beide: du und er = [[ab so viel Partnerschaft, Punkte], ...], das Größte zuerst. {partner} lernt höchstens erProTag Punkte am Tag, also Schritt für Schritt.
+  moment: { ab: 4, du: [[25, 3], [12, 2], [0, 1]], er: [[20, 2], [0, 1]], erProTag: 4, nachklang: 0.5 },
   nachklangUeberNacht: 0.6, // so viel von deinen Gesten wirkt am nächsten Tag noch nach
   geschafft: { paar: 8, luft: 30 },
 };
 
 // ---- Was du tun kannst. Mit jedem Level in "Zu zweit bleiben" kommen neue Ideen dazu.
-// level: ab diesem Level | sperre: Minuten bis zum nächsten Mal | hall: Nachklang, macht Überraschungen wahrscheinlicher
+// level: ab diesem Level | sperre: Minuten bis zum nächsten Mal | hall: zusätzlicher Nachklang, macht Überraschungen wahrscheinlicher
 // ohneKind: true = nur, wenn das Kind schläft oder betreut ist | stoer: Chance, dass etwas dazwischenkommt (dann wirkt es halb)
 export const gesten = [
   { id: 'kuss', name: 'Ein Kuss, sechs Sekunden lang', level: 1, zusatz: 'Zählt innerlich mit. Nicht laut.', sperre: 240, hall: 6, effekt: { paar: 6, zeit: 1 },
     gut: ['Eins, zwei, drei. Bei vier fällt euch beiden ein, wie das mal war. Bei sechs habt ihr vergessen zu zählen.', 'Sechs Sekunden sind sehr lang, wenn man sonst nur „Tschüss, Müll!“ ruft. Und sehr kurz.'],
     stoer: 0.3, stoert: 'Bei Sekunde vier schiebt sich ein kleiner Kopf dazwischen. „Ich auch.“ Ihr küsst jetzt zu dritt.' },
-  { id: 'zuhoeren', name: '„Wie war dein Tag?“ Und dann zuhören', level: 2, zusatz: '20 Minuten, ohne einen einzigen Lösungsvorschlag', sperre: 400, hall: 12, effekt: { paar: 11, ruhe: 3, zeit: 20, pxp: { aufmerksam: 1 } },
+  { id: 'zuhoeren', name: '„Wie war dein Tag?“ Und dann zuhören', level: 2, zusatz: '20 Minuten, ohne einen einzigen Lösungsvorschlag', sperre: 400, hall: 12, effekt: { paar: 11, ruhe: 3, zeit: 20 },
     gut: ['Dir lagen drei Lösungen auf der Zunge. Du hast „Das klingt anstrengend“ gesagt. {partner} atmet aus, als hätte jemand ein Fenster geöffnet.', '{partner} erzählt. Du nickst. Dann fragt {p:sie|er} dich dasselbe. Du hattest vergessen, dass du auch einen Tag hattest.'],
     stoer: 0.3, stoert: '„Und dann hat die Kollegin …“ „ICH HAB EINEN POPEL!“ Ihr verschiebt das Ende der Geschichte. Den Anfang hast du dir gemerkt, das zählt.' },
-  { id: 'danke', name: 'Danke sagen, für etwas ganz Bestimmtes', level: 3, zusatz: 'Nicht „für alles“. Für die Sache mit den Feuchttüchern', sperre: 400, hall: 14, effekt: { paar: 9, zeit: 2, pxp: { sehen: 1, aufmerksam: 1 } },
+  { id: 'danke', name: 'Danke sagen, für etwas ganz Bestimmtes', level: 3, zusatz: 'Nicht „für alles“. Für die Sache mit den Feuchttüchern', sperre: 400, hall: 14, effekt: { paar: 9, zeit: 2, pxp: { sehen: 1 } },
     gut: ['„Danke, dass du die Nagelschere zurück in die Schublade gelegt hast.“ {partner} bleibt stehen. Jemand hat es bemerkt. JEMAND HAT ES BEMERKT.', '„Du hast heute Nacht gar nicht geseufzt, als du aufgestanden bist. Das war schön.“ {partner} legt sich die Hand aufs Herz und dann den Geschirrspüler ein.'] },
   { id: 'trank', name: '{ptrank} bringen, genau richtig', level: 3, zusatz: 'Mit der guten Tasse, der ohne Dinosaurier', sperre: 300, hall: 10, effekt: { paar: 9, zeit: 8, xp: { zubereiten: 2 } },
     gut: ['Genau die richtige Farbe, genau die richtige Menge. {partner} hält die Tasse mit beiden Händen und sagt eine Weile nichts. Es ist ein gutes Nichts.', 'Du stellst die Tasse hin und gehst einfach wieder. Keine Bitte, keine Frage. {partner} schaut dir nach wie einem Regenbogen.'],
@@ -34,11 +37,11 @@ export const gesten = [
   { id: 'teamsitzung', name: 'Teamsitzung mit Keksen', level: 5, zusatz: '30 Minuten, alles aus beiden Köpfen auf einen Zettel', sperre: 1440, hall: 16, ohneKind: true, effekt: { paar: 12, ruhe: 14, zeit: 30, pxp: { sehen: 3 } },
     gut: ['Auf dem Zettel stehen 41 Dinge. Vier davon waren keinem bewusst, sieben streicht ihr, den Rest teilt ihr auf. Dein Kopf ist plötzlich so leer, dass es hallt.', 'Tagesordnungspunkt 1: Kekse. Punkt 2: Wer denkt an die Gummistiefel? {partner} sagt: „Ich. Ab jetzt immer.“ Du beantragst Protokoll.'],
     stoer: 0.15, stoert: 'Ihr kommt bis Punkt 3. Dann ruft jemand nach Wasser. Aber die Kekse sind weg, und die Gummistiefel auch: erledigt.' },
-  { id: 'freiabend', name: '„Heute hast du frei. Ich mache alles“', level: 5, zusatz: 'Kostet dich Ruhe, schenkt {partner} den Abend', sperre: 1440, hall: 36, effekt: { paar: 16, ruhe: -7, zeit: 15, pxp: { aufmerksam: 2 } },
+  { id: 'freiabend', name: '„Heute hast du frei. Ich mache alles“', level: 5, zusatz: 'Kostet dich Ruhe, schenkt {partner} den Abend', sperre: 1440, hall: 36, effekt: { paar: 16, ruhe: -7, zeit: 15 },
     gut: ['{partner} steht im Flur und weiß nicht, wohin mit so viel Freiheit. Zwanzig Minuten später hörst du Musik aus der Badewanne. Alte Musik. Eure.', '{partner} liest. Ein Buch. Aus Papier. Ab und zu lacht es hinter den Seiten, und du wischst sehr zufrieden einen Tisch ab.'] },
   { id: 'tanz', name: 'Küchentanz, ein Lied lang', level: 6, zusatz: 'Geht auch mit Kind auf dem Arm', sperre: 400, hall: 16, effekt: { paar: 14, naehe: 20, luft: 10, zeit: 5 },
     gut: ['Das Lied lief, als ihr euch kennengelernt habt. Die Nudeln kochen über. Niemand dreht sich um.', '{partner} führt. Du führst auch. Ihr dreht euch in entgegengesetzte Richtungen und trefft euch am Kühlschrank wieder. Applaus.'] },
-  { id: 'frage', name: 'Eine Frage, die nichts mit dem Kind zu tun hat', level: 7, zusatz: '45 Minuten, und niemand sagt „Windel“', sperre: 1440, hall: 28, ohneKind: true, effekt: { paar: 24, ich: 8, zeit: 45, pxp: { aufmerksam: 2 } },
+  { id: 'frage', name: 'Eine Frage, die nichts mit dem Kind zu tun hat', level: 7, zusatz: '45 Minuten, und niemand sagt „Windel“', sperre: 1440, hall: 28, ohneKind: true, effekt: { paar: 24, ich: 8, zeit: 45 },
     gut: ['„Wovon träumst du gerade?“ Erst kommt „Von Schlaf“. Dann kommt lange nichts. Dann kommt ein kleines Boot, ein See und ein Plan, den du noch nie gehört hast.', '„Was möchtest du können, wenn du sechzig bist?“ {partner} sagt: „Cello.“ Zwölf gemeinsame Jahre, und du lernst gerade jemanden kennen.'],
     stoer: 0.2, stoert: 'Ihr haltet eine halbe Stunde durch. Dann sagt jemand: „Guck mal, wie es heute gelacht hat“, und ihr schaut Videos. Auch das seid ihr.' },
   { id: 'picknick', name: 'Picknick auf dem Wohnzimmerteppich', level: 8, zusatz: '60 Minuten, eine Decke, alle Kerzen', sperre: 1440, hall: 34, ohneKind: true, effekt: { paar: 30, ruhe: 10, essen: -1, zeit: 60 },

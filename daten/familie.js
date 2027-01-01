@@ -11,7 +11,7 @@ export const partner = {
   kochen: { name: 'Kochen', text: 'Kennt die Regel: Das Grüne darf das Weiße nicht berühren.' },
   einschlafen: { name: 'Ins Bett bringen', text: 'Schläft dabei nicht mehr jedes Mal selbst ein.' },
   sehen: { name: 'Sieht, was zu tun ist', text: 'Der legendäre Skill. Erledigt Dinge ungefragt.' },
-  aufmerksam: { name: 'Denkt an dich', text: 'Merkt sich, was dir guttut, und macht es manchmal einfach. Ohne Anlass.' },
+  aufmerksam: { name: 'Denkt an dich', text: 'Merkt sich, was dir guttut, und macht es manchmal einfach. Wächst mit jedem Paarmoment und führt zu neuen.' },
 };
 
 // Ab Kapitel 5 fragst du beim Kochen, was auf den Tisch kommt.
