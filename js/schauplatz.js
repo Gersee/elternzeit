@@ -63,7 +63,7 @@ export function tick(dt, bewegung) {
   for (const k of s.kinder) kind(s, k, dt);
   if (s.redet) {
     const z = s.redet; if (!ist(s.p, z, 30)) { s.redet = null; return; }
-    z.stand += dt * (s.kinder.some((k) => k.ziel && k.eigen) ? 0.35 : 1);
+    z.stand += dt * (s.kinder.some((k) => k.ziel && k.eigen) ? 0.35 : 1) * (z.skill ? 0.95 + level(z.skill) * 0.05 : 1);
     if (z.stand >= z.dauer) { s.redet = null; geschafft(s, z); }
   }
 }

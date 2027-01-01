@@ -21,6 +21,11 @@ function beschriftung(o) {
   if (o.schauplatz) return { zusatz: 'Schauplatz: Hier wird es ernst' };
   return {};
 }
+// Baut aus [Antwort, Skill, Wert, klappt, klappt nicht] spielbare Szenen
+export function situationSzenen(text, wege, w) {
+  const szenen = { start: { text, optionen: wege.map(([t, skill, wert], i) => ({ text: t, probe: [skill, wert], dann: 'ja' + i, sonst: 'nein' + i })) } };
+  wege.forEach(([, , , ja, nein], i) => { szenen['ja' + i] = { text: ja, effekt: w.gut, ende: 'gut' }; szenen['nein' + i] = { text: nein, effekt: w.schlecht, ende: 'schlecht' }; }); return szenen;
+}
 // Führt eine Option aus und liefert die nächste Szene
 export async function waehle(o) {
   if (o.effekt) wirke(o.effekt);

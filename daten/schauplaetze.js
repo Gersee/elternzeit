@@ -4,7 +4,7 @@
 //              # Wand   . Boden   , Wiese   ~ Wasser   : Sand   = Weg   P Start   A Ausgang
 //              R Regal  K Kasse   S Stuhl   T Tisch   C Sofa   B Busch   Y Baum   Z Zaun   G Garderobe   O Bühne
 //              Ziffern = Ziele, kleine Buchstaben = Verlockungen (beide unten beschrieben)
-// ziele      { zeichen, name, bild, tun, szene?, kinder?: so viele müssen dabei sein, dauer?: Sekunden stehen bleiben }
+// ziele      { zeichen, name, bild, tun, szene?, kinder?: so viele müssen dabei sein, dauer?: Sekunden stehen bleiben, skill?: macht es pro Level 5 % schneller }
 // verlockungen { zeichen, name, bild, ruf, chaos, szene? }   zieht Kinder an. Kommt eines an, steigt das Chaos.
 // gross      optional: Bild größer malen (Standard 1.8)
 // kinder     Namen aus kinder.js. Das eigene Kind ist immer dabei ('eigenes: false' schaltet es ab).
@@ -553,4 +553,100 @@ export default [
     ergebnis: {
       gut: { text: 'Alle satt. Du hattest warme Kartoffeln. Du planst, das in den Lebenslauf zu schreiben.', effekt: { hunger: 100, ich: 10, paar: 12, ruhe: 10 } },
       schlecht: { text: 'Das Hotel empfiehlt für morgen den Zimmerservice. Dringend. Er ist auch gratis.', effekt: { hunger: 80, ruhe: -10, xp: { nerven: 2 } } } } },
+
+  { id: 'rodelberg', titel: 'Rodelhügel', auftrag: 'Handschuhe an, Schlitten hoch, Schlitten runter, Kakao. Die Reihenfolge ist egal. Die Handschuhe sehen das anders.', sekunden: 65, minuten: 70, boden: 'schnee', gewinn: 'ziele', schnee: true, eigenLust: 7,
+    karte: [
+      'YYYYYYYYYYYYYYYYYYYYYY',
+      'Y....................Y',
+      'Y.....2.......e......Y',
+      'Y....................Y',
+      'Y..B..............B..Y',
+      'Y....................Y',
+      'Y.........3.......g..Y',
+      'Y....................Y',
+      'Y..m.................Y',
+      'Y.............B......Y',
+      'Y....1...P...........Y',
+      'Y..............o.4...Y',
+      'ZZZZZZZZZZZZZZZZZZZZZZ'],
+    kinder: ['mats', 'frida'],
+    ziele: [
+      { zeichen: '1', name: 'Handschuhe (zum 3. Mal)', bild: 'handschuh', tun: 'Anziehen', kinder: 1, eigenes: true, szene: 'handschuh' }, { zeichen: '2', name: 'Schlitten hochziehen', bild: 'schlitten', tun: 'Ziehen', dauer: 4, skill: 'logistik' },
+      { zeichen: '3', name: 'Abfahrt zu zweit', bild: 'stern', tun: 'Festhalten!', kinder: 1, eigenes: true, szene: 'abfahrt' }, { zeichen: '4', name: 'Kakao am Stand', bild: 'kaffee', tun: 'Anstehen', dauer: 4, skill: 'charme', effekt: { ich: 10, freunde: 8, geld: -5 } } ],
+    ausgang: null,
+    verlockungen: [
+      { zeichen: 'g', name: 'Gelber Schnee', bild: 'banane', ruf: 'Zitroneneis!', chaos: 20, szene: 'gelb' }, { zeichen: 'e', name: 'Eiszapfen', bild: 'eiszapfen', ruf: 'Ein SCHWERT!', chaos: 18 },
+      { zeichen: 'm', name: 'Fremder Schneemann', bild: 'schneemann', ruf: 'Ich umarm den!', chaos: 20, szene: 'kopf' }, { zeichen: 'o', name: 'Glatte Stelle', bild: 'pfuetze', ruf: 'GUCK MAL!', chaos: 12 } ],
+    szenen: {
+      handschuh: { text: 'Fünf Finger, vier Fächer. „Da ist schon einer drin!“ Im Daumen sitzen zwei Finger, im kleinen Finger sitzt keiner. Dafür Schnee.', optionen: [
+        { text: '„Der Daumen wohnt allein. Der will das so“', probe: ['erzaehlen', 4], dann: 'sitzt', sonst: 'faust' }, { text: 'Pusten, zählen, schieben', probe: ['beruhigen', 4], dann: 'sitzt', sonst: 'faust' } ] },
+      sitzt: { text: 'Alle fünf in ihren Zimmern. {kind} winkt jedem einzeln gute Nacht.', effekt: { chaos: -15, naehe: 8 }, ende: 'weiter' },
+      faust: { text: 'Es ist jetzt ein Fäustling. Aus einem Fingerhandschuh. Geht auch.', effekt: { chaos: 6, sek: -4 }, ende: 'weiter' },
+      abfahrt: { text: 'Oben. Unten sieht weit weg aus. {kind} sitzt vor dir und sagt: „Ich lenke.“ Das Kind lenkt. WER HAT DAS ERLAUBT?', optionen: [
+        { text: 'Mit beiden Füßen bremsen', probe: ['reflexe', 4], dann: 'flug', sonst: 'busch' }, { text: 'Loslassen und jubeln', probe: ['kind:mut', 3], dann: 'flug', sonst: 'busch' }, { text: 'Augen zu', probe: ['glueck', 4], dann: 'flug', sonst: 'busch' } ] },
+      flug: { text: 'Fahrtwind, Schnee im Gesicht, zwei Stimmen, ein Ton: „AAAAAAAH!“ Unten ist es kurz still. Dann: „NOCH MAL!“ Das warst du.', effekt: { chaos: -25, ich: 12, naehe: 10, kxp: { mut: 2 } }, ende: 'weiter' },
+      busch: { text: 'Der Busch war weich. Ihr sitzt drin und spuckt Schnee. {kind} sagt: „Da wollte ich hin.“', effekt: { chaos: 8, ruhe: -3, naehe: 8 }, ende: 'weiter' },
+      gelb: { text: '{kind} hält eine Handvoll gelben Schnee hoch. Der Mund ist schon offen. Du siehst den Dackel am Hang. Der Dackel sieht weg.', optionen: [
+        { text: 'Hechtsprung', probe: ['reflexe', 4], dann: 'gerettet', sonst: 'zitrone' }, { text: '„Das gehört dem Dackel. Der ist da eigen“', probe: ['ausreden', 4], dann: 'gerettet', sonst: 'zitrone' } ] },
+      gerettet: { text: 'Die Handvoll fliegt. In Zeitlupe. Der Dackel nickt dir zu. Unter Ehrenleuten.', effekt: { chaos: -20 }, ende: 'weiter' },
+      zitrone: { text: '„Schmeckt nicht nach Zitrone.“ Du wäschst einen Mund mit sauberem Schnee aus und redest nie wieder darüber.', effekt: { chaos: 15, ruhe: -6, xp: { medizin: 1 } }, ende: 'weiter' },
+      kopf: { text: 'Die Umarmung war herzlich. Der Kopf des Schneemanns liegt jetzt im Arm von {kind}. Drei große Jungs schauen sehr ernst.', optionen: [
+        { text: 'Kopf wieder drauf, mit Statik', probe: ['basteln', 4], dann: 'heil', sonst: 'jungs' }, { text: '„Er wollte euch nur etwas zuflüstern“', probe: ['charme', 4], dann: 'heil', sonst: 'jungs' } ] },
+      heil: { text: 'Er hat jetzt einen Schal, eine bessere Nase und deine Mütze. Die Jungs sind beeindruckt. Deine Ohren frieren.', effekt: { chaos: -20, freunde: 5 }, ende: 'weiter' },
+      jungs: { text: 'Schneebälle von drei Seiten. Du hältst {kind} hinter dich und die Stellung. Ungefähr neun Sekunden.', effekt: { chaos: 14, ruhe: -6 }, ende: 'weiter' } },
+    ergebnis: {
+      gut: { text: 'Auf dem Heimweg liegt {kind} auf dem Schlitten und sieht in den Himmel. „Es schneit mir in den Mund.“ Du ziehst. Es ist gar nicht schwer.', effekt: { luft: 100, naehe: 35, ich: 10, ruhe: 14, xp: { reflexe: 2 } } },
+      schlecht: { text: 'Schnee im Nacken, im Stiefel und irgendwie in der Brotdose. {kind} möchte getragen werden. Der Schlitten auch.', effekt: { luft: 70, naehe: 10, ruhe: -10, xp: { nerven: 2 } } } } },
+
+  { id: 'schwimmbad', titel: 'Schwimmbad', auftrag: 'Umziehen, Ringe tauchen, Rutsche. Und eine ganze Bahn nur für dich. Es hallt. Alles hallt.', sekunden: 70, minuten: 110, boden: 'bad', gewinn: 'ziele', eigenLust: 7,
+    karte: [
+      '######################',
+      '#1.....#.......p.....#',
+      '#......#.............#',
+      '#....................#',
+      '#..P.................#',
+      '#......#..~~~~~~~~~..#',
+      '########..~~~~~~~~~..#',
+      '#.....4...~~~~~~~~~.t#',
+      '#.........~~~~~~~~~..#',
+      '#..~~~~...~~~~~~~~~..#',
+      '#.w~~~~...2..........#',
+      '#..~~~~..........3...#',
+      '#...............f....#',
+      '######################'],
+    kinder: ['mia', 'anton'],
+    ziele: [
+      { zeichen: '1', name: 'Umkleide, zu zweit in einer', bild: 'hose', tun: 'Umziehen', kinder: 1, eigenes: true, szene: 'umkleide' }, { zeichen: '2', name: 'Nach Ringen tauchen', bild: 'seepferd', tun: 'Tauchen', kinder: 1, eigenes: true, szene: 'ringe' },
+      { zeichen: '3', name: 'Die große Rutsche', bild: 'rutsche', tun: 'Rutschen', kinder: 1, eigenes: true, szene: 'rutsche' }, { zeichen: '4', name: 'Eine Bahn. Du. Allein.', bild: 'welle', tun: 'Schwimmen', dauer: 6, skill: 'entspanntheit', effekt: { ich: 22, schlaf: 4 } } ],
+    ausgang: null,
+    verlockungen: [
+      { zeichen: 'p', name: 'Pommesbude', bild: 'pommes', ruf: 'POMMES!', chaos: 14, szene: 'pommes' }, { zeichen: 't', name: 'Fünfmeterturm', bild: 'ausruf', ruf: 'Ich spring da runter!', chaos: 22, szene: 'turm' },
+      { zeichen: 'w', name: 'Babybecken', bild: 'ente', ruf: 'Da ist es so schön warm!', chaos: 12 }, { zeichen: 'f', name: 'Haartrockner', bild: 'robo', ruf: 'Der pustet mich weg!', chaos: 12 } ],
+    szenen: {
+      umkleide: { text: 'Ein Quadratmeter, zwei Menschen, eine nasse Bank. {kind} öffnet die Tür. Du hast gerade nichts an. {kind} winkt den Leuten.', optionen: [
+        { text: 'Tür mit dem Fuß fangen', probe: ['reflexe', 5], dann: 'zu', sonst: 'offen' }, { text: 'Freundlich zurückwinken', probe: ['haltung', 5], dann: 'wuerde', sonst: 'offen' } ] },
+      zu: { text: 'Klack. Niemand hat etwas gesehen. Fast niemand. Herr Yilmaz grüßt.', effekt: { chaos: -12, sek: 4 }, ende: 'weiter' },
+      wuerde: { text: 'Du winkst wie die Königin. Alle winken zurück. Ein Mann verbeugt sich.', effekt: { chaos: -15, ich: 5 }, ende: 'weiter' },
+      offen: { text: 'Du hältst dir vor, was da ist: einen Schwimmflügel. Er ist nicht aufgepustet.', effekt: { chaos: 10, ruhe: -5 }, ende: 'weiter' },
+      ringe: { text: 'Der rote Ring liegt unten. {kind} holt Luft, bis die Backen rund sind, und sieht dich an. „Du lässt nicht los.“', optionen: [
+        { text: '„Ich halte dich. Bis du loslässt“', probe: ['kind:mut', 4], dann: 'ring', sonst: 'prust' }, { text: 'Erst du, dann {kind}', probe: ['nerven', 4], dann: 'ring', sonst: 'prust' }, { text: 'Der Ring ist ein Schatz, und hier kommen Piraten', probe: ['erzaehlen', 4], dann: 'ring', sonst: 'prust' } ] },
+      ring: { text: 'Zwei Füße, Blasen, Stille. Dann ein Ring. Darunter ein Arm. Darunter ein Strahlen, das bis ans Hallendach reicht.', effekt: { chaos: -25, naehe: 15, ruhe: 5, kxp: { mut: 3 } }, ende: 'weiter' },
+      prust: { text: 'Viel Wasser, innen wie außen. „Der Ring wollte noch nicht.“ Ihr grüßt ihn von oben.', effekt: { chaos: 10, naehe: 8, kxp: { mut: 1 } }, ende: 'weiter' },
+      rutsche: { text: '86 Meter, schwarze Röhre, Ampel. Vor euch weint ein Vater. {kind} sagt: „Du zuerst.“ Und dann: „Nein, ICH.“ Und dann schiebt jemand.', optionen: [
+        { text: 'Zusammen, Kind auf den Schoß', probe: ['einhand', 4], dann: 'sause', sonst: 'wasserfall' }, { text: 'Todesmutig voran', probe: ['nerven', 5], dann: 'sause', sonst: 'wasserfall' } ] },
+      sause: { text: 'Man hört euch im ganzen Bad. Euch beide. Der Bademeister lächelt. Er hat seit 1998 nicht gelächelt.', effekt: { chaos: -20, ich: 10, naehe: 12 }, ende: 'weiter' },
+      wasserfall: { text: 'Du kommst rückwärts an. Deine Hose kommt später. {kind} erzählt es allen. „Und dann war sie WEG!“', effekt: { chaos: 12, ruhe: -4, luft: 10 }, ende: 'weiter' },
+      pommes: { text: 'Nach sieben Minuten im Wasser ist {kind} „fast verhungert“. Vor der Bude stehen elf tropfende Kinder. Man riecht Glück und Frittierfett.', optionen: [
+        { text: 'Kaufen. Es gehört dazu', effekt: { geld: -5 }, dann: 'fett' }, { text: '„Nach der Rutsche. Ehrenwort“', probe: ['verhandeln', 5], dann: 'spaeter', sonst: 'hunger' } ] },
+      fett: { text: 'Eine Portion, zwei Gabeln, blaue Lippen. Kein Essen der Welt schmeckt so. Du hast nur neun probiert.', effekt: { chaos: -20, hunger: 30, ruhe: 4, sek: -5 }, ende: 'weiter' },
+      spaeter: { text: 'Handschlag mit schrumpeligen Fingern. Der Vertrag ist nass, aber gültig.', effekt: { chaos: -18, kxp: { geduld: 2 } }, ende: 'weiter' },
+      hunger: { text: '„ICH VERHUNGERE!“ Es hallt. „VERHUNGERE … hungere … ungere.“ Das ganze Bad sieht dich an.', effekt: { chaos: 15, ruhe: -6 }, ende: 'weiter' },
+      turm: { text: '{kind} steht auf der zweiten Sprosse vom Fünfer. Oben wartet ein Jugendlicher und überlegt. Seit gestern.', optionen: [
+        { text: '„Der Turm ist erst ab sieben. Steht da“', probe: ['ausreden', 5], dann: 'abstieg', sonst: 'klettern' }, { text: '„Zeig mir den Sprung vom Rand!“', probe: ['ablenken', 4], dann: 'rand', sonst: 'klettern' } ] },
+      abstieg: { text: 'Da steht „Bitte nicht rennen“. {kind} kann noch nicht lesen. Diesen Trick hast du noch genau ein Jahr.', effekt: { chaos: -18 }, ende: 'weiter' },
+      rand: { text: 'PLATSCH. „War der hoch?“ „Sehr hoch.“ Es waren zwanzig Zentimeter. Es war der höchste Sprung der Welt.', effekt: { chaos: -22, luft: 15, kxp: { mut: 1 } }, ende: 'weiter' },
+      klettern: { text: 'Du kletterst hinterher. Oben kurze Aussprache, unten Publikum. Ihr kommt über die Treppe zurück. Zu dritt. Der Jugendliche bedankt sich.', effekt: { chaos: 14, ruhe: -7, sek: -5 }, ende: 'weiter' } },
+    ergebnis: {
+      gut: { text: 'Nasse Haare, rote Augen, ein Kind, das im Auto mitten im Wort einschläft. Auf dem Rücksitz liegt ein roter Ring. Ihr bringt ihn nächstes Mal zurück.', effekt: { luft: 100, naehe: 35, ich: 10, ruhe: 12, xp: { nerven: 2 }, kxp: { mut: 1 } } },
+      schlecht: { text: 'Ihr seid draußen. Mit einer fremden Socke, ohne Brille, und deine Haare riechen bis Donnerstag. „Gehen wir morgen wieder?“', effekt: { luft: 85, naehe: 15, ruhe: -10, xp: { nerven: 3 } } } } },
 ];

@@ -3,6 +3,16 @@
 Was in welcher Version neu ist, das Neueste zuerst. Aufbau der Nummer: große Umbauten . neue Funktionen . Korrekturen.
 Bis 1.4.0 wurden die Nummern nachträglich aus der Git-Historie vergeben, im Spiel sichtbar sind sie ab 1.5.0.
 
+## 1.9.0 (2027-01-01)
+
+- Suchspiel repariert: Das Gesuchte war kaum zu finden. Jetzt greifst du genau das, was du siehst, das Kind wirft nichts mehr direkt auf das Gesuchte, und gegen Ende blitzt es an der richtigen Stelle auf. Es bleibt knifflig, aber jedes Level „Spürnase“ macht es spürbar leichter: weniger Kram, mehr Zeit, früheres Blitzen. Mit Tastatur: Pfeiltasten bewegen, Leertaste hält fest
+- Schneetag: An manchen Tagen liegt die Stadt unter Schnee, spätestens an Heiligabend. Mit Schneemann, Schneeballschlacht, Schippen, Kakao und dem neuen Schauplatz Rodelhügel. Draußen kommst du langsamer voran, und das Anziehen dauert. „Logistik“ und ein selbstständiges Kind helfen
+- Schwimmbad: Ab 4 Jahren, wenn ihr mutig, organisiert oder entspannt genug seid, ist manchmal Schwimmbadtag. Mit Umkleide, Tauchringen, großer Rutsche und einer Bahn nur für dich
+- Freunde treffen geht jetzt an vielen Orten, und alles hat einen Haken: am Gartenzaun, auf der Spielplatzbank, vor der Kita, am Teich, beim Spieleabend online
+- Am Sofa kannst du Freunde anrufen. Danach bleibst du manchmal am Handy hängen. „Entspanntheit“ schützt davor, Me-Time gibt es dafür keine
+- Besuch einladen: Mal wird abgesagt, mal ist es einfach schön, mal geht niemand mehr. Und manchmal bringt er Kinder mit, dann liegt alles voll, bis du aufräumst
+- Seid ihr richtig eingespielt, massiert dir dein Partner abends den Nacken
+
 ## 1.8.0 (2027-01-01)
 
 - Stadtplan: Das Kartensymbol rechts zeigt die ganze Stadt mit allen Gebäuden, dir und deinem Ziel. Die Uhr steht so lange (Taste M)

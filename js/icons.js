@@ -41,8 +41,15 @@ const B = {
   monster: '.v....v./.vvvvvv./vvvvvvvv/vwwvvwwv/vwkvvwkv/vvvvvvvv/vkwkwkwv/vvv..vvv', kita: '...rr.../..rrrr../.rrrrrr./rrrrrrrr/.yyyyyy./.ybyyby./.yynnyy./.yynnyy.',
   zahnrad: '...mm.../.m.mm.m./..mmmm../mmm..mmm/mmm..mmm/..mmmm../.m.mm.m./...mm...',
   haus: '...rr.../..rrrr../.rrrrrr./rrrrrrrr/.wwwwww./.wbwwbw./.wwnnww./.wwnnww.', pause: '......../bbb..bbb/bbb..bbb/bbb..bbb/bbb..bbb/bbb..bbb/bbb..bbb/........', laptop: '......../.kkkkkk./.kcccck./.kcwcck./.kcccck./.kkkkkk./mmmmmmmm/........', kamera: '......../kkkkk.../krkkk.kk/kkkkkkkk/kkkkkkkk/kkkkk.kk/......../........', schule: '...rr.../...yy.../..rrrr../.rrrrrr./rrrrrrrr/wbwwwwbw/wwwnnwww/wbwnnwbw', puzzle: '..bb..../..bb..../bbbbbb../bbbbbbbb/bbbbbbbb/bbbbbb../bb..bb../bb..bb..', krone: '......../y..y..y./yy.y.yy./yyyyyyy./yryyyry./yyyyyyy./......../........', besen: '......n./.....n../....n.../...n..../.yyy..../yyyy..../yyy...../yy......', lupe: '.mmm..../mcccm.../mcwcm.../mcccm.../.mmmn.../....nn../.....nn./........', tesa: '..rrrr../.rrrrrr./rrr..rrl/rr....rl/rr....rl/rrr..rrl/.rrrrrrl/..rrrrr.', skill: '...y..../..yyy.../.yyyyy../...y..../..bbb.../.bbbbb../...b..../...b....',
+  eiszapfen: 'wwwwwwww/wccwwccw/.cc..cc./.cw..cw./.cc..c../..c..c../..c...../........', handschuh: '..rrr.../.rrrrr../.rrrrr.r/.rrrrrrr/.rrrrrr./.rrrrr../.wwwww../.wwwww..', telefon: '.rrrrrr./rrrrrrrr/rr.kk.rr/...rr.../..rwwr../.rrwwrr./.rrrrrr./........', flocke: '...c..../.c.c.c../..ccc.../ccccccc./..ccc.../.c.c.c../...c..../........', schneemann: '..kkk.../..www.../..wkwo../..www.../.wwwww../.wwkww../.wwwww../..www...', schlitten: '......../.....r../....r.../nnnnnnn./.n...n.m/mmmmmmmm/......../........', handy: '.kkkkk../.kbbbk../.kbwbk../.kwwwk../.kbwbk../.kbbbk../.kkkkk../.kkwkk..', seepferd: '..yyy.../.yykyyy./.yyyy.../..yyyo../...yyo../..yyy.../.y..y.../..yy....', ball: '..rrww../.rrrwww./rrrrwwww/bbbwyyyy/bbbbyyyy/wwwwrrrr/.wwwrrr./..wwrr..',
 };
-const cache = new Map();
+const cache = new Map(), masken = new Map();
+// Ist das Bild an dieser Stelle (0-9, mit Kontur) undurchsichtig?
+export function iconDeckt(name, i, j) {
+  if (i < 0 || j < 0 || i > 9 || j > 9) return false;
+  if (!masken.has(name)) { const z = (B[name] || B.frage).split('/').map((r) => r.slice(0, 8)), an = (a, b) => !!FARBEN[z[b]?.[a]]; masken.set(name, Array.from({ length: 100 }, (_, n) => { const a = n % 10 - 1, b = Math.floor(n / 10) - 1; return an(a, b) || an(a - 1, b) || an(a + 1, b) || an(a, b - 1) || an(a, b + 1); })); }
+  return masken.get(name)[j * 10 + i];
+}
 export function iconCanvas(name) {
   if (cache.has(name)) return cache.get(name);
   const c = document.createElement('canvas'); c.width = c.height = 10;

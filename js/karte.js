@@ -43,9 +43,21 @@ export class Karte {
     for (let j = 0; j < this.h; j++) for (let i = 0; i < this.b; i++) feld(x, this, i, j);
     return (this._bild = c);
   }
+  schneeBild() { // dasselbe Bodenbild, draußen verschneit
+    if (this._schnee) return this._schnee; const a = this.bild(), c = document.createElement('canvas'); c.width = a.width; c.height = a.height; const x = c.getContext('2d'); x.drawImage(a, 0, 0);
+    for (let j = 0; j < this.h; j++) for (let i = 0; i < this.b; i++) {
+      const t = this.boden[this.i(i, j)], X = i * T, Y = j * T, z = zuf(i, j, 5), p = (q, w, b, h, f) => { x.fillStyle = f; x.fillRect(X + q, Y + w, b, h); };
+      if (t === 'wiese' || t === 'sand') schneeFeld(p, z);
+      else if (t === 'weg' || t === 'gehweg') { p(0, 0, 16, 16, '#ffffff99'); if (z > 0.55) { p(z * 9, 5, 2, 3, '#b9c9d6'); p(z * 9 + 4, 9, 2, 3, '#b9c9d6'); } } // Fußspuren
+      else if (t === 'strasse') { p(0, 0, 16, 16, '#ffffff38'); if (z > 0.7) p(z * 8, 11, 6, 2, '#ffffff88'); }
+      else if (t === 'wasser') { p(0, 0, 16, 16, '#dff1f8b0'); if (z > 0.6) { p(z * 9, 4, 5, 1, '#ffffff'); p(z * 9 + 4, 5, 1, 4, '#ffffff'); } }
+    }
+    return (this._schnee = c);
+  }
 }
 
-const F = { wiese: ['#8cc75f', '#7db954', '#a3d673'], strasse: ['#6f7781', '#666e78'], gehweg: ['#d9d3c3', '#c8c1ae'], sand: ['#f0d9a0', '#e3c888'], wasser: ['#5cb3dc', '#7cc8e8'],
+const schneeFeld = (p, z) => { p(0, 0, 16, 16, '#f3f8fc'); if (z > 0.45) p(z * 10, 5, 4, 1, '#d5e3ee'); if (z < 0.3) p(3 + z * 20, 11, 3, 1, '#d5e3ee'); if (z > 0.85) p(11, 12, 1, 1, '#ffffff'); };
+const F = { schnee: ['#f3f8fc', '#d5e3ee'], wiese: ['#8cc75f', '#7db954', '#a3d673'], strasse: ['#6f7781', '#666e78'], gehweg: ['#d9d3c3', '#c8c1ae'], sand: ['#f0d9a0', '#e3c888'], wasser: ['#5cb3dc', '#7cc8e8'],
   parkett: ['#d9a066', '#c98e54'], holz: ['#a8714a', '#99643f'], fliesen: ['#eef2ef', '#d8e0dd'], bad: ['#cfe9ec', '#b5d9de'], linoleum: ['#f2d98d', '#e8cb78'], teppich: ['#e9a6a6', '#dd9494'], teppichblau: ['#8fb7d9', '#7ea8cd'], weg: ['#e5cf9f', '#d6bd88'], zelle: ['#9aa3a8', '#8b9499'] };
 function feld(x, k, i, j) {
   const t = k.boden[k.i(i, j)], X = i * T, Y = j * T, p = (a, b, w, h, f) => { x.fillStyle = f; x.fillRect(X + a, Y + b, w, h); }, z = zuf(i, j);
@@ -58,7 +70,8 @@ function feld(x, k, i, j) {
   }
   const f = F[t] || F.wiese;
   p(0, 0, 16, 16, f[0]);
-  if (t === 'wiese') {
+  if (t === 'schnee') schneeFeld(p, z);
+  else if (t === 'wiese') {
     if (z > 0.5) { p(3 + z * 6, 5, 1, 3, f[1]); p(5 + z * 6, 4, 1, 4, f[1]); }
     if (z < 0.3) { p(9, 10 + z * 8, 1, 3, f[1]); p(2, 3, 2, 1, f[2]); p(12, 13, 2, 1, f[2]); }
     if (z > 0.93) { const c = ['#ffffff', '#ffc93c', '#ff9db0'][Math.floor(z * 100) % 3]; p(7, 8, 3, 1, c); p(8, 7, 1, 3, c); p(8, 8, 1, 1, '#f58b3c'); }
@@ -70,7 +83,7 @@ function feld(x, k, i, j) {
   else if (t === 'wasser') { p(z * 8, 5, 5, 1, f[1]); p(9 - z * 8, 12, 4, 1, f[1]); for (const [a, b, r] of [[0, -1, [0, 0, 16, 3]], [0, 1, [0, 13, 16, 3]], [-1, 0, [0, 0, 3, 16]], [1, 0, [13, 0, 3, 16]]]) if (nb(a, b) !== 'wasser') p(...r, '#e8f7fb'); }
   else if (t === 'linoleum' || t === 'weg' || t === 'zelle') { if (z > 0.6) p(z * 10, 7, 3, 1, f[1]); }
   else if (t.startsWith('teppich')) { p(2, 2, 12, 12, f[1]); p(3, 3, 10, 10, f[0]); }
-  if (!['strasse', 'wiese', 'wasser', 'sand', 'gehweg', 'weg'].includes(t) && nb(0, -1) === 'wand') p(0, 0, 16, 3, '#00000022');
+  if (!['strasse', 'wiese', 'wasser', 'sand', 'gehweg', 'weg', 'schnee'].includes(t) && nb(0, -1) === 'wand') p(0, 0, 16, 3, '#00000022');
 }
 
 // ---- Dinge malen. Jede Funktion bekommt ctx und die linke obere Ecke in Pixeln.
@@ -110,6 +123,9 @@ export const M = {
   zelle: (c, x, y) => { const p = R(c, x, y); for (let i = 0; i < 48; i += 6) { p(i, -14, 3, 30, '#2b2634'); p(i + 1, -14, 1, 30, '#93a4ab'); } p(0, -15, 48, 3, '#2b2634'); p(0, 2, 48, 3, '#2b2634'); },
   icon: (n, s = 2) => (c, x, y) => { c.fillStyle = 'rgba(30,30,50,.2)'; c.beginPath(); c.ellipse(x + 8, y + 14, 8, 3, 0, 0, 7); c.fill(); c.drawImage(iconCanvas(n), x + 8 - 5 * s, y + 15 - 10 * s, 10 * s, 10 * s); },
 };
+// Schneehaube auf Dingen in der Stadt, solange es geschneit hat
+const weiss = () => G.S?.tag?.sonder === 'schnee';
+const haube = (mal, art, immer) => (c, x, y) => { mal(c, x, y); if (!immer && !weiss()) return; const kr = (a, b, r, f) => { c.fillStyle = f; c.beginPath(); c.ellipse(x + a, y + b, r, r * 0.55, 0, 0, 7); c.fill(); }; if (art === 'baum') { kr(8, -15, 10, '#ffffff'); kr(1, -8, 6, '#eaf3f9'); kr(15, -9, 5, '#eaf3f9'); } else if (art === 'busch') { kr(6, 3, 5, '#ffffff'); kr(12, 5, 4, '#eaf3f9'); } else { c.fillStyle = '#ffffff'; c.fillRect(x, y, 16, 3); } };
 function haus(k, x, y, w, h, o) { // Gebäude von außen, Tür unten in der Mitte
   k.sperre(x, y, w, h);
   k.dinge.push({ x: x * T, y: y * T, w: w * T, h: h * T, sort: (y + h) * T - 3, mal: (c, X, Y) => {
@@ -117,6 +133,7 @@ function haus(k, x, y, w, h, o) { // Gebäude von außen, Tür unten in der Mitt
     p(0, -8, B, H + 8, '#2b2634'); p(1, d - 2, B - 2, H - d + 1, o.wand); p(1, H - 5, B - 2, 4, '#00000022');
     for (let j = 0; j < d; j += 5) { p(1, -7 + j, B - 2, 5, j % 2 ? o.dach : o.dach2); for (let i = (j % 2) * 5; i < B - 4; i += 10) p(2 + i, -7 + j + 3, 1, 2, '#00000022'); }
     p(1, -7, B - 2, 2, '#ffffff55'); p(-2, d - 3, B + 4, 4, '#2b2634'); p(-1, d - 2, B + 2, 2, '#fff6dc');
+    if (weiss()) { p(1, -7, B - 2, Math.round(d * 0.55), '#ffffff'); for (let i = 1; i < B - 8; i += 9) p(i, -7 + Math.round(d * 0.55), 7, 2 + (i * 7 % 5), '#ffffff'); p(1, -7 + Math.round(d * 0.3), B - 2, 2, '#e3eef6'); p(-2, d - 4, B + 4, 2, '#ffffff'); }
     const m = Math.floor(B / 2) - 8, fy = d + 6;
     for (let i = 8; i < B - 14; i += 22) if (Math.abs(i - m) > 15) { kasten(p, i, fy, 14, 14, '#bfe3ea'); p(i + 2, fy + 2, 4, 4, '#ffffff'); p(i + 7, fy + 1, 1, 12, '#fff6dc'); p(i - 1, fy + 13, 16, 2, '#fff6dc'); }
     kasten(p, m - 2, H - 25, 20, 25, o.tuer || '#a8714a'); p(m + 1, H - 21, 14, 9, '#cfe9ec'); p(m + 13, H - 9, 2, 2, '#ffc93c');
@@ -152,9 +169,9 @@ export function stadt() {
   o('elternbett', 10.5, 8.6, 'Bett'); o('wickeltisch', 14, 6.8, 'Wickeltisch'); o('kinderbett', 17.4, 7.8, 'Kinderbett'); o('klo', 20.6, 6.8, 'Klo'); o('badewanne', 23, 6.8, 'Badewanne');
   o('herd', 8.6, 12.8, 'Herd'); o('kaffeemaschine', 11.5, 12.8, 'Kaffeemaschine'); o('sofa', 19.5, 14.7, 'Sofa'); o('schreibtisch', 19, 12.8, 'Schreibtisch'); o('haustuer', 17, 18.8, 'Haustür');
   // Garten
-  for (let i = 3; i < 28; i++) if (i !== 16 && i !== 17 && !(i > 19 && i < 27)) k.ding(i, 20, 1, 1, M.zaun);
-  for (const [x, y, v] of [[2, 3, 2], [3, 10, 0], [3, 16, 1], [28, 5, 0], [31, 12, 1], [32, 3, 0], [28, 16, 0], [1, 19, 1]]) k.ding(x, y, 1, 1, M.baum(v));
-  for (const [x, y] of [[5, 19], [8, 19], [13, 19], [26, 9], [26, 13]]) k.ding(x, y, 1, 1, M.busch);
+  for (let i = 3; i < 28; i++) if (i !== 16 && i !== 17 && !(i > 19 && i < 27)) k.ding(i, 20, 1, 1, haube(M.zaun, 'zaun'));
+  for (const [x, y, v] of [[2, 3, 2], [3, 10, 0], [3, 16, 1], [28, 5, 0], [31, 12, 1], [32, 3, 0], [28, 16, 0], [1, 19, 1]]) k.ding(x, y, 1, 1, haube(M.baum(v), 'baum'));
+  for (const [x, y] of [[5, 19], [8, 19], [13, 19], [26, 9], [26, 13]]) k.ding(x, y, 1, 1, haube(M.busch, 'busch'));
   k.ding(23, 19, 3, 1, M.auto('#e5706b')); o('auto', 24.2, 20.8, 'Familienauto'); o('rad', 20.5, 20.2, 'Lastenrad');
   // Nordost
   haus(k, 43, 13, 9, 7, { id: 'supermarkt', name: 'Supermarkt', wand: '#f4ead2', dach: '#e5706b', dach2: '#d65f5b', icon: 'moehre', markise: '#e5484d' });
@@ -168,15 +185,15 @@ export function stadt() {
   // Park
   k.flaeche(60, 40, 8, 6, 'wasser', true); k.flaeche(59, 42, 1, 2, 'wasser', true); o('teich', 58, 43.6, 'Teich');
   k.ding(53, 40, 1, 1, M.schrankbuch); k.ding(52, 44, 2, 1, M.bank); k.ding(58, 48, 2, 1, M.bank);
-  for (const [x, y, v] of [[43, 39, 0], [47, 42, 1], [44, 47, 0], [50, 48, 1], [69, 38, 0], [70, 45, 1], [62, 49, 0], [66, 49, 1], [57, 39, 0], [42, 50, 1], [55, 32, 1], [56, 28, 0], [55, 29, 1]]) k.ding(x, y, 1, 1, M.baum(v));
+  for (const [x, y, v] of [[43, 39, 0], [47, 42, 1], [44, 47, 0], [50, 48, 1], [69, 38, 0], [70, 45, 1], [62, 49, 0], [66, 49, 1], [57, 39, 0], [42, 50, 1], [55, 32, 1], [56, 28, 0], [55, 29, 1]]) k.ding(x, y, 1, 1, haube(M.baum(v), 'baum'));
   // Südwest: Kita, Spielplatz, Schule
   haus(k, 4, 29, 10, 6, { id: 'kita', name: 'Kita Regenbogenfrösche', wand: '#ffe08a', dach: '#7dba5a', dach2: '#6fab4e', icon: 'kloetze', tuer: '#e5484d' });
   k.flaeche(20, 29, 13, 7, 'sand'); k.ding(21, 31, 1, 1, M.rutsche); k.sperre(22, 31, 2, 1); k.ding(27, 31, 3, 1, M.schaukel); o('spielplatz', 26, 34, 'Spielplatz'); k.schilder.push({ x: 26 * T, y: 28.4 * T, text: 'Spielplatz' });
   haus(k, 16, 40, 13, 8, { id: 'schule', name: 'Grundschule', wand: '#f7d08a', dach: '#c2584a', dach2: '#b24d40', icon: 'buch', tuer: '#6b4226' });
   k.flaeche(22, 48, 2, 2, 'weg');
-  for (const [x, y, v] of [[2, 28, 0], [16, 30, 1], [18, 33, 0], [33, 29, 0], [2, 40, 1], [7, 42, 0], [11, 40, 2], [4, 46, 0], [10, 48, 1], [32, 41, 0], [31, 46, 1], [13, 45, 0], [1, 34, 0]]) k.ding(x, y, 1, 1, M.baum(v));
-  for (const [x, y] of [[15, 34], [31, 39], [14, 48], [47, 38], [64, 38], [56, 34], [30, 3], [44, 4], [50, 6]]) k.ding(x, y, 1, 1, M.busch);
-  for (const [x, y, v] of [[42, 3, 0], [48, 2, 1], [54, 5, 0], [60, 3, 1], [66, 5, 0], [70, 2, 1], [57, 9, 0], [51, 9, 1]]) k.ding(x, y, 1, 1, M.baum(v));
+  for (const [x, y, v] of [[2, 28, 0], [16, 30, 1], [18, 33, 0], [33, 29, 0], [2, 40, 1], [7, 42, 0], [11, 40, 2], [4, 46, 0], [10, 48, 1], [32, 41, 0], [31, 46, 1], [13, 45, 0], [1, 34, 0]]) k.ding(x, y, 1, 1, haube(M.baum(v), 'baum'));
+  for (const [x, y] of [[15, 34], [31, 39], [14, 48], [47, 38], [64, 38], [56, 34], [30, 3], [44, 4], [50, 6]]) k.ding(x, y, 1, 1, haube(M.busch, 'busch'));
+  for (const [x, y, v] of [[42, 3, 0], [48, 2, 1], [54, 5, 0], [60, 3, 1], [66, 5, 0], [70, 2, 1], [57, 9, 0], [51, 9, 1]]) k.ding(x, y, 1, 1, haube(M.baum(v), 'baum'));
   for (const [x, y] of [[5, 21], [30, 21], [46, 21], [62, 21], [12, 26], [32, 26], [50, 26], [66, 26]]) { k.ding(x, y, 1, 1, M.laterne); k.lampen.push([x * T + 8, y * T - 20]); }
   k.lampen.push([10 * T, 8 * T], [16 * T, 8 * T], [22 * T, 7 * T], [10 * T, 14 * T], [18 * T, 13 * T]);
   // Straßenmarkierung wird ins Bodenbild gemalt
@@ -199,7 +216,8 @@ export function ausZeichen(s) {
     k.boden[k.i(x, y)] = GRUND[c] || (c === '.' ? grund : nachbar === 'wasser' ? grund : nachbar);
     if (c === '#' || c === '~') k.sperre(x, y, 1, 1);
     const d = { R: M.regal(x * 7 + y), K: M.kasse, S: M.stuhl, T: M.tisch, C: M.sofaTeil(), B: M.busch, Y: M.baum((x + y) % 2), Z: M.zaun, G: M.garderobe(x), O: M.buehne(x, y === 1) }[c];
-    if (d) k.ding(x, y, 1, 1, d);
+    const art = s.schnee && { Y: 'baum', B: 'busch', Z: 'zaun' }[c];
+    if (d) k.ding(x, y, 1, 1, art ? haube(d, art, true) : d);
     if (/[1-9a-zPA]/.test(c)) marken[c] = { x: x * T + 8, y: y * T + 12 };
   }));
   return { karte: k, marken };

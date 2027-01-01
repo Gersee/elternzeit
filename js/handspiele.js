@@ -7,10 +7,12 @@ import { pauseKnopf } from './pause.js';
 import { figur } from './figuren.js';
 import { iconCanvas } from './icons.js';
 import { ton, vibriere } from './ton.js';
+import { haufen, greife, wurf } from './wuehlen.js';
 
 const B = 170, H = 132;
-// aufbau(p, x) liefert tick(dt, zeiger) -> true | false | undefined. zeiger = { x, y, unten }
-function flaeche(titel, hinweis, zeit, aufbau) {
+// aufbau(p, x) liefert tick(dt, zeiger, rest 0-1) -> true | false | undefined. zeiger = { x, y, unten, taste }
+// greifen: true = Pfeiltasten bewegen nur, die Leertaste hält fest. Sonst gilt jede Pfeiltaste auch als Druck
+function flaeche(titel, hinweis, zeit, aufbau, greifen = false) {
   return new Promise((fertig) => {
     const c = el('canvas', { width: B * 3, height: H * 3, 'aria-label': titel }), info = el('p', { class: 'info' }, hinweis), band = el('b'), x = c.getContext('2d');
     c.style.cssText = 'width:100%;aspect-ratio:170/132;max-height:52dvh;object-fit:contain;touch-action:none;display:block;image-rendering:pixelated;margin:auto';
@@ -18,15 +20,15 @@ function flaeche(titel, hinweis, zeit, aufbau) {
     x.scale(3, 3); x.imageSmoothingEnabled = false;
     const p = (a, b, w, h, f) => { x.fillStyle = f; x.fillRect(a, b, w, h); }, z = { x: B / 2, y: H - 20, unten: false }, tasten = new Set(), sag = (t) => { info.textContent = t; };
     const ort = (e) => { const r = c.getBoundingClientRect(), s = Math.min(r.width / B, r.height / H); z.x = klemme((e.clientX - r.left - (r.width - B * s) / 2) / s, 0, B); z.y = klemme((e.clientY - r.top - (r.height - H * s) / 2) / s, 0, H); };
-    c.addEventListener('pointerdown', (e) => { e.preventDefault(); z.unten = true; ort(e); try { c.setPointerCapture(e.pointerId); } catch { /* egal */ } });
+    c.addEventListener('pointerdown', (e) => { e.preventDefault(); z.unten = true; z.taste = false; ort(e); try { c.setPointerCapture(e.pointerId); } catch { /* egal */ } });
     c.addEventListener('pointermove', (e) => { if (z.unten || e.pointerType === 'mouse') ort(e); }); c.addEventListener('pointerup', () => { z.unten = false; }); c.addEventListener('pointercancel', () => { z.unten = false; });
     const td = (e) => { if (e.code.startsWith('Arrow') || e.code === 'Space') { e.preventDefault(); tasten.add(e.code); } }, tu = (e) => tasten.delete(e.code);
     document.addEventListener('keydown', td, true); document.addEventListener('keyup', tu, true);
     const tick = aufbau(p, x, sag); let rest = zeit, t0 = performance.now(), an = true;
     const bild = async (t) => {
       if (!an) return; const dt = Math.min(0.05, (t - t0) / 1000); t0 = t; if (G.pausiert) return void requestAnimationFrame(bild); rest -= dt; band.style.width = klemme(rest / zeit * 100) + '%';
-      const v = 95 * dt; if (tasten.size) { z.unten = true; if (tasten.has('ArrowLeft')) z.x -= v; if (tasten.has('ArrowRight')) z.x += v; if (tasten.has('ArrowUp')) z.y -= v; if (tasten.has('ArrowDown')) z.y += v; z.x = klemme(z.x, 0, B); z.y = klemme(z.y, 0, H); }
-      let e = tick(dt, z); if (e === undefined && rest <= 0) e = false;
+      const v = 95 * dt; if (greifen && (tasten.size || z.taste)) { z.taste ||= true; z.unten = tasten.has('Space'); } if (tasten.size) { if (!greifen) z.unten = true; if (tasten.has('ArrowLeft')) z.x -= v; if (tasten.has('ArrowRight')) z.x += v; if (tasten.has('ArrowUp')) z.y -= v; if (tasten.has('ArrowDown')) z.y += v; z.x = klemme(z.x, 0, B); z.y = klemme(z.y, 0, H); }
+      let e = tick(dt, z, rest / zeit); if (e === undefined && rest <= 0) e = false;
       if (e === undefined) return requestAnimationFrame(bild);
       an = false; document.removeEventListener('keydown', td, true); document.removeEventListener('keyup', tu, true); sag(e ? 'Geschafft!' : 'Das war wohl nichts.'); ton(e ? 'gut' : 'schlecht'); vibriere(e ? 20 : 80); await warte(700); schliesse(); fertig(e);
     };
@@ -151,26 +153,27 @@ export const HAND = {
   },
   // Kram beiseiteziehen, bis das Gesuchte oben liegt, dann antippen. Das Kind wirft alles wieder drauf.
   suchen(titel, o, lvl, schwer) {
-    const { kram, zeit } = werte.suchen(lvl, schwer);
-    return flaeche('Wo ist es?', 'Kram beiseiteziehen. Gesuchtes gefunden? Antippen!', zeit, (p, x, sag) => {
+    const { kram, zeit, blitz: blitzAb, finger, wurf: pause } = werte.suchen(lvl, schwer);
+    return flaeche('Wo ist es?', 'Kram an den Rand ziehen. Gesuchtes gefunden? Antippen!', zeit, (p, x, sag) => {
       const ALLES = ['schuh', 'hose', 'kloetze', 'banane', 'buch', 'ente', 'keks', 'hut', 'auto', 'dose', 'creme', 'jacke', 'tuch', 'eis', 'loewe', 'pinguin', 'schaufel', 'bild', 'moehre', 'robo', 'muetze', 'schnuller'].filter((i) => i !== o.ziel && !(o.ziel === 'ameise' && i === 'keks'));
-      const rund = (r) => { const w = Math.random() * 6.3, d = Math.sqrt(Math.random()) * r; return [83 + Math.cos(w) * d * 1.45, 74 + Math.sin(w) * d]; }, [zx, zy] = rund(24), teile = [{ i: o.ziel, x: zx, y: zy, g: 1.5, ziel: true }];
-      for (let i = 0; i < 4; i++) teile.push({ i: wahl(ALLES), x: zx - 5 + Math.random() * 10, y: zy - 5 + Math.random() * 10, g: 2.5 }); // deckt das Gesuchte sicher zu
-      while (teile.length < kram) { const [a, b] = rund(38); teile.push({ i: wahl(ALLES), x: a, y: b, g: 2 + Math.random() * 0.7 }); }
-      let griff = null, war = false, t = 5, flug = null, uhr = 0;
-      return (dt, z) => {
+      const teile = haufen(o.ziel, kram, ALLES);
+      let griff = null, war = false, t = 5, flug = null, uhr = 0, blitz = false;
+      return (dt, z, rest) => {
         uhr += dt; t -= dt;
-        if (z.unten && !war) { griff = null; for (let i = teile.length; i--;) { const q = teile[i]; if (Math.abs(q.x - z.x) < q.g * 4.4 && Math.abs(q.y - z.y) < q.g * 4.4) { if (q.ziel) { ton('treffer'); return true; } griff = q; teile.splice(i, 1); teile.push(q); q.dx = q.x - z.x; q.dy = q.y - z.y; ton('klick'); break; } } }
+        if (z.unten && !war) { const q = greife(teile, z.x, z.y, finger); if (q?.ziel) { ton('treffer'); return true; } griff = q; if (q) { teile.splice(teile.indexOf(q), 1); teile.push(q); q.dx = q.x - z.x; q.dy = q.y - z.y; ton('klick'); } }
         if (!z.unten) griff = null; war = z.unten;
         if (griff) { griff.x = klemme(z.x + griff.dx, 6, B - 6); griff.y = klemme(z.y + griff.dy, 24, H - 6); }
-        if (t <= 0) { t = 4.5 + lvl * 0.25 - schwer * 0.5; const k = teile[0]; flug = { i: wahl(ALLES), x: 150, y: 16, tx: k.x - 14 + Math.random() * 28, ty: k.y - 10 + Math.random() * 20, g: 2.3, t: 0 }; sag(wahl(['„Ich helfe!“ Plumps.', '„Das gehört auch da rein!“', '„Ist es DAS?“ Nein. Danke.', 'Es wird mehr statt weniger.'])); }
-        if (flug) { flug.t += dt * 1.8; if (flug.t >= 1) { teile.push({ i: flug.i, x: flug.tx, y: flug.ty, g: flug.g }); flug = null; ton('daneben'); } }
+        if (!blitz && rest < blitzAb) { blitz = true; ton('hinweis'); sag('Da hat doch was geblitzt!'); }
+        if (t <= 0) { t = pause; const [tx, ty] = wurf(teile); flug = { i: wahl(ALLES), x: 150, y: 16, tx, ty, g: 2.3, t: 0 }; sag(wahl(['„Ich helfe!“ Plumps.', '„Das gehört auch da rein!“', '„Ist es DAS?“ Nein. Danke.', 'Es wird mehr statt weniger.'])); }
+        if (flug) { flug.t += dt * 1.8; if (flug.t >= 1) { teile.push({ i: flug.i, x: flug.tx, y: flug.ty, g: flug.g }); if (griff) { teile.splice(teile.indexOf(griff), 1); teile.push(griff); } flug = null; ton('daneben'); } }
         p(0, 0, B, H, '#e9c58d'); for (let i = 0; i < 6; i++) p(0, 20 + i * 20, B, 1, '#d8ae72'); p(0, 0, B, 20, '#f3dfb0'); p(0, 19, B, 2, '#8f5d3a'); p(18, 30, 134, 96, '#c9755f'); p(22, 34, 126, 88, '#d98d74'); p(26, 38, 118, 80, '#cf8068');
         for (const q of teile) zeig(x, q.i, q.x, q.y, q.g);
+        if (blitz) { const q = teile.find((w) => w.ziel), s = Math.sin(uhr * 7); if (s > -0.2) zeig(x, 'stern', q.x + Math.sin(uhr * 3) * 4, q.y - 3, 0.7 + s * 0.3); }
         if (flug) zeig(x, flug.i, flug.x + (flug.tx - flug.x) * flug.t, flug.y + (flug.ty - flug.y) * flug.t - Math.sin(flug.t * 3.1) * 18, flug.g);
         p(4, 2, 30, 17, '#22313a'); p(5, 3, 28, 15, '#fff6dc'); zeig(x, o.ziel, 19, 11, 1.4); x.drawImage(figur(G.S.kind, 0, Math.floor(uhr * 5) % 2, { groesse: 3 }), 138, -8, 24, 32);
+        if (z.taste) { p(z.x - 6, z.y - 1, 13, 3, '#22313a'); p(z.x - 1, z.y - 6, 3, 13, '#22313a'); p(z.x - 5, z.y, 11, 1, z.unten ? '#ffc93c' : '#fff'); p(z.x, z.y - 5, 1, 11, z.unten ? '#ffc93c' : '#fff'); }
       };
-    });
+    }, true);
   },
   // Flecken wegwischen. Der Lappen ist irgendwann voll und muss in den Eimer. Das Kind hat Marmelade an den Händen.
   flecken(titel, o, lvl, schwer) {

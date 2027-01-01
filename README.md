@@ -19,7 +19,9 @@ npm test         # prüft alle Inhalte und den Server
 - **Stadtplan und Pause:** Rechts oben, oder Taste M und P. Die Pause hält auch Minispiele, Filme und Schauplätze an.
 - **Tempo:** Langsam, Normal oder Schnell gilt für Uhr und Bewegung zugleich. Der Skill „Entspanntheit“ bremst nur die Uhr, ein wenig pro Level.
 - **Bedürfnisse antippen:** Jede Anzeige oben und links lässt sich antippen. Die Uhr steht, solange die Erklärung offen ist.
-- **Schauplätze:** 13 eigene Karten mit eigener Uhr: Supermarkt, Spielplatz, Garderobe, Puppentheater, Schnitzeljagd, Freundeabend, Krabbelgruppe, Abendbegleitung, Autofahrt, Zoo, Strand, Buffet, Heiligabend.
+- **Schauplätze:** 15 eigene Karten mit eigener Uhr: Supermarkt, Spielplatz, Garderobe, Puppentheater, Schnitzeljagd, Freundeabend, Krabbelgruppe, Abendbegleitung, Autofahrt, Zoo, Strand, Buffet, Heiligabend, Rodelhügel, Schwimmbad.
+- **Besondere Tage:** Mal liegt Schnee, und ab 4 Jahren ist mit den passenden Fähigkeiten mal Schwimmbadtag.
+- **Freunde:** Anrufen, Besuch einladen, kleine Treffen in der Stadt. Alles hat einen Haken, und fast jeder Haken hängt an einer Fähigkeit.
 - **131 Quests** und 24 Herzmomente im Vorrat, pro Spiel siehst du nur einen Teil. 16 davon sind unmögliche Forderungen („Dreh um“, nach neun Stunden Fahrt) mit mehreren Lösungswegen.
 - **54 spontane Situationen** platzen zufällig in den Alltag: Wutausbrüche, Forderungen, Fragen in voller Bahn.
 - **Tagesquests:** Alle drei bis fünf Tage kündigt sich morgens ein großes kleines Vorhaben an („Heute wird geduscht“), passend zu deinen Fähigkeiten, in Etappen und mit dicker Belohnung.
@@ -48,6 +50,8 @@ Alles, was erzählt oder ausbalanciert wird, liegt in `daten/`. Jede Datei erkl�
 | `beziehung.js` | Deine Gesten, Überraschungen vom Partner, Anrufe, dazu alle Chancen |
 | `kniffe.js` | Aktionen, die ein Skill ab einem Level freischaltet |
 | `aufstiege.js` | Sprüche zu jedem Level jeder Fähigkeit |
+| `besonders.js` | Schneetag und Schwimmbadtag: wann sie kommen und was es dann zu tun gibt |
+| `freunde.js` | Treffen, Anrufe, Besuch, Hängenbleiben am Handy, Aufräumen |
 | `schauplaetze.js`, `kinder.js` | Karten, Ziele, Verlockungen, andere Kinder |
 | `herz.js` | Herzmomente und kleine Freuden |
 | `beduerfnisse.js` | Erklärungen beim Antippen der Bedürfnisse |

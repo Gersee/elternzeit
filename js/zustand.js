@@ -10,6 +10,7 @@ import { kind as kindSkills, partner as partnerSkills } from '../daten/familie.j
 import quests from '../daten/quests/index.js';
 import { ueberraschungen, regeln as zwei } from '../daten/beziehung.js';
 import buecher from '../daten/buecher.js';
+import { gaeste } from '../daten/freunde.js';
 import version from '../daten/version.js';
 
 // halt: Zähler, solange Dialoge oder Szenen laufen. pausiert: Pause-Knopf, hält wirklich alles an (js/pause.js)
@@ -65,7 +66,7 @@ export function neu(ich, partner, kind, start = {}) {
     b: { schlaf: 55, ruhe: 70, ich: 60, paar: 75, freunde: 70 }, k: { hunger: 60, windel: 55, muede: 90, naehe: 80, luft: 100 },
     kindOrt: 'dabei', kindBis: 0, kita: 'zu', imBett: false, inv: { ...cfg.vorratStart }, xp, kxp, pxp,
     bekannt: Object.keys(skills).filter((k) => skills[k].sichtbar), vorher: null, beginn: null, x: 0, y: 0, rad: false, quest: null, fertig: [], quests: [], letzteQuest: 0,
-    flags: {}, sperre: {}, tag: tagLeer(), gesamt: { taten: {}, quests: 0, knast: 0, sterne: 0, schau: 0 }, buch: null, buecher: [], partnerBis: 0, paarAbende: 0, babyAb: 0, babySeit: 0, paarNull: 0, tee: 0, teeRekord: 0, tq: tqLeer(), tqAb: zufall(...tqRegeln.erste), arbeit: '', arbeitGefragt: 0, babys: [], siege: {}, nachklang: 0, ueber: {}, auszeit: auszeitLeer() };
+    flags: {}, sperre: {}, tag: tagLeer(), gesamt: { taten: {}, quests: 0, knast: 0, sterne: 0, schau: 0, schnee: 0, bad: 0, besuch: 0 }, buch: null, buecher: [], partnerBis: 0, paarAbende: 0, babyAb: 0, babySeit: 0, paarNull: 0, tee: 0, teeRekord: 0, tq: tqLeer(), tqAb: zufall(...tqRegeln.erste), arbeit: '', arbeitGefragt: 0, babys: [], siege: {}, nachklang: 0, ueber: {}, auszeit: auszeitLeer(), unordnung: 0 };
   G.S.vorher = abzug(G.S); G.S.beginn = abzug(G.S); G.aufstiege = [];
   return G.S;
 }
@@ -78,8 +79,10 @@ export const tqAktiv = () => tagesquests.find((q) => q.id === G.S.tq.id) || null
 export const tqGeschafft = (s = G.S) => [...new Set(s.fertig)].filter((f) => f.startsWith('tg_')).map((f) => tagesquests.find((q) => 'tg_' + q.id === f)).filter(Boolean);
 // {partner} ist mit dem Kind beschäftigt (Überraschung): id aus daten/beziehung.js, anruf = Uhrzeit, zu der das Telefon klingelt. 0 = heute nicht
 export const auszeitLeer = () => ({ id: '', anruf: 0 });
-// paarXp: Punkte, die {partner} heute durch Paarmomente gelernt hat | ueber: Überraschungen heute, frueh: 1 = {partner} ist heute früher zu Hause
-export const tagLeer = () => ({ schrei: 0, taten: 0, gut: 0, kollaps: 0, bettUm: 0, stoer: 0, spontan: 0, arbeit: 0, anruf: 0, tq: '', ueber: 0, frueh: 0, paarXp: 0, schau: [] });
+// Eingeladener Besuch: id aus daten/freunde.js, um = Uhrzeit. id leer = niemand
+export const besuchLeer = () => ({ id: '', um: 0 });
+// sonder: '' | 'schnee' | 'bad' (daten/besonders.js) | paarXp: Punkte, die {partner} heute durch Paarmomente gelernt hat | ueber: Überraschungen heute, frueh: 1 = {partner} ist heute früher zu Hause
+export const tagLeer = () => ({ schrei: 0, taten: 0, gut: 0, kollaps: 0, bettUm: 0, stoer: 0, spontan: 0, arbeit: 0, anruf: 0, tq: '', ueber: 0, frueh: 0, paarXp: 0, schau: [], sonder: '', besuch: besuchLeer() });
 
 // ---- Speichern, ohne fremde oder alte Stände zu verlieren
 // Bevor ein Stand überschrieben wird, den diese Version nicht selbst geschrieben hat (ältere oder neuere Version, unlesbar),
@@ -172,6 +175,8 @@ function uebernimm(d) {
   if (!Number.isFinite(d.xp?.beziehung)) { s.xp.beziehung = cfg.levelXp[klemme(Math.round(['wickeln', 'kochen', 'einschlafen', 'sehen'].reduce((n, k) => n + levelAus(s.pxp[k]), 0) / 4), 1, 5) - 1]; s.vorher.xp.beziehung = s.xp.beziehung; }
   // Vor 1.8.0 gab es "Entspanntheit" noch nicht: Startlevel aus Nerven und Beruhigen, fest berechnet, damit kein Zufall hineinspielt
   if (!Number.isFinite(d.xp?.entspanntheit)) { s.xp.entspanntheit = cfg.levelXp[klemme(Math.round((levelAus(s.xp.nerven) + levelAus(s.xp.beruhigen)) / 4), 1, 4) - 1]; s.vorher.xp.entspanntheit = s.xp.entspanntheit; s.beginn.xp.entspanntheit = 0; }
+  s.unordnung = klemme(Math.round(s.unordnung)); if (!['', 'schnee', 'bad'].includes(s.tag.sonder)) s.tag.sonder = ''; if (!gaeste.some((g) => g.id === s.tag.besuch.id)) s.tag.besuch = besuchLeer();
+  for (const k of ['schnee', 'bad', 'besuch']) s.gesamt[k] = klemme(Math.round(s.gesamt[k]), 0, 999);
   s.nachklang = klemme(s.nachklang); s.ueber = Object.fromEntries(ueberraschungen.filter((u) => Number.isInteger(d.ueber?.[u.id]) && d.ueber[u.id] > 0).map((u) => [u.id, Math.min(d.ueber[u.id], 999)]));
   if (s.kindOrt !== 'partner' || !ueberraschungen.some((u) => u.id === s.auszeit.id && u.art === 'auszeit')) s.auszeit = auszeitLeer();
   s.flags = zahlen(d.flags); if (s.flags.date) s.flags.date = s.kap + 1; // gilt immer für heute

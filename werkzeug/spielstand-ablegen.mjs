@@ -20,6 +20,7 @@ s.flags = { probelauf: true }; s.sperre = { loben: 900 }; s.gesamt = { ...s.gesa
 if ('babys' in s) Object.assign(s, { babys: [{ name: 'Theo', seit: 7, k: { hunger: 44, windel: 55, naehe: 66 } }], arbeit: 'heim', arbeitGefragt: 9, tqAb: 11, paarNull: 2.5, teeRekord: 90 }); else s.baby = { name: 'Theo', k: { hunger: 44, windel: 55, naehe: 66 } };
 if (tq.length) { s.fertig.push('tg_' + tq[0].id); s.tq = { ...s.tq, id: tq[1].id, schritt: 1, pannen: 2 }; if ('siege' in s) s.siege = { [tq[0].id]: { stufe: 5, pannen: 3 } }; }
 if ('ueber' in s) Object.assign(s, { nachklang: 42, ueber: { gekocht: 3, spielplatz: 1 }, kindOrt: 'partner', kindBis: 930, auszeit: { id: 'grosserausflug', anruf: 880 } });
+if ('unordnung' in s) { s.unordnung = 45; s.tag.sonder = 'schnee'; s.tag.besuch = { id: 'kim', um: 905 }; Object.assign(s.gesamt, { schnee: 1, bad: 1, besuch: 2 }); }
 Z.speichern();
 const ordner = new URL('../test/spielstaende/', import.meta.url); await mkdir(ordner, { recursive: true });
 await writeFile(new URL(`${version}.json`, ordner), text + '\n', { flag: 'wx' }).then(() => console.log(`test/spielstaende/${version}.json angelegt`), (e) => { if (e.code !== 'EEXIST') throw e; console.error(`${version}.json gibt es schon und bleibt unverändert.`); process.exitCode = 1; });

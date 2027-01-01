@@ -4,9 +4,16 @@ import alltag from '../daten/alltag.js';
 import { gesten, regeln as zwei } from '../daten/beziehung.js';
 import cfg from '../daten/einstellungen.js';
 import kniffe from '../daten/kniffe.js';
+import { verdaddeln, unordnung } from '../daten/freunde.js';
+import { regeln as besonders } from '../daten/besonders.js';
 import { zubereitung as tasse } from '../daten/getraenke.js';
+const sonder = besonders.schnee;
 // Entspanntheit: Faktor auf die Uhr, 1 = normal. Bewusst wenig pro Level
 export const uhrFaktor = (l) => 1 - (l - 1) * cfg.uhrProLevel;
+// Logistik: wie gut du im Schnee vorankommst (1 = wie immer) und wie lange das Aufräumen nach einem Besuch dauert
+export const schneeTempo = (l, rad) => { const b = rad ? sonder.rad : sonder.tempo; return b + (1 - b) * (l - 1) * sonder.proLogistik; };
+export const aufraeumZeit = (l) => unordnung.allein[0] - (l - 1) * unordnung.allein[1];
+export const schneeanzugZeit = (l) => 14 - l; // kind:selbst: so viel länger dauert das Anziehen
 const kl = (v, a, b) => Math.max(a, Math.min(b, v));
 export const werte = {
   zeitpunkt: (l, s = 0) => ({ breite: kl(13.5 + l * 2 - s * 4, 8, 36), tempo: 100 - l * 3 + s * 9 }),
@@ -18,7 +25,7 @@ export const werte = {
   loeffel: (l) => ({ zeit: 24 + l }),
   anziehen: (l) => ({ zeit: 24 + l }),
   tesafilm: (l, s = 0) => ({ halt: 105 + l * 13 - s * 10, zeit: 27 + l, neu: 4.2 + l * 0.35 - s * 0.5 }),
-  suchen: (l, s = 0) => ({ kram: 34 - l + s * 4, zeit: 17 + l }),
+  suchen: (l, s = 0) => ({ kram: Math.round(32.5 - l * 1.4) + s * 4, zeit: 20 + l, blitz: 0.33 + l * 0.03, finger: 2.3 + l * 0.2, wurf: 4.4 + l * 0.35 - s * 0.5 }), // blitz: ab so viel Restzeit glitzert es; wurf: Sekunden, bis das Kind etwas dazuwirft
   jonglieren: (l, s = 0) => ({ fall: 32 - l * 1.1 + s * 2, reaktion: 1.5 + l * 0.12 - s * 0.15, zeit: 15 }),
   flecken: (l, s = 0) => ({ fassung: 210 + l * 24 - s * 20, zeit: 25 + l, neu: 4 + l * 0.3 - s * 0.5 }),
 };
@@ -34,7 +41,7 @@ const LESBAR = {
   loeffel: (w) => [['Zeit', `${w.zeit} s`]],
   anziehen: (w) => [['Zeit', `${w.zeit} s`]],
   tesafilm: (w) => [['Ziehtempo ohne Reißen', `${Math.round(w.halt)}`], ['Zeit', `${w.zeit} s`]],
-  suchen: (w) => [['Kram im Weg', `${w.kram} Teile`], ['Zeit', `${w.zeit} s`]],
+  suchen: (w) => [['Kram im Weg', `${w.kram} Teile`], ['Zeit', `${w.zeit} s`], ['Es glitzert nach', `${Math.round(w.zeit * (1 - w.blitz))} s`]],
   jonglieren: (w) => [['Geduld von Chef und Kind sinkt um', `${zahl(w.fall)} pro Sekunde`], ['Reaktionszeit', `${zahl(w.reaktion)} s`]],
   flecken: (w) => [['Lappen hält', `${Math.round(w.fassung / 10)} Züge`], ['Zeit', `${w.zeit} s`]],
 };
@@ -48,8 +55,8 @@ export const thermoChance = (l) => l < tasse.thermo ? 0 : (l - tasse.thermo + 1)
 // Was ein Skill auf welchem Level freischaltet: [[Level, Name], ...]
 export const freischaltungen = (id) => [...(id === 'beziehung' ? gesten.map((g) => [g.level, g.name]) : []), ...kniffe.filter((k) => k.skill === id).map((k) => [k.level, k.name]), ...(id === 'zubereiten' ? [[tasse.thermo, 'Deckel drauf']] : [])].sort((a, b) => a[0] - b[0]);
 const EIGEN = {
-  logistik: (l) => [['Zu Fuß schneller', `${l * 2} %`]],
-  entspanntheit: (l) => [['Die Uhr läuft', l > 1 ? `${Math.round((1 - uhrFaktor(l)) * 100)} % langsamer` : 'noch ganz normal']],
+  logistik: (l) => [['Zu Fuß schneller', `${l * 2} %`], ['Schnee bremst dich', `${Math.round((1 - schneeTempo(l)) * 100)} %`], ['Alles allein aufräumen', `${aufraeumZeit(l)} Minuten`]],
+  entspanntheit: (l) => [['Die Uhr läuft', l > 1 ? `${Math.round((1 - uhrFaktor(l)) * 100)} % langsamer` : 'noch ganz normal'], ['Am Handy hängen bleiben', `${Math.round(Math.max(verdaddeln.min, verdaddeln.basis - (l - 1) * verdaddeln.proLevel) * 100)} %`]],
   nerven: (l) => [['Geschrei kostet', `${l * 7} % weniger Ruhe`]],
   glueck: (l) => [['Gestörte Pausen', `${zahl(l * 1.5)} % seltener`]],
   magen: (l) => [['Kaltes und Bitteres wirkt zu', `${35 + l * 6} %`]],

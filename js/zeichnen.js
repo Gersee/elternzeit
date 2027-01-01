@@ -3,6 +3,7 @@ import { G, babyLaeuft } from './zustand.js';
 import { $ } from './ui.js';
 import { zeichneFigur, kinderwagen, schrittVon } from './figuren.js';
 import { iconCanvas } from './icons.js';
+import { schneit } from './besonders.js';
 
 const c = $('welt'), x = c.getContext('2d');
 let z = 3, dpr = 1, zeit = 0;
@@ -21,8 +22,8 @@ const sicht = (a, b, r = 40) => a > kam.x - r && a < kam.x + kam.b + r && b > ka
 export function icon(name, a, b, g = 1.5) { x.drawImage(iconCanvas(name), Math.round(a - 5 * g), Math.round(b - 5 * g), 10 * g, 10 * g); }
 
 function boden(karte) {
-  x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = karte.innen ? '#7db954' : '#31546a'; x.fillRect(0, 0, c.width, c.height); x.imageSmoothingEnabled = false;
-  x.setTransform(z, 0, 0, z, -Math.round(kam.x * z), -Math.round(kam.y * z)); x.drawImage(karte.bild(), 0, 0);
+  x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = !karte.innen ? '#31546a' : schneit() ? '#f3f8fc' : '#7db954'; x.fillRect(0, 0, c.width, c.height); x.imageSmoothingEnabled = false;
+  x.setTransform(z, 0, 0, z, -Math.round(kam.x * z), -Math.round(kam.y * z)); x.drawImage(karte.innen && schneit() ? karte.schneeBild() : karte.bild(), 0, 0);
 }
 function sortiert(karte, extra) {
   const l = extra.slice(); for (const d of karte.dinge) if (sicht(d.x + d.w / 2, d.y + d.h / 2, 90)) l.push({ s: d.sort, mal: () => d.mal(x, d.x, d.y) });
@@ -54,6 +55,13 @@ function nacht(a, lampen) {
 const person = (look, p, o, rad) => ({ s: p.y, mal: () => zeichneFigur(x, look, Math.round(p.x), Math.round(p.y) - (rad ? 4 : 0), p.r, rad ? 0 : schrittVon(zeit, p.geht), o) });
 function partikel(liste) { for (const t of liste) { x.globalAlpha = Math.min(1, t.t * 1.6); icon(t.icon, t.x + Math.sin(t.t * 5 + t.x) * 3, t.y, t.g || 1); x.globalAlpha = 1; } }
 
+// Schneeflocken fallen in Weltkoordinaten, damit sie beim Laufen nicht mitkleben. Drinnen schneit es nicht
+function flocken(karte) {
+  welt(); const B = kam.b + 20, H = kam.h + 20, mod = (a, b) => ((a % b) + b) % b;
+  for (let i = 0; i < 90; i++) { const g = i % 3 ? 1 : 2, v = 15 + i % 7 * 4, a = kam.x - 10 + mod(i * 97.3 + Math.sin(zeit * 0.9 + i) * 7 + zeit * 5 - kam.x, B), b = kam.y - 10 + mod(i * 53.7 + zeit * v - kam.y, H); if (karte.innen?.(a, b)) continue; x.fillStyle = i % 4 ? '#ffffff' : '#d3e4f0'; x.fillRect(Math.round(a), Math.round(b), g, g); }
+}
+// Was der Besuch liegen ließ: feste Plätze im Wohnzimmer, mehr Unordnung = mehr Plätze
+const KRAM = [['kloetze', 15, 12.8], ['banane', 21.4, 13.2], ['ente', 17, 15.7], ['schuh', 22.3, 15.6], ['keks', 15.2, 15], ['robo', 20.4, 12.9], ['buch', 14.2, 13.9], ['muetze', 22.8, 14.2], ['gurke', 18.7, 14.1], ['ball', 16.3, 13.9], ['creme', 11.7, 15.2], ['auto', 14.9, 16.6]];
 function auto(a) { // von oben gezeichnet
   const p = (q, w, e, r, f) => { x.fillStyle = f; x.fillRect(Math.round(a.x + (a.dx ? q * a.dx : w)) - (a.dx && a.dx < 0 ? e : 0), Math.round(a.y + (a.dx ? w : q * a.dy)) - (!a.dx && a.dy < 0 ? e : 0), a.dx ? e : r, a.dx ? r : e); };
   p(-15, -8, 30, 16, '#2b2634'); p(-14, -7, 28, 14, a.f); p(-7, -6, 13, 12, '#2b2634'); p(-5, -5, 8, 10, a.f); p(3, -5, 3, 10, '#cfe9ec'); p(-7, -5, 2, 10, '#cfe9ec'); p(12, -6, 2, 3, '#ffe9a0'); p(12, 3, 2, 3, '#ffe9a0');
@@ -62,6 +70,7 @@ function auto(a) { // von oben gezeichnet
 export function maleStadt(R, dt) {
   zeit += dt; const S = G.S, k = G.karte, st = G.kapitel.stufe, P = R.p, d = [], drin = k.innen(P.x, P.y), trage = S.kindOrt === 'dabei' && G.kapitel.kind === 'trage' ? S.kind.haar : S.babys.some((b) => !babyLaeuft(b)) && S.kindOrt !== 'partner' ? S.kind.haar : null;
   folge(k, P); boden(k);
+  if (S.unordnung >= 8) for (const [i, a, b] of KRAM.slice(0, Math.ceil(S.unordnung / 100 * KRAM.length))) d.push({ s: b * 16 - 12, mal: () => icon(i, a * 16, b * 16, 1.1) });
   if (S.rad) d.push({ s: P.y + 1, mal: () => { radfahren(P, S); } }); 
   const rund = !!S.babyAb && S.kap > S.babySeit, traegt = S.ich.w || !S.partner.w ? 'ich' : 'partner';
   d.push(person(S.ich, P, { groesse: 0, trage: S.rad ? null : trage, bauch: rund && traegt === 'ich' }, S.rad));
@@ -81,7 +90,7 @@ export function maleStadt(R, dt) {
   if (G.kapitel.fest === 'geburtstag') for (let i = 0; i < 6; i++) d.push({ s: 11 * 16, mal: () => { x.fillStyle = ['#e5484d', '#ffc93c', '#4f9fd8', '#6bb04a', '#ff9db0', '#9277c9'][i]; x.fillRect(13.6 * 16 + i * 24, 11 * 16 - 3 + Math.sin(zeit * 2 + i) * 2, 7, 9); x.fillStyle = '#2b2634'; x.fillRect(13.6 * 16 + i * 24 + 3, 11 * 16 + 6 + Math.sin(zeit * 2 + i) * 2, 1, 7); } });
   sortiert(k, d);
   if (S.kindOrt === 'schlaeft') { const b = k.orte.kinderbett; x.fillStyle = S.kind.haar; x.fillRect(b.x - 4 - 5, 5 * 16 - 3, 8, 5); x.fillStyle = S.kind.haut; x.fillRect(b.x - 8, 5 * 16 + 1, 6, 3); }
-  partikel(R.partikel);
+  partikel(R.partikel); if (schneit()) flocken(k);
   const h = S.min / 60, dunkel = h < 7 ? 0.45 * (7 - h) : h > 18.5 ? Math.min(0.58, (h - 18.5) * 0.23) : 0;
   nacht(Math.min(0.58, dunkel), [...k.lampen, [P.x, P.y - 8, 44]]);
   welt(); for (const [o, i] of R.hinweise) { const p = k.orte[o]; if (sicht(p.x, p.y)) { x.fillStyle = '#22313a'; x.fillRect(p.x - 9, p.y - 45 + Math.sin(zeit * 4) * 1.5, 18, 18); x.fillStyle = '#fff6dc'; x.fillRect(p.x - 8, p.y - 44 + Math.sin(zeit * 4) * 1.5, 16, 16); icon(i, p.x, p.y - 36 + Math.sin(zeit * 4) * 1.5, 1.2); } }
@@ -104,6 +113,7 @@ export function maleSchauplatz(s, dt) {
   for (const q of s.ziele) d.push({ s: q.y - 1, mal: () => { x.globalAlpha = q.ok ? 0.35 : 1; k.mal.icon(q.bild, 1.8)(x, q.x - 8, q.y - 13); x.globalAlpha = 1; if (q.ok) { x.fillStyle = '#2b2634'; x.fillRect(q.x - 7, q.y - 12, 14, 9); x.fillStyle = '#7cc95a'; x.fillRect(q.x - 6, q.y - 11, 12, 7); x.fillStyle = '#fff'; x.fillRect(q.x - 4, q.y - 8, 2, 2); x.fillRect(q.x - 2, q.y - 6, 2, 2); x.fillRect(q.x, q.y - 8, 2, 2); x.fillRect(q.x + 2, q.y - 10, 2, 2); } } });
   if (s.aus) d.push({ s: s.aus.y - 6, mal: () => { x.fillStyle = '#2b2634'; x.fillRect(s.aus.x - 9, s.aus.y - 11, 18, 16); x.fillStyle = '#7cc95a'; x.fillRect(s.aus.x - 8, s.aus.y - 10, 16, 14); for (let i = 0; i < 3; i++) { x.fillStyle = '#ffffffaa'; x.fillRect(s.aus.x - 4 + i, s.aus.y - 6 + i * 3, 8 - i * 2, 2); } } });
   sortiert(k, d);
+  if (s.d.schnee) flocken(k);
   if (s.d.licht === 'nacht') nacht(0.62, [[s.p.x, s.p.y - 8, 90], ...s.kinder.map((q) => [q.x, q.y - 6, 60]), ...s.ziele.filter((q) => !q.ok).map((q) => [q.x, q.y - 4, 50])]);
   welt(); for (const q of s.kinder) if (q.ziel) icon('ausruf', q.x, q.y - 36 - Math.abs(Math.sin(zeit * 8)) * 3, 1.1);
   if (s.redet) { const v = s.redet.stand / s.redet.dauer; x.fillStyle = '#22313a'; x.fillRect(s.p.x - 15, s.p.y - 40, 30, 7); x.fillStyle = '#fff6dc'; x.fillRect(s.p.x - 14, s.p.y - 39, 28, 5); x.fillStyle = '#2f6f9f'; x.fillRect(s.p.x - 14, s.p.y - 39, 28 * v, 5); }
