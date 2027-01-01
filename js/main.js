@@ -8,6 +8,7 @@ import { eingabeStart } from './eingabe.js';
 import { tonBereit, ton, musik } from './ton.js';
 import { iconEl } from './icons.js';
 import { intro } from './intro.js';
+import lizenzen from '../daten/lizenzen.js';
 import { spiele, verlasse, zeigeTq } from './spiel.js';
 import { menue, einstellungen } from './menue.js';
 import { zeigeBedarf } from './anzeigen.js';
@@ -39,8 +40,15 @@ function titel() {
   G.S = null; schirm(el('div', {}, c, el('div', { class: 'seite titel' }, el('h1', {}, 'Elternzeit'), el('p', {}, 'Absurd anstrengend. Absolut wunderbar.'), el('div', { class: 'optionen' },
     alt ? el('button', { class: 'knopf haupt', type: 'button', onclick: los(() => { G.S = alt; G.kapitel = tagDaten(alt); schirmWeg(); starten(); }) }, 'Weiterspielen', el('small', {}, `${alt.kind.name}, ${tagDaten(alt).alter}`)) : null,
     el('button', { class: 'knopf haupt', type: 'button', onclick: los(async () => { if (alt && await dialog({ titel: 'Neu anfangen?', text: `Der Spielstand mit ${alt.kind.name} wird dabei überschrieben.`, optionen: [{ text: 'Ja, neue Familie' }, { text: 'Lieber nicht' }] })) return titel(); editor(); }) }, alt ? 'Neue Familie' : 'Eltern werden'),
-    el('button', { class: 'knopf', type: 'button', onclick: los(optionenSeite) }, 'Einstellungen')))));
+    el('button', { class: 'knopf', type: 'button', onclick: los(optionenSeite) }, 'Einstellungen'))), el('button', { class: 'knopf lizenzknopf', type: 'button', onclick: los(lizenzSeite) }, 'Lizenzen')));
   const halt = titelbild(c);
+}
+// Lizenzhinweise: Liste aus daten/lizenzen.js, der volle Text kommt beim Aufklappen aus der mitgelieferten Datei
+function lizenzSeite() {
+  const volltext = (l) => { const t = el('pre', { tabindex: 0, 'aria-label': `Lizenztext ${l.name}` }, 'Lädt …'); let da = false; return el('details', { ontoggle: async (e) => { if (!e.target.open || da) return; da = true; try { const r = await fetch(l.text); if (!r.ok) throw new Error(r.status); t.textContent = await r.text(); } catch { da = false; t.textContent = `Gerade nicht ladbar. Der Text liegt hier: ${l.text}`; } } }, el('summary', {}, 'Lizenztext anzeigen'), t); };
+  schirm(el('div', { class: 'seite' }, el('h1', {}, 'Lizenzen'), el('div', { class: 'bogen lizenzen' }, el('p', {}, 'Dieses Spiel nutzt Open-Source-Schriften. Danke an alle, die daran gearbeitet haben!'),
+    lizenzen.map((l) => el('section', {}, el('h2', {}, l.name), el('p', {}, `${l.art}. ${l.rechte}.`), el('p', {}, `Lizenz: ${l.lizenz}`), el('p', {}, el('a', { href: l.quelle, target: '_blank', rel: 'noopener noreferrer' }, 'Zur Quelle')), volltext(l))),
+    el('p', {}, 'Grafiken und Töne entstehen im Code des Spiels. Weitere fremde Bibliotheken sind nicht enthalten.')), el('div', { class: 'reihe' }, el('button', { class: 'knopf haupt', type: 'button', onclick: titel }, 'Zurück'))));
 }
 function optionenSeite() { schirm(el('div', { class: 'seite' }, el('h1', {}, 'Einstellungen'), el('div', { class: 'bogen' }, einstellungen(optionenSeite)), el('div', { class: 'reihe' }, el('button', { class: 'knopf haupt', type: 'button', onclick: titel }, 'Zurück'), laden() ? el('button', { class: 'knopf', type: 'button', onclick: async () => { if (!await dialog({ titel: 'Spielstand löschen?', text: 'Das lässt sich nicht rückgängig machen. Im Gegensatz zu Fingerfarbe. Nein, doch, genauso.', optionen: [{ text: 'Löschen' }, { text: 'Behalten' }] })) loeschen(); optionenSeite(); } }, 'Spielstand löschen') : null))); }
 

@@ -58,4 +58,4 @@ Wie stark ein Level in den Minispielen wirkt, steht an einer Stelle: `js/wirkung
 
 Der Spielstand liegt nur im Browser des Geräts. Die Rechercheliste steht in [docs/RECHERCHE.md](docs/RECHERCHE.md), der Sicherheitscheck in [SECURITY.md](SECURITY.md).
 
-Schriften: Pixelify Sans und Nunito Sans, SIL Open Font License (`fonts/`).
+Schriften: Pixelify Sans und Nunito Sans, SIL Open Font License 1.1. Alle Angaben stehen in [LIZENZEN.md](LIZENZEN.md) und im Spiel auf dem Startbildschirm unter „Lizenzen“ (gepflegt in `daten/lizenzen.js`).

@@ -182,3 +182,7 @@ dialog[open] { animation: rein .18s ease-out; }
 /* Drei Kinder auf kleinen Handys */
 @media (max-height: 720px) and (min-height: 481px) { #kindleiste.viele { gap: 4px; } #kindleiste.viele section { padding: 3px; gap: 3px; } #kindleiste.viele .ring { width: 31px; height: 31px; } #kindleiste.viele section .icon { width: 20px !important; height: 20px !important; } #kindleiste.viele section:not(:first-child) .ring { width: 25px; height: 25px; } #kindleiste.viele section:not(:first-child) .icon { width: 17px !important; height: 17px !important; padding: 2px; } }
 .marke.kraft { background: #e5484d; }
+/* Lizenzhinweise */
+.lizenzknopf { position: fixed; top: max(12px, env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right)); width: auto; min-height: 44px; padding: 6px 12px; font-size: 14px; }
+.lizenzen section { display: grid; gap: 4px; justify-items: start; } .lizenzen details { width: 100%; } .lizenzen summary { padding: 10px 0; cursor: pointer; font-weight: 700; } .lizenzen a { color: var(--blau); font-weight: 700; display: inline-block; padding: 8px 0; }
+.lizenzen pre { white-space: pre-wrap; overflow-wrap: anywhere; font: 13px/1.45 ui-monospace, monospace; max-height: 50vh; overflow: auto; background: #fff; box-shadow: var(--rand); padding: 10px; margin: 4px 3px; }
