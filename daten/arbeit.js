@@ -53,12 +53,12 @@ export const anruf = {
     '„{kind} vermisst dich. Und vier andere Kinder jetzt auch. Es steckt an.“',
   ],
   los: { text: 'Alles fallen lassen und los', satz: 'Du sagst „Notfall“, und alle mit Kindern nicken. Die ohne fragen, ob man das nicht schieben kann.' },
-  partner: { text: '{partner} bitten', probe: ['logistik', 5], ja: '{partner} ist schon unterwegs. Ohne Diskussion, mit Taschentüchern. Du verliebst dich kurz neu, um 10:04 Uhr, im Kopierraum.', nein: '„Ich bin in einer Besprechung.“ – „ICH BIN AUCH IN EINER BESPRECHUNG.“ Du gehst.' },
+  partner: { text: '{partner} bitten', probe: ['logistik', 5], ja: '{partner} ist schon unterwegs. Ohne Diskussion, mit Taschentüchern. Du verliebst dich kurz neu, im Kopierraum.', nein: '„Ich bin in einer Besprechung.“ – „ICH BIN AUCH IN EINER BESPRECHUNG.“ Du gehst.' },
   bluff: { text: '„Könnten Sie noch mal messen?“', probe: ['charme', 6], ja: '„Oh. 37,2. Es hatte nur die Mütze auf.“ Du sinkst langsam in deinen Stuhl zurück.', nein: '37,9. Hättest du mal nichts gesagt.' },
 };
 export const fehltag = 'Die Arbeit hat geschrieben: „Alles gut, lass dir Zeit!“ Drei Ausrufezeichen wären freundlicher gewesen als eins.';
 export const fertig = {
-  buero: ['Vier Stunden unter Erwachsenen. Jemand hat „Mahlzeit“ gesagt und du hast nichts püriert.', 'Du warst allein auf der Toilette. Zweimal. Das war der eigentliche Lohn.', 'Im Aufzug hast du sanft hin und her geschaukelt. Ohne Kind. Alle haben mitgemacht.'],
+  buero: ['Ein Arbeitstag unter Erwachsenen. Jemand hat „Mahlzeit“ gesagt und du hast nichts püriert.', 'Du warst allein auf der Toilette. Zweimal. Das war der eigentliche Lohn.', 'Im Aufzug hast du sanft hin und her geschaukelt. Ohne Kind. Alle haben mitgemacht.'],
   heim: ['Laptop zu. Arbeitsweg: vier Schritte. Einer davon auf einen Baustein.', 'Du hast gearbeitet, gewaschen und in der Besprechung unter dem Tisch eine Barbie operiert. Alle leben.', 'Die Präsentation war super. Folie 7 war ein Regenbogen. Der kam am besten an.'],
 };
 
@@ -95,7 +95,7 @@ export default [
     ['Als Abzeichen tragen', 'haltung', 3, '„Den habe ich mir verdient.“ Zwei zeigen dir ihren. Ihr habt jetzt einen Club.', 'Die Kundin reicht dir wortlos ein Feuchttuch. Sie hat selbst drei.'],
     ['Schal drüber. Im Juli.', 'improvisation', 4, 'Französisch, findet man. Mutig, findet man.', 'Es sind 31 Grad. Der Schal ist eine Stoffwindel.'] ] },
   { id: 'kaffee', wo: 'buero', text: 'Ein {trank}. Heiß. Niemand zieht an dir. Du sitzt davor und weißt nicht mehr, wie das geht.', wege: [
-    ['Ihn einfach trinken', 'nerven', 2, 'Er ist zu heiß. ZU HEISS! Du weinst ein bisschen, vor Glück.', 'Aus Gewohnheit wartest du 40 Minuten. Jetzt schmeckt er wie zu Hause.'],
+    ['Ihn einfach trinken', 'nerven', 2, 'Er ist zu heiß. ZU HEISS! Du weinst ein bisschen, vor Glück.', 'Aus Gewohnheit wartest du, bis er kalt ist. Jetzt schmeckt er wie zu Hause.'],
     ['Nebenbei 90 E-Mails beantworten', 'multitasking', 4, '90 E-Mails, ein warmer {trank}. Du bist eine Legende der Abteilung.', 'Eine Mail endet mit „Hab dich lieb, Zähne putzen nicht vergessen“. Sie ging an den Betriebsrat.'],
     ['Ihn dem Kollegen mit Zwillingen schenken', 'charme', 2, 'Er sagt nichts. Er legt nur die Hand aufs Herz. Ihr versteht euch.', 'Er ist im Stehen eingeschlafen. Du stellst ihn leise daneben.'] ] },
   { id: 'kinderlos', wo: 'buero', text: 'Der junge Kollege gähnt. „Boah, ich bin SO müde, ich war bis zehn im Kino.“ Alle mit Kindern hören auf zu tippen.', wege: [
@@ -106,12 +106,12 @@ export default [
     ['„Und damit zu unserem ersten Argument“', 'improvisation', 5, 'Socke: Flexibilität. Brezel: Substanz. Schnuller: Ruhe. Der Kunde unterschreibt auf einer Serviette.', 'Der Kunde möchte jetzt den zweiten Schnuller sehen.'],
     ['Die Tasche mit einer Hand durchsuchen, mit der anderen reden', 'multitasking', 4, 'Da ist er, der Vertrag! Er klebt leicht. Er klebt sehr leicht.', 'Du ziehst und ziehst. Es kommt ein Springseil.'],
     ['Die Socke suchend in die Runde halten', 'charme', 4, '„Hat jemand die andere gesehen?“ Gelächter. Abschluss.', 'Der Kunde hat sie. Er hat sie an. Nein, Moment. Das ist seine.'] ] },
-  { id: 'stau', wo: 'buero', text: '13:40 Uhr. „Nur noch ganz kurz“, sagt der Chef und öffnet eine Präsentation mit 64 Folien. Die Kita schließt. Nicht jetzt, aber gefühlt jetzt.', wege: [
+  { id: 'stau', wo: 'buero', text: '„Nur noch ganz kurz“, sagt der Chef und öffnet eine Präsentation mit 64 Folien. Die Kita schließt. Nicht jetzt, aber gefühlt jetzt.', wege: [
     ['Folie für Folie nicken und dabei packen', 'multitasking', 5, 'Bei Folie 9 hast du die Jacke an. Bei Folie 12 bist du weg. Auf deinem Stuhl sitzt ein Kaktus. Er nickt.', 'Reißverschluss. Mitten in der Pause. Alle drehen sich um.'],
     ['Aufstehen: „Mein nächster Termin ist 1,02 Meter groß“', 'haltung', 4, 'Applaus. Zwei weitere stehen auf. Es ist eine Bewegung.', '„Kann der nicht warten?“ Haha. Nein.'],
     ['Die 64 Folien auf drei herunterhandeln', 'verhandeln', 5, 'Anfang, Mitte, Danke. Die beste Präsentation des Jahres.', 'Ihr seid bei 58. Das Verhandeln hat elf Minuten gedauert.'] ] },
   { id: 'kind_buero', wo: 'buero', kind: true, text: '{kind} sitzt im Chefsessel, dreht sich und hat eine Büroklammer befördert. Der Chef steht daneben. Es ist sein Sessel.', wege: [
-    ['{kind} vom Locher begeistern', 'ablenken', 3, 'Konfetti! Zwei Stunden lang! Es ist der produktivste Locher des Landes.', 'Gelocht wurden: 40 Blatt, ein Vertrag, eine Krawatte.'],
+    ['{kind} vom Locher begeistern', 'ablenken', 3, 'Konfetti! Stapelweise! Es ist der produktivste Locher des Landes.', 'Gelocht wurden: 40 Blatt, ein Vertrag, eine Krawatte.'],
     ['Eine Führung durchs Haus mit Aufgaben', 'logistik', 4, '{kind} verteilt die Post. Alle bekommen welche. Meistens die von anderen. Die Stimmung ist historisch gut.', '{kind} hat den Aufzug entdeckt. Ihr seht euch ab und zu, wenn die Tür aufgeht.'],
     ['Den Chef fragen, ob er auch mal drehen will', 'charme', 5, 'Er will. Er wollte schon immer. Er dreht sich und lacht wie ein Kind.', 'Ihm ist jetzt schlecht.'] ] },
 ];

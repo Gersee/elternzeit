@@ -10,7 +10,7 @@ export default {
   // Die Schlüssel (gemuetlich, normal, schnell) stehen in gespeicherten Einstellungen, nur Name und Faktor ändern.
   tempo: {
     gemuetlich: { name: 'Langsam', faktor: 0.7 },
-    normal: { name: 'Normal', faktor: 0.87 },
+    normal: { name: 'Normal', faktor: 0.896 },
     schnell: { name: 'Schnell', faktor: 1.25 },
   },
   sekundenProStunde: 14,      // echte Sekunden pro Spielstunde bei Faktor 1. Dialoge und Minispiele halten die Uhr an

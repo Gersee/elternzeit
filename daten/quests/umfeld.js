@@ -2,7 +2,7 @@
 export default [
   { id: 'freunde_ohne_kinder', titel: 'Freunde ohne Kinder', ausloeser: 'zeit', vorrat: true, ab: 6, bis: 11, um: '16:30', szenen: {
     start: { text: 'Jonas schreibt: „Kommt ihr heute vorbei? Ganz entspannt, so gegen 21 Uhr!“ Um 21 Uhr bist du seit einer Stunde im Schlafanzug.', optionen: [
-      { text: '„Wie wäre 16 Uhr?“ Hingehen, mit Kind', schauplatz: 'freundeabend', dann: 'gut', sonst: 'schlecht' },
+      { text: '„Wie wäre jetzt gleich?“ Hingehen, mit Kind', schauplatz: 'freundeabend', dann: 'gut', sonst: 'schlecht' },
       { text: 'Absagen. „{kind} zahnt.“', dann: 'absage' } ] },
     absage: { text: '„Schon wieder?“ Drei Punkte erscheinen. Verschwinden. Erscheinen. Dann ein einzelner Daumen.', effekt: { freunde: -18, ruhe: 6 }, ende: 'egal' },
     gut: { text: 'Du hattest Freunde. Du HAST Freunde. Auf dem Heimweg summst du ein Lied, das nicht von einem Bagger handelt.', effekt: { ruhe: 8 }, ende: 'gut' },
@@ -16,7 +16,7 @@ export default [
     dino: { text: 'Ein Gurkosaurus wird mit Genuss enthauptet. Grausam, aber vitaminreich.', effekt: { hunger: 30, kxp: { essen: 4 } }, ende: 'gut' },
     koch: { text: 'Was man selbst zerdrückt hat, das isst man auch. {kind} serviert „Suppe“. Du isst zuerst. Aus Liebe.', effekt: { hunger: 25, naehe: 25, zeit: 20, kxp: { essen: 3, selbst: 3 } }, ende: 'gut' },
     mehl: { text: 'Das Mehl ist überall, nur nicht in der Schüssel. Aber beim Fegen isst es heimlich eine Möhre.', effekt: { ruhe: -6, hunger: 10, zeit: 20, kxp: { selbst: 3, essen: 2 } }, ende: 'egal' },
-    dieter: { text: 'Ihr sitzt bis 20 Uhr vor einer kalten Bohne. Die Bohne gewinnt. Dieter sagt am Telefon, bei ihm habe das auch nie geklappt.', effekt: { ruhe: -12, naehe: -15, zeit: 30 }, ende: 'schlecht' },
+    dieter: { text: 'Ihr sitzt eine halbe Stunde vor einer kalten Bohne. Die Bohne gewinnt. Dieter sagt am Telefon, bei ihm habe das auch nie geklappt.', effekt: { ruhe: -12, naehe: -15, zeit: 30 }, ende: 'schlecht' },
     grenze: { text: '„Der Dino guckt mich an.“ Er muss vom Tisch. Er wohnt jetzt in der Puppenstube. Er wird dort altern.', effekt: { ruhe: -4, kxp: { essen: 2 } }, ende: 'egal' } } },
 
   { id: 'puppentheater', titel: 'Kasper kommt', ausloeser: 'zeit', vorrat: true, ab: 7, bis: 11, um: '15:30', szenen: {
@@ -33,7 +33,7 @@ export default [
       { text: 'Die ganze Liste im Kopf einmal aufschreiben. Für beide.', probe: ['buerokratie', 4], dann: 'liste', sonst: 'streit' },
       { text: '„Nein. Kümmerst du dich?“ Und dann wirklich loslassen.', probe: ['entspanntheit', 5], dann: 'los', sonst: 'selbst' } ] },
     selbst: { text: 'Erledigt, eingepackt, Karte unterschrieben, von „euch allen“. Aufgabe 215: Wut verstauen.', effekt: { ruhe: -12, paar: -8, geld: -15 }, ende: 'schlecht' },
-    liste: { text: 'Vier Seiten. {partner} liest. Lange. „Das machst du ALLES?“ Am Abend hängt sie zweigeteilt am Kühlschrank.', effekt: { paar: 20, ruhe: 14, pxp: { sehen: 8 } }, ende: 'gut' },
+    liste: { text: 'Vier Seiten. {partner} liest. Lange. „Das machst du ALLES?“ Jetzt hängt sie zweigeteilt am Kühlschrank.', effekt: { paar: 20, ruhe: 14, pxp: { sehen: 8 } }, ende: 'gut' },
     streit: { text: 'Die Liste kommt als Vorwurf an. Sie war auch einer. Ihr klärt das. Später. Aufgabe 216.', effekt: { paar: -10, pxp: { sehen: 3 } }, ende: 'egal' },
     los: { text: '{partner} besorgt einen lebensgroßen Plüschhai. Unpassend, riesig, ein Volltreffer. Du hast nichts getan. NICHTS. Es war berauschend.', effekt: { paar: 12, ich: 14, pxp: { sehen: 6 } }, ende: 'gut' } } },
 
@@ -53,7 +53,7 @@ export default [
       { text: 'Handy neben das singende Plastikschaf legen', probe: ['improvisation', 3], dann: 'schaf', sonst: 'monolog' },
       { text: 'Zuhören. Atmen.', dann: 'monolog' } ] },
     babysit: { text: 'Pause. „Samstag … ja. Gern!“ Sie kommt tatsächlich. Danach schickt sie nie wieder einen Artikel, aber jeden Monat einen Kuchen.', effekt: { ruhe: 14, ich: 14, paar: 10 }, ende: 'gut' },
-    schaf: { text: 'Vierzig Minuten lang unterhalten sich Renate und das Schaf. Beide fanden es sehr nett.', effekt: { ruhe: 16 }, ende: 'gut' },
+    schaf: { text: 'Vierzig Minuten lang unterhalten sich Renate und das Schaf. Beide fanden es sehr nett.', effekt: { zeit: 40, ruhe: 16 }, ende: 'gut' },
     monolog: { text: '„… und du hattest NIE eine Matschhose!“ Du bügelst nebenbei. Du besitzt gar kein Bügeleisen.', effekt: { ruhe: -10, zeit: 25, xp: { nerven: 2 } }, ende: 'schlecht' } } },
 
   { id: 'andere_eltern', titel: 'Freunde mit Kindern', ausloeser: 'aktion:spielplatz', vorrat: true, ab: 5, bis: 11, um: '08:00', szenen: {
@@ -70,7 +70,7 @@ export default [
       { text: '„Halt den Gedanken fest!“ Kind ins Bett bringen, schnell', schauplatz: 'abend', dann: 'weiter', sonst: 'verschlafen' },
       { text: '„Wir … suchen eine Kontaktlinse“', probe: ['ausreden', 5], dann: 'linse', sonst: 'suchen' } ] },
     linse: { text: '„Du hast gar keine Kontaktlinsen“, sagt {kind}, gähnt, dreht um und geht von allein ins Bett. Das hat noch nie jemand erlebt.', effekt: { paar: 24, ruhe: 10 }, ende: 'gut' },
-    suchen: { text: '{kind} hilft suchen. Mit Taschenlampe. Gründlich. Bis zehn.', effekt: { paar: -4, zeit: 50, naehe: 20 }, ende: 'schlecht' },
+    suchen: { text: '{kind} hilft suchen. Mit Taschenlampe. Gründlich. Fast eine Stunde lang.', effekt: { paar: -4, zeit: 50, naehe: 20 }, ende: 'schlecht' },
     weiter: { text: '{partner} ist noch wach und hebt die Decke an. Die Kerze erlischt. Den Rest erzählen wir nicht, hier spielen Eltern mit.', effekt: { paar: 45, ich: 12, ruhe: 14 }, ende: 'gut' },
     verschlafen: { text: 'Auf dem Kissen liegt ein Zettel: „Nächstes Jahr, gleiche Zeit? ♥“', effekt: { paar: 4 }, ende: 'schlecht' } } },
 
@@ -79,7 +79,7 @@ export default [
       { text: 'Pause drücken und los', schauplatz: 'abend', dann: 'minute5', sonst: 'schlecht' },
       { text: '{partner} macht das. Du hältst das Sofa warm.', probe: ['partner:einschlafen', 3], dann: 'partner', sonst: 'beide' } ] },
     minute5: { text: 'Minute 5! Und 6! In Minute 7 stirbt die Hauptfigur. Ihr hattet sie gerade erst lieb gewonnen.', effekt: { paar: 28, ich: 18, ruhe: 10 }, ende: 'gut' },
-    partner: { text: 'Nach zwölf Minuten kommt {partner} zurück. Wach! Mit Chips! Du hast damals so richtig gewählt.', effekt: { paar: 30, ruhe: 12, ich: 12, pxp: { einschlafen: 4 } }, ende: 'gut' },
+    partner: { text: 'Nach zwölf Minuten kommt {partner} zurück. Wach! Mit Chips! Du hast damals so richtig gewählt.', effekt: { zeit: 12, paar: 30, ruhe: 12, ich: 12, pxp: { einschlafen: 4 } }, ende: 'gut' },
     beide: { text: 'Nach vierzig Minuten siehst du nach. Beide schlafen im Kinderbett, in Löffelstellung, {partner} mit Taucherbrille.', effekt: { ich: 14, paar: 6, zeit: 40, pxp: { einschlafen: 4 } }, ende: 'egal' },
     schlecht: { text: 'Auf dem Bildschirm steht: „Schauen Sie noch?“ Nein. Nein, tun wir nicht.', effekt: { paar: -2 }, ende: 'schlecht' } } },
 
@@ -88,8 +88,8 @@ export default [
       { text: 'Mitgehen. So was fragt man nicht tagsüber.', schauplatz: 'abend', dann: 'weiter', sonst: 'schlecht' },
       { text: '„Komm her. Du darfst fünf Minuten in die Mitte.“', probe: ['kind:geduld', 5], dann: 'mitte', sonst: 'stunde' } ] },
     weiter: { text: '„Gerlinde ist jetzt beim Teich“, habt ihr beschlossen. {partner} hat gewartet und reicht dir ein Glas. „Du bist gut darin.“', effekt: { paar: 40, ruhe: 12 }, ende: 'gut' },
-    mitte: { text: 'Fünf Minuten. Exakt. {kind} geht von allein. Ihr seht euch an: Wann ist das passiert?', effekt: { paar: 34, naehe: 40, ruhe: 14, kxp: { geduld: 2 } }, ende: 'gut' },
-    stunde: { text: 'Aus fünf Minuten werden neunzig. Zu dritt auf dem Sofa, ein Haufen aus Armen und Beinen. Es gibt Schlimmeres. Es gibt wenig Besseres.', effekt: { paar: 12, naehe: 60, zeit: 60 }, ende: 'egal' },
+    mitte: { text: 'Fünf Minuten. Exakt. {kind} geht von allein. Ihr seht euch an: Wann ist das passiert?', effekt: { zeit: 5, paar: 34, naehe: 40, ruhe: 14, kxp: { geduld: 2 } }, ende: 'gut' },
+    stunde: { text: 'Aus fünf Minuten werden sechzig. Zu dritt auf dem Sofa, ein Haufen aus Armen und Beinen. Es gibt Schlimmeres. Es gibt wenig Besseres.', effekt: { paar: 12, naehe: 60, zeit: 60 }, ende: 'egal' },
     schlecht: { text: '{partner} hat das Licht im Flur angelassen. Für wen von euch beiden, bleibt offen.', effekt: { paar: 3 }, ende: 'schlecht' } } },
 
   // --- Das zweite Kind: kommt, wenn die Partnerschaft an zwei Abenden in Folge bei mindestens 65 steht (Kapitel 5 bis 10) ---
@@ -118,12 +118,12 @@ export default [
     start: { text: 'Der letzte Sommer vor der Schule. Zwei Wochen Meer! In den Kofferraum passen: das Laufrad, das Reisebett, 40 Kilo Sand vom letzten Jahr und, wenn man drückt, eine Unterhose für dich.', optionen: [
       { text: 'Packen nach System', spiel: { art: 'merken', symbole: ['hut', 'schaufel', 'windel', 'creme'], schwer: 1 }, skill: 'logistik', dann: 'gepackt', sonst: 'vergessen' },
       { text: '{partner} packt', probe: ['partner:sehen', 3], dann: 'partner', sonst: 'vergessen' } ] },
-    gepackt: { text: 'Tetris, Weltklasse. Der Kofferraum schließt mit einem Klicken. Ihr seid nur drei Stunden später dran als geplant.', effekt: { ich: 8 }, optionen: [{ text: 'Abfahrt!', schauplatz: 'autofahrt', dann: 'da', sonst: 'da' }] },
+    gepackt: { text: 'Tetris, Weltklasse. Der Kofferraum schließt mit einem Klicken. Ihr seid nur ein kleines bisschen später dran als geplant.', effekt: { ich: 8 }, optionen: [{ text: 'Abfahrt!', schauplatz: 'autofahrt', dann: 'da', sonst: 'da' }] },
     partner: { text: 'Alles drin. Sogar dein Buch! Du hast vergessen, dass du ein Buch hattest. Du verliebst dich neu.', effekt: { paar: 20 }, optionen: [{ text: 'Abfahrt!', schauplatz: 'autofahrt', dann: 'da', sonst: 'da' }] },
     vergessen: { text: 'Auf der Autobahn fällt euch ein, was auf dem Küchentisch liegt. Herr Möhrle. Vollbremsung im Kopf. Ihr fahrt noch mal zurück.', effekt: { ruhe: -10, zeit: 30 }, optionen: [{ text: 'Abfahrt, Versuch 2', schauplatz: 'autofahrt', dann: 'da', sonst: 'da' }] },
     da: { text: 'Das Meer! {kind} rennt los, bleibt am Wasser stehen und sagt: „Das ist zu nass.“', optionen: [{ text: 'An den Strand', schauplatz: 'strand', dann: 'hotel', sonst: 'hotel' }] },
     hotel: { text: 'Im Hotel heißt euer Zimmer „Familiensuite“. Es ist ein Doppelzimmer mit einer Matratze im Schrank. Unten ruft das Buffet.', optionen: [{ text: 'Zum Buffet', schauplatz: 'buffet', dann: 'abend', sonst: 'abend' }] },
-    abend: { text: 'Sonnenuntergang. {kind} schläft an deiner Schulter ein, sandig und warm. {partner} nimmt deine Hand. „Nächstes Jahr wieder?“ „Auf keinen Fall“, sagst du. Ihr bucht noch am selben Abend.', effekt: { paar: 30, ruhe: 22, ich: 10, merke: 'urlaub' }, optionen: [{ text: 'Zurück ins Apartment', dann: 'alltag' }] },
+    abend: { text: 'Nach dem Buffet noch mal ans Wasser. {kind} schläft an deiner Schulter ein, sandig und warm. {partner} nimmt deine Hand. „Nächstes Jahr wieder?“ „Auf keinen Fall“, sagst du. Ihr bucht noch am selben Tag.', effekt: { paar: 30, ruhe: 22, ich: 10, merke: 'urlaub' }, optionen: [{ text: 'Zurück ins Apartment', dann: 'alltag' }] },
     alltag: { text: 'Das Ferienapartment sieht aus wie eure Wohnung. Ihr wickelt, kocht und wischt wie zu Hause, nur mit schlechterem Messer. Urlaub mit Kindern heißt in Fachkreisen: Ortswechsel.', ende: 'gut' } } },
 
   // --- Öffnen sich nur bei bestimmten Eigenschaften, Skills oder Entscheidungen ---
@@ -131,7 +131,7 @@ export default [
     start: { text: 'Oma hat gebacken. 60 Kilometer. „Ihr kommt ja NIE.“ Ihr wart vorgestern da.', optionen: [
       { text: 'Alle ins Auto', schauplatz: 'autofahrt', dann: 'da', sonst: 'da' }, { text: 'Videoanruf mit Kuchen auf beiden Seiten', probe: ['charme', 4], dann: 'video', sonst: 'beleidigt' } ] },
     da: { text: 'Oma steckt {kind} Schokolade zu, heimlich, vor deinen Augen, zwinkernd. Dann nimmt sie dir das Kind ab. „Leg dich hin.“ Du liebst diese Frau.', effekt: { schlaf: 14, ruhe: 16, naehe: 30, luft: 40, zeit: 40 }, ende: 'gut' },
-    video: { text: 'Zu sehen: Omas Ohr, vierzig Minuten lang, in bester Auflösung. {kind} erzählt dem Ohr alles.', effekt: { ruhe: 10, naehe: 25, zeit: 30 }, ende: 'gut' },
+    video: { text: 'Zu sehen: Omas Ohr, dreißig Minuten lang, in bester Auflösung. {kind} erzählt dem Ohr alles.', effekt: { ruhe: 10, naehe: 25, zeit: 30 }, ende: 'gut' },
     beleidigt: { text: '„Nein, nein, ist schon gut.“ Es ist nicht gut. Der Kuchen kommt am nächsten Tag per Post. Mit Datum.', effekt: { ruhe: -8 }, ende: 'schlecht' } } },
 
   { id: 'platzwunde', titel: 'Fliegen gelernt', ausloeser: 'aktion:spielplatz', vorrat: true, ab: 6, bis: 11, um: '08:00', szenen: {
@@ -146,7 +146,7 @@ export default [
     start: { text: 'Eine Mutter aus der Kita zieht dich hinter den Fahrradständer. „Man sagt, du kannst Türen. Mein Sohn hat den Autoschlüssel verschluckt … geglaubt. Er liegt IM Auto.“', optionen: [
       { text: 'Ein Draht, ein Kaugummi, neunzig Sekunden', spiel: { art: 'zeitpunkt', schritte: ['Draht', 'Haken', 'Klack'], schwer: 2 }, skill: 'einbruch', dann: 'klack', sonst: 'alarm' }, { text: '„Ich weiß nicht, wovon Sie reden“', probe: ['ausreden', 4], dann: 'nein', sonst: 'klack' } ] },
     klack: { text: 'Klack. Sie drückt dir einen Zwanziger und eine Dose Kekse in die Hand. In der Kita grüßt man dich jetzt mit einem Kopfnicken.', effekt: { geld: 20, ich: 16, freunde: 12, merke: 'schluesseldienst' }, ende: 'gut' },
-    alarm: { text: 'Die Alarmanlage kennt nur ein Lied und spielt es bis zum Abend. Du hast geholfen. Irgendwie.', effekt: { ruhe: -10 }, ende: 'schlecht' },
+    alarm: { text: 'Die Alarmanlage kennt nur ein Lied und spielt es in Dauerschleife. Du hast geholfen. Irgendwie.', effekt: { ruhe: -10 }, ende: 'schlecht' },
     nein: { text: 'Du gehst pfeifend davon. Deine Fingerspitzen kribbeln.', effekt: { ruhe: 8 }, ende: 'egal' } } },
 
   { id: 'ruf_eilt_voraus', titel: 'Der Hase und das Gesetz', ausloeser: 'zeit', vorrat: true, ab: 10, bis: 12, um: '10:00', ohneKind: true, wenn: { merke: 'meisterdieb' }, szenen: {

@@ -18,10 +18,10 @@ export default [
       { text: 'Stopptanz, bei dem gewinnt, wer am längsten schläft', probe: ['verhandeln', 6], dann: 'schlafspiel', sonst: 'chaos' },
       { text: 'Schnitzeljagd im Park. Alle bleiben zusammen. Haha.', schauplatz: 'schnitzeljagd', dann: 'gefunden', sonst: 'chaos' } ] },
     topf: { text: 'Struktur. Rhythmus. Zucker. Niemand weint gleichzeitig. Für einen Moment bist du der beste Zirkus der Stadt.', effekt: { ich: 14, zeit: 60, xp: { nerven: 3 } }, optionen: [{ text: 'Und jetzt die Mitgebseltüten', dann: 'tueten' }] },
-    schlafspiel: { text: 'Zwölf Minuten absolute Stille. Neun Kinder reglos auf dem Teppich. {partner} kommt herein und sieht dich an wie am ersten Tag.', effekt: { ruhe: 22, paar: 18, zeit: 45 }, optionen: [{ text: 'Mitgebseltüten verteilen', dann: 'tueten' }] },
+    schlafspiel: { text: 'Eine Dreiviertelstunde absolute Stille. Neun Kinder reglos auf dem Teppich. {partner} kommt herein und sieht dich an wie am ersten Tag.', effekt: { ruhe: 22, paar: 18, zeit: 45 }, optionen: [{ text: 'Mitgebseltüten verteilen', dann: 'tueten' }] },
     gefunden: { text: 'Sieben Kinder los, sieben zurück. Nur ist eines davon Mats, und den hatte niemand eingeladen. Mats bekommt auch Schokotaler.', effekt: { luft: 50, ruhe: 6, ich: 10, xp: { logistik: 3 } }, optionen: [{ text: 'Mitgebseltüten verteilen', dann: 'tueten' }] },
     chaos: { text: 'Das Sofa ist ein Schiff. Das Schiff sinkt. Jemand hat den Gartenschlauch gefunden. Drinnen.', effekt: { ruhe: -16, zeit: 20, xp: { nerven: 3 } }, optionen: [{ text: 'Mitgebseltüten verteilen. Schnell.', dann: 'tueten' }] },
-    tueten: { text: 'Punkt 17 Uhr sind alle abgeholt. Ihr sitzt auf dem Boden zwischen Konfetti. {kind}: „Das war der beste Tag von meinem ganzen Leben.“ Dir ist was ins Auge geflogen.', effekt: { ruhe: 12, naehe: 40, paar: 8 }, ende: 'gut' } } },
+    tueten: { text: 'Dann sind alle abgeholt. Ihr sitzt auf dem Boden zwischen Konfetti. {kind}: „Das war der beste Tag von meinem ganzen Leben.“ Dir ist was ins Auge geflogen.', effekt: { ruhe: 12, naehe: 40, paar: 8 }, ende: 'gut' } } },
 
   { id: 'tesafilm', titel: 'Die Tesafilm-Phase', ausloeser: 'zeit', szenen: {
     start: { text: 'Es ist still. Zu still. Dann hörst du es: krrrrtsch. {kind} hat den Tesafilm entdeckt. Zwölf Rollen, Familienpackung. Du hast sie gekauft. Im Angebot.', effekt: { film: 'tesafilm' }, optionen: [

@@ -6,7 +6,7 @@ export default [
       { text: 'Als Topfpflanze getarnt im Flur bleiben', probe: ['improvisation', 3], dann: 'pflanze', sonst: 'enttarnt' } ] },
     draussen: { text: 'Hinter dem Müllhäuschen stehen schon drei Eltern. Jemand reicht dir wortlos ein Feuchttuch.', effekt: { ruhe: 6, ich: 10, xp: { nerven: 2 } }, ende: 'gut' },
     drinnen: { text: 'Die Erzieherin nimmt dich auf den Schoß. „Alles gut, {ich}. {kind} schafft das. Du auch.“', effekt: { ruhe: 4, ich: 4, xp: { nerven: 1 } }, ende: 'egal' },
-    pflanze: { text: 'Zwei Stunden als Ficus. Du siehst: Es lacht, es teilt, es isst Rohkost. Rohkost! Wer IST dieses Kind?', effekt: { ruhe: 14, zeit: 60, xp: { improvisation: 1 } }, ende: 'gut' },
+    pflanze: { text: 'Eine Stunde als Ficus. Du siehst: Es lacht, es teilt, es isst Rohkost. Rohkost! Wer IST dieses Kind?', effekt: { ruhe: 14, zeit: 60, xp: { improvisation: 1 } }, ende: 'gut' },
     enttarnt: { text: 'Ein Dreijähriger gießt dich. Danach weiß es das ganze Haus.', effekt: { ruhe: -4, zeit: 15 }, ende: 'schlecht' } } },
 
   { id: 'kita_anruf_schuhe', titel: 'Die Kita ruft an', ausloeser: 'zeit', vorrat: true, ab: 5, bis: 9, um: '11:00', ohneKind: true, kitaZeit: true, szenen: {

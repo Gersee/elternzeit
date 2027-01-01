@@ -18,7 +18,7 @@ export default [
       { text: 'Sich tot stellen, bis alles aufhört', probe: ['nerven', 4], dann: 'tot', sonst: 'zwei' } ] },
     krake: { text: 'Herd aus, Oma am Ohr, Paket quittiert. {kind} schnarcht. Der Paketbote verbeugt sich. Er wird heute Abend von dir erzählen und niemand wird ihm glauben.', effekt: { muede: 50, ich: 16, ruhe: 8, xp: { einhand: 2 } }, ende: 'gut' },
     bote: { text: 'Er rührt die Nudeln um, sagt deiner Mutter, du rufst zurück, und deckt euch beide zu. Fünf Sterne. Sechs.', effekt: { muede: 50, freunde: 14, ruhe: 12 }, ende: 'gut' },
-    tot: { text: 'Alles hört auf. Das Telefon. Der Bote. Auch die Nudeln, auf ihre Art. {kind} schläft zwei Stunden. Ihr esst Kohle mit Soße. Es war es wert.', effekt: { muede: 60, ruhe: 10, essen: -1, zeit: 60 }, ende: 'egal' },
+    tot: { text: 'Alles hört auf. Das Telefon. Der Bote. Auch die Nudeln, auf ihre Art. {kind} schläft eine Stunde. Ihr esst Kohle mit Soße. Es war es wert.', effekt: { muede: 60, ruhe: 10, essen: -1, zeit: 60 }, ende: 'egal' },
     zwei: { text: 'Kling, zisch, rums. {kind} ist wach. Der Paketbote auch, falls er es vorher nicht war. Das Paket ist ein Buch: „Endlich durchschlafen“.', effekt: { muede: 10, ruhe: -9, zeit: 15, xp: { einhand: 1 } }, ende: 'schlecht' } } },
 
   { id: 'zu_still', titel: 'Es ist still', ausloeser: 'zeit', vorrat: true, ab: 6, bis: 11, um: '10:30', szenen: {
@@ -35,7 +35,7 @@ export default [
     rahmen: { text: 'Gerahmt. Titel: „Wald, sehr schnell“. Der Besuch hält es für teuer. Ihr werdet es nie überstreichen.', effekt: { naehe: 45, ruhe: -3, ich: 4 }, ende: 'egal' } } },
 
   { id: 'auffuehrung', titel: 'Dritter Akt', ausloeser: 'zeit', vorrat: true, ab: 9, bis: 12, um: '16:00', szenen: {
-    start: { text: '{kind} führt ein Theaterstück auf. Es heißt „Der Hase“. Es dauert seit zwei Stunden. Der Hase ist noch nicht aufgetreten. Deine Augen werden schwer. „GUCKST DU?“', optionen: [
+    start: { text: '{kind} führt ein Theaterstück auf. Es heißt „Der Hase“. Es dauert schon gefühlte zwei Stunden. Der Hase ist noch nicht aufgetreten. Deine Augen werden schwer. „GUCKST DU?“', optionen: [
       { text: 'Mit offenen Augen schlafen', probe: ['sekundenschlaf', 5], dann: 'offen', sonst: 'geschnarcht' },
       { text: 'Aufspringen und mitspielen', probe: ['improvisation', 4], dann: 'baum', sonst: 'rauswurf' },
       { text: 'Durchhalten. Aus Liebe.', probe: ['nerven', 5], dann: 'treu', sonst: 'geschnarcht' } ] },

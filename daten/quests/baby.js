@@ -28,9 +28,9 @@ export default [
       { text: '„Die Hebamme sagt: maximal acht Minuten“', probe: ['ausreden', 2], dann: 'raus', sonst: 'durchschaut' },
       { text: 'Reinbitten und Kaffee kochen', dann: 'kaffee' },
       { text: 'Ihnen einen Wäschekorb in die Hand drücken', probe: ['verhandeln', 3], dann: 'waesche', sonst: 'kaffee' } ] },
-    raus: { text: 'Nach acht Minuten stellt Dieter seinen Handywecker aus. Sie gehen. Du hast eine Superkraft entdeckt: erfundene Autoritäten.', effekt: { ruhe: 12, xp: { ausreden: 2 } }, ende: 'gut' },
+    raus: { text: 'Nach acht Minuten stellt Dieter seinen Handywecker aus. Sie gehen. Du hast eine Superkraft entdeckt: erfundene Autoritäten.', effekt: { zeit: 8, ruhe: 12, xp: { ausreden: 2 } }, ende: 'gut' },
     durchschaut: { text: '„Welche Hebamme? Ich bin Hebamme“, sagt Renate. Das wusstest du nicht. Das wusste niemand.', effekt: { ruhe: -6 }, optionen: [{ text: 'Kaffee kochen', dann: 'kaffee' }] },
-    kaffee: { text: 'Drei Stunden. Renate erklärt, dass man Babys früher einfach hingelegt hat. Der Hund hat den Schnuller. Es gab Kuchen, immerhin.', effekt: { ruhe: -14, zeit: 60, naehe: 20, essen: 1 }, ende: 'egal' },
+    kaffee: { text: 'Eine Stunde. Gefühlt drei. Renate erklärt, dass man Babys früher einfach hingelegt hat. Der Hund hat den Schnuller. Es gab Kuchen, immerhin.', effekt: { ruhe: -14, zeit: 60, naehe: 20, essen: 1 }, ende: 'egal' },
     waesche: { text: 'Renate bügelt Bodys. Dieter saugt. Der Hund bewacht das Baby. Das ist er also, der Clan, von dem alle reden.', effekt: { ruhe: 14, ich: 10, naehe: 25, zeit: 30 }, ende: 'gut' } } },
 
   { id: 'elterngeld', titel: 'Antrag auf Elterngeld', ausloeser: 'zeit', ohneKind: true, szenen: {
@@ -63,12 +63,12 @@ export default [
     dusche: { text: 'Ihr steht beide angezogen unter dem Wasser. {kind} quietscht vor Glück. Eigentlich ein guter Moment.', effekt: { windel: 95, naehe: 30, zeit: 30, ich: 5 }, ende: 'gut' } } },
 
   { id: 'koliken', titel: 'Die Stunde des Föhns', ausloeser: 'zeit', vorrat: true, ab: 1, bis: 3, um: '17:00', szenen: {
-    start: { text: '17 Uhr. {kind} schreit, wie jeden Tag um diese Zeit. Satt, sauber, warm. Der Grund ist geheim, auch für {kind}.', effekt: { naehe: -45 }, optionen: [
+    start: { text: '{kind} schreit, wie jeden Tag um diese Zeit. Satt, sauber, warm. Der Grund ist geheim, auch für {kind}.', effekt: { naehe: -45 }, optionen: [
       { text: 'Föhn an. Nur für das Geräusch.', probe: ['improvisation', 3], dann: 'foehn', sonst: 'sicherung' },
       { text: 'Fliegergriff und summen', probe: ['beruhigen', 3], dann: 'flieger', sonst: 'hymne' },
       { text: 'Auf dem Gymnastikball wippen, bis jemand aufgibt', dann: 'ball' } ] },
     foehn: { text: 'Stille. Du stehst reglos im Flur, das Kind auf dem Arm, den Föhn auf die Raufaser gerichtet. Du bist jetzt ein Möbelstück.', effekt: { naehe: 60, ruhe: 8, zeit: 20 }, ende: 'gut' },
-    sicherung: { text: 'Die Sicherung fliegt raus. Dunkel, warm und laut. Immerhin hast du jetzt einen Grund mitzuweinen.', effekt: { naehe: 25, ruhe: -10, zeit: 20 }, ende: 'schlecht' },
+    sicherung: { text: 'Die Sicherung fliegt raus. Der Föhn ist still. {kind} nicht. Immerhin hast du jetzt einen Grund mitzuweinen.', effekt: { naehe: 25, ruhe: -10, zeit: 20 }, ende: 'schlecht' },
     flieger: { text: 'Bäuchlings auf deinem Unterarm, wie ein sehr kleiner Leopard im Baum. Es seufzt. Du seufzt. Der ganze Straßenzug seufzt.', effekt: { naehe: 65, ruhe: 8, xp: { beruhigen: 2 } }, ende: 'gut' },
     hymne: { text: 'Dir fällt kein Schlaflied ein. Du singst die Eurovisionsfanfare. Siebzehn Mal. {kind} hört aus Höflichkeit auf.', effekt: { naehe: 35, ruhe: -6, zeit: 20, xp: { beruhigen: 1 } }, ende: 'egal' },
     ball: { text: 'Nach 40 Minuten schläft das Kind. Du wippst weiter. Du kannst nicht mehr anders.', effekt: { naehe: 60, muede: 30, schlaf: -6, zeit: 40 }, ende: 'gut' } } },
@@ -135,6 +135,6 @@ export default [
       { text: 'Kind in der Wippe vor die Duschkabine, Guck-guck durch die Scheibe', probe: ['improvisation', 3], dann: 'dusche', sonst: 'schaum' },
       { text: 'Trockenshampoo und Zuversicht', dann: 'trocken' } ] },
     dusche: { text: 'Du duschst und bist zugleich Kasperletheater. Mit Conditioner! Du riechst nach Mensch.', effekt: { ich: 20, naehe: 15, zeit: 15 }, ende: 'gut' },
-    schaum: { text: 'Nach dem Einschäumen, vor dem Ausspülen. Immer genau dann. Du trägst den Schaum bis abends und nennst ihn Frisur.', effekt: { ich: 4, ruhe: -8, naehe: 20 }, ende: 'schlecht' },
+    schaum: { text: 'Nach dem Einschäumen, vor dem Ausspülen. Immer genau dann. Du behältst den Schaum drin und nennst ihn Frisur.', effekt: { ich: 4, ruhe: -8, naehe: 20 }, ende: 'schlecht' },
     trocken: { text: 'Aus drei Metern Entfernung wirkst du gepflegt. Du hältst ab jetzt drei Meter Abstand.', effekt: { ich: -2 }, ende: 'egal' } } },
 ];

@@ -31,8 +31,8 @@ export const treffen = [
       ['Jule dein Leid klagen', 'entspanntheit', 2, '„Ich auch“, sagt Jule. Zwei Wörter. Besser als jeder Ratgeber.', 'Du klagst, Jule klagt, die Ente geht. Ihr fühlt euch verstanden und völlig erschöpft.'] ],
     gut: { freunde: 24, luft: 25, ruhe: 6, schlaf: -6 }, schlecht: { freunde: 15, luft: 18, ruhe: -5, schlaf: -9 } },
   { id: 'spieleabend', icon: 'laptop', ort: 'schreibtisch', ab: 1, bis: 13, von: '19:30', um: '22:00', name: 'Spieleabend mit allen, online', haken: 'Viele Freunde auf einmal, aber der Schlaf zahlt', kind: '', abends: true, sperre: 1440, minuten: 50,
-    text: 'Sechs Kacheln, sechs müde Gesichter, ein Spiel. Es ist wie früher, nur mit Babyfon. Nach einer Stunde sagt jemand die gefährlichsten drei Worte der Welt: „Eine Runde noch?“', wege: [
-      ['„Ich bin raus. Ich liebe euch“', 'haltung', 4, 'Du klappst den Rechner zu, gewonnen hast du sowieso. Im Bett grinst du noch eine Weile an die Decke.', '„Eine Runde.“ Es werden vier. Um Mitternacht verteidigst du eine Burg gegen Kim. Es ist dir SEHR wichtig.'],
+    text: 'Sechs Kacheln, sechs müde Gesichter, ein Spiel. Es ist wie früher, nur mit Babyfon. Nach fünfzig Minuten sagt jemand die gefährlichsten drei Worte der Welt: „Eine Runde noch?“', wege: [
+      ['„Ich bin raus. Ich liebe euch“', 'haltung', 4, 'Du klappst den Rechner zu, gewonnen hast du sowieso. Im Bett grinst du noch eine Weile an die Decke.', '„Eine Runde.“ Es werden vier. Fünfzig Minuten später verteidigst du eine Burg gegen Kim. Es ist dir SEHR wichtig.'],
       ['Die schnelle Runde mit Kurzregeln', 'verhandeln', 4, 'Zehn Minuten, neue Regeln, alle brüllen vor Lachen. Auf stumm. Das Babyfon ist stolz auf euch.', 'Die Kurzregeln müssen erst besprochen werden. Das dauert länger als das Spiel.'] ],
     gut: { freunde: 30, ich: 10, schlaf: -5 }, schlecht: { freunde: 26, ich: 5, schlaf: -16, zeit: 50 } },
 ];
@@ -80,7 +80,7 @@ export const haken = {
   bleibt: { titel: 'Sie gehen nicht',
     text: 'Es war sehr nett. Es ist immer noch sehr nett. Du hast zweimal „So!“ gesagt und dir auf die Schenkel geklopft. Dein Besuch klopft freundlich zurück und nimmt noch ein Stück Kuchen.', wege: [
       ['Herzlich zur Tür begleiten', 'charme', 4, 'Du holst die Jacken „schon mal zum Wärmen“. Drei Minuten später winkt ihr euch zu, und alle denken, es war ihre Idee.', 'Ihr steht im Flur. In Jacken. Das Gespräch fängt dort erst richtig an.'],
-      ['„{kind} muss jetzt ins Bett“', 'ausreden', 4, 'Es ist halb vier. Niemand fragt nach. Der Satz ist ein Generalschlüssel.', '„Ich bin GAR NICHT müde!“, ruft {kind} und bringt dem Besuch ein Buch. Und noch eins.'],
+      ['„{kind} muss jetzt ins Bett“', 'ausreden', 4, 'Es ist viel zu früh. Niemand fragt nach. Der Satz ist ein Generalschlüssel.', '„Ich bin GAR NICHT müde!“, ruft {kind} und bringt dem Besuch ein Buch. Und noch eins.'],
       ['Gähnen, bis es ansteckt', 'sekundenschlaf', 3, 'Du gähnst. Alle gähnen. Es ist wie eine Welle im Stadion, nur mit Jacken am Ende.', 'Du gähnst so gut, dass du einschläfst. Beim Aufwachen liegt eine Decke auf dir. Der Besuch ist noch da.'] ],
     gut: { ruhe: 2 }, schlecht: { zeit: 60, ruhe: -8, schlaf: -4 } },
   kritik: { titel: 'Nur ein gut gemeinter Hinweis',

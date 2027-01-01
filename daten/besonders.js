@@ -34,7 +34,7 @@ export const schnee = [
     gut: { luft: 45, naehe: 25, ich: 8, ruhe: 5, kxp: { geduld: 1 } }, schlecht: { luft: 30, naehe: 10, ruhe: -5 } },
   { id: 'schippen', icon: 'schaufel', ort: 'haustuer', ab: 2, bis: 13, name: 'Schnee schippen, gleich für alle', kind: '', sperre: 1440, minuten: 25,
     text: 'Räumpflicht ab sieben. Es ist nicht mehr sieben. Hinter drei Gardinen bewegt sich etwas. Du hast eine Schaufel, und {kind} hat auch eine. Sie ist zwölf Zentimeter lang.', wege: [
-      ['Den ganzen Gehweg, auch vor den Nachbarn', 'logistik', 3, 'Frau Petersen bringt Punsch, Herr Yilmaz die zweite Schaufel. Nach zehn Minuten schippt das halbe Haus und redet. Endlich weißt du, wie alle heißen.', 'Hinter dir schneit es wieder zu. Du schippst jetzt seit einer halben Stunde denselben Meter.'],
+      ['Den ganzen Gehweg, auch vor den Nachbarn', 'logistik', 3, 'Frau Petersen bringt Punsch, Herr Yilmaz die zweite Schaufel. Nach zehn Minuten schippt das halbe Haus und redet. Endlich weißt du, wie alle heißen.', 'Hinter dir schneit es wieder zu. Du schippst jetzt seit 25 Minuten denselben Meter.'],
       ['Einen schnurgeraden Weg, mit Würde', 'haltung', 3, 'Schnurgerade, Kante wie mit dem Lineal. Die Gardinen nicken.', 'Ausgerutscht. Würdevoll, mit halber Drehung. Hinter der Gardine hält jemand eine Neun hoch.'],
       ['{kind} ist der Schneepflug', 'ablenken', 4, '„BRRRRMMM!“ Auf Bauch und Ellenbogen. Der Weg ist frei, der Pflug glücklich und sehr nass.', 'Der Schneepflug fährt alles zurück. Er arbeitet gründlich.'] ],
     gut: { freunde: 15, ruhe: 5, luft: 10 }, schlecht: { ruhe: -6, schlaf: -4, freunde: 4 } },

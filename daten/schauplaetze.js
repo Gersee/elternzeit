@@ -278,7 +278,7 @@ export default [
       scherben: { text: 'Klirr. „Ist nicht schlimm“, sagt Kim, mit der Stimme eines Menschen, für den es sehr schlimm ist.', effekt: { chaos: 25, geld: -40, freunde: -8 }, ende: 'weiter' } },
     ergebnis: {
       gut: { text: 'Beim Gehen sagt Jonas: „Kommt bald wieder!“ Dann, leise zu Kim: „Wir behalten die Pflanzen, oder?“ Kim nickt sehr schnell.', effekt: { freunde: 25, ich: 12, naehe: 15, xp: { charme: 2 } } },
-      schlecht: { text: 'Ihr geht um 19 Uhr. „Früher seid ihr bis vier geblieben“, sagt Jonas. Du bist seit fünf wach. Morgens.', effekt: { freunde: 6, ruhe: -10, xp: { nerven: 2 } } } } },
+      schlecht: { text: 'Ihr geht als Erste. „Früher seid ihr bis vier geblieben“, sagt Jonas. Du bist seit fünf wach. Morgens.', effekt: { freunde: 6, ruhe: -10, xp: { nerven: 2 } } } } },
 
   { id: 'krabbelgruppe', titel: 'Krabbelgruppe', auftrag: 'Drei Dinge schaffen, während vier Babys den Raum in ihre Einzelteile zerlegen.', sekunden: 50, minuten: 60, boden: 'parkett', gewinn: 'ziele', krabbelt: true, eigenLust: 8,
     karte: [
@@ -359,7 +359,7 @@ export default [
       stadt: { text: 'Haus für Haus gehen die Lichter aus. {kind} gähnt beim Rathaus.', effekt: { chaos: -20 }, ende: 'weiter' },
       bau: { text: 'Die Stadt braucht jetzt einen Flughafen. Der dauert, wie man weiß.', effekt: { chaos: 12, sek: -7 }, ende: 'weiter' },
       arm: { text: '„ICH! BIN! NICHT! MÜDE!“ Zwei Sekunden Protest, dann ein Gähnen vom Ausmaß eines Nilpferds.', effekt: { chaos: 4 }, ende: 'weiter' },
-      hunger: { text: '„Ich hab sooo Hunger.“ Um 18 Uhr war es noch pappsatt. Um 20:30 Uhr droht der Hungertod.', optionen: [
+      hunger: { text: '„Ich hab sooo Hunger.“ Beim Abendbrot war es noch pappsatt. Jetzt droht der Hungertod.', optionen: [
         { text: 'Trockenes Brot anbieten. Wer Hunger hat, isst das.', probe: ['verhandeln', 4], dann: 'brot', sonst: 'joghurt' }, { text: 'Eine Banane, zack, fertig', dann: 'bananen', effekt: { essen: -1 } } ] },
       brot: { text: '„So viel Hunger hab ich nicht.“ Schach. Matt.', effekt: { chaos: -15 }, ende: 'weiter' },
       joghurt: { text: '„Joghurt. Ohne Stücke. Mit Stücken extra.“ Du bist jetzt ein Restaurant.', effekt: { chaos: 8, sek: -7 }, ende: 'weiter' },

@@ -5,7 +5,7 @@ export default [
     start: { text: 'Der Paketbote strahlt: „Sie sind ja IMMER da!“ In deinem Flur liegen 14 Pakete. Keines ist für dich. {kind} hat eines adoptiert.', optionen: [
       { text: 'Lagergebühr in Kuchen erheben', probe: ['verhandeln', 3], dann: 'kuchen', sonst: 'lager' },
       { text: 'Aus den Kartons eine Burg bauen', probe: ['basteln', 3], dann: 'burg', sonst: 'lager' } ] },
-    kuchen: { text: 'Bis abends stehen drei Kuchen und eine Flasche Wein auf der Kommode. Du bist jetzt ein Knotenpunkt.', effekt: { essen: 3, ich: 10, geld: 10 }, ende: 'gut' },
+    kuchen: { text: 'Es klingelt dreimal, und schon stehen drei Kuchen und eine Flasche Wein auf der Kommode. Du bist jetzt ein Knotenpunkt.', effekt: { essen: 3, ich: 10, geld: 10 }, ende: 'gut' },
     burg: { text: 'Zwei Türme, ein Burggraben. Der Nachbar bekommt seinen Toaster erst nach Nennung der Parole.', effekt: { naehe: 45, ruhe: 8, zeit: 25, xp: { basteln: 2 } }, ende: 'gut' },
     lager: { text: 'Der Flur ist zu. Ihr verlasst die Wohnung ab jetzt seitlich.', effekt: { ruhe: -6 }, ende: 'egal' } } },
 
@@ -25,7 +25,7 @@ export default [
       { text: 'Klaus suchen gehen', probe: ['nerven', 3], dann: 'gefunden', sonst: 'nichtklaus' } ] },
     klaus: { text: '„Klaus! Du bist aber gewachsen.“ Du atmest aus.', effekt: { ruhe: 10, naehe: 15 }, ende: 'gut' },
     gefunden: { text: 'Zwischen elftausend Kieseln liegt er: grau, rund, unverwechselbar. Du hättest ihn überall erkannt. Das macht dir Sorgen.', effekt: { naehe: 30, luft: 20, zeit: 25 }, ende: 'gut' },
-    nichtklaus: { text: '„Das ist nicht Klaus. Das ist Bernd.“ Wie konntest du nur. Am Abend findet {partner} Klaus. In der Waschmaschine. Die Waschmaschine ist hin.', effekt: { ruhe: -10, geld: -25 }, ende: 'schlecht' } } },
+    nichtklaus: { text: '„Das ist nicht Klaus. Das ist Bernd.“ Wie konntest du nur. Später findet {partner} Klaus. In der Waschmaschine. Die Waschmaschine ist hin.', effekt: { ruhe: -10, geld: -25 }, ende: 'schlecht' } } },
 
   { id: 'bobbycar', titel: 'Falschparker', ausloeser: 'zeit', vorrat: true, ab: 6, bis: 9, um: '16:00', szenen: {
     start: { text: 'Am Bobbycar vor dem Haus klemmt ein Knöllchen. „Parken ohne Parkscheibe.“ Der Herr vom Ordnungsamt steht noch da und meint es ernst.', optionen: [
@@ -52,7 +52,7 @@ export default [
     zuerst: { text: 'Mit beiden Füßen. Bis zu den Knien. {kind} hat dich noch nie so respektiert. Und du hast vergessen, wie gut das ist.', effekt: { ich: 20, naehe: 40, luft: 20, zeit: 15 }, ende: 'gut' } } },
 
   { id: 'muellmann', titel: 'Berufswunsch', ausloeser: 'zeit', vorrat: true, ab: 8, bis: 12, um: '16:00', szenen: {
-    start: { text: '{kind} will die Müllabfuhr heiraten. Nicht jemanden von dort. Die ganze Müllabfuhr. Heute um elf kommt sie. Es braucht einen Ring.', optionen: [
+    start: { text: '{kind} will die Müllabfuhr heiraten. Nicht jemanden von dort. Die ganze Müllabfuhr. Gleich kommt sie. Es braucht einen Ring.', optionen: [
       { text: 'Die Hochzeit würdevoll ausrichten', probe: ['charme', 4], dann: 'hochzeit', sonst: 'verschoben' },
       { text: 'Ehevertrag aufsetzen', probe: ['buerokratie', 5], dann: 'vertrag', sonst: 'verschoben' } ] },
     hochzeit: { text: 'Drei Männer in Orange nehmen die Mützen ab. Der Ring ist ein Kronkorken. Die gelbe Tonne weint. Alle weinen.', effekt: { naehe: 40, ruhe: 14, ich: 8, zeit: 20 }, ende: 'gut' },
@@ -65,13 +65,13 @@ export default [
       { text: 'Schnick, Schnack, Schnuck', probe: ['verhandeln', 4], dann: 'gewonnen', sonst: 'verloren' } ] },
     zusammen: { text: 'Ihr esst kalte Lasagne auf dem Kinderzimmerboden, flüsternd, ein Waschlappen dient als Serviette. Seltsamerweise ist es romantisch.', effekt: { paar: 28, schlaf: -8, naehe: 40, zeit: 45, xp: { medizin: 2 } }, ende: 'gut' },
     gewonnen: { text: 'Papier schlägt Stein. {partner} geht. Du isst allein beide Portionen und fühlst dich dabei zu 40 Prozent schlecht.', effekt: { paar: 4, ich: 12, zeit: 30 }, ende: 'egal' },
-    verloren: { text: 'Du singst, kühlst Waden und kommst um halb elf zurück. {partner} schläft neben der Lasagne. Eine Kerze brennt noch.', effekt: { paar: 6, schlaf: -10, naehe: 50, zeit: 60, xp: { medizin: 3 } }, ende: 'schlecht' } } },
+    verloren: { text: 'Du singst, kühlst Waden und kommst nach einer Stunde zurück. {partner} schläft neben der Lasagne. Eine Kerze brennt noch.', effekt: { paar: 6, schlaf: -10, naehe: 50, zeit: 60, xp: { medizin: 3 } }, ende: 'schlecht' } } },
 
   { id: 'date_babysitter', titel: 'Abendessen zu zweit, Versuch 2', ausloeser: 'date', ohneKind: true, szenen: {
-    start: { text: 'Diesmal mit Profi: Babysitterin Finja, 16, Erste-Hilfe-Kurs. 19:58 Uhr schreibt sie: „hey sry kann doch nicht bin verliebt“.', optionen: [
+    start: { text: 'Diesmal mit Profi: Babysitterin Finja, 16, Erste-Hilfe-Kurs. Zwei Minuten vor der Zeit schreibt sie: „hey sry kann doch nicht bin verliebt“.', optionen: [
       { text: 'Tante Renate anrufen', probe: ['charme', 5], dann: 'renate', sonst: 'couch' },
       { text: 'Dann eben Picknick auf dem Balkon', probe: ['improvisation', 5], dann: 'balkon', sonst: 'couch' } ] },
-    renate: { text: 'Renate ist in vier Minuten da. Sie hatte im Auto gewartet. Seit Kapitel 1. Ihr geht aus! Um halb neun wollt ihr beide heim, schlafen. Perfekt.', effekt: { paar: 38, ich: 14, geld: -30, zeit: 75 }, ende: 'gut' },
+    renate: { text: 'Renate ist in vier Minuten da. Sie hatte im Auto gewartet. Seit Kapitel 1. Ihr geht aus! Nach einer Stunde wollt ihr beide heim, schlafen. Perfekt.', effekt: { paar: 38, ich: 14, geld: -30, zeit: 75 }, ende: 'gut' },
     balkon: { text: 'Wolldecke, Käsewürfel, Sternenhimmel. {partner} lehnt sich an. „Weißt du noch, wie wir früher ausgegangen sind?“ „Nein.“ „Ich auch nicht.“', effekt: { paar: 34, ruhe: 14, zeit: 60 }, ende: 'gut' },
     couch: { text: 'Ihr startet einen Film. Das Intro ist sehr gut. Mehr hat keiner von euch gesehen.', effekt: { paar: 10, schlaf: 12, zeit: 60 }, ende: 'egal' } } },
 

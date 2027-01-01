@@ -2,12 +2,12 @@
 // Alle im Vorrat, also pro Spiel zufällig. Fordern vor allem die neueren Skills.
 export default [
   { id: 'kurz_raus', titel: 'Nur kurz raus', ausloeser: 'zeit', vorrat: true, ab: 1, bis: 3, um: '10:00', szenen: {
-    start: { text: 'Ihr geht nur kurz raus. Zehn Minuten. Du packst seit anderthalb Stunden. Gerade hast du {kind} fertig angezogen, da schaut es konzentriert ins Leere. Oh nein.', optionen: [
+    start: { text: 'Ihr geht nur kurz raus. Zehn Minuten. Gepackt hast du dafür wie für zwei Wochen. Gerade hast du {kind} fertig angezogen, da schaut es konzentriert ins Leere. Oh nein.', optionen: [
       { text: 'Zurück auf Anfang, aber mit System', spiel: { art: 'merken', symbole: ['windel', 'flasche', 'muetze', 'schnuller'] }, skill: 'logistik', dann: 'draussen', sonst: 'abend' },
       { text: 'Einfach gehen. Das wird schon.', probe: ['glueck', 4], dann: 'glueck', sonst: 'abend' } ] },
     draussen: { text: 'Ihr steht vor der Tür. Die Sonne! Andere Menschen! Nach vier Minuten fängt es an zu regnen. Ihr bleibt trotzdem. Aus Prinzip.', effekt: { luft: 50, ruhe: 12, ich: 8, zeit: 20 }, ende: 'gut' },
     glueck: { text: 'Keine Windel dabei, keine Tücher, kein Plan. Und es passiert: nichts. Du erzählst die Geschichte noch auf Familienfeiern.', effekt: { luft: 50, ruhe: 10, zeit: 15 }, ende: 'gut' },
-    abend: { text: 'Als ihr fertig seid, ist es dunkel. Ihr setzt euch mit Jacken auf den Balkon. Zählt.', effekt: { luft: 20, ruhe: -6, zeit: 40 }, ende: 'egal' } } },
+    abend: { text: 'Endlich ist alles dran, sogar die Mütze. Aber die Zeit ist um, denn jetzt ist Hunger angesagt. Laut. Ihr steht kurz in Jacken auf dem Balkon, dann geht es in die Küche. Zählt.', effekt: { luft: 20, ruhe: -6, hunger: -25, zeit: 40 }, ende: 'egal' } } },
 
   { id: 'schnuller_nacht', titel: 'Einer von neun', ausloeser: 'zeit', vorrat: true, ab: 2, bis: 6, um: '16:30', szenen: {
     start: { text: '{kind} verlangt den Schnuller. Nicht irgendeinen. DEN. Ihr besitzt neun baugleiche. Acht sind laut {kind} eine Beleidigung.', optionen: [
@@ -17,7 +17,7 @@ export default [
     tausch: { text: 'Mit Samtkissen und leiser Musik. {kind} nimmt an. Diplomatie ist zu 90 Prozent Präsentation.', effekt: { naehe: 30, ruhe: 14 }, ende: 'gut' },
     alle: { text: '{kind} hat jetzt alle neun. Einen im Mund, einen in jeder Hand, den Rest beaufsichtigt es.', effekt: { ruhe: -8, naehe: 15, zeit: 15 }, ende: 'schlecht' } } },
 
-  { id: 'zeitumstellung', titel: 'Zeitumstellung', ausloeser: 'zeit', vorrat: true, ab: 3, bis: 10, um: '06:00', szenen: {
+  { id: 'zeitumstellung', titel: 'Zeitumstellung', ausloeser: 'zeit', vorrat: true, ab: 3, bis: 10, um: '06:00', spaet: '10:00', szenen: {
     start: { text: 'Heute Nacht wurde die Uhr umgestellt. Niemand hat {kind} informiert. Es ist seit vier Uhr wach, oder seit drei, oder seit fünf. Die Uhr am Herd sagt 88:88.', effekt: { schlaf: -12 }, optionen: [
       { text: '{kind} die Sommerzeit erklären', probe: ['halbwissen', 5], dann: 'klar', sonst: 'unklar' },
       { text: 'Hinlegen und Bergwerk spielen: Alle schlafen, du zuerst', probe: ['ausreden', 4], dann: 'berg', sonst: 'unklar' },
@@ -25,7 +25,7 @@ export default [
     klar: { text: 'Mitten in der Erklärung merkst du, dass du sie nicht verstehst. Niemand versteht sie. {kind} schläft vor Langeweile ein. Ein Sieg der Wissenschaft.', effekt: { schlaf: 16, muede: 25, ruhe: 8 }, ende: 'gut' },
     berg: { text: 'Vierzig Minuten Bergwerk. Die beste Schicht deines Lebens.', effekt: { schlaf: 22, ruhe: 8, zeit: 40 }, ende: 'gut' },
     uhren: { text: 'Jede Uhr stimmt. Sogar das Auto! Es ist ein Gefühl von Macht. In sechs Monaten musst du wieder ran.', effekt: { ich: 14, ruhe: 8 }, ende: 'gut' },
-    unklar: { text: '„Also ist jetzt gestern?“ Ihr frühstückt. Dann noch mal. Um acht gibt es Mittag.', effekt: { ruhe: -9, essen: -1 }, ende: 'schlecht' } } },
+    unklar: { text: '„Also ist jetzt gestern?“ Ihr frühstückt. Dann noch mal. Danach gibt es Mittag.', effekt: { ruhe: -9, essen: -1 }, ende: 'schlecht' } } },
 
   { id: 'babyschwimmen', titel: 'Babyschwimmen', ausloeser: 'zeit', vorrat: true, ab: 2, bis: 4, um: '09:30', szenen: {
     start: { text: '34 Grad Wasser, elf Erwachsene im Kreis. Die Kursleiterin Solveig singt. Alle singen. Du hast deine Badehose zuletzt vor der Geburt getragen und merkst: Sie dich auch.', optionen: [
@@ -40,7 +40,7 @@ export default [
       { text: 'Lupe, Kamm, Stirnlampe: suchen', spiel: { art: 'suchen', ziel: 'ameise' }, skill: 'spuernase', dann: 'gefunden', sonst: 'kopfkino' },
       { text: 'Nach Lehrbuch behandeln', probe: ['medizin', 5], dann: 'behandelt', sonst: 'kopfkino' } ] },
     gefunden: { text: 'Eine. Eine einzige! {kind} nennt sie Petra und möchte sie behalten. Ihr einigt euch auf ein Abschiedsfoto.', effekt: { ruhe: 12, naehe: 30, zeit: 30, xp: { medizin: 2 } }, ende: 'gut' },
-    behandelt: { text: 'Shampoo, Kamm, Hörspiel, 90 Minuten. {kind} schnurrt. Du hast zum ersten Mal seit Wochen so lange neben ihm gesessen.', effekt: { ruhe: 8, naehe: 45, zeit: 45, muede: -10 }, ende: 'gut' },
+    behandelt: { text: 'Shampoo, Kamm, Hörspiel, 45 Minuten. {kind} schnurrt. Du hast zum ersten Mal seit Wochen so lange neben ihm gesessen.', effekt: { ruhe: 8, naehe: 45, zeit: 45, muede: -10 }, ende: 'gut' },
     kopfkino: { text: 'Keine Laus. Trotzdem habt ihr alle Mützen eingefroren, 14 Kuscheltiere in Säcke gesteckt und {partner} auf den Balkon.', effekt: { ruhe: -12, paar: -5, zeit: 45 }, ende: 'schlecht' } } },
 
   { id: 'bis_morgen', titel: '„Bitte bis morgen mitbringen“', ausloeser: 'zeit', vorrat: true, ab: 7, bis: 12, um: '18:10', szenen: {
@@ -48,7 +48,7 @@ export default [
       { text: 'Alles selbst bauen. Jetzt. Mit Heißkleber.', probe: ['basteln', 6], dann: 'pilz', sonst: 'unfall' },
       { text: 'In die Elterngruppe schreiben: „Hat zufällig jemand einen Pilz?“', probe: ['charme', 5], dann: 'gruppe', sonst: 'unfall' },
       { text: '14 volle Klorollen in leere verwandeln', probe: ['improvisation', 4], dann: 'rollen', sonst: 'unfall' } ] },
-    pilz: { text: 'Um 23 Uhr steht im Flur ein Fliegenpilz. Er ist schön. Er ist so schön, dass {partner} ihn grüßt.', effekt: { ich: 16, ruhe: 6, schlaf: -8, zeit: 25 }, ende: 'gut' },
+    pilz: { text: 'Eine halbe Stunde später steht im Flur ein Fliegenpilz. Er ist schön. Er ist so schön, dass {partner} ihn grüßt.', effekt: { ich: 16, ruhe: 6, schlaf: -8, zeit: 30 }, ende: 'gut' },
     gruppe: { text: 'Leopolds Mutter hat drei. Selbst gefilzt, in zwei Größen. Du sagst danke und meinst es, und das tut ein bisschen weh.', effekt: { ruhe: 14, freunde: 10 }, ende: 'gut' },
     rollen: { text: 'Im Bad steht jetzt ein loser Turm Klopapier, Höhe 1,40 Meter. {kind} umarmt ihn. Die Rollen sind leer. Auftrag erfüllt.', effekt: { ruhe: 8, naehe: 15 }, ende: 'gut' },
     unfall: { text: 'Am nächsten Tag geht {kind} als „Schuhkarton“. Es steht dazu. Es gewinnt den Sonderpreis der Jury.', effekt: { ruhe: -10, schlaf: -5, naehe: 10, zeit: 25 }, ende: 'egal' } } },
@@ -177,14 +177,14 @@ export default [
     schoss: { text: 'Drei unter einer Decke, ein Hörspiel, Salzstangen. Alles ist furchtbar und niemand möchte woanders sein.', effekt: { naehe: 30, paar: 12, ruhe: 10, hunger: 25 }, ende: 'gut' },
     teppich: { text: 'Der Teppich war sowieso ein Sonderangebot. Das Sofa auch. Der Flur war Altbau.', effekt: { ruhe: -14, geld: -20, naehe: 25, zeit: 40, xp: { medizin: 2, nerven: 2 } }, ende: 'schlecht' } } },
 
-  { id: 'ohne_schlaf', titel: '„Ich bin zu groß zum Schlafen“', ausloeser: 'zeit', vorrat: true, ab: 7, bis: 10, um: '17:15', szenen: {
-    start: { text: '{kind} hat heute den Mittagsschlaf abgeschafft. Per Ansage. Jetzt ist es Viertel nach fünf, der Kopf sinkt Richtung Suppe, und wenn es JETZT einschläft, ist es um zehn wieder wach. Bis drei.', effekt: { muede: -20 }, optionen: [
+  { id: 'ohne_schlaf', titel: '„Ich bin zu groß zum Schlafen“', ausloeser: 'zeit', vorrat: true, ab: 7, bis: 10, um: '17:15', spaet: '19:00', szenen: {
+    start: { text: '{kind} hat heute den Mittagsschlaf abgeschafft. Per Ansage. Jetzt sinkt der Kopf Richtung Suppe, und wenn es JETZT einschläft, ist es um zehn wieder wach. Bis drei.', effekt: { muede: -20 }, optionen: [
       { text: 'Wachhalten mit allem, was du hast', probe: ['ablenken', 6], dann: 'wach', sonst: 'suppe' },
       { text: 'Tanzparty in der Küche', probe: ['haltung', 4], dann: 'tanz', sonst: 'suppe' },
       { text: 'Nerven behalten und fünf Minuten zulassen. Genau fünf.', probe: ['nerven', 6], dann: 'fuenf', sonst: 'suppe' } ] },
-    wach: { text: 'Kalte Waschlappen, heiße Rätsel, ein Handstand. Um 18:59 Uhr fällt es ins Bett wie ein Baum. Um 19:00 Uhr du aufs Sofa.', effekt: { ruhe: 8, luft: 20, ich: 6 }, ende: 'gut' },
+    wach: { text: 'Kalte Waschlappen, heiße Rätsel, ein Handstand. Es hält durch. Heute Abend fällt es ins Bett wie ein Baum. Und du daneben aufs Sofa.', effekt: { ruhe: 8, luft: 20, ich: 6 }, ende: 'gut' },
     tanz: { text: 'Ihr tanzt zu einem Lied von früher. {kind} steht auf deinen Füßen. Irgendwann tanzt nur noch du, und ein schwerer Kopf liegt an deiner Schulter.', effekt: { naehe: 40, ruhe: 12, ich: 14, luft: 15 }, ende: 'gut' },
-    fuenf: { text: 'Fünf Minuten, sanft geweckt, gut gelaunt. Das ist vor dir noch niemandem gelungen. Man wird dir nicht glauben.', effekt: { muede: 30, ruhe: 16 }, ende: 'gut' },
+    fuenf: { text: 'Fünf Minuten, sanft geweckt, gut gelaunt. Das ist vor dir noch niemandem gelungen. Man wird dir nicht glauben.', effekt: { zeit: 5, muede: 30, ruhe: 16 }, ende: 'gut' },
     suppe: { text: 'Es schläft. In der Suppe. Mit einer Nudel auf der Stirn. Ihr macht ein Foto und stellt euch auf eine lange Nacht ein.', effekt: { muede: 45, schlaf: -14, ruhe: -4 }, ende: 'schlecht' } } },
 
   // ---- Nur mit drei Kindern

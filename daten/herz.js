@@ -43,7 +43,7 @@ export const momente = [
   { id: 'brief', ab: 10, bis: 13, titel: 'Der Brief', bild: 'karte', buehne: 'wohnung', akteure: [{ wer: 'ich', von: 48, nach: 48 }, { wer: 'kind', von: 74, nach: 62, huepft: true }], dinge: [{ icon: 'karte', x: 53, y: 40 }],
     text: 'Unter der Badezimmertür wird ein Zettel durchgeschoben. „DU BIS DI BESTE {w:MAMA|PAPA} FON DEN GANSEN HAUS“. Es ist ein Mehrfamilienhaus. Du rahmst ihn ein.' },
   { id: 'morgen', ab: 5, bis: 12, titel: 'Sonntagmorgen, 5:58 Uhr', bild: 'bett', buehne: 'schlafzimmer', akteure: [{ wer: 'ich', von: 38, nach: 38, flach: true }, { wer: 'kind', von: 52, nach: 52, huepft: true }, { wer: 'partner', von: 68, nach: 68, flach: true }],
-    text: 'Drei Köpfe auf einem Kissen. Kalte Füße in deinen Kniekehlen. Jemand kichert, dann kichern alle. Draußen wird es hell. Ihr seid eine Bande. Ihr seid komplett.' },
+    text: 'Du denkst an letzten Sonntag: Drei Köpfe auf einem Kissen. Kalte Füße in deinen Kniekehlen. Jemand kichert, dann kichern alle. Draußen wird es hell. Ihr seid eine Bande. Ihr seid komplett.' },
   { id: 'schultern', ab: 6, bis: 11, titel: 'Der höchste Punkt der Welt', bild: 'elefant', buehne: 'strasse', akteure: [{ wer: 'ich', von: 10, nach: 80 }, { wer: 'partner', von: 0, nach: 68 }], dinge: [{ icon: 'herz', x: 45, y: 70, fliegt: true }],
     text: '{kind} sitzt auf deinen Schultern und lenkt dich an den Ohren. „Von hier kann ich alles sehen! Sogar morgen!“ Dein Nacken wird das nicht vergessen. Du auch nicht.' },
   { id: 'fremde', ab: 5, bis: 13, titel: 'Die Dame an der Ampel', bild: 'reden', buehne: 'strasse', akteure: [{ wer: 'ich', von: 40, nach: 40 }, { wer: 'kind', von: 52, nach: 52, huepft: true }],

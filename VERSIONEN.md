@@ -3,6 +3,13 @@
 Was in welcher Version neu ist, das Neueste zuerst. Aufbau der Nummer: große Umbauten . neue Funktionen . Korrekturen.
 Bis 1.4.0 wurden die Nummern nachträglich aus der Git-Historie vergeben, im Spiel sichtbar sind sie ab 1.5.0.
 
+## 1.9.1 (2027-01-01)
+
+- „Nur kurz raus“: Dauert das Anziehen zu lange, ist nicht mehr mittags um eins plötzlich Nacht. Jetzt ist die Zeit um, weil Hunger angesagt ist, und den hat dein Kind dann auch
+- Zeitangaben in den Texten passen jetzt zur Uhr: Rund 100 Stellen in Quests, Situationen, bei Freunden, Partner und Arbeit sind korrigiert. Wo Zeit vergeht, läuft auch die Uhr weiter
+- Quests, die nur zu einer bestimmten Tageszeit Sinn ergeben, starten nicht mehr Stunden später, etwa das Kostüm kurz vor der Kita
+- Das Tempo „Normal“ ist 3 % schneller. „Langsam“ und „Schnell“ bleiben, wie sie waren
+
 ## 1.9.0 (2027-01-01)
 
 - Suchspiel repariert: Das Gesuchte war kaum zu finden. Jetzt greifst du genau das, was du siehst, das Kind wirft nichts mehr direkt auf das Gesuchte, und gegen Ende blitzt es an der richtigen Stelle auf. Es bleibt knifflig, aber jedes Level „Spürnase“ macht es spürbar leichter: weniger Kram, mehr Zeit, früheres Blitzen. Mit Tastatur: Pfeiltasten bewegen, Leertaste hält fest

@@ -69,6 +69,8 @@ const gewichtFuer = (art, id) => eigen().reduce((g, e) => g * (e[art]?.[id] ?? 1
 const orteIn = (q) => Object.values(q.szenen).flatMap((s) => (s.optionen || []).map((o) => o.schauplatz)).filter(Boolean);
 function erfuellt(w) { if (!w) return true; const S = G.S; return w.skill ? bekannt(w.skill[0]) && level(w.skill[0]) >= w.skill[1] : w.eigen ? S.eigen.includes(w.eigen) : w.typ ? S.typ === w.typ : w.merke ? !!S.flags[w.merke] : true; }
 export { ziehe };
+// spaet: Uhrzeit, nach der eine Quest heute nicht mehr passt (etwa „Kurz vor der Kita“)
+export const zuSpaet = (q, S = G.S) => !!q.spaet && S.min > minuten(q.spaet);
 export function tagesplan() {
   const S = G.S, K = G.kapitel, st = K.stufe, fest = K.quests.map((q) => q.id);
   const pool = [...alleQuests.values()].filter((q) => q.vorrat && q.ab <= st && q.bis >= st && !S.fertig.includes(q.id) && !fest.includes(q.id) && (!q.zweit || S.babys.length) && (!q.dritt || S.babys.length > 1) && (!q.kitaZeit || K.kita) && erfuellt(q.wenn) && Sonder.passtZumWetter('quests', q.id))
@@ -257,7 +259,7 @@ function ereignisse() {
   if (S.quest) return;
   if (badMoeglich() && R.drin && !S.sperre.badfrage && S.min - S.letzteQuest >= 30 && !schreit() && !arbeitOffen() && !S.tag.besuch.id) return tu(badFragen);
   if (S.min - S.letzteQuest >= cfg.questAbstand) for (const e of [...S.quests].sort((a, b) => a.ab - b.ab)) {
-    const q = alleQuests.get(e.id); if (!q || e.ab > S.min) continue;
+    const q = alleQuests.get(e.id); if (!q || e.ab > S.min || zuSpaet(q)) continue;
     const da = S.kindOrt === 'dabei' || q.ohneKind;
     if (q.ausloeser === 'zeit' ? da && (!q.kitaZeit || S.kita === 'dort') && !(S.imBett && !q.ohneKind) : q.ausloeser === 'abend' && S.imBett && S.min > S.tag.bettUm + 25) return quest(q.id);
   }
