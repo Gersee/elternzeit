@@ -11,4 +11,14 @@ export default {
     { frage: 'Wie viele Monate hat ein Lebensmonat?', antworten: ['Einen', 'Zwölf', 'Kommt drauf an'], richtig: 0 },
     { frage: 'Bitte in dreifacher Ausfertigung: Wie viele Ausfertigungen?', antworten: ['1', '2', '3'], richtig: 2 },
   ],
+  // Für Sonderanträge aller Art: Löwen, Elefanten, Autos mit Schiebetüren
+  sonderantrag: [
+    { frage: 'Gegenstand des Antrags ist plüschig. Ist er auch ein Gegenstand?', antworten: ['Ja', 'Er hat Gefühle', 'Siehe Anlage'], richtig: 0 },
+    { frage: 'Dieser Antrag ist formlos zu stellen. Auf welchem Formular?', antworten: ['Auf diesem', 'Auf keinem', 'Auf dem Flur'], richtig: 1 },
+    { frage: 'Seite 2 von 1. Haben Sie alle Seiten?', antworten: ['Ja', 'Seite 2 fehlt', 'Es gibt nur eine'], richtig: 2 },
+    { frage: 'Begründen Sie in höchstens null Wörtern.', antworten: ['Weil', '(leer lassen)', 'Bitte'], richtig: 1 },
+    { frage: 'Die Frist endete gestern. Wann reichen Sie ein?', antworten: ['Gestern', 'Heute', 'Morgen'], richtig: 0 },
+    { frage: 'Wer „Nein“ ankreuzt, muss „Ja“ ankreuzen. Was kreuzen Sie an?', antworten: ['Nein', 'Ja', 'Beides'], richtig: 1 },
+    { frage: 'Wie dringend ist es auf einer Skala von 3 bis 3?', antworten: ['1', '2', '3'], richtig: 2 },
+  ],
 };

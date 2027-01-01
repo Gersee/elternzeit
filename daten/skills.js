@@ -1,4 +1,5 @@
 // Fähigkeiten. sichtbar: true = von Anfang an bekannt.
+// kraft: true = Elternkraft: nutzlos im Lebenslauf, unverzichtbar im Alltag. Eigener Abschnitt im Menü.
 // Alle anderen werden erst im Spiel entdeckt, mit einem geheimen Startlevel zwischen start[0] und start[1].
 export default {
   wickeln: { name: 'Wickeln', sichtbar: true, start: [1, 1], text: 'Weniger Handgriffe, größere Trefferzone. Ab Level 7 im Halbschlaf.' },
@@ -15,5 +16,18 @@ export default {
   logistik: { name: 'Logistik', start: [1, 2], text: 'Jedes Level macht dich ein wenig schneller zu Fuß.' },
   nerven: { name: 'Nerven aus Stahl', start: [1, 2], text: 'Geschrei kostet pro Level weniger Ruhe.' },
   glueck: { name: 'Glück', start: [1, 4], text: 'Einfach nichts tun und hoffen. Unterschätzt.' },
+  ablenken: { name: 'Ablenken', start: [1, 3], text: '„Oh, guck mal da!“ Da ist nichts. Aber es guckt.' },
+  erzaehlen: { name: 'Geschichten erfinden', start: [1, 3], text: 'Es war einmal. Und dann? Und dann? Und DANN?' },
+  halbwissen: { name: 'Gefährliches Halbwissen', start: [1, 3], text: 'Antworten auf alles. Manche stimmen.' },
+  haltung: { name: 'Haltung bewahren', start: [1, 2], text: 'Würde ist, wenn man trotzdem bezahlt und freundlich nickt.' },
+  spuernase: { name: 'Spürnase', start: [1, 2], text: 'Findet Schnuller, Schlüssel und die Quelle des Geruchs.' },
+  flecken: { name: 'Fleckenkunde', start: [1, 2], text: 'Ist das Schokolade? Bitte lass es Schokolade sein.' },
+  multitasking: { name: 'Multitasking', start: [1, 2], text: 'Zwei Dinge gleichzeitig. Zum Beispiel arbeiten und arbeiten.' },
+  reparieren: { name: 'Reparieren', start: [1, 3], text: '„Mach wieder ganz!“ Der Satz, der dich zum Ingenieur machte.' },
+  magen: { name: 'Eisenmagen', kraft: true, start: [1, 2], text: 'Kalt, bitter, angebissen, vom Boden: Hauptsache, es bringt den Magen auf Vordermann.' },
+  einhand: { name: 'Einhändigkeit', kraft: true, start: [1, 2], text: 'Auf dem einen Arm das Kind. Der andere regelt den Rest der Welt.' },
+  radar: { name: 'Elternradar', kraft: true, start: [1, 2], text: 'Du hörst eine Bonbontüte durch zwei Wände. Und du hörst, wenn du nichts hörst.' },
+  sekundenschlaf: { name: 'Sekundenschlaf', kraft: true, start: [1, 2], text: 'Du schläfst im Stehen, im Sitzen und mitten im Gespräch. Erholt davon bist du nicht. Aber es zählt.' },
+  reflexe: { name: 'Fangreflex', kraft: true, start: [1, 2], text: 'Glas, Löffel, Kind: Du fängst es, bevor es weiß, dass es fällt.' },
   einbruch: { name: 'Einbruch', start: [1, 2], text: 'Stand so nicht im Geburtsvorbereitungskurs.' },
 };

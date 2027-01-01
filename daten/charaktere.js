@@ -3,12 +3,12 @@
 // Elterntypen für den Start. skills: Startlevel (überschreibt den Zufall), verlust: Faktor auf eigene Bedürfnisse,
 // quests / schau: Gewicht, mit dem Quests und Schauplätze ausgelost werden (1 = normal, 0 = nie, 3 = dreimal so oft)
 export const typen = {
-  ruhepol: { name: 'Der ruhige Typ', text: 'Puls 58, auch bei Brechdurchfall. Papierkram macht Angst.', skills: { nerven: 4, beruhigen: 3, buerokratie: 1, einbruch: 1 }, verlust: { ruhe: 0.75, paar: 1.15 } },
-  paedagoge: { name: 'Pädagogisch wertvoll', text: 'Hat alle Bücher gelesen. Das Kind leider keins davon.', skills: { verhandeln: 4, basteln: 3, einschlafen: 2, ausreden: 1 }, verlust: { ich: 1.2 }, schau: { puppentheater: 2 } },
-  planer: { name: 'Generalstab', text: 'Packlisten für die Packliste. Spontanität ab Donnerstag, 15 Uhr.', skills: { logistik: 4, buerokratie: 4, improvisation: 1 }, verlust: { ruhe: 1.15 }, quests: { elternchat: 2, hast_du_mal: 2 } },
-  chaos: { name: 'Wird schon', text: 'Kein Plan, aber Klebeband. Bisher hat es immer gereicht.', skills: { improvisation: 4, glueck: 4, logistik: 1 }, verlust: { ruhe: 0.9 }, quests: { mottotag: 2, bobbycar: 2 } },
-  charmeur: { name: 'Alle mögen dich', text: 'Bei Behörden, Nachbarn und im Café. Nur das Kind ist immun.', skills: { charme: 4, ausreden: 4, kochen: 1, wickeln: 1 }, verlust: { freunde: 1.3, ruhe: 0.95 }, quests: { andere_eltern: 2 } },
-  vergangenheit: { name: 'Bewegte Vergangenheit', text: 'Du kannst Schlösser öffnen und redest nicht darüber. Lebenslauf: „Diverses“.', skills: { einbruch: 5, nerven: 3, charme: 1, buerokratie: 1 }, verlust: { schlaf: 0.85 }, quests: { spielzeugdieb: 3 } },
+  ruhepol: { name: 'Der ruhige Typ', text: 'Puls 58, auch bei Brechdurchfall. Papierkram macht Angst.', skills: { nerven: 4, haltung: 4, beruhigen: 3, buerokratie: 1, einbruch: 1 }, verlust: { ruhe: 0.75, paar: 1.15 } },
+  paedagoge: { name: 'Pädagogisch wertvoll', text: 'Hat alle Bücher gelesen. Das Kind leider keins davon.', skills: { verhandeln: 4, erzaehlen: 4, basteln: 3, einschlafen: 2, ausreden: 1 }, verlust: { ich: 1.2 }, schau: { puppentheater: 2 } },
+  planer: { name: 'Generalstab', text: 'Packlisten für die Packliste. Spontanität ab Donnerstag, 15 Uhr.', skills: { logistik: 4, buerokratie: 4, spuernase: 3, improvisation: 1 }, verlust: { ruhe: 1.15 }, quests: { elternchat: 2, hast_du_mal: 2 } },
+  chaos: { name: 'Wird schon', text: 'Kein Plan, aber Klebeband. Bisher hat es immer gereicht.', skills: { improvisation: 4, glueck: 4, reparieren: 4, logistik: 1 }, verlust: { ruhe: 0.9 }, quests: { mottotag: 2, bobbycar: 2 } },
+  charmeur: { name: 'Alle mögen dich', text: 'Bei Behörden, Nachbarn und im Café. Nur das Kind ist immun.', skills: { charme: 4, ausreden: 4, ablenken: 4, kochen: 1, wickeln: 1 }, verlust: { freunde: 1.3, ruhe: 0.95 }, quests: { andere_eltern: 2 } },
+  vergangenheit: { name: 'Bewegte Vergangenheit', text: 'Du kannst Schlösser öffnen und redest nicht darüber. Lebenslauf: „Diverses“.', skills: { einbruch: 5, flecken: 4, nerven: 3, charme: 1, buerokratie: 1 }, verlust: { schlaf: 0.85 }, quests: { spielzeugdieb: 3 } },
 };
 // Zusätzlich frei verteilbar beim Start: so viele Punkte auf die sichtbaren Skills
 export const startpunkte = 3;

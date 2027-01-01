@@ -41,6 +41,8 @@ export default [
     { dauer: 3.4, buehne: 'wohnung', text: '„Alles repariert!“', akteure: [{ wer: 'kind', von: 50, nach: 50, huepft: true }, { wer: 'ich', von: 110, nach: 88 }], dinge: [{ icon: 'tesa', x: 20, y: 55 }, { icon: 'tesa', x: 35, y: 20 }, { icon: 'tesa', x: 66, y: 65 }, { icon: 'herz', x: 50, y: 45, fliegt: true }] } ] },
   { id: 'geschwister', szenen: [
     { dauer: 3.6, buehne: 'wohnung', text: 'Neues Familienmitglied. Der Lärm verdoppelt sich, die Arme nicht.', akteure: [{ wer: 'ich', von: 40, nach: 40, traegt: true }, { wer: 'partner', von: 54, nach: 54 }, { wer: 'kind', von: 74, nach: 66 }], dinge: [{ icon: 'schnuller', x: 40, y: 60, fliegt: true }] } ] },
+  { id: 'drittes', szenen: [
+    { dauer: 3.8, buehne: 'wohnung', text: 'Nummer drei. Ihr stellt von Manndeckung auf Raumdeckung um.', akteure: [{ wer: 'ich', von: 36, nach: 36, traegt: true }, { wer: 'partner', von: 52, nach: 52 }, { wer: 'kind', von: 90, nach: 70, huepft: true }, { wer: 'baby', von: 100, nach: 80 }], dinge: [{ icon: 'schnuller', x: 36, y: 60, fliegt: true }, { icon: 'herz', x: 56, y: 62, fliegt: true }] } ] },
   { id: 'knast', szenen: [
     { dauer: 3.4, buehne: 'zelle', text: 'So hattest du dir die Elternzeit nicht vorgestellt.', akteure: [{ wer: 'ich', von: 50, nach: 50 }], dinge: [{ icon: 'hase', x: 70, y: 55, fliegt: true }] } ] },
   { id: 'beute', szenen: [

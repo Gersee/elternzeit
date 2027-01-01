@@ -1,4 +1,6 @@
 // Spielstand, Skills und Wirkungen. Alles in G.S ist reines JSON und wird im Browser gespeichert.
+import { sorten } from '../daten/getraenke.js';
+import tagesquests, { regeln as tqRegeln } from '../daten/tagesquests.js';
 import cfg from '../daten/einstellungen.js';
 import skills from '../daten/skills.js';
 import { typen, eigenschaften } from '../daten/charaktere.js';
@@ -31,7 +33,7 @@ export const optionenSpeichern = () => schreib(OPT, opt);
 const auslosen = () => { const a = Object.keys(eigenschaften), e = wahl(a), rest = a.filter((x) => x !== e && eigenschaften[e].nicht !== x && eigenschaften[x].nicht !== e); return [e, wahl(rest)]; };
 export const eigen = () => G.S.eigen.map((e) => eigenschaften[e]);
 export const faktor = (feld, k) => eigen().reduce((f, e) => f * (k ? e[feld]?.[k] ?? 1 : e[feld] ?? 1), 1);
-export const verlustFaktor = (k) => typen[G.S.typ]?.verlust?.[k] ?? 1;
+export const verlustFaktor = (k) => (typen[G.S.typ]?.verlust?.[k] ?? 1) * (k === 'schlaf' ? 1 - level('sekundenschlaf') * 0.025 : 1);
 
 // Reihenfolge der Tage: '1' bis '13', dazwischen die Festtage an ausgeloster Stelle
 export function planen() {
@@ -57,14 +59,17 @@ export function neu(ich, partner, kind, start = {}) {
   G.S = { v: 1, ich, partner, kind, typ, eigen: eigenArt, eigenBekannt: 1, gewicht: { supermarkt: 0.4 + Math.random() * 1.2, spielplatz: 0.4 + Math.random() * 1.2, garderobe: 0.4 + Math.random() * 1.2 }, plan: planen(), kap: 0, herz: regeln.start, album: [], min: cfg.tagBeginn, geld: cfg.startgeld,
     b: { schlaf: 55, ruhe: 70, ich: 60, paar: 75, freunde: 70 }, k: { hunger: 60, windel: 55, muede: 90, naehe: 80, luft: 100 },
     kindOrt: 'dabei', kindBis: 0, kita: 'zu', imBett: false, inv: { ...cfg.vorratStart }, xp, kxp, pxp,
-    bekannt: Object.keys(skills).filter((k) => skills[k].sichtbar), vorher: null, x: 0, y: 0, rad: false, quest: null, fertig: [], quests: [], letzteQuest: 0,
-    flags: {}, sperre: {}, tag: tagLeer(), gesamt: { taten: {}, quests: 0, knast: 0, sterne: 0, schau: 0 }, buch: null, buecher: [], partnerBis: 0, paarAbende: 0, babyAb: 0, baby: null };
-  G.S.vorher = abzug(G.S); G.aufstiege = [];
+    bekannt: Object.keys(skills).filter((k) => skills[k].sichtbar), vorher: null, beginn: null, x: 0, y: 0, rad: false, quest: null, fertig: [], quests: [], letzteQuest: 0,
+    flags: {}, sperre: {}, tag: tagLeer(), gesamt: { taten: {}, quests: 0, knast: 0, sterne: 0, schau: 0 }, buch: null, buecher: [], partnerBis: 0, paarAbende: 0, babyAb: 0, babySeit: 0, paarNull: 0, tee: 0, teeRekord: 0, tq: tqLeer(), tqAb: zufall(...tqRegeln.erste), arbeit: '', arbeitGefragt: 0, babys: [] };
+  G.S.vorher = abzug(G.S); G.S.beginn = abzug(G.S); G.aufstiege = [];
   return G.S;
 }
 // Skill-Stand zu Beginn eines Abschnitts, für den Rückblick am Abend
 export const abzug = (s) => ({ xp: { ...s.xp }, kxp: { ...s.kxp }, pxp: { ...s.pxp }, bekannt: [...s.bekannt] });
-export const tagLeer = () => ({ schrei: 0, taten: 0, gut: 0, kollaps: 0, bettUm: 0, stoer: 0, schau: [] });
+// Laufende Tagesquest: id leer = heute keine
+export const tqLeer = () => ({ id: '', schritt: 0, pannen: 0, ab: 0, zeigen: 1 });
+export const tqAktiv = () => tagesquests.find((q) => q.id === G.S.tq.id) || null;
+export const tagLeer = () => ({ schrei: 0, taten: 0, gut: 0, kollaps: 0, bettUm: 0, stoer: 0, spontan: 0, arbeit: 0, anruf: 0, schau: [] });
 export const speichern = () => !!G.S && schreib(KEY, G.S);
 export const loeschen = () => { try { localStorage.removeItem(KEY); } catch { /* kein Speicher */ } };
 
@@ -84,10 +89,10 @@ export function laden() {
   const { ich, partner, kind } = s;
   misch(s, d);
   Object.assign(s, { ich, partner, kind });
-  const texte = (a) => Array.isArray(a) ? a.filter((x) => typeof x === 'string').slice(0, 200) : [];
+  const texte = (a) => Array.isArray(a) ? a.filter((x) => typeof x === 'string').slice(0, 400) : [];
   for (const t of ['xp', 'kxp', 'pxp']) for (const k in s[t]) s[t][k] = klemme(Math.round(s[t][k]), 0, 9999);
   s.fertig = texte(d.fertig); s.bekannt = texte(d.bekannt).filter((k) => Object.hasOwn(skills, k)); s.buecher = texte(d.buecher);
-  if (d.vorher && typeof d.vorher === 'object') { s.vorher.bekannt = texte(d.vorher.bekannt).filter((k) => Object.hasOwn(skills, k)); for (const t of ['xp', 'kxp', 'pxp']) for (const k in s[t]) s.vorher[t][k] = klemme(s.vorher[t][k], 0, s[t][k]); } else s.vorher = abzug(s);
+  for (const v of ['vorher', 'beginn']) if (d[v] && typeof d[v] === 'object') { s[v].bekannt = texte(d[v].bekannt).filter((k) => Object.hasOwn(skills, k)); for (const t of ['xp', 'kxp', 'pxp']) for (const k in s[t]) s[v][t][k] = klemme(s[v][t][k], 0, s[t][k]); } else s[v] = abzug(s);
   s.quests = Array.isArray(d.quests) ? d.quests.filter((q) => q && typeof q.id === 'string' && Number.isFinite(q.ab)).map((q) => ({ id: q.id, ab: q.ab })) : [];
   s.quest = d.quest && typeof d.quest.id === 'string' && typeof d.quest.szene === 'string' ? { id: d.quest.id, szene: d.quest.szene } : null;
   s.buch = d.buch && Number.isInteger(d.buch.nr) && Number.isFinite(d.buch.x) && Number.isFinite(d.buch.y) ? { nr: d.buch.nr, x: d.buch.x, y: d.buch.y } : null;
@@ -97,8 +102,11 @@ export function laden() {
   s.eigen = texte(d.eigen).filter((e) => Object.hasOwn(eigenschaften, e)).slice(0, 2); if (s.eigen.length < 2) s.eigen = auslosen();
   if (!Object.hasOwn(typen, s.typ)) s.typ = 'ruhepol';
   const zahlen = (o) => Object.fromEntries(Object.entries(o || {}).filter(([k, v]) => /^[a-z_]{1,30}$/.test(k) && (Number.isFinite(v) || v === true)));
-  const by = d.baby;
-  s.baby = by && typeof by === 'object' && by.k ? { name: saubereFigur(by).name, k: Object.fromEntries(['hunger', 'windel', 'naehe'].map((k) => [k, klemme(Number(by.k[k]) || 0)])) } : null;
+  // Früher gab es höchstens ein Geschwisterkind (baby), jetzt eine Liste
+  { const q = tagesquests.find((q) => q.id === s.tq.id); if (!q || !Number.isInteger(s.tq.schritt) || s.tq.schritt < 0 || s.tq.schritt >= q.schritte.length) s.tq = tqLeer(); s.tq.pannen = klemme(s.tq.pannen, 0, 99); s.tqAb = klemme(Math.round(s.tqAb), 0, 20); }
+  s.tee = klemme(s.tee, 0, s.min); s.teeRekord = klemme(Math.round(s.teeRekord), 0, 1440); s.arbeit = ['heim', 'buero'].includes(d.arbeit) ? d.arbeit : ''; s.babyAb = klemme(Math.round(s.babyAb), 0, s.plan.length - 1); s.babySeit = klemme(s.babySeit, 0, s.kap);
+  const babys = Array.isArray(d.babys) ? d.babys : d.baby ? [d.baby] : [];
+  s.babys = babys.filter((b) => b && typeof b === 'object' && b.k && typeof b.k === 'object').slice(0, cfg.zweites.max).map((b) => ({ name: saubereFigur(b).name, seit: Number.isInteger(b.seit) ? klemme(b.seit, 0, s.kap) : s.kap, k: Object.fromEntries(['hunger', 'windel', 'naehe'].map((k) => [k, klemme(Number(b.k[k]) || 0)])) }));
   s.flags = zahlen(d.flags); s.sperre = zahlen(d.sperre); s.gesamt.taten = zahlen(d.gesamt?.taten);
   G.S = alt;
   return s;
@@ -106,14 +114,14 @@ export function laden() {
 const farbe = (f, e) => /^#[0-9a-f]{6}$/i.test(f) ? f : e;
 export function saubereFigur(f) {
   return { name: String(f.name || '').replace(/[^\p{L}\p{M}\p{N} .'-]/gu, '').trim().slice(0, 14) || 'Alex', w: !!f.w, haut: farbe(f.haut, '#f2c49b'), haar: farbe(f.haar, '#6b4226'),
-    frisur: ['kurz', 'lang', 'dutt', 'locken', 'glatze'].includes(f.frisur) ? f.frisur : 'kurz', oben: farbe(f.oben, '#3d7ea6'), hose: farbe(f.hose, '#3b4a63'), bart: !!f.bart };
+    frisur: ['kurz', 'lang', 'dutt', 'locken', 'glatze'].includes(f.frisur) ? f.frisur : 'kurz', oben: farbe(f.oben, '#3d7ea6'), hose: farbe(f.hose, '#3b4a63'), bart: !!f.bart, trinkt: f.trinkt === 'tee' ? 'tee' : 'kaffee' };
 }
 
 // ---- Texte: {ich} {kind} {partner} {w:Mama|Papa} {p:sie|er}
 export function fuelle(t) {
   const s = G.S;
   return String(t).replace(/\{w:([^|}]*)\|([^}]*)\}/g, (_, a, b) => s.ich.w ? a : b).replace(/\{p:([^|}]*)\|([^}]*)\}/g, (_, a, b) => s.partner.w ? a : b)
-    .replace(/\{(ich|kind|partner|baby)\}/g, (_, k) => s[k]?.name || 'das Baby');
+    .replace(/\{(ich|kind|partner|baby|mittel|trank)\}/g, (_, k) => k === 'trank' ? sorten[s.ich.trinkt]?.name || 'Kaffee' : (k === 'baby' ? s.babys.at(-1) : k === 'mittel' ? s.babys[0] : s[k])?.name || 'das Baby');
 }
 
 // ---- Skills
@@ -148,6 +156,7 @@ export function wirke(e = {}) {
   const S = G.S, aus = [];
   const zeig = (n, v, einheit = '') => { const r = Math.round(v); if (r) aus.push([`${n} ${r > 0 ? '+' : '−'}${Math.abs(r)}${einheit}`, r > 0]); };
   for (const [k, v] of Object.entries(e)) {
+    if (k === 'paar') paarMoment(v);
     if (BEDARF[k]) { S.b[k] = klemme(S.b[k] + v); zeig(BEDARF[k][0], v); }
     else if (KINDBEDARF[k]) { S.k[k] = klemme(S.k[k] + v); }
     else if (VORRAT[k]) { const a = S.inv[k]; S.inv[k] = klemme(a + v, 0, 20); zeig(VORRAT[k][0], S.inv[k] - a); }
@@ -165,12 +174,30 @@ export function wirke(e = {}) {
   }
   return aus;
 }
+// ---- Geschwister. Größere brauchen weniger und laufen selbst
+export const babyAlter = (b, S = G.S) => Math.max(0, S.kap - b.seit);
+export const babyLaeuft = (b) => babyAlter(b) >= 3;
+export const babyBedarf = (b, k) => cfg.zweites.bedarf[k] * Math.max(0.5, 1 - babyAlter(b) * cfg.zweites.groesser) * (G.S.babys.length > 1 ? 0.8 : 1);
+export function babysBrauchen(h) { if (G.S.kindOrt !== 'partner') for (const b of G.S.babys) for (const k in b.k) b.k[k] = klemme(b.k[k] - babyBedarf(b, k) * h); }
+// Erster Tag, der mindestens neun Monate entfernt ist. 0 = vor der Einschulung wird das nichts mehr
+export function geburtKap(S = G.S) {
+  const m = (i) => tagDaten({ ...S, kap: i }).monat, ziel = m(S.kap) + cfg.zweites.monate; for (let i = S.kap + 1; i < S.plan.length; i++) if (m(i) >= ziel && !tagDaten({ ...S, kap: i }).fest) return i; return 0;
+}
+// Kann gerade ein weiteres Kind unterwegs sein?
+export function platzFuerKind(S = G.S, K = G.kapitel) {
+  const z = cfg.zweites; return S.babys.length < z.max && !S.babyAb && K.stufe >= z.abKapitel && K.stufe <= z.bisKapitel && geburtKap(S) > 0 && S.babys.every((b) => babyAlter(b, S) >= z.abstand);
+}
+// Ein Moment zu zweit nach langer Durststrecke: Manchmal reicht einer.
+export function paarMoment(v) {
+  const S = G.S, d = cfg.zweites.durst; if (v < d.moment) return false; const lang = S.paarNull >= d.stunden; S.paarNull = 0;
+  if (!lang || !G.kapitel || !platzFuerKind() || Math.random() >= d.chance) return false; S.flags.funke = true; return true;
+}
 // Übersprungene Zeit kostet halb so viel wie erlebte
 export function vergeht(min, kapitel = G.kapitel) {
   const S = G.S, h = min / 60;
   S.min += min;
   if (S.kindOrt === 'dabei' && kapitel) for (const k in S.k) S.k[k] = klemme(S.k[k] - kapitel.bedarf[k] * faktor('bedarf', k) * h * 0.5);
-  if (S.baby && S.kindOrt !== 'partner') for (const k in S.baby.k) S.baby.k[k] = klemme(S.baby.k[k] - cfg.zweites.bedarf[k] * h * 0.5);
+  babysBrauchen(h * 0.5);
   for (const k in S.b) S.b[k] = klemme(S.b[k] - cfg.verlust[k] * verlustFaktor(k) * h * 0.5);
 }
 export const uhr = (m) => { m = Math.floor(m) % 1440; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(Math.floor(m % 60)).padStart(2, '0'); };

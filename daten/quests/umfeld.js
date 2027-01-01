@@ -103,7 +103,7 @@ export default [
     start: { text: 'Level aufgestiegen! {baby} ist da: 3480 Gramm, Lungen in Konzertqualität. {kind} betrachtet das Baby lange. „Schön. Und wann bringen wir es zurück?“', optionen: [
       { text: '„Du bist jetzt groß und mein Assistent“', probe: ['kind:selbst', 4], dann: 'assistent', sonst: 'eifersucht' }, { text: 'Erst mal {kind} auf den Schoß nehmen', dann: 'schoss' } ] },
     assistent: { text: '{kind} holt Windeln, verteilt Schnuller und erstellt Dienstpläne. Du wirst Dienstag beurteilt.', effekt: { ruhe: 10, kxp: { selbst: 4 } }, ende: 'gut' },
-    schoss: { text: 'Platz ist für beide. Ein Knie pro Kind. Für den Kaffee hast du kein Knie mehr.', effekt: { naehe: 50, kxp: { mut: 2 } }, ende: 'gut' },
+    schoss: { text: 'Platz ist für beide. Ein Knie pro Kind. Für den {trank} hast du kein Knie mehr.', effekt: { naehe: 50, kxp: { mut: 2 } }, ende: 'gut' },
     eifersucht: { text: '{kind} ist ab sofort auch ein Baby und möchte getragen werden. 14 Kilo Baby. Mit Meinung.', effekt: { naehe: -30, ruhe: -10, xp: { nerven: 2 } }, ende: 'schlecht' } } },
 
   { id: 'beide_schreien', titel: 'Stereo', ausloeser: 'zeit', vorrat: true, ab: 6, bis: 13, um: '16:30', zweit: true, szenen: {

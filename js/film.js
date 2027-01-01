@@ -32,7 +32,7 @@ export function film(f) {
       const p = (a, b, w, h, q) => { x.fillStyle = q; x.fillRect(Math.round(a), Math.round(b), Math.ceil(w), Math.ceil(h)); }, k = Math.min(1, t / (s.dauer * 0.75)); BUEHNE[s.buehne](p, B, H, m, x);
       const breite = Math.min(B, 260), l0 = (B - breite) / 2;
       for (const a of s.akteure) {
-        const px = l0 + breite * (a.von + (a.nach - a.von) * k) / 100, geht = a.von !== a.nach && k < 1, r = geht ? (a.nach > a.von ? 3 : 2) : 0, huepf = a.huepft ? Math.abs(Math.sin(t * 8)) * 7 : 0, baby = a.wer === 'baby', look = baby ? S.baby && f.id === 'geschwister' ? { ...S.kind, oben: '#ffc93c' } : S.kind : S[a.wer] || { haut: '#f2c49b', frisur: 'kurz', hose: '#3b4a63', ...kinder[a.wer] };
+        const px = l0 + breite * (a.von + (a.nach - a.von) * k) / 100, geht = a.von !== a.nach && k < 1, r = geht ? (a.nach > a.von ? 3 : 2) : 0, huepf = a.huepft ? Math.abs(Math.sin(t * 8)) * 7 : 0, baby = a.wer === 'baby', look = baby ? S.babys.length && ['geschwister', 'drittes'].includes(f.id) ? { ...S.kind, oben: '#ffc93c' } : S.kind : S[a.wer] || { haut: '#f2c49b', frisur: 'kurz', hose: '#3b4a63', ...kinder[a.wer] };
         const g = baby ? -1 : a.wer === 'kind' ? Math.max(1, G.kapitel.groesse) : a.wer === 'ich' || a.wer === 'partner' ? 0 : 2, bauch = a.bauchFrau && (look.w || (a.wer === 'partner' && !S.ich.w && !S.partner.w));
         const bildf = figur(look, r, geht ? [0, 1, 0, 2][Math.floor(t * 8) % 4] : 0, { groesse: g, bauch, trage: a.traegt ? '#6b4226' : null }), y = m + 34 - huepf;
         x.save(); x.translate(Math.round(px), Math.round(y)); if (a.flach) { x.translate(0, -8); x.rotate(baby ? 0 : -Math.PI / 2); } x.drawImage(bildf, -24, a.flach && !baby ? -30 : -60, 48, 64); x.restore();

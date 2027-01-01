@@ -12,9 +12,11 @@
 //                  Jede kommt höchstens einmal pro Spiel, viele in einem Spiel gar nicht.
 //   wenn           Bedingung: { skill: ['einbruch', 4] } | { eigen: 'autoschlaefer' } | { typ: 'planer' } | { merke: 'name' }
 //   kitaZeit       true = nur, während das Kind in der Kita ist
-//   zweit          true = nur, wenn es ein zweites Kind gibt
+//   zweit / dritt  true = nur, wenn es ein zweites / drittes Kind gibt
+//   unmoeglich     true = eigener Lostopf für absurde Forderungen, siehe unmoeglich.js
 //   ohneKind       true = darf auch kommen, wenn das Kind schläft oder in der Kita ist
 //   szenen         start ist immer die erste. Jede Szene hat text und eines davon:
+//   Spiele: zeitpunkt (schritte), merken (4 symbole), takt, schleichen, formular (satz), zaehne, loeffel, anziehen, tesafilm, suchen (ziel: Icon), flecken. Alle: schwer 0-3
 //     optionen     [{ text, dann, sonst, effekt }] und wahlweise
 //                  probe: ['skill', schwierigkeit 1-10]   auch 'kind:essen' oder 'partner:kochen' (siehe familie.js)
 //                  spiel: { art, ... }   Minispiel        schauplatz: 'id'   eigene Karte
@@ -23,13 +25,16 @@
 //   effekt         schlaf ruhe ich paar freunde | hunger windel muede naehe luft | geld windeln tuecher essen
 //                  zeit (Minuten) | xp: { skill: n } | kxp / pxp: dasselbe für Kind und Partner | kind: 'dabei' 'schlaeft' 'kita' 'partner' | teleport: 'ort' | merke: 'name' | film: 'id' aus filme.js
 //
-// PLATZHALTER      {ich} {kind} {partner} {baby} (zweites Kind)   {w:Mama|Papa} je nach Spielfigur   {p:sie|er} je nach Partnerfigur
+// PLATZHALTER      {ich} {kind} {partner} {baby} (jüngstes Kind) {mittel} (mittleres von dreien)   {w:Mama|Papa} je nach Spielfigur   {p:sie|er} je nach Partnerfigur
 import baby from './baby.js';
 import kleinkind from './kleinkind.js';
 import kita from './kita.js';
 import vorschule from './vorschule.js';
 import vorrat from './vorrat.js';
 import umfeld from './umfeld.js';
+import wahnsinn from './wahnsinn.js';
+import elternkraft from './elternkraft.js';
+import unmoeglich from './unmoeglich.js';
 import nacht from './nacht.js';
 import feste from './feste.js';
-export default [...baby, ...kleinkind, ...kita, ...vorschule, ...vorrat, ...umfeld, ...feste, ...nacht];
+export default [...baby, ...kleinkind, ...kita, ...vorschule, ...vorrat, ...umfeld, ...wahnsinn, ...unmoeglich, ...elternkraft, ...feste, ...nacht];

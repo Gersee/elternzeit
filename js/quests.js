@@ -56,7 +56,7 @@ export async function starteQuest(id, szene = 'start') {
     if (e === 'offen') { const sz = q.szenen[S.quest.szene]; melde('quest', 'Neues Ziel', sz.hinweis); return e; }
     if (!S.fertig.includes(id)) S.fertig.push(id);
     S.letzteQuest = S.min; S.gesamt.quests++;
-    if (e === 'gut') { S.tag.gut++; herz(regeln.questGut); melde('gut', 'Mission erfüllt', q.titel); } else if (e === 'schlecht') melde('schlecht', 'Ging schief', `${q.titel}. Aber du hast was gelernt.`);
+    if (e === 'gut') { S.tag.gut++; herz(regeln.questGut); melde('gut', 'Quest erfüllt', q.titel); } else if (e === 'schlecht') melde('schlecht', 'Ging schief', `${q.titel}. Aber du hast was gelernt.`);
     return e;
   } finally { G.halt--; }
 }

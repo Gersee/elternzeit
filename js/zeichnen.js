@@ -1,5 +1,5 @@
 // Malt die Stadt und die Schauplätze: Kamera, Figuren, Schilder, Sprechblasen, Nachtlicht, Zielpfeil.
-import { G } from './zustand.js';
+import { G, babyLaeuft } from './zustand.js';
 import { $ } from './ui.js';
 import { zeichneFigur, kinderwagen, schrittVon } from './figuren.js';
 import { iconCanvas } from './icons.js';
@@ -8,7 +8,7 @@ const c = $('welt'), x = c.getContext('2d');
 let z = 3, dpr = 1, zeit = 0;
 export const kam = { x: 0, y: 0, b: 0, h: 0 };
 export function groesse() {
-  dpr = Math.min(3, devicePixelRatio || 1); const w = Math.round(innerWidth * dpr), h = Math.round(innerHeight * dpr);
+  dpr = Math.min(3, devicePixelRatio || 1); const w = Math.round((c.clientWidth || innerWidth) * dpr), h = Math.round(innerHeight * dpr);
   if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
   z = Math.max(1, Math.round(Math.min(w / 205, h / 205))); kam.b = w / z; kam.h = h / z;
 }
@@ -60,16 +60,18 @@ function auto(a) { // von oben gezeichnet
 }
 
 export function maleStadt(R, dt) {
-  zeit += dt; const S = G.S, k = G.karte, st = G.kapitel.stufe, P = R.p, d = [], drin = k.innen(P.x, P.y), trage = S.kindOrt === 'dabei' && G.kapitel.kind === 'trage' ? S.kind.haar : S.baby && S.kindOrt !== 'partner' ? S.kind.haar : null;
+  zeit += dt; const S = G.S, k = G.karte, st = G.kapitel.stufe, P = R.p, d = [], drin = k.innen(P.x, P.y), trage = S.kindOrt === 'dabei' && G.kapitel.kind === 'trage' ? S.kind.haar : S.babys.some((b) => !babyLaeuft(b)) && S.kindOrt !== 'partner' ? S.kind.haar : null;
   folge(k, P); boden(k);
   if (S.rad) d.push({ s: P.y + 1, mal: () => { radfahren(P, S); } }); 
-  d.push(person(S.ich, P, { groesse: 0, trage: S.rad ? null : trage }, S.rad));
+  const rund = !!S.babyAb && S.kap > S.babySeit, traegt = S.ich.w || !S.partner.w ? 'ich' : 'partner';
+  d.push(person(S.ich, P, { groesse: 0, trage: S.rad ? null : trage, bauch: rund && traegt === 'ich' }, S.rad));
   const kg = G.kapitel.groesse, K = R.kind;
   if (S.kindOrt === 'dabei' && !S.rad) {
     if (G.kapitel.kind === 'wagen') { if (drin) d.push(person(S.kind, K, { groesse: -1 })); else { const [a, b] = [[0, 13], [0, -11], [-15, 1], [15, 1]][P.r]; d.push({ s: P.y + b, mal: () => kinderwagen(x, Math.round(P.x + a), Math.round(P.y + b), P.r) }); } }
     else if (G.kapitel.kind === 'laeuft') d.push(person(S.kind, K, { groesse: kg }));
   }
-  if (R.partner.da) d.push(person(S.partner, R.partner, { groesse: 0, trage: S.kindOrt === 'partner' && G.kapitel.kind === 'trage' ? S.kind.haar : null }));
+  if (S.kindOrt !== 'partner' && !S.rad) R.geschwister.forEach((q) => d.push(person({ ...S.kind, oben: q.oben }, q, { groesse: 1 })));
+  if (R.partner.da) d.push(person(S.partner, R.partner, { groesse: 0, trage: S.kindOrt === 'partner' && G.kapitel.kind === 'trage' ? S.kind.haar : null, bauch: rund && traegt === 'partner' }));
   if (S.kindOrt === 'partner' && R.partner.da && G.kapitel.kind !== 'trage') d.push(person(S.kind, { x: R.partner.x + 11, y: R.partner.y + 2, r: R.partner.r, geht: R.partner.geht }, { groesse: G.kapitel.kind === 'wagen' ? -1 : kg }));
   for (const w of R.leute) d.push(person(w.look, w, { groesse: w.g || 0 }));
   for (const a of R.autos) if (sicht(a.x, a.y)) d.push({ s: a.y + 7, mal: () => auto(a) });

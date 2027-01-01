@@ -123,6 +123,77 @@ export const HAND = {
       };
     });
   },
+  // Videokonferenz oben, Kind unten: beide bei Laune halten. Läuft das Kind durchs Bild, schnell die Kamera aus.
+  jonglieren(titel, o, lvl, schwer) {
+    const { fall, reaktion, zeit } = werte.jonglieren(lvl, schwer);
+    return flaeche('Beides gleichzeitig', 'Halte oben den Chef und unten dein Kind bei Laune. Lange drücken!', zeit + 1, (p, x, sag) => {
+      const CHEF = { haut: '#f2c49b', haar: '#b9bec4', frisur: 'kurz', oben: '#3a3a48', hose: '#22262e' }, LEUTE = [{ haut: '#8d5a3b', haar: '#2b2230', frisur: 'locken', oben: '#d63f45', hose: '#333333' }, { haut: '#f9dcc0', haar: '#a63f24', frisur: 'lang', oben: '#4d8f35', hose: '#333333' }];
+      let chef = 75, kind = 75, uhr = 0, war = false, lauf = null, naechster = 3.2, aus = 0;
+      const balken = (X, Y, v) => { p(X, Y, 62, 7, '#22313a'); p(X + 1, Y + 1, 60, 5, '#fff6dc'); p(X + 1, Y + 1, 60 * v / 100, 5, v < 28 ? '#e5484d' : v < 55 ? '#ffc93c' : '#6bb04a'); };
+      return (dt, z) => {
+        uhr += dt; aus = Math.max(0, aus - dt); const tempo = 1 + uhr / 26, neu = z.unten && !war; war = z.unten; const knopf = z.x > 128 && z.y > 46 && z.y < 70;
+        if (neu && knopf) { aus = 1.1; ton('klick'); if (lauf && !lauf.gut) { lauf.gut = true; chef = Math.min(100, chef + 8); ton('treffer'); sag('Kamera aus! „Kurze Bildstörung.“'); } }
+        const oben = z.unten && !knopf && z.y < 72, unten = z.unten && z.y >= 72;
+        chef = klemme(chef + (oben ? 66 : -fall * tempo) * dt, 0, 100); kind = klemme(kind + (unten ? 66 : -fall * tempo) * dt, 0, 100);
+        if ((naechster -= dt) <= 0 && !lauf) { lauf = { t: 0 }; naechster = 4.2; ton('hinweis'); sag('Es kommt ins Bild! Kamera aus!'); }
+        if (lauf) { lauf.t += dt; if (lauf.t > reaktion && !lauf.gut) { lauf.gut = true; chef = Math.max(0, chef - 34); ton('daneben'); vibriere(60); sag(wahl(['Der Chef hat gewinkt. Das Kind auch.', '„Ist das ein Umhang?“ Ja.', 'Elf Kollegen schreiben: „Süß!“'])); } if (lauf.t > 2.4) lauf = null; }
+        if (chef <= 0 || kind <= 0) return false; if (uhr >= zeit) return true;
+        p(0, 0, B, H, '#d9a066'); p(0, 0, B, 71, '#22313a'); p(3, 3, 164, 64, '#31546a'); p(6, 6, 74, 58, '#8fb7d9'); p(84, 6, 40, 27, '#d8c795'); p(84, 37, 40, 27, '#c5d8b8');
+        x.save(); x.beginPath(); x.rect(6, 6, 74, 58); x.clip(); x.drawImage(figur(CHEF, 0, oben ? Math.floor(uhr * 8) % 3 : 0), 14, 8 + (chef < 28 ? Math.sin(uhr * 40) : 0), 58, 78); x.restore();
+        LEUTE.forEach((l, i) => { x.save(); x.beginPath(); x.rect(84, 6 + i * 31, 40, 27); x.clip(); x.drawImage(figur(l, 0, 0), 88, 5 + i * 31, 32, 43); x.restore(); });
+        p(128, 6, 36, 36, aus ? '#22262e' : '#f3e3c3'); if (!aus) { x.save(); x.beginPath(); x.rect(128, 6, 36, 36); x.clip(); x.drawImage(figur(G.S.ich, 0, 0), 128, 8, 36, 48); if (lauf) { const X = 118 + lauf.t / 2.4 * 52; p(X + 2, 24, 15, 15, '#e5484d'); x.drawImage(figur(G.S.kind, 3, Math.floor(uhr * 10) % 3, { groesse: 3 }), X, 12, 24, 32); } x.restore(); }
+        const rot = lauf && !lauf.gut && Math.floor(uhr * 8) % 2; p(128, 46, 36, 18, '#fff6dc'); p(129, 47, 34, 16, rot ? '#e5484d' : '#5a6670'); zeig(x, 'kamera', 146, 55, 1.6); balken(12, 55, chef);
+        p(0, 71, B, 2, '#8f5d3a'); for (let i = 0; i < 4; i++) p(0, 84 + i * 14, B, 1, '#c98e54'); p(50, 108, 70, 18, '#e9a6a6'); p(53, 111, 64, 12, '#dd9494');
+        x.drawImage(figur(G.S.kind, 0, unten ? 0 : Math.floor(uhr * (kind < 28 ? 12 : 4)) % 3, { groesse: 3 }), 66, 76 - (unten ? Math.abs(Math.sin(uhr * 9)) * 3 : 0), 38, 50); zeig(x, 'kloetze', 126, 116, 2); zeig(x, 'ente', 42, 117, 2); if (unten) zeig(x, 'herz', 112, 84 - uhr * 20 % 8, 1.6); else if (kind < 28) zeig(x, 'ausruf', 112, 84, 1.8); balken(6, 78, kind);
+      };
+    });
+  },
+  // Kram beiseiteziehen, bis das Gesuchte oben liegt, dann antippen. Das Kind wirft alles wieder drauf.
+  suchen(titel, o, lvl, schwer) {
+    const { kram, zeit } = werte.suchen(lvl, schwer);
+    return flaeche('Wo ist es?', 'Kram beiseiteziehen. Gesuchtes gefunden? Antippen!', zeit, (p, x, sag) => {
+      const ALLES = ['schuh', 'hose', 'kloetze', 'banane', 'buch', 'ente', 'keks', 'hut', 'auto', 'dose', 'creme', 'jacke', 'tuch', 'eis', 'loewe', 'pinguin', 'schaufel', 'bild', 'moehre', 'robo', 'muetze', 'schnuller'].filter((i) => i !== o.ziel && !(o.ziel === 'ameise' && i === 'keks'));
+      const rund = (r) => { const w = Math.random() * 6.3, d = Math.sqrt(Math.random()) * r; return [83 + Math.cos(w) * d * 1.45, 74 + Math.sin(w) * d]; }, [zx, zy] = rund(24), teile = [{ i: o.ziel, x: zx, y: zy, g: 1.5, ziel: true }];
+      for (let i = 0; i < 4; i++) teile.push({ i: wahl(ALLES), x: zx - 5 + Math.random() * 10, y: zy - 5 + Math.random() * 10, g: 2.5 }); // deckt das Gesuchte sicher zu
+      while (teile.length < kram) { const [a, b] = rund(38); teile.push({ i: wahl(ALLES), x: a, y: b, g: 2 + Math.random() * 0.7 }); }
+      let griff = null, war = false, t = 5, flug = null, uhr = 0;
+      return (dt, z) => {
+        uhr += dt; t -= dt;
+        if (z.unten && !war) { griff = null; for (let i = teile.length; i--;) { const q = teile[i]; if (Math.abs(q.x - z.x) < q.g * 4.4 && Math.abs(q.y - z.y) < q.g * 4.4) { if (q.ziel) { ton('treffer'); return true; } griff = q; teile.splice(i, 1); teile.push(q); q.dx = q.x - z.x; q.dy = q.y - z.y; ton('klick'); break; } } }
+        if (!z.unten) griff = null; war = z.unten;
+        if (griff) { griff.x = klemme(z.x + griff.dx, 6, B - 6); griff.y = klemme(z.y + griff.dy, 24, H - 6); }
+        if (t <= 0) { t = 4.5 + lvl * 0.25 - schwer * 0.5; const k = teile[0]; flug = { i: wahl(ALLES), x: 150, y: 16, tx: k.x - 14 + Math.random() * 28, ty: k.y - 10 + Math.random() * 20, g: 2.3, t: 0 }; sag(wahl(['„Ich helfe!“ Plumps.', '„Das gehört auch da rein!“', '„Ist es DAS?“ Nein. Danke.', 'Es wird mehr statt weniger.'])); }
+        if (flug) { flug.t += dt * 1.8; if (flug.t >= 1) { teile.push({ i: flug.i, x: flug.tx, y: flug.ty, g: flug.g }); flug = null; ton('daneben'); } }
+        p(0, 0, B, H, '#e9c58d'); for (let i = 0; i < 6; i++) p(0, 20 + i * 20, B, 1, '#d8ae72'); p(0, 0, B, 20, '#f3dfb0'); p(0, 19, B, 2, '#8f5d3a'); p(18, 30, 134, 96, '#c9755f'); p(22, 34, 126, 88, '#d98d74'); p(26, 38, 118, 80, '#cf8068');
+        for (const q of teile) zeig(x, q.i, q.x, q.y, q.g);
+        if (flug) zeig(x, flug.i, flug.x + (flug.tx - flug.x) * flug.t, flug.y + (flug.ty - flug.y) * flug.t - Math.sin(flug.t * 3.1) * 18, flug.g);
+        p(4, 2, 30, 17, '#22313a'); p(5, 3, 28, 15, '#fff6dc'); zeig(x, o.ziel, 19, 11, 1.4); x.drawImage(figur(G.S.kind, 0, Math.floor(uhr * 5) % 2, { groesse: 3 }), 138, -8, 24, 32);
+      };
+    });
+  },
+  // Flecken wegwischen. Der Lappen ist irgendwann voll und muss in den Eimer. Das Kind hat Marmelade an den Händen.
+  flecken(titel, o, lvl, schwer) {
+    const { fassung, zeit, neu } = werte.flecken(lvl, schwer);
+    return flaeche('Das muss raus', 'Flecken wegwischen. Lappen voll? In den Eimer tunken!', zeit, (p, x, sag) => {
+      const F = ['#7a3f8f', '#a8324a', '#6b4226', '#d9822b'], flecken = [], klecks = (a, b, r) => flecken.push({ x: a, y: b, r, s: 1, f: wahl(F), t: Array.from({ length: 7 }, () => [(Math.random() - 0.5) * 1.5, (Math.random() - 0.5) * 1.3, 0.35 + Math.random() * 0.4]) });
+      const platz = () => { let a, b, n = 0; do { a = 18 + Math.random() * 130; b = 28 + Math.random() * 62; } while (++n < 20 && flecken.some((q) => Math.hypot(q.x - a, q.y - b) < 22)); return [a, b]; };
+      for (let i = 0; i < 6 + schwer; i++) klecks(...platz(), 9 + Math.random() * 4);
+      let dreck = 0, lx = 85, ly = 100, t = neu + 1.5, hand = 4 + schwer, kx = 150, ziel = 150, uhr = 0, schaum = [];
+      return (dt, z) => {
+        uhr += dt; t -= dt; const weg = Math.hypot(z.x - lx, z.y - ly); lx = z.x; ly = z.y;
+        if (z.x < 32 && z.y > 102 && dreck > 0) { dreck = Math.max(0, dreck - dt * fassung * 3.2); if (!dreck) { ton('treffer'); sag('Ausgewrungen. Weiter!'); } }
+        else if (z.unten && weg > 0.2) { const q = flecken.find((q) => Math.hypot(q.x - z.x, q.y - z.y) < q.r + 7); if (q) { if (dreck >= fassung) { q.s = Math.min(1, q.s + weg * 0.002); q.r = Math.min(15, q.r + weg * 0.006); sag('Der Lappen ist voll. Du verteilst nur noch.'); } else { q.s -= Math.min(weg, 16) * 0.009; dreck += Math.min(weg, 16); if (Math.random() < 0.4) schaum.push({ x: z.x - 8 + Math.random() * 16, y: z.y - 5 + Math.random() * 10, t: 0.7 }); if (q.s <= 0.05) { flecken.splice(flecken.indexOf(q), 1); ton('treffer'); vibriere(10); if (!flecken.length) return true; } } } }
+        if (t <= 0 && hand > 0) { hand--; t = neu; const [a, b] = platz(); ziel = a; klecks(a, b, 7); ton('klick'); sag(wahl(['Patsch. Eine kleine Hand. Lila.', '„Ich wische auch!“ Mit Marmelade.', '„Guck, ein Schmetterling!“', 'Ein neuer Fleck. Er sieht aus wie Italien.'])); }
+        kx += klemme(ziel - kx, -60 * dt, 60 * dt);
+        p(0, 0, B, H, '#9fd3c7'); for (let i = 0; i < B; i += 17) p(i, 0, 8, 20, '#95c9bd'); p(4, 14, 162, 84, '#22313a'); p(5, 15, 160, 82, '#f4ead2'); p(5, 15, 160, 10, '#fff8e6'); p(5, 58, 160, 2, '#d8c9a6'); p(84, 60, 2, 37, '#d8c9a6'); p(5, 90, 160, 7, '#e2d4b2'); p(0, 98, B, 34, '#c98e54'); p(0, 98, B, 2, '#8f5d3a');
+        for (const q of flecken) { x.globalAlpha = 0.25 + q.s * 0.7; for (const [a, b, g] of q.t) { const r = Math.round(q.r * g), X = Math.round(q.x + a * q.r * 0.6), Y = Math.round(q.y + b * q.r * 0.6); p(X - r, Y - r + 2, r * 2, r * 2 - 4, q.f); p(X - r + 2, Y - r, r * 2 - 4, r * 2, q.f); } x.globalAlpha = 1; }
+        for (let i = schaum.length; i--;) { const q = schaum[i]; if ((q.t -= dt) <= 0) schaum.splice(i, 1); else p(q.x, q.y, 3, 3, '#ffffff'); }
+        x.drawImage(figur(G.S.kind, Math.abs(ziel - kx) > 2 ? (ziel > kx ? 3 : 2) : 1, Math.floor(uhr * 7) % 3, { groesse: 3 }), Math.round(kx - 13), 94, 27, 36);
+        p(4, 106, 28, 22, '#22313a'); p(5, 107, 26, 20, '#4f9fd8'); p(7, 107, 22, 5, '#cdeef2'); p(38, 120, 62, 7, '#22313a'); p(39, 121, 60, 5, '#fff6dc'); p(39, 121, 60 * klemme(dreck / fassung, 0, 1), 5, dreck > fassung * 0.8 ? '#e5484d' : '#7a3f8f');
+        const a = Math.round(z.x), b = Math.round(z.y), voll = dreck / fassung; p(a - 11, b - 7, 22, 14, '#22313a'); p(a - 10, b - 6, 20, 12, '#ffe27a'); x.globalAlpha = klemme(voll, 0, 1) * 0.8; p(a - 10, b - 6, 20, 12, '#7a3f8f'); x.globalAlpha = 1; p(a - 7, b - 3, 14, 1, '#ffffff88'); p(a - 7, b + 1, 14, 1, '#ffffff88');
+      };
+    });
+  },
   // Klebestreifen an der losen Ecke packen und langsam abziehen. Zu schnell: Es reißt. Das Kind klebt derweil weiter.
   tesafilm(titel, o, lvl, schwer) {
     const { halt, zeit, neu } = werte.tesafilm(lvl, schwer);

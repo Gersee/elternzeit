@@ -39,7 +39,9 @@ p { margin: 0; }
 .ring > .icon { background: var(--papier); border-radius: 50%; padding: 3px; }
 .ring.not { animation: puls .6s infinite alternate; }
 @keyframes puls { to { transform: scale(1.16); } }
-#ziel { position: absolute; left: max(76px, calc(env(safe-area-inset-left) + 76px)); right: 12px; top: calc(max(12px, env(safe-area-inset-top)) + 74px); padding: 6px 10px; font-size: 14px; font-weight: 700; line-height: 1.25; display: flex; gap: 8px; align-items: center; width: fit-content; max-width: 420px; }
+#mitte { position: absolute; left: max(76px, calc(env(safe-area-inset-left) + 76px)); right: 12px; top: calc(max(12px, env(safe-area-inset-top)) + 74px); display: grid; gap: 9px; justify-items: start; }
+#tq { pointer-events: auto; background: var(--gelb); border: 0; font-family: inherit; font-size: 14px; font-weight: 700; line-height: 1.2; color: inherit; padding: 5px 10px; min-height: 38px; display: flex; gap: 8px; align-items: center; cursor: pointer; text-align: left; } #tq[hidden] { display: none; }
+#ziel { padding: 6px 10px; font-size: 14px; font-weight: 700; line-height: 1.25; display: flex; gap: 8px; align-items: center; width: fit-content; max-width: 420px; }
 #ziel ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px 6px; }
 #ziel li { display: flex; align-items: center; opacity: .95; } #ziel li.ok { opacity: .3; }
 #ziel .schau { display: grid; gap: 5px; width: min(300px, 58vw); }
@@ -114,7 +116,7 @@ dialog[open] { animation: rein .18s ease-out; }
 #intro { position: fixed; inset: 0; width: 100%; height: 100%; }
 .introtext { position: fixed; left: 0; right: 0; bottom: max(90px, 14vh); text-align: center; font: 700 clamp(24px, 6.5vw, 40px)/1.15 var(--pixel); padding: 0 24px; text-shadow: 0 3px 0 var(--tinte); }
 .weiter { position: fixed; right: 18px; bottom: max(20px, env(safe-area-inset-bottom)); }
-@media (max-height: 480px) { #links { grid-auto-flow: column; top: calc(max(12px, env(safe-area-inset-top)) + 66px); } #kindleiste section { grid-auto-flow: column; width: auto; } #kindleiste h3 { align-self: center; } #ziel { left: auto; right: 14px; } #meldungen { bottom: 118px; } .titel { align-content: center; } }
+@media (max-height: 480px) { #links { grid-auto-flow: column; top: calc(max(12px, env(safe-area-inset-top)) + 66px); } #kindleiste section { grid-auto-flow: column; width: auto; } #kindleiste h3 { align-self: center; } #mitte { left: auto; right: 14px; justify-items: end; } #meldungen { bottom: 118px; } .titel { align-content: center; } }
 @media (min-width: 700px) { dialog { margin-bottom: 7vh; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 .titelbild { position: fixed; inset: 0; width: 100%; height: 100%; }
@@ -152,3 +154,31 @@ dialog[open] { animation: rein .18s ease-out; }
   .spiel canvas { height: calc(100dvh - 150px); width: auto; max-width: 100%; margin-inline: auto; }
   .dlg.bedarf { gap: 7px; padding-block: 10px; font-size: 15px; } .bedarf header .icon, .bedarf header canvas { width: 48px; height: 48px; } .bedarf header strong { font-size: 24px; } .mess.gross { height: 18px; }
 }
+
+/* Aufstieg als Feier, Finale, drei Kinder */
+.dlg.feier { position: relative; overflow: hidden; } .feier header { justify-content: center; } .feier header h2 { font-size: clamp(24px, 7vw, 34px); }
+.feier .buehne { position: relative; display: grid; place-items: center; width: 100%; height: 150px; margin: 2px 0; overflow: hidden; background: #2c5f8f; box-shadow: var(--rand); } .feier .strahlen { position: absolute; width: 720px; height: 720px; background: repeating-conic-gradient(#ffc93c 0 12deg, #f5a52d 12deg 24deg); animation: dreh 24s linear infinite; }
+@keyframes dreh { to { transform: rotate(1turn); } }
+.feier .stufen { position: relative; } .feier .stufen span { background: var(--papier); padding: 10px 14px; opacity: .85; } .feier .stufen strong { display: grid; justify-items: center; font-size: 62px; line-height: .95; padding: 12px 22px 14px; background: #fff; animation: stempel .7s cubic-bezier(.2, 1.6, .4, 1) .15s backwards; } .feier .stufen strong small { font-size: 17px; }
+@keyframes stempel { from { transform: scale(3.2) rotate(-14deg); opacity: 0; } }
+.aufstieg blockquote { margin: 0; font: 700 20px/1.3 var(--pixel); background: #fff; box-shadow: var(--rand); padding: 14px 16px; text-wrap: balance; } .aufstieg h3 { text-wrap: balance; } .legende .buehne { background: #7c1f1c; } .legende .strahlen { background: repeating-conic-gradient(#ff9db0 0 12deg, #ffc93c 12deg 24deg); } .finale .buehne .icon { position: relative; }
+.konfetti { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 2; } .konfetti i { position: absolute; top: -14px; width: 9px; height: 13px; animation: fall 2s ease-in forwards; } @keyframes fall { to { transform: translateY(900px) rotate(3turn); } }
+.skillzeile > p { font-size: 15px; }
+#kindleiste.viele { gap: 6px; } #kindleiste.viele section { padding: 4px; gap: 4px; } #kindleiste.viele section:not(:first-child) .ring { width: 32px; height: 32px; } #kindleiste.viele section:not(:first-child) .icon { width: 20px !important; height: 20px !important; }
+@media (prefers-reduced-motion: reduce) { .konfetti { display: none; } }
+@media (max-height: 480px) { .feier .buehne { height: 92px; } .feier .stufen strong { font-size: 38px; padding: 6px 16px; } }
+.was { display: block; font-size: 30px; color: var(--rot); margin-top: 6px; }
+
+/* Computer: Seitenleiste mit den Fähigkeiten, Dialoge mittig über der Spielwelt */
+#seite { display: none; }
+@media (min-width: 1100px) and (min-height: 600px) {
+  #seite:not([hidden]) { display: grid; position: fixed; top: 0; right: 0; bottom: 0; width: 320px; padding: 20px; gap: 14px; align-content: start; overflow: auto; background: var(--papier); border-left: 4px solid var(--tinte); }
+  .imSpiel { --leiste: 320px; } .imSpiel #welt { width: calc(100% - 320px); right: 320px; } .imSpiel #hud { right: 320px; } .imSpiel #aktion, .imSpiel #meldungen { right: 340px; } .imSpiel #balken { left: calc(50% - 160px); } .imSpiel dialog { margin-right: calc(160px + 50vw - 310px); }
+  #seite h2 { font-size: 28px; } #seite h3 { font-size: 20px; } #seite p { font-size: 14px; }
+  .lage { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 14px; font-weight: 700; } .lage li { display: flex; gap: 8px; align-items: center; }
+  .kurz { display: grid; gap: 9px; } .kurz > div { display: grid; grid-template-columns: 1fr auto; gap: 3px 8px; font-size: 15px; font-weight: 700; } .kurz b { font: 700 18px/1 var(--pixel); } .kurz > div > :last-child { grid-column: 1 / -1; }
+  dialog { margin-block: auto; }
+}
+/* Drei Kinder auf kleinen Handys */
+@media (max-height: 720px) and (min-height: 481px) { #kindleiste.viele { gap: 4px; } #kindleiste.viele section { padding: 3px; gap: 3px; } #kindleiste.viele .ring { width: 31px; height: 31px; } #kindleiste.viele section .icon { width: 20px !important; height: 20px !important; } #kindleiste.viele section:not(:first-child) .ring { width: 25px; height: 25px; } #kindleiste.viele section:not(:first-child) .icon { width: 17px !important; height: 17px !important; padding: 2px; } }
+.marke.kraft { background: #e5484d; }

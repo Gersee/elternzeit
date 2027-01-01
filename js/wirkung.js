@@ -12,6 +12,9 @@ export const werte = {
   loeffel: (l) => ({ zeit: 24 + l }),
   anziehen: (l) => ({ zeit: 24 + l }),
   tesafilm: (l, s = 0) => ({ halt: 105 + l * 13 - s * 10, zeit: 27 + l, neu: 4.2 + l * 0.35 - s * 0.5 }),
+  suchen: (l, s = 0) => ({ kram: 34 - l + s * 4, zeit: 17 + l }),
+  jonglieren: (l, s = 0) => ({ fall: 32 - l * 1.1 + s * 2, reaktion: 1.5 + l * 0.12 - s * 0.15, zeit: 15 }),
+  flecken: (l, s = 0) => ({ fassung: 210 + l * 24 - s * 20, zeit: 25 + l, neu: 4 + l * 0.3 - s * 0.5 }),
 };
 const zahl = (v, n = 1) => v.toFixed(n).replace('.', ',');
 // Lesbar: [Bezeichnung, Wert]
@@ -25,15 +28,22 @@ const LESBAR = {
   loeffel: (w) => [['Zeit', `${w.zeit} s`]],
   anziehen: (w) => [['Zeit', `${w.zeit} s`]],
   tesafilm: (w) => [['Ziehtempo ohne Reißen', `${Math.round(w.halt)}`], ['Zeit', `${w.zeit} s`]],
+  suchen: (w) => [['Kram im Weg', `${w.kram} Teile`], ['Zeit', `${w.zeit} s`]],
+  jonglieren: (w) => [['Geduld von Chef und Kind sinkt um', `${zahl(w.fall)} pro Sekunde`], ['Reaktionszeit', `${zahl(w.reaktion)} s`]],
+  flecken: (w) => [['Lappen hält', `${Math.round(w.fassung / 10)} Züge`], ['Zeit', `${w.zeit} s`]],
 };
 export const lesbar = (art, l, s) => LESBAR[art](werte[art](l, s));
 // Welches Minispiel einen Skill am besten zeigt
-const ART = { verhandeln: 'zaehne', basteln: 'tesafilm', buerokratie: 'formular', einbruch: 'zeitpunkt' };
+const ART = { verhandeln: 'zaehne', basteln: 'tesafilm', buerokratie: 'formular', einbruch: 'zeitpunkt', reparieren: 'zeitpunkt', spuernase: 'suchen', flecken: 'flecken', multitasking: 'jonglieren' };
 for (const a of alltag) ART[a.skill] ||= a.spiel.art;
 const EIGEN = {
   logistik: (l) => [['Zu Fuß schneller', `${l * 2} %`]],
   nerven: (l) => [['Geschrei kostet', `${l * 7} % weniger Ruhe`]],
   glueck: (l) => [['Gestörte Pausen', `${zahl(l * 1.5)} % seltener`]],
+  magen: (l) => [['Kaltes und Bitteres wirkt zu', `${35 + l * 6} %`]],
+  einhand: (l) => [['Alltag mit Kind auf dem Arm', `${l * 3} % schneller`]],
+  radar: (l) => [['Zwischenfälle kommen', `${l * 4} % später`]],
+  sekundenschlaf: (l) => [['Du wirst', `${zahl(l * 2.5)} % langsamer müde`]],
   'kind:mut': (l) => [['Braucht Nähe', `${l * 3} % langsamer`]],
   'partner:sehen': (l) => [['Hilft ungefragt', `${6 + l * 7} % Chance`]],
 };

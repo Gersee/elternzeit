@@ -8,14 +8,14 @@ import { eingabeStart } from './eingabe.js';
 import { tonBereit, ton, musik } from './ton.js';
 import { iconEl } from './icons.js';
 import { intro } from './intro.js';
-import { spiele, verlasse } from './spiel.js';
+import { spiele, verlasse, zeigeTq } from './spiel.js';
 import { menue, einstellungen } from './menue.js';
 import { zeigeBedarf } from './anzeigen.js';
 import { M } from './karte.js';
 
 const HAUT = ['#f9dcc0', '#f2c49b', '#d9a071', '#b57b50', '#8d5a3b', '#5f3b28'], HAAR = ['#e8c069', '#c9873f', '#a63f24', '#6b4226', '#2b2230', '#b9bec4', '#d66a9c'], OBEN = ['#3d7ea6', '#4d8f35', '#d63f45', '#ffc93c', '#9277c9', '#f58b3c', '#4fb3bf', '#3a3a48'], HOSE = ['#3b4a63', '#5a4a3a', '#2f5147', '#6d5a78', '#22262e'];
 const FRISUR = { kurz: 'Kurz', lang: 'Lang', dutt: 'Dutt', locken: 'Locken', glatze: 'Glatze' }, NAMEN = [['Anna', 'Lena', 'Aylin', 'Sofia', 'Marie', 'Jana'], ['Tom', 'Jonas', 'Emre', 'Paul', 'David', 'Felix']];
-const zufallsFigur = (w) => ({ name: wahl(NAMEN[w ? 0 : 1]), w, haut: wahl(HAUT), haar: wahl(HAAR.slice(0, 5)), frisur: w ? wahl(['lang', 'dutt', 'locken', 'kurz']) : wahl(['kurz', 'locken', 'kurz', 'glatze']), oben: wahl(OBEN), hose: wahl(HOSE), bart: !w && Math.random() < 0.45 });
+const zufallsFigur = (w) => ({ trinkt: wahl(['kaffee', 'tee']), name: wahl(NAMEN[w ? 0 : 1]), w, haut: wahl(HAUT), haar: wahl(HAAR.slice(0, 5)), frisur: w ? wahl(['lang', 'dutt', 'locken', 'kurz']) : wahl(['kurz', 'locken', 'kurz', 'glatze']), oben: wahl(OBEN), hose: wahl(HOSE), bart: !w && Math.random() < 0.45 });
 const zufallsKind = (a, b) => ({ name: wahl(kindernamen), w: Math.random() < 0.5, haut: wahl([a, b]).haut, haar: wahl([a, b]).haar, frisur: wahl(['kurz', 'lang', 'locken']), oben: wahl(OBEN.slice(0, 7)), hose: wahl(HOSE), bart: false });
 const malen = (c, f, o) => { const x = c.getContext('2d'); x.clearRect(0, 0, 24, 32); x.drawImage(figur(f, 0, 0, o), 0, 0); };
 
@@ -60,7 +60,7 @@ function editor() {
       const farben = (n, feld, l) => el('div', { class: 'feld' }, el('span', {}, n), el('div', { class: 'farben' }, l.map((q, i) => { const b = el('button', { type: 'button', 'aria-label': `${n} ${i + 1}`, 'aria-pressed': String(f[feld] === q), onclick: () => { f[feld] = q; zeichne(); } }); b.style.background = q; return b; })));
       const wahlen = (n, feld, l) => el('div', { class: 'feld' }, el('span', {}, n), el('div', { class: 'wahl' }, l.map(([v, q]) => el('button', { type: 'button', 'aria-pressed': String(f[feld] === v), onclick: () => { f[feld] = v; if (feld === 'w' && w !== 'kind') { if (NAMEN.flat().includes(f.name)) f.name = wahl(NAMEN[v ? 0 : 1]); if (v) f.bart = false; } zeichne(); } }, q))));
       const name = el('input', { value: f.name, maxlength: 14, autocomplete: 'off', oninput: (e) => { f.name = e.target.value; } });
-      mitte = el('div', { class: 'bogen' }, el('div', { class: 'figurwahl' }, c, el('div', { class: 'skills' }, el('label', { class: 'feld' }, el('span', {}, 'Name'), name), w === 'kind' ? null : wahlen(w === 'ich' ? 'Ich bin' : 'Das ist', 'w', [[true, 'Mama'], [false, 'Papa']]))), wahlen('Frisur', 'frisur', Object.entries(FRISUR).filter(([k]) => w !== 'kind' || k !== 'glatze')), farben('Haarfarbe', 'haar', HAAR), farben('Haut', 'haut', HAUT), farben('Oberteil', 'oben', OBEN), farben('Hose', 'hose', HOSE), w !== 'kind' && !f.w ? wahlen('Bart', 'bart', [[true, 'Ja'], [false, 'Nein']]) : null);
+      mitte = el('div', { class: 'bogen' }, el('div', { class: 'figurwahl' }, c, el('div', { class: 'skills' }, el('label', { class: 'feld' }, el('span', {}, 'Name'), name), w === 'kind' ? null : wahlen(w === 'ich' ? 'Ich bin' : 'Das ist', 'w', [[true, 'Mama'], [false, 'Papa']]))), w === 'ich' ? wahlen('Ohne das geht morgens nichts', 'trinkt', [['kaffee', 'Kaffee'], ['tee', 'Tee']]) : null, wahlen('Frisur', 'frisur', Object.entries(FRISUR).filter(([k]) => w !== 'kind' || k !== 'glatze')), farben('Haarfarbe', 'haar', HAAR), farben('Haut', 'haut', HAUT), farben('Oberteil', 'oben', OBEN), farben('Hose', 'hose', HOSE), w !== 'kind' && !f.w ? wahlen('Bart', 'bart', [[true, 'Ja'], [false, 'Nein']]) : null);
     }
     const oben = $('schirm').scrollTop, gleich = zeichne.letzte === seite; schirm(el('div', { class: 'seite editor' }, el('div', {}, el('h2', {}, t), el('p', {}, u)), mitte, knoepfe)); if (gleich) $('schirm').scrollTop = oben; zeichne.letzte = seite;
   };
@@ -72,6 +72,7 @@ optionenLaden(); eingabeStart($('welt'), $('stick'));
 addEventListener('pointerdown', tonBereit); addEventListener('keydown', tonBereit);
 $('beduerfnisse').onclick = (e) => { const b = e.target.closest('[data-b]'); if (b) zeigeBedarf('ich', b.dataset.b); };
 $('kindleiste').onclick = (e) => { const b = e.target.closest('[data-k]'); if (b) zeigeBedarf(b.dataset.wer, b.dataset.k); };
+$('tq').onclick = () => zeigeTq();
 $('herz').onclick = () => zeigeBedarf('herz');
 $('menue').onclick = async () => { if (G.halt || G.schau) return; tonBereit(); if (await menue() === 'titel') verlasse(); };
 titel();

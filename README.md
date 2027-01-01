@@ -2,7 +2,7 @@
 
 Ein Browser-Rollenspiel über das Elternleben. Draufsicht wie in den Klassikern, von der Geburt bis zur Einschulung in 15 Tagen. Absurd anstrengend. Absolut wunderbar.
 
-Läuft auf dem Smartphone (Touch) und am Computer (Pfeiltasten oder WASD, Leertaste für die Aktion). Kein Login, kein Build, keine Abhängigkeiten, alle Grafiken und Töne entstehen im Code.
+Läuft auf dem Smartphone (Touch) und am Computer (Pfeiltasten, WASD oder Maus, Leertaste für die Aktion). Auf großen Bildschirmen stehen Vorräte und Fähigkeiten fest am rechten Rand. Kein Login, kein Build, keine Abhängigkeiten, alle Grafiken und Töne entstehen im Code.
 
 ## Starten
 
@@ -15,11 +15,17 @@ npm test         # prüft alle Inhalte und den Server
 
 - **Alltag:** Das Kind hat fünf Bedürfnisse, du auch. Beides gleichzeitig geht nicht. Das ist Absicht.
 - **Herz:** Stress lässt das Herz sinken. Bevor es leer ist, kommt ein *Herzmoment*: Das Kind tut etwas, das alles aufwiegt, und das Herz ist wieder voll. Die Momente sammeln sich im Album, und das Album ist am Ende die eigentliche Bilanz.
-- **Skills:** 15 für dich (die meisten entdeckst du erst unterwegs), je 4 für Kind und Partner. Jeder Aufstieg zeigt, was er bringt, und am Ende jedes Abschnitts siehst du deine Entwicklung. Das Kind hält dagegen: Liegestreik und Trotzphase machen Aufgaben wieder schwerer.
+- **Skills:** 28 für dich (die meisten entdeckst du erst unterwegs), je 4 für Kind und Partner. Jeder Aufstieg wird gefeiert, mit Spruch und dem, was er bringt, und am Ende jedes Abschnitts siehst du deine Entwicklung. Das Kind hält dagegen: Liegestreik und Trotzphase machen Aufgaben wieder schwerer.
 - **Bedürfnisse antippen:** Jede Anzeige oben und links lässt sich antippen. Die Uhr steht, solange die Erklärung offen ist.
 - **Schauplätze:** 13 eigene Karten mit eigener Uhr: Supermarkt, Spielplatz, Garderobe, Puppentheater, Schnitzeljagd, Freundeabend, Krabbelgruppe, Abendbegleitung, Autofahrt, Zoo, Strand, Buffet, Heiligabend.
-- **85 Quests** und 24 Herzmomente im Vorrat, pro Spiel siehst du nur einen Teil.
-- **Jedes Spiel anders:** Elterntyp, zwei Eigenschaften des Kindes, Startlevel, Tagesquests, Schauplätze und der Weihnachtstag werden ausgelost. Hohe Partnerschaft über mehrere Abende kann Folgen haben. Eine davon wiegt 3480 Gramm.
+- **131 Quests** und 24 Herzmomente im Vorrat, pro Spiel siehst du nur einen Teil. 16 davon sind unmögliche Forderungen („Dreh um“, nach neun Stunden Fahrt) mit mehreren Lösungswegen.
+- **54 spontane Situationen** platzen zufällig in den Alltag: Wutausbrüche, Forderungen, Fragen in voller Bahn.
+- **Tagesquests:** Alle drei bis fünf Tage kündigt sich morgens ein großes kleines Vorhaben an („Heute wird geduscht“), passend zu deinen Fähigkeiten, in Etappen und mit dicker Belohnung.
+- **Elternkräfte:** Eisenmagen, Einhändigkeit, Elternradar, Sekundenschlaf, Fangreflex. Sie werden im Alltag entdeckt und stehen im Menü in einem eigenen Abschnitt.
+- **Kaffee oder Tee:** Wird beim Charakter gewählt und verändert die Küche. Tee muss fünf Minuten ziehen. Meistens werden es mehr.
+- **Arbeit:** Mit 3, 4 und 5 Jahren entscheidest du, ob du arbeitest. Homeoffice oder Büro entscheidet das Los, 12 Zwischenfälle inklusive.
+- **Nachwuchs:** Bis zu drei Kinder. Auslöser ist lange hohe Partnerschaft oder ein einzelner Moment nach langer Dürre. Das Kind kommt neun Monate nach der Ankündigung.
+- **Jedes Spiel anders:** Elterntyp, zwei Eigenschaften des Kindes, Startlevel, Quests, Tagesquests, Schauplätze und der Weihnachtstag werden ausgelost.
 
 ## Inhalte anpassen
 
@@ -27,10 +33,15 @@ Alles, was erzählt oder ausbalanciert wird, liegt in `daten/`. Jede Datei erkl�
 
 | Datei | Inhalt |
 | --- | --- |
-| `einstellungen.js` | Balance: Tempo, Verluste, Geld, zweites Kind |
+| `einstellungen.js` | Balance: Tempo, Verluste, Geld, Nachwuchs, Häufigkeit unmöglicher Forderungen |
 | `kapitel.js` | Tage, Alter, feste Quests, Weihnachten und Geburtstag |
 | `alltag.js`, `pausen.js` | Wickeln, Kochen, Trösten … (auch, was sie ab wann erschwert) und Zeit für dich |
-| `quests/*.js` | Alle Sonderquests, Format in `quests/index.js` |
+| `quests/*.js` | Alle Quests, Format in `quests/index.js`, unmögliche Forderungen in `quests/unmoeglich.js`, Elternkräfte in `quests/elternkraft.js` |
+| `situationen.js` | Spontane Situationen im Alltag |
+| `arbeit.js`, `nachwuchs.js` | Arbeitsfrage und Zwischenfälle, Ankündigung und Geburt |
+| `tagesquests.js` | Große kleine Vorhaben: Ankündigung, Etappen, Belohnung |
+| `getraenke.js` | Kaffee oder Tee: Ziehzeiten, Ablenkungen, Texte |
+| `aufstiege.js` | Sprüche zu jedem Level jeder Fähigkeit |
 | `schauplaetze.js`, `kinder.js` | Karten, Ziele, Verlockungen, andere Kinder |
 | `herz.js` | Herzmomente und kleine Freuden |
 | `beduerfnisse.js` | Erklärungen beim Antippen der Bedürfnisse |

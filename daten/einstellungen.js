@@ -27,9 +27,15 @@ export default {
   // Gesamt-XP, die für Level 1, 2, 3 ... nötig sind
   levelXp: [0, 2, 5, 9, 14, 20, 27, 35, 44, 54],
 
-  // Das zweite Kind: so oft hintereinander muss die Partnerschaft abends mindestens so hoch stehen
-  zweites: { partnerschaft: 65, abende: 2, abKapitel: 5, bisKapitel: 10, namen: ['Ida', 'Theo', 'Mila', 'Paul'], bedarf: { hunger: 20, windel: 19, naehe: 16 } },
+  // Weitere Kinder. Zwei Wege führen dahin, jeder mit einer Portion Zufall:
+  //   lange gut:    Partnerschaft an so vielen Abenden in Folge mindestens so hoch -> Chance jeden Morgen
+  //   lange nichts: Partnerschaft so viele Stunden fast auf null, dann EIN Moment zu zweit -> Chance in diesem Moment
+  zweites: { max: 2, partnerschaft: 65, abende: 2, chance: 0.7, abKapitel: 5, bisKapitel: 11, abstand: 1, monate: 9,
+    durst: { unter: 5, stunden: 8, chance: 0.4, moment: 10 }, // moment: ab so viel Partnerschaft auf einmal zählt es
+    namen: ['Ida', 'Theo', 'Mila', 'Paul', 'Juna', 'Emil'], bedarf: { hunger: 20, windel: 19, naehe: 16 },
+    groesser: 0.13 },         // pro Kapitel braucht ein Geschwisterkind so viel weniger, höchstens die Hälfte
 
+  unmoeglich: 0.85,           // Chance pro Tag auf eine unmögliche Forderung (daten/quests/unmoeglich.js). Sie ersetzt eine Zufallsquest
   questAbstand: 50,           // Mindestabstand zwischen zwei Sonderquests in Spielminuten
   gehtempo: 78,               // Pixel pro Sekunde
   radtempo: 138,

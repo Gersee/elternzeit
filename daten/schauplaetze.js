@@ -315,7 +315,7 @@ export default [
       immun: { text: '„Meiner hat gestern eine Raupe …“, flüstert eine Mutter. „Zwei“, sagt ein Vater. Das Eis ist gebrochen.', effekt: { chaos: -15, freunde: 12 }, ende: 'weiter' },
       blick: { text: 'Leopold bekommt derweil ein Stück gedämpften Fenchel und sagt „Danke“. Mit zehn Monaten.', effekt: { chaos: 10, ruhe: -5 }, ende: 'weiter' } },
     ergebnis: {
-      gut: { text: 'Alle Strophen gesungen, einen halben Kaffee getrunken, zwei Handynummern bekommen. Sozialleben, Stufe eins.', effekt: { naehe: 35, ich: 12, ruhe: 8, xp: { nerven: 2, beruhigen: 2 } } },
+      gut: { text: 'Alle Strophen gesungen, einen halben {trank} getrunken, zwei Handynummern bekommen. Sozialleben, Stufe eins.', effekt: { naehe: 35, ich: 12, ruhe: 8, xp: { nerven: 2, beruhigen: 2 } } },
       schlecht: { text: 'Beim Gehen stellst du fest, dass du ein fremdes Baby im Arm hast. Kurzer Tausch, höfliches Lachen, schnell weg.', effekt: { ruhe: -10, naehe: 20, xp: { nerven: 2 } } } } },
 
   { id: 'abend', titel: 'Abendbegleitung', auftrag: '{kind} ist wach. Zähne, Wasser, Monster, Buch, Bett. Bevor {partner} auf dem Sofa einschläft.', sekunden: 55, minuten: 45, boden: 'parkett', gewinn: 'ziele', reihenfolge: true, licht: 'nacht', eigenLust: 6,

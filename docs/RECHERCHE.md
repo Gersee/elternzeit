@@ -16,3 +16,20 @@ Woraus die Quests entstanden sind. Im Spiel ist alles überspitzt, der Kern ist 
 | Paar bleiben | [web.de](https://web.de/magazine/liebe-partnerschaft/psychologin-erklaert-bleibt-kind-liebespaar-41154508) | Abendessen zu zweit in drei Versuchen |
 
 Weihnachten, dritter Geburtstag und Herzmomente sind frei erfunden und folgen den Vorgaben des Auftraggebers.
+
+## Zweite Runde: Wutausbrüche, Grenzen und unmögliche Forderungen
+
+Von diesen Seiten lagen nur die Auszüge aus der Suche vor, nicht die ganzen Artikel. Die Quests sind frei erzählt und überspitzt.
+
+| Thema | Fund | Im Spiel |
+| --- | --- | --- |
+| Kuscheltier im Urlaub vergessen | [familie.de: Teddy-Express](https://www.familie.de/familienleben/reisen-freizeit/kuscheltier-in-der-ferienwohnung-vergessen-der-teddy-express-bringt-es-zurueck/), [Scary Mommy: acht Stunden Fahrt für eine Decke](https://www.scarymommy.com/the-day-my-daughters-lovey-went-missing) | „Dreh um“ |
+| Kuscheltier auf Reisen verloren | [Euronews: Teddy-Tracker](https://de.euronews.com/reise/2026/07/27/europaische-airline-verteilt-gratis-teddy-tracker-an-familien-in-den-sommerferien), [Blick](https://www.blick.ch/wirtschaft/plueschtier-nicht-verlieren-jetzt-bietet-easyjet-kostenlose-teddy-tracker-an-id22145228.html) (heimlicher Ersatz, erfundene Geschichten) | Lösungswege „Doppelgänger“ und „Auftrag“ |
+| Für einen Teddy um die Welt | [HuffPost UK](https://huffingtonpost.co.uk/entry/these-people-went-to-extreme-lengths-to-reunite-kids-with-their-lost-toys_uk_5b6d5a00e4b0ae32af97221d), [Dallas News: Buzz Lightyear](https://dallasnews.com/business/airlines/2021/03/12/southwest-airlines-workers-go-to-infinity-and-beyond-to-return-boys-lost-buzz-lightyear-toy) | „Der Löwe fliegt allein weiter“ |
+| In den Bus im Fernseher einsteigen | [Briefly](https://briefly.co.za/people/family-relationships/192690-frazzled-parents-share-toddlers-stupefying-tantrums-wants-get-bus-tv) | „Einsteigen, bitte“ |
+| Feuerwehr wegen Kleinkind | [Nordkurier](https://www.nordkurier.de/panorama/marie-3-stuelpt-sich-toilettensitz-ueber-den-kopf-dann-muss-die-feuerwehr-anruecken-4548093) | „Der Schnuller im Gully“ |
+| Absurde Gründe für Wut | [heidelberg24](https://www.heidelberg24.de/welt/15-absurde-gruende-kinder-wuetend-trotzig-ausraster-erziehung-verstaendnis-erzieher-liste-zr-92734866.html), [Der Standard](https://www.derstandard.at/story/3000000199224/was-bringt-ihr-kind-zum-auszucken), [HuffPost](https://www.huffpost.com/entry/kids-tantrums-reasons-tweets_l_62a81139e4b06169ca8fb9a2), [Bored Panda](https://boredpanda.com/funny-reasons-kids-cry) | Spontane Situationen |
+| Trotzphase | [kita.de](https://www.kita.de/wissen/trotzphase-und-autonomiephase-begleiten/), [Apotheken Umschau](https://www.apotheken-umschau.de/familie/entwicklung/kleinkind/wut-lass-nach-790263.html) | Spontane Situationen ab 2 Jahren |
+| Peinliche Fragen | [familie.de](https://www.familie.de/familienleben/scham-potenzial-das-sind-die-27-peinlichsten-fragen-unserer-kinder--01H2SXXJPJYMQ011PX5Z3P9D6G), [web.de](https://web.de/magazine/panorama/kindermund-geschichten-lachen-41164460) | Spontane Situationen |
+| Eltern an der Grenze | [familie.de: 16 Alltagsprobleme](https://www.familie.de/familienleben/chaos-pur-16-alltagsprobleme-die-ausschliesslich-eltern-kennen--01H2SXPBXN0ANZQJBHTXXCWDGM), [web.de](https://web.de/magazine/ratgeber/kind-familie/kind-wutausbruch-eltern-bewusst-40190824) | Quests `magen_darm`, `ohne_schlaf` und andere in `quests/wahnsinn.js` |
+| Elternkräfte | [Upworthy: Superkräfte erfahrener Väter](https://www.upworthy.com/experienced-dads-share-the-real-superpowers-fatherhood-betwowed-upon-them) (schlafen und fernsehen zugleich), [marriage.com](https://marriage.com/advice/parenting/parenting-superpowers) (Stille als Warnsignal), [wissen.de](https://www.wissen.de/wie-elternschaft-dem-gehirn-superkraefte-verleiht) | Sekundenschlaf, Elternradar. Eisenmagen und der 43-Minuten-Tee stammen vom Auftraggeber, Einhändigkeit und Fangreflex sind frei ergänzt. |

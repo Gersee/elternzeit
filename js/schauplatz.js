@@ -37,7 +37,7 @@ export async function starte(id) {
   if (erg.einkauf) { S.geld -= cfg.einkaufKosten; for (const k in cfg.vorratEinkauf) S.inv[k] = Math.min(20, S.inv[k] + cfg.vorratEinkauf[k]); chips.unshift(['Vorräte aufgefüllt', true]); }
   if (e === 'gut') { S.tag.gut++; herz(regeln.questGut); } S.gesamt.schau++; vergeht(d.minuten);
   if (erg.folge) G.folge = erg.folge;
-  musik('tag'); await dialog({ titel: e === 'gut' ? 'Mission erfüllt' : e === 'flucht' ? 'Entkommen?' : 'Mission … nun ja', text: erg.text, chips, icon: e === 'gut' ? 'stern' : 'ausruf' });
+  musik('tag'); await dialog({ titel: e === 'gut' ? 'Quest erfüllt' : e === 'flucht' ? 'Entkommen?' : 'Quest … nun ja', text: erg.text, chips, icon: e === 'gut' ? 'stern' : 'ausruf' });
   G.halt = vorher; return e;
 }
 

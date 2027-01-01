@@ -1,5 +1,6 @@
 // Karten: die Stadt mit Wohnung (hier im Code gebaut) und die Schauplätze (aus daten/schauplaetze.js).
 import { iconCanvas } from './icons.js';
+import { G } from './zustand.js';
 export const T = 16;
 const mix = (n) => { n = Math.imul(n ^ (n >>> 15), 2246822519); n = Math.imul(n ^ (n >>> 13), 3266489917); return ((n ^ (n >>> 16)) >>> 0) / 4294967296; };
 const zuf = (x, y, s = 1) => mix(x * 374761 + y * 668265 + s * 9973);
@@ -94,7 +95,7 @@ export const M = {
   badewanne: (c, x, y) => { const p = R(c, x, y); kasten(p, 0, -4, 32, 20, '#ffffff', '#dfe6e8'); p(3, -1, 26, 9, '#7cc8e8'); p(6, 0, 5, 3, '#ffffff'); p(12, 2, 4, 3, '#e8f7fb'); p(22, 2, 4, 3, '#ffc93c'); p(25, 2, 2, 1, '#f58b3c'); },
   kuehlschrank: (c, x, y) => { const p = R(c, x, y); kasten(p, 0, -18, 16, 33, '#dfe6e8', '#c5d0d4'); p(1, -6, 14, 1, '#93a4ab'); p(3, -13, 1, 5, '#5a6670'); p(3, -3, 1, 6, '#5a6670'); p(8, -14, 5, 5, '#ffffff'); p(9, -13, 2, 2, '#e5484d'); p(9, 0, 3, 3, '#ffc93c'); },
   herd: (c, x, y) => { const p = R(c, x, y); kasten(p, 0, -5, 16, 20, '#eef2ef', '#c5d0d4'); p(2, -3, 12, 5, '#2b2634'); p(3, -2, 4, 3, '#e5484d'); p(9, -2, 4, 3, '#5a6670'); p(3, 5, 10, 6, '#454f58'); kasten(p, 2, -9, 7, 6, '#93a4ab', '#7d8e95'); },
-  theke: (was) => (c, x, y) => { const p = R(c, x, y); kasten(p, 0, -5, 16, 20, '#c98e54', '#b57c45'); p(1, -4, 14, 6, '#f4ead2'); if (was === 'kaffee') { kasten(p, 3, -14, 10, 13, '#454f58', '#2b2634'); p(5, -8, 6, 5, '#93a4ab'); p(6, -6, 3, 3, '#ffffff'); p(10, -12, 2, 1, '#e5484d'); } if (was === 'spuele') p(3, -3, 10, 4, '#93a4ab'); },
+  theke: (was) => (c, x, y) => { const p = R(c, x, y); kasten(p, 0, -5, 16, 20, '#c98e54', '#b57c45'); p(1, -4, 14, 6, '#f4ead2'); if (was === 'kaffee' && G.S?.ich.trinkt === 'tee') { kasten(p, 2, -12, 8, 11, '#e5706b', '#c9534e'); p(4, -14, 4, 2, '#2b2634'); p(0, -10, 2, 3, '#2b2634'); p(10, -10, 2, 6, '#2b2634'); kasten(p, 11, -5, 5, 5, '#ffffff', '#dfe6e8'); p(12, -4, 3, 1, '#b5762f'); p(15, -3, 1, 4, '#8cc75f'); } else if (was === 'kaffee') { kasten(p, 3, -14, 10, 13, '#454f58', '#2b2634'); p(5, -8, 6, 5, '#93a4ab'); p(6, -6, 3, 3, '#ffffff'); p(10, -12, 2, 1, '#e5484d'); } if (was === 'spuele') p(3, -3, 10, 4, '#93a4ab'); },
   esstisch: (c, x, y) => { const p = R(c, x, y); kasten(p, 0, -4, 48, 35, '#c98e54', '#a8714a'); p(2, -2, 44, 17, '#d9a066'); kasten(p, 6, 2, 9, 7, '#ffffff'); kasten(p, 32, 3, 9, 7, '#4f9fd8'); p(20, 4, 5, 3, '#ffc93c'); p(24, 9, 7, 2, '#8cc75f'); },
   sofa: (c, x, y) => { const p = R(c, x, y); kasten(p, 0, -9, 48, 25, '#e58b5b', '#c86f41'); p(4, -7, 40, 9, '#f09c6e'); p(4, 2, 19, 7, '#f7b48c'); p(25, 2, 19, 7, '#f7b48c'); p(0, -3, 4, 17, '#c86f41'); p(44, -3, 4, 17, '#c86f41'); kasten(p, 6, -4, 9, 8, '#9fd3c7'); },
   schreibtisch: (c, x, y) => { const p = R(c, x, y); kasten(p, 0, -3, 32, 19, '#a8714a', '#8f5d3a'); kasten(p, 9, -14, 14, 12, '#2b2634'); p(11, -12, 10, 8, '#7cc8e8'); p(12, -11, 5, 1, '#ffffff'); p(12, -9, 7, 1, '#ffffff'); kasten(p, 1, -7, 7, 7, '#ffffff', '#dfe6e8'); p(25, -3, 3, 3, '#e5484d'); },
@@ -159,17 +160,18 @@ export function stadt() {
   haus(k, 43, 28, 6, 6, { id: 'polizei', name: 'Polizei', wand: '#dfe6e8', dach: '#3f6b99', dach2: '#355d87', icon: 'schloss' });
   k.flaeche(49, 28, 5, 6, 'wand', true); k.flaeche(50, 29, 3, 4, 'zelle', false); o('zelle', 51.5, 31.5, 'Zelle 1'); k.ding(50, 33, 3, 1, M.zelle);
   haus(k, 58, 29, 7, 5, { id: 'cafe', name: 'Café Augenring', wand: '#f7d9c4', dach: '#6aa89a', dach2: '#5c988a', icon: 'kaffee', markise: '#4fb3bf' });
+  haus(k, 66, 28, 6, 6, { id: 'buero', name: 'Büro', wand: '#dfe6e8', dach: '#6d7f8c', dach2: '#5f707c', icon: 'laptop', tuer: '#2f6f9f' });
   // Park
   k.flaeche(60, 40, 8, 6, 'wasser', true); k.flaeche(59, 42, 1, 2, 'wasser', true); o('teich', 58, 43.6, 'Teich');
   k.ding(53, 40, 1, 1, M.schrankbuch); k.ding(52, 44, 2, 1, M.bank); k.ding(58, 48, 2, 1, M.bank);
-  for (const [x, y, v] of [[43, 39, 0], [47, 42, 1], [44, 47, 0], [50, 48, 1], [69, 38, 0], [70, 45, 1], [62, 49, 0], [66, 49, 1], [57, 39, 0], [42, 50, 1], [70, 28, 1], [67, 31, 0], [55, 29, 1]]) k.ding(x, y, 1, 1, M.baum(v));
+  for (const [x, y, v] of [[43, 39, 0], [47, 42, 1], [44, 47, 0], [50, 48, 1], [69, 38, 0], [70, 45, 1], [62, 49, 0], [66, 49, 1], [57, 39, 0], [42, 50, 1], [55, 32, 1], [56, 28, 0], [55, 29, 1]]) k.ding(x, y, 1, 1, M.baum(v));
   // Südwest: Kita, Spielplatz, Schule
   haus(k, 4, 29, 10, 6, { id: 'kita', name: 'Kita Regenbogenfrösche', wand: '#ffe08a', dach: '#7dba5a', dach2: '#6fab4e', icon: 'kloetze', tuer: '#e5484d' });
   k.flaeche(20, 29, 13, 7, 'sand'); k.ding(21, 31, 1, 1, M.rutsche); k.sperre(22, 31, 2, 1); k.ding(27, 31, 3, 1, M.schaukel); o('spielplatz', 26, 34, 'Spielplatz'); k.schilder.push({ x: 26 * T, y: 28.4 * T, text: 'Spielplatz' });
   haus(k, 16, 40, 13, 8, { id: 'schule', name: 'Grundschule', wand: '#f7d08a', dach: '#c2584a', dach2: '#b24d40', icon: 'buch', tuer: '#6b4226' });
   k.flaeche(22, 48, 2, 2, 'weg');
   for (const [x, y, v] of [[2, 28, 0], [16, 30, 1], [18, 33, 0], [33, 29, 0], [2, 40, 1], [7, 42, 0], [11, 40, 2], [4, 46, 0], [10, 48, 1], [32, 41, 0], [31, 46, 1], [13, 45, 0], [1, 34, 0]]) k.ding(x, y, 1, 1, M.baum(v));
-  for (const [x, y] of [[15, 34], [31, 39], [14, 48], [47, 38], [68, 34], [56, 34], [30, 3], [44, 4], [50, 6]]) k.ding(x, y, 1, 1, M.busch);
+  for (const [x, y] of [[15, 34], [31, 39], [14, 48], [47, 38], [64, 38], [56, 34], [30, 3], [44, 4], [50, 6]]) k.ding(x, y, 1, 1, M.busch);
   for (const [x, y, v] of [[42, 3, 0], [48, 2, 1], [54, 5, 0], [60, 3, 1], [66, 5, 0], [70, 2, 1], [57, 9, 0], [51, 9, 1]]) k.ding(x, y, 1, 1, M.baum(v));
   for (const [x, y] of [[5, 21], [30, 21], [46, 21], [62, 21], [12, 26], [32, 26], [50, 26], [66, 26]]) { k.ding(x, y, 1, 1, M.laterne); k.lampen.push([x * T + 8, y * T - 20]); }
   k.lampen.push([10 * T, 8 * T], [16 * T, 8 * T], [22 * T, 7 * T], [10 * T, 14 * T], [18 * T, 13 * T]);
