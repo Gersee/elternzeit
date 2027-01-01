@@ -1,5 +1,7 @@
 # Lizenzen
 
+**Das Spiel selbst** (Code, Texte, Grafiken, Töne) steht unter der [MIT-Lizenz](LICENSE), Copyright (c) 2026 Gersee. Davon ausgenommen sind die Schriften in `fonts/`, für sie gilt die Lizenz unten.
+
 Im Spiel stecken zwei fremde Bestandteile, beides Schriften. Sie sind unverändert aus den Paketen von [Fontsource](https://fontsource.org) übernommen.
 
 | Bestandteil | Rechte | Lizenz | Quelle |
@@ -12,5 +14,3 @@ Im Spiel stecken zwei fremde Bestandteile, beides Schriften. Sie sind unverände
 **Keine JavaScript-Bibliotheken:** Das Spiel hat keine npm-Abhängigkeiten und lädt nichts von fremden Servern. Grafiken und Töne entstehen im eigenen Code.
 
 **Docker (optional):** Das `Dockerfile` baut auf dem offiziellen Image `node:22-alpine` auf. Das Image liegt nicht im Repo. Wer ein gebautes Image weitergibt, muss die Lizenzen von Node.js und Alpine beachten.
-
-Die Lizenzen oben gelten nur für die Schriften, nicht für den übrigen Inhalt dieses Repos.

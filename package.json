@@ -2,6 +2,7 @@
   "name": "elternzeit",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "description": "Ein Browser-Rollenspiel über das Elternleben",
   "engines": { "node": ">=20" },
