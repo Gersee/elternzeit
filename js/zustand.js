@@ -9,7 +9,7 @@ import { regeln } from '../daten/herz.js';
 import { kind as kindSkills, partner as partnerSkills } from '../daten/familie.js';
 
 export const G = { S: null, halt: 0, schau: null, karte: null, folge: null, aufstiege: [], melde: () => {}, teleport: () => {} };
-const KEY = 'elternzeit-spielstand', OPT = 'elternzeit-optionen';
+const KEY = 'elternzeit-spielstand', OPT = 'elternzeit-optionen', HINWEIS = 'elternzeit-hinweis';
 export const BEDARF = { schlaf: ['Schlaf', 'bett'], ruhe: ['Ruhe', 'ruhe'], ich: ['Me-Time', 'stern'], paar: ['Partnerschaft', 'paar'], freunde: ['Freunde', 'reden'] };
 export const HERZ = ['Herz', 'herz'];
 export const KINDBEDARF = { hunger: ['Hunger', 'flasche'], windel: ['Windel', 'windel'], muede: ['Müdigkeit', 'mond'], naehe: ['Nähe', 'herz'], luft: ['Abwechslung', 'baum'] };
@@ -29,6 +29,8 @@ export function optionenLaden() {
   if (Object.hasOwn(cfg.tempo, o.tempo)) opt.tempo = o.tempo;
 }
 export const optionenSpeichern = () => schreib(OPT, opt);
+export const hinweisGesehen = () => lies(HINWEIS) === true;
+export const hinweisMerken = () => schreib(HINWEIS, true);
 
 const auslosen = () => { const a = Object.keys(eigenschaften), e = wahl(a), rest = a.filter((x) => x !== e && eigenschaften[e].nicht !== x && eigenschaften[x].nicht !== e); return [e, wahl(rest)]; };
 export const eigen = () => G.S.eigen.map((e) => eigenschaften[e]);

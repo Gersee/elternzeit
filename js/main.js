@@ -13,6 +13,7 @@ import { spiele, verlasse, zeigeTq } from './spiel.js';
 import { menue, einstellungen } from './menue.js';
 import { zeigeBedarf } from './anzeigen.js';
 import { M } from './karte.js';
+import { zeigeHinweis, hinweisBeimStart, speicherSchuetzen } from './installieren.js';
 
 const HAUT = ['#f9dcc0', '#f2c49b', '#d9a071', '#b57b50', '#8d5a3b', '#5f3b28'], HAAR = ['#e8c069', '#c9873f', '#a63f24', '#6b4226', '#2b2230', '#b9bec4', '#d66a9c'], OBEN = ['#3d7ea6', '#4d8f35', '#d63f45', '#ffc93c', '#9277c9', '#f58b3c', '#4fb3bf', '#3a3a48'], HOSE = ['#3b4a63', '#5a4a3a', '#2f5147', '#6d5a78', '#22262e'];
 const FRISUR = { kurz: 'Kurz', lang: 'Lang', dutt: 'Dutt', locken: 'Locken', glatze: 'Glatze' }, NAMEN = [['Anna', 'Lena', 'Aylin', 'Sofia', 'Marie', 'Jana'], ['Tom', 'Jonas', 'Emre', 'Paul', 'David', 'Felix']];
@@ -50,7 +51,7 @@ function lizenzSeite() {
     lizenzen.map((l) => el('section', {}, el('h2', {}, l.name), el('p', {}, `${l.art}. ${l.rechte}.`), el('p', {}, `Lizenz: ${l.lizenz}`), el('p', {}, el('a', { href: l.quelle, target: '_blank', rel: 'noopener noreferrer' }, 'Zur Quelle')), volltext(l))),
     el('p', {}, 'Das Spiel selbst steht unter der MIT-Lizenz. Copyright (c) 2026 Gersee. ', el('a', { href: 'https://github.com/Gersee/elternzeit/blob/main/LICENSE', target: '_blank', rel: 'noopener noreferrer' }, 'Zur MIT-Lizenz')), el('p', {}, 'Weitere fremde Bibliotheken sind nicht enthalten.')), el('div', { class: 'reihe' }, el('button', { class: 'knopf haupt', type: 'button', onclick: titel }, 'Zurück'))));
 }
-function optionenSeite() { schirm(el('div', { class: 'seite' }, el('h1', {}, 'Einstellungen'), el('div', { class: 'bogen' }, einstellungen(optionenSeite)), el('div', { class: 'reihe' }, el('button', { class: 'knopf haupt', type: 'button', onclick: titel }, 'Zurück'), laden() ? el('button', { class: 'knopf', type: 'button', onclick: async () => { if (!await dialog({ titel: 'Spielstand löschen?', text: 'Das lässt sich nicht rückgängig machen. Im Gegensatz zu Fingerfarbe. Nein, doch, genauso.', optionen: [{ text: 'Löschen' }, { text: 'Behalten' }] })) loeschen(); optionenSeite(); } }, 'Spielstand löschen') : null))); }
+function optionenSeite() { schirm(el('div', { class: 'seite' }, el('h1', {}, 'Einstellungen'), el('div', { class: 'bogen' }, einstellungen(optionenSeite)), el('div', { class: 'reihe' }, el('button', { class: 'knopf haupt', type: 'button', onclick: titel }, 'Zurück'), el('button', { class: 'knopf', type: 'button', onclick: () => zeigeHinweis() }, 'Spielstand sichern'), laden() ? el('button', { class: 'knopf', type: 'button', onclick: async () => { if (!await dialog({ titel: 'Spielstand löschen?', text: 'Das lässt sich nicht rückgängig machen. Im Gegensatz zu Fingerfarbe. Nein, doch, genauso.', optionen: [{ text: 'Löschen' }, { text: 'Behalten' }] })) loeschen(); optionenSeite(); } }, 'Spielstand löschen') : null))); }
 
 function editor() {
   const ichW = Math.random() < 0.5, D = { ich: zufallsFigur(ichW), partner: zufallsFigur(!ichW), typ: wahl(Object.keys(typen)), punkte: {} }; D.kind = zufallsKind(D.ich, D.partner);
@@ -74,7 +75,7 @@ function editor() {
   };
   zeichne();
 }
-async function starten() { const wie = await spiele(); if (wie === 'ende') loeschen(); titel(); }
+async function starten() { speicherSchuetzen(); const wie = await spiele(); if (wie === 'ende') loeschen(); titel(); }
 
 optionenLaden(); eingabeStart($('welt'), $('stick'));
 addEventListener('pointerdown', tonBereit); addEventListener('keydown', tonBereit);
@@ -83,4 +84,4 @@ $('kindleiste').onclick = (e) => { const b = e.target.closest('[data-k]'); if (b
 $('tq').onclick = () => zeigeTq();
 $('herz').onclick = () => zeigeBedarf('herz');
 $('menue').onclick = async () => { if (G.halt || G.schau) return; tonBereit(); if (await menue() === 'titel') verlasse(); };
-titel();
+titel(); hinweisBeimStart();
