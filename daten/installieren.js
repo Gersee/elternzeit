@@ -1,4 +1,4 @@
-// Hinweis vor dem Start: Wo liegt der Spielstand, und wie bleibt er sicher?
+// Komforthinweise auf dem Startbildschirm: Wo liegt der Spielstand, und wie bleibt er sicher?
 // Welcher Eintrag passt, entscheidet js/geraet.js. Schritte erscheinen als nummerierte Liste.
 // eigenerSpeicher: Die installierte App sieht den Spielstand aus dem Browser nicht und fängt leer an.
 // "Menüpunkte heißen je nach Version anders" steht in der Fußzeile, deshalb hier nur der übliche Name.
@@ -8,7 +8,7 @@ export const texte = {
   app: 'Am besten legst du es wie eine App ab. Das dauert kürzer als Zähneputzen:',
   knopfText: 'Am besten legst du es wie eine App ab. Ein Tipp genügt:',
   ohneApp: 'So findest du immer zurück:',
-  fuss: 'Menüpunkte können je nach Version etwas anders heißen. Diese Anleitung findest du später unter „Einstellungen“.',
+  fuss: 'Menüpunkte können je nach Version etwas anders heißen.',
   eigener: 'Die App hat einen eigenen Spielstand. Lege sie deshalb vor dem Spielen an.',
   eigenerAlt: 'Achtung: Die App fängt mit einer neuen Familie an. {kind} bleibt hier im Browser und zieht nicht mit um.',
   fertig: 'Geschafft! Elternzeit liegt jetzt bei deinen Apps. Starte ab jetzt am besten von dort.',
@@ -25,7 +25,7 @@ export const anleitungen = {
   'android-firefox': { name: 'Android mit Firefox', schritte: ['Tippe auf die drei Punkte neben der Adresse.', 'Wähle „Installieren“ oder „Zum Startbildschirm hinzufügen“ und bestätige.', SYMBOL], warnung: BROWSER },
   'android-andere': { name: 'Android', schritte: ['Öffne das Menü deines Browsers, meist drei Punkte oder drei Striche.', 'Wähle „Zum Startbildschirm hinzufügen“ oder „Installieren“.', SYMBOL], warnung: BROWSER },
   'mobil-andere': { name: 'Handy oder Tablet', schritte: ['Öffne das Menü deines Browsers oder „Teilen“.', 'Wähle „Zum Startbildschirm“, „Zum Home-Bildschirm“ oder „Installieren“.', SYMBOL], warnung: BROWSER },
-  eingebettet: { name: 'In einer anderen App geöffnet', ohneApp: true, schritte: ['Öffne das Menü dieser Ansicht, meist drei Punkte oder ein Kompass.', 'Wähle „Im Browser öffnen“.', 'Spiele dort weiter. Dann zeige ich dir, wie es mit der App geht.'], warnung: 'Gerade steckt das Spiel im Fenster einer anderen App. Dort geht der Spielstand leicht verloren.' },
+  eingebettet: { name: 'In einer anderen App geöffnet', ohneApp: true, schritte: ['Öffne das Menü dieser Ansicht, meist drei Punkte oder ein Kompass.', 'Wähle „Im Browser öffnen“.', 'Spiele dort weiter. Unter „Komforthinweise“ steht dort, wie es mit der App geht.'], warnung: 'Gerade steckt das Spiel im Fenster einer anderen App. Dort geht der Spielstand leicht verloren.' },
   'desktop-chrome': { name: 'Computer mit Chrome', schritte: ['Klicke rechts in der Adresszeile auf das Installieren-Symbol, den Bildschirm mit Pfeil.', 'Nicht zu sehen? Drei Punkte oben rechts, dann „Streamen, speichern und teilen“ und „Installieren“.', 'Starte Elternzeit wie jedes andere Programm.'], warnung: BROWSER },
   'desktop-edge': { name: 'Computer mit Edge', schritte: ['Klicke oben rechts auf die drei Punkte.', 'Wähle „Apps“ und dann „Diese Website als App installieren“.', 'Starte Elternzeit wie jedes andere Programm.'], warnung: BROWSER },
   'desktop-safari': { name: 'Mac mit Safari', eigenerSpeicher: true, schritte: ['Klicke oben in der Menüleiste auf „Ablage“.', 'Wähle „Zum Dock hinzufügen“ und bestätige. Das gibt es ab macOS Sonoma.', 'Starte Elternzeit aus dem Dock.'], warnung: SAFARI },

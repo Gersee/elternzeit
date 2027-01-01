@@ -52,7 +52,7 @@ Alles, was erzählt oder ausbalanciert wird, liegt in `daten/`. Jede Datei erkl�
 | `herz.js` | Herzmomente und kleine Freuden |
 | `beduerfnisse.js` | Erklärungen beim Antippen der Bedürfnisse |
 | `charaktere.js`, `familie.js`, `skills.js` | Elterntypen, Eigenschaften, Skills |
-| `installieren.js` | Hinweis vor dem Start: Spielstand sichern, Anleitung je Gerät und Browser (Erkennung in `js/geraet.js`) |
+| `installieren.js` | Komforthinweise: wo der Spielstand liegt, Anleitung zur App je Gerät und Browser (Erkennung in `js/geraet.js`) |
 | `filme.js`, `sprueche.js`, `buecher.js`, `formulare.js`, `ausfluege.js` | Zwischensequenzen und Texte |
 
 Wie stark ein Level in den Minispielen wirkt, steht an einer Stelle: `js/wirkung.js`.
@@ -63,7 +63,7 @@ Wie stark ein Level in den Minispielen wirkt, steht an einer Stelle: `js/wirkung
 - **Als Dateien:** `index.html`, `js/`, `css/`, `daten/`, `fonts/`, `icons/`, `icon.svg`, `manifest.webmanifest` auf irgendeinen Webspace legen.
 - **Mit Docker (Railway, Fly …):** Das `Dockerfile` startet `server.mjs` auf `$PORT` mit Sicherheitskopfzeilen. Healthcheck: `/gesund`.
 
-Der Spielstand liegt nur im Browser des Geräts. Beim ersten Aufruf erklärt ein Overlay passend zu Gerät und Browser, wie man das Spiel als App ablegt. Auf iPhone, iPad und in Safari am Mac hat die App einen eigenen Spielstand, getrennt vom Browser. Bevor eine neue Version einen Spielstand zum ersten Mal überschreibt, hebt sie den alten auf (bis zu fünf, zurückholen in den Einstellungen auf dem Startbildschirm). Die Rechercheliste steht in [docs/RECHERCHE.md](docs/RECHERCHE.md), der Sicherheitscheck in [SECURITY.md](SECURITY.md).
+Der Spielstand liegt nur im Browser des Geräts. Der Knopf „Komforthinweise“ auf dem Startbildschirm erklärt passend zu Gerät und Browser, wie man das Spiel als App ablegt. In der App fehlt er. Auf iPhone, iPad und in Safari am Mac hat die App einen eigenen Spielstand, getrennt vom Browser. Bevor eine neue Version einen Spielstand zum ersten Mal überschreibt, hebt sie den alten auf (bis zu fünf, zurückholen in den Einstellungen auf dem Startbildschirm). Die Rechercheliste steht in [docs/RECHERCHE.md](docs/RECHERCHE.md), der Sicherheitscheck in [SECURITY.md](SECURITY.md).
 
 Updates: Das Spiel vergleicht beim Start, bei jeder Rückkehr und alle 30 Minuten `daten/version.js` auf dem Server mit der laufenden Version (`js/aktualisieren.js`). Auf dem Startbildschirm lädt es eine neue von allein, mitten im Spiel erscheint oben eine Leiste. Ohne neue Versionsnummer merkt niemand etwas von einer Veröffentlichung.
 

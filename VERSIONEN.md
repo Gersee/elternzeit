@@ -11,6 +11,7 @@ Bis 1.4.0 wurden die Nummern nachträglich aus der Git-Historie vergeben, im Spi
 - Neuer Skill „Entspanntheit“: Mit jedem Level läuft die Uhr 2 % langsamer, du bist aber genauso schnell unterwegs. Üben kannst du ihn mit Pausen für dich und in gemeisterten Situationen. In alten Spielständen ergibt sich das Startlevel aus „Nerven aus Stahl“ und „Beruhigen“
 - Kein Zoom mehr durch den Browser: Die Namenseingabe auf dem iPhone verschiebt nichts mehr, und Tippen trifft das Ziel
 - Neues Spiel: Der Partner hat von sich aus das andere Geschlecht, wechseln geht weiterhin. Der Startbonus hat eine eigene Seite, los geht es erst, wenn alle drei Punkte verteilt sind
+- Die Anleitung zur App öffnet sich nicht mehr von allein, sondern über den Knopf „Komforthinweise“ auf dem Startbildschirm. In der App fehlt er
 - Behoben: Im Wiegen-Minispiel waren die Knöpfe „Links“ und „Rechts“ verrutscht
 
 ## 1.7.1 (2027-01-01)
