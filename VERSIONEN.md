@@ -3,6 +3,16 @@
 Was in welcher Version neu ist, das Neueste zuerst. Aufbau der Nummer: große Umbauten . neue Funktionen . Korrekturen.
 Bis 1.4.0 wurden die Nummern nachträglich aus der Git-Historie vergeben, im Spiel sichtbar sind sie ab 1.5.0.
 
+## 1.8.0 (2027-01-01)
+
+- Stadtplan: Das Kartensymbol rechts zeigt die ganze Stadt mit allen Gebäuden, dir und deinem Ziel. Die Uhr steht so lange (Taste M)
+- Pause: Der neue Knopf hält alles an, auch mitten in Minispielen und auf Schauplätzen (Taste P)
+- Das Tempo heißt jetzt „Langsam“, „Normal“ und „Schnell“ und gilt für Uhr und Bewegung zugleich. „Normal“ ist etwas ruhiger als bisher. Deine Einstellung bleibt erhalten
+- Neuer Skill „Entspanntheit“: Mit jedem Level läuft die Uhr 2 % langsamer, du bist aber genauso schnell unterwegs. Üben kannst du ihn mit Pausen für dich und in gemeisterten Situationen. In alten Spielständen ergibt sich das Startlevel aus „Nerven aus Stahl“ und „Beruhigen“
+- Kein Zoom mehr durch den Browser: Die Namenseingabe auf dem iPhone verschiebt nichts mehr, und Tippen trifft das Ziel
+- Neues Spiel: Der Partner hat von sich aus das andere Geschlecht, wechseln geht weiterhin. Der Startbonus hat eine eigene Seite, los geht es erst, wenn alle drei Punkte verteilt sind
+- Behoben: Im Wiegen-Minispiel waren die Knöpfe „Links“ und „Rechts“ verrutscht
+
 ## 1.7.1 (2027-01-01)
 
 - Jeder Paarmoment zählt jetzt dreifach, egal ob Geste, Lob, Zeit zu zweit, Überraschung oder Quest: Er füllt die Partnerschaft, trainiert „Zu zweit bleiben“ und lässt deinen Partner in „Denkt an dich“ Schritt für Schritt aufsteigen

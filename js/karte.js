@@ -6,7 +6,7 @@ const mix = (n) => { n = Math.imul(n ^ (n >>> 15), 2246822519); n = Math.imul(n 
 const zuf = (x, y, s = 1) => mix(x * 374761 + y * 668265 + s * 9973);
 
 export class Karte {
-  constructor(b, h) { this.b = b; this.h = h; this.fest = new Uint8Array(b * h); this.boden = Array(b * h).fill('wiese'); this.dinge = []; this.orte = {}; this.schilder = []; this.lampen = []; }
+  constructor(b, h) { this.b = b; this.h = h; this.fest = new Uint8Array(b * h); this.boden = Array(b * h).fill('wiese'); this.dinge = []; this.orte = {}; this.schilder = []; this.lampen = []; this.plan = []; }
   i(x, y) { return y * this.b + x; }
   blockiert(x, y) { return x < 0 || y < 0 || x >= this.b || y >= this.h || this.fest[this.i(x, y)] === 1; }
   steckt(x, y) { return [[-5, -5], [5, -5], [-5, 0], [5, 0]].every(([a, b]) => this.blockiert(Math.floor((x + a) / T), Math.floor((y + b) / T))); }
@@ -124,11 +124,14 @@ function haus(k, x, y, w, h, o) { // Gebäude von außen, Tür unten in der Mitt
     if (o.icon) { p(m - 5, d - 20, 26, 24, '#2b2634'); p(m - 4, d - 19, 24, 22, '#fff6dc'); c.drawImage(iconCanvas(o.icon), X + m - 2, Y + d - 18, 20, 20); }
   } });
   k.schilder.push({ x: (x + w / 2) * T, y: y * T - 12, text: o.name });
+  k.plan.push({ id: o.id, name: o.name, icon: o.icon, x: (x + w / 2) * T, y: (y + h / 2) * T });
   k.orte[o.id] = { x: (x + w / 2) * T, y: (y + h) * T + 9, name: o.name };
 }
 
 export function stadt() {
   const k = new Karte(72, 52);
+  // plan: was der Stadtplan zeigt (js/stadtplan.js). Gebäude trägt haus() selbst ein
+  k.plan.push({ id: 'haustuer', name: 'Zuhause', icon: 'haus', x: 15.5 * T, y: 11 * T }, { id: 'spielplatz', name: 'Spielplatz', icon: 'rutsche', x: 26.5 * T, y: 32.5 * T }, { id: 'teich', name: 'Park mit Teich', icon: 'ente', x: 62 * T, y: 42.5 * T });
   // Straßen, Gehwege, Wege
   k.flaeche(0, 21, 72, 6, 'gehweg'); k.flaeche(35, 0, 6, 52, 'gehweg');
   k.flaeche(0, 22, 72, 4, 'strasse'); k.flaeche(36, 0, 4, 52, 'strasse');

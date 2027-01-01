@@ -10,17 +10,18 @@ import formulare from '../daten/formulare.js';
 import { el, oeffne, schliesse, warte } from './ui.js';
 import { iconEl } from './icons.js';
 import { ton, vibriere } from './ton.js';
-import { klemme } from './zustand.js';
+import { G, klemme } from './zustand.js';
+import { pauseKnopf } from './pause.js';
 import { HAND } from './handspiele.js';
 import { werte } from './wirkung.js';
 import { spielKopf, setzeSpielKopf } from './ui.js';
 
 const mischen = (a) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
-function buehne(titel, ...teile) { const b = el('div', { class: 'spiel' }, el('h2', {}, titel), spielKopf(), ...teile); oeffne(b, titel); return b; }
+function buehne(titel, ...teile) { const b = el('div', { class: 'spiel', tabindex: -1, autofocus: true }, el('h2', {}, titel), pauseKnopf(), spielKopf(), ...teile); oeffne(b, titel); return b; }
 const punkte = (n) => { const e = Array.from({ length: n }, () => el('i')); return [el('div', { class: 'punkte' }, e), e]; };
 async function schluss(info, ok) { info.textContent = ok ? 'Geschafft!' : 'Daneben!'; ton(ok ? 'gut' : 'schlecht'); vibriere(ok ? 20 : 80); await warte(650); schliesse(); return ok; }
 // Bildschleife, die Tabwechsel abfängt
-function schleife(f) { let an = true, t0 = performance.now(); const g = (t) => { if (!an) return; const dt = Math.min(0.05, (t - t0) / 1000); t0 = t; f(dt); requestAnimationFrame(g); }; requestAnimationFrame(g); return () => { an = false; }; }
+function schleife(f) { let an = true, t0 = performance.now(); const g = (t) => { if (!an) return; const dt = Math.min(0.05, (t - t0) / 1000); t0 = t; if (!G.pausiert) f(dt); requestAnimationFrame(g); }; requestAnimationFrame(g); return () => { an = false; }; }
 const taste = (f) => { const h = (e) => { if ((e.code === 'Space' || e.code === 'Enter' || e.code === 'KeyE') && !e.repeat) { e.preventDefault(); f(e); } }; document.addEventListener('keydown', h, true); return () => document.removeEventListener('keydown', h, true); };
 
 const SPIELE = {

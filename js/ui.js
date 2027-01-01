@@ -1,5 +1,5 @@
 // Oberfläche: Anzeigen, Meldungen, Dialoge. Texte landen immer über textContent im Dokument.
-import { G, tqAktiv, BEDARF, KINDBEDARF, fuelle, uhr, klemme, skillName, skillStand } from './zustand.js';
+import { G, opt, tqAktiv, BEDARF, KINDBEDARF, fuelle, uhr, klemme, skillName, skillStand } from './zustand.js';
 import { lesbar } from './wirkung.js';
 import { iconEl } from './icons.js';
 import { ton } from './ton.js';
@@ -12,7 +12,8 @@ export function el(name, attrs = {}, ...kinder) {
   for (const [k, v] of Object.entries(attrs)) k === 'class' ? (e.className = v) : k.startsWith('on') ? e.addEventListener(k.slice(2), v) : v === true ? e.setAttribute(k, '') : v !== false && v != null && e.setAttribute(k, v);
   e.append(...kinder.flat().filter((x) => x != null && x !== false)); return e;
 }
-export const warte = (ms) => new Promise((r) => setTimeout(r, ms));
+// Warten, das die Pause kennt: Solange pausiert ist, geht es nicht weiter. Alles, was von allein weiterläuft, muss darüber laufen
+export const warte = (ms) => new Promise((r) => { const weiter = () => (G.pausiert ? setTimeout(weiter, 120) : r()); setTimeout(weiter, ms); });
 export function mess(v) { const b = el('b'); b.style.width = klemme(v) + '%'; return el('i', { class: 'mess' + (v < 25 ? ' tief' : v < 50 ? ' mittel' : '') }, b); }
 export function zeigeFarbe(e, f) { e.style.background = f; return e; }
 
@@ -31,14 +32,14 @@ let messer = null, kindBau = '';
 export function hudStart() {
   messer = {};
   $('beduerfnisse').replaceChildren(...Object.entries(BEDARF).map(([k, [n, i]]) => { const b = el('b'), m = el('i', { class: 'mess', role: 'meter', 'aria-label': n, 'aria-valuemin': 0, 'aria-valuemax': 100 }, b); messer[k] = [m, b]; return el('button', { type: 'button', 'aria-label': `${n} ansehen`, 'data-b': k }, iconEl(i, 22), m); }));
-  $('menue').replaceChildren(iconEl('buch', 34)); kindBau = '';
+  $('menue').replaceChildren(iconEl('buch', 34)); $('plan').replaceChildren(iconEl('karte', 32)); $('pause').replaceChildren(iconEl('pause', 32)); kindBau = '';
   $('hud').hidden = false; $('seite').hidden = false; document.body.classList.add('imSpiel');
 }
 export function hudNeu(ziel) {
   const S = G.S; if (!S) return;
   $('uhr').textContent = uhr(S.min); $('tag').textContent = G.kapitel.fest ? G.kapitel.titel : G.kapitel.alter; $('geld').textContent = `${Math.round(S.geld)} €`;
   for (const k in messer) { const v = S.b[k], [m, b] = messer[k]; b.style.width = v + '%'; m.className = 'mess' + (v < 25 ? ' tief' : v < 50 ? ' mittel' : ''); m.setAttribute('aria-valuenow', Math.round(v)); }
-  const box = $('kindleiste'); box.hidden = !!G.schau; $('herz').hidden = !!G.schau; $('herz').style.setProperty('--v', S.herz + '%'); $('herz').classList.toggle('not', S.herz < 25); $('herz').title = `Herz ${Math.round(S.herz)}`;
+  const box = $('kindleiste'); box.hidden = !!G.schau; $('plan').hidden = !!G.schau; $('herz').hidden = !!G.schau; $('herz').style.setProperty('--v', S.herz + '%'); $('herz').classList.toggle('not', S.herz < 25); $('herz').title = `Herz ${Math.round(S.herz)}`;
   const bau = S.kind.name + S.babys.map((b) => b.name).join() + G.kapitel.titel;
   if (bau !== kindBau) {
     kindBau = bau;
@@ -63,7 +64,7 @@ export function melde(art, titel, text = '', dauer, skill) { // skill: zeigt den
   const m = el('div', { class: art }, iconEl(ICON[art] || art, 30), el('h3', {}, fuelle(titel)), text ? el('p', {}, fuelle(text)) : null, skill ? (() => { const s = skillStand(skill); return el('div', { class: 'mxp' }, el('span', {}, `${skillName(skill)} ${s.l}`), xpBalken(s), el('span', {}, s.l >= 10 ? 'Legende' : `${s.hat}/${s.braucht}`)); })() : null), box = $('meldungen');
   box.append(m); while (box.children.length > 2) box.firstChild.remove();
   ton(art === 'level' || art === 'skill' ? 'level' : art === 'schlecht' ? 'schlecht' : 'hinweis');
-  setTimeout(() => m.remove(), dauer || 2600 + (titel.length + text.length) * 38);
+  warte(dauer || 2600 + (titel.length + text.length) * 38).then(() => m.remove());
 }
 
 // ---- Dialoge: genau einer zur Zeit
@@ -86,9 +87,11 @@ export function dialog({ titel, text, chips = [], optionen = [{ text: 'Weiter' }
 export async function blende(titel, text, ms = 1900, art = '') {
   const b = $('blende'); G.halt++; eingabeStopp();
   b.className = art; b.firstElementChild.replaceChildren(el('h1', {}, fuelle(titel)), text ? el('p', {}, fuelle(text)) : ''); b.hidden = false;
-  await new Promise((r) => { const t = setTimeout(r, ms); b.onclick = () => { clearTimeout(t); r(); }; });
+  await new Promise((r) => { warte(ms).then(r); b.onclick = r; });
   b.hidden = true; b.onclick = null; G.halt--;
 }
-export function schirm(inhalt, durch = false) { const s = $('schirm'); s.className = durch ? 'durch' : ''; s.replaceChildren(inhalt); s.hidden = false; s.scrollTop = 0; }
-export function schirmWeg() { $('schirm').hidden = true; $('schirm').replaceChildren(); }
-export const tempoSek = (t) => cfg.tempo[t].sekundenProStunde;
+// Nach der Bildschirmtastatur lässt iOS die Seite manchmal verschoben stehen
+export function ansichtZurueck() { document.activeElement?.blur?.(); scrollTo(0, 0); }
+export function schirm(inhalt, durch = false) { ansichtZurueck(); const s = $('schirm'); s.className = durch ? 'durch' : ''; s.replaceChildren(inhalt); s.hidden = false; s.scrollTop = 0; }
+export function schirmWeg() { ansichtZurueck(); $('schirm').hidden = true; $('schirm').replaceChildren(); }
+export const tempoFaktor = () => cfg.tempo[opt.tempo].faktor;

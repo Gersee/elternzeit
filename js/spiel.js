@@ -11,8 +11,8 @@ import ausfluege from '../daten/ausfluege.js';
 import { speisekarte, partnerTexte, partner as partnerSkills } from '../daten/familie.js';
 import { eigenschaften, typen } from '../daten/charaktere.js';
 import { regeln, momente, freuden } from '../daten/herz.js';
-import { G, babysBrauchen, babyLaeuft, platzFuerKind, paarMoment, paarLernen, geburtKap, BEDARF, KINDBEDARF, opt, klemme, wahl, eigen, faktor, verlustFaktor, tqLeer, tqAktiv, tqGeschafft, skillName, skillStand, level, lerne, bekannt, chance, wirke, vergeht, uhr, minuten, speichern, tagLeer, auszeitLeer, ziehe, tagDaten, herz, fuelle } from './zustand.js';
-import { $, el, warte, melde, dialog, blende, hudStart, hudNeu, tempoSek } from './ui.js';
+import { G, babysBrauchen, babyLaeuft, platzFuerKind, paarMoment, paarLernen, geburtKap, BEDARF, KINDBEDARF, klemme, wahl, eigen, faktor, verlustFaktor, tqLeer, tqAktiv, tqGeschafft, skillName, skillStand, level, lerne, bekannt, chance, wirke, vergeht, uhr, minuten, speichern, tagLeer, auszeitLeer, ziehe, tagDaten, herz, fuelle } from './zustand.js';
+import { $, el, warte, melde, dialog, blende, hudStart, hudNeu, tempoFaktor } from './ui.js';
 import { stadt } from './karte.js';
 import { eingabe } from './eingabe.js';
 import { iconEl } from './icons.js';
@@ -27,7 +27,7 @@ import { seitenleiste, zeigeAufstiege, rueckblick, grosseFeier } from './anzeige
 import { ping, geburt, unterwegs } from '../daten/nachwuchs.js';
 import jobs, { regeln as job, wirkung as jobWirkung, frage as jobFrage, betreuung, anruf, fehltag, fertig as feierabend } from '../daten/arbeit.js';
 import situationen, { regeln as spontan, arten, immer } from '../daten/situationen.js';
-import { erschwernis, trankFaktor, thermoChance } from './wirkung.js';
+import { erschwernis, trankFaktor, thermoChance, uhrFaktor } from './wirkung.js';
 import { regeln as zwei } from '../daten/beziehung.js';
 import kniffe from '../daten/kniffe.js';
 import * as Zwei from './beziehung.js';
@@ -147,7 +147,7 @@ const arbeiten = () => tu(async () => {
 
 // ---- Bildschleife
 function bild(t) {
-  if (!laeuft) return; const dt = Math.min(0.05, (t - letzte) / 1000); letzte = t; groesse();
+  if (!laeuft) return; const dt = Math.min(0.05, (t - letzte) / 1000) * tempoFaktor(); letzte = t; if (G.pausiert) return void requestAnimationFrame(bild); groesse();
   const s = G.schau;
   if (s && s.d.art) { if (!G.halt) schau.tick(dt, eingabe); if (G.schau) maleSchauplatz(s, dt); }
   else if (s?.karte) { if (!G.halt && s.laeuft) { laufe(s.p, s.karte, dt, 78 * (1 + level('logistik') * 0.015), s); schau.tick(dt, eingabe); } if (G.schau) maleSchauplatz(s, dt); }
@@ -168,8 +168,10 @@ const partnerDa = () => { const S = G.S, h = S.min / 60; return !!G.kapitel.part
 const unterwegsMitKind = () => G.S.kindOrt === 'partner' && !!Zwei.auszeit()?.weg;
 const schreit = () => G.S.kindOrt === 'dabei' && Object.entries(G.S.k).some(([k, v]) => v <= 5 && G.kapitel.bedarf[k]);
 const babySchreit = () => G.S.kindOrt !== 'partner' && G.S.babys.some((b) => Object.values(b.k).some((v) => v <= 5));
+// Spielminuten in dt Sekunden. Entspanntheit bremst nur die Uhr, nicht die Figuren. In Pausen für dich läuft sie schneller
+export const minutenIn = (dt, pause = false) => dt * 60 / cfg.sekundenProStunde * (pause ? 3.2 : uhrFaktor(level('entspanntheit')));
 function tick(dt) {
-  const S = G.S, K = G.kapitel, min = dt * 60 / tempoSek(opt.tempo) * (R.pause ? 3.2 : 1), h = min / 60, k = G.karte, P = R.p;
+  const S = G.S, K = G.kapitel, min = minutenIn(dt, !!R.pause), h = min / 60, k = G.karte, P = R.p;
   S.min += min;
   for (const b in S.b) S.b[b] = klemme(S.b[b] - cfg.verlust[b] * verlustFaktor(b) * h);
   if (S.kindOrt === 'dabei' || S.kindOrt === 'schlaeft') { const f = S.kindOrt === 'dabei' ? 1 : S.imBett ? 0 : 0.35; for (const b in S.k) if (b !== 'muede' || S.kindOrt === 'dabei') S.k[b] = klemme(S.k[b] - K.bedarf[b] * faktor('bedarf', b) * h * f * (b === 'naehe' ? 1 - level('kind:mut') * 0.03 : 1)); }
@@ -272,7 +274,7 @@ function spontanes() {
   const S = G.S; R.spontan = S.min + zwischen(spontan.abstand) * (1 + level('radar') * 0.04); if (S.tag.spontan >= spontan.proTag) return; const z = spontanZiehen(); if (!z) return;
   return tu(async () => {
     const { q, wege } = z, a = arten[q.art], titel = wahl(a.titel); S.fertig.push('s_' + q.id); S.tag.spontan++; S.letzteQuest = S.min; R.weg = null; ton(q.art === 'wut' ? 'weinen' : 'hinweis');
-    const e = await spieleSzenen({ id: 's_' + q.id, titel, szenen: situationSzenen(q.text, wege, a) }, 'start', a.icon); if (e === 'gut') { herz(4); streue('herz', kindPos(), 4); }
+    const e = await spieleSzenen({ id: 's_' + q.id, titel, szenen: situationSzenen(q.text, wege, a) }, 'start', a.icon); if (e === 'gut') { herz(4); lerne('entspanntheit', 1); streue('herz', kindPos(), 4); }
   });
 }
 function freude() {
@@ -333,7 +335,7 @@ function pauseTick(min) {
   const S = G.S, q = R.pause, p = q.p; q.stand += min; $('balken').querySelector('b').style.width = klemme(q.stand / p.minuten * 100) + '%';
   const gibt = (f) => { if (p.gewinn.paar) { if (f === 1) paarMoment(p.gewinn.paar); paarLernen(p.gewinn.paar * f); } for (const [k, v] of Object.entries(p.gewinn)) if (k === 'geld') S.geld += Math.round(v * (v < 0 ? 1 : f)); else S.b[k] = klemme(S.b[k] + v * (v < 0 ? 1 : f)); };
   if (q.bombe && q.stand >= q.bombe) { R.pause = null; $('balken').hidden = true; S.sperre[p.id] = S.min + p.sperre * 0.6; S.tag.stoer++; const kalt = p.id === 'kaffee'; if (kalt) { lerne('zubereiten', 1); if (Math.random() < thermoChance(level('zubereiten'))) { gibt(tasse.thermoFaktor * trankFaktor(level('zubereiten'))); melde('gut', `${p.name}: gerettet`, `${wahl(p.gestoert.slice(1))} ${wahl(tasse.deckel)}`, 0, 'zubereiten'); return; } } gibt(kalt ? (0.35 + level('magen') * 0.06) * trankFaktor(level('zubereiten')) : 0.35); melde('schlecht', `${p.name}: abgebrochen`, kalt ? `${wahl(p.gestoert)} ${wahl(kalterKaffee)}` : wahl(p.gestoert), 0, kalt ? 'magen' : undefined); if (kalt) lerne('magen', 1); }
-  else if (q.stand >= p.minuten) { R.pause = null; $('balken').hidden = true; S.sperre[p.id] = S.min + p.sperre; const trank = p.id === 'kaffee'; gibt(trank ? trankFaktor(level('zubereiten')) : 1); herz(5); streue(p.id === 'zweisam' ? 'paar' : 'stern', R.p, 5); if (p.id === 'nickerchen') lerne('sekundenschlaf', 1); if (trank) { const k = kunstwerk(); lerne('zubereiten', 2); melde('gut', k ? 'Ein kleines Kunstwerk' : p.name, k || wahl(p.fertig), 0, 'zubereiten'); } else melde('gut', p.name, wahl(p.fertig)); }
+  else if (q.stand >= p.minuten) { R.pause = null; $('balken').hidden = true; S.sperre[p.id] = S.min + p.sperre; const trank = p.id === 'kaffee'; gibt(trank ? trankFaktor(level('zubereiten')) : 1); herz(5); streue(p.id === 'zweisam' ? 'paar' : 'stern', R.p, 5); if (p.id === 'nickerchen') lerne('sekundenschlaf', 1); if (p.id !== 'arbeiten') lerne('entspanntheit', p.ohneKind ? 2 : 1); if (trank) { const k = kunstwerk(); lerne('zubereiten', 2); melde('gut', k ? 'Ein kleines Kunstwerk' : p.name, k || wahl(p.fertig), 0, 'zubereiten'); } else melde('gut', p.name, wahl(p.fertig)); }
 }
 
 // Manchmal gelingt eine Tasse besonders gut. Liefert den Satz dazu oder ''

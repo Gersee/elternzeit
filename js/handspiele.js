@@ -3,6 +3,7 @@
 import { el, oeffne, schliesse, warte, spielKopf } from './ui.js';
 import { werte } from './wirkung.js';
 import { G, level, klemme, eigen, wahl } from './zustand.js';
+import { pauseKnopf } from './pause.js';
 import { figur } from './figuren.js';
 import { iconCanvas } from './icons.js';
 import { ton, vibriere } from './ton.js';
@@ -13,7 +14,7 @@ function flaeche(titel, hinweis, zeit, aufbau) {
   return new Promise((fertig) => {
     const c = el('canvas', { width: B * 3, height: H * 3, 'aria-label': titel }), info = el('p', { class: 'info' }, hinweis), band = el('b'), x = c.getContext('2d');
     c.style.cssText = 'width:100%;aspect-ratio:170/132;max-height:52dvh;object-fit:contain;touch-action:none;display:block;image-rendering:pixelated;margin:auto';
-    oeffne(el('div', { class: 'spiel' }, el('h2', {}, titel), spielKopf(), info, c, el('div', { class: 'uhrband' }, band)), titel);
+    oeffne(el('div', { class: 'spiel', tabindex: -1, autofocus: true }, el('h2', {}, titel), pauseKnopf(), spielKopf(), info, c, el('div', { class: 'uhrband' }, band)), titel);
     x.scale(3, 3); x.imageSmoothingEnabled = false;
     const p = (a, b, w, h, f) => { x.fillStyle = f; x.fillRect(a, b, w, h); }, z = { x: B / 2, y: H - 20, unten: false }, tasten = new Set(), sag = (t) => { info.textContent = t; };
     const ort = (e) => { const r = c.getBoundingClientRect(), s = Math.min(r.width / B, r.height / H); z.x = klemme((e.clientX - r.left - (r.width - B * s) / 2) / s, 0, B); z.y = klemme((e.clientY - r.top - (r.height - H * s) / 2) / s, 0, H); };
@@ -23,7 +24,7 @@ function flaeche(titel, hinweis, zeit, aufbau) {
     document.addEventListener('keydown', td, true); document.addEventListener('keyup', tu, true);
     const tick = aufbau(p, x, sag); let rest = zeit, t0 = performance.now(), an = true;
     const bild = async (t) => {
-      if (!an) return; const dt = Math.min(0.05, (t - t0) / 1000); t0 = t; rest -= dt; band.style.width = klemme(rest / zeit * 100) + '%';
+      if (!an) return; const dt = Math.min(0.05, (t - t0) / 1000); t0 = t; if (G.pausiert) return void requestAnimationFrame(bild); rest -= dt; band.style.width = klemme(rest / zeit * 100) + '%';
       const v = 95 * dt; if (tasten.size) { z.unten = true; if (tasten.has('ArrowLeft')) z.x -= v; if (tasten.has('ArrowRight')) z.x += v; if (tasten.has('ArrowUp')) z.y -= v; if (tasten.has('ArrowDown')) z.y += v; z.x = klemme(z.x, 0, B); z.y = klemme(z.y, 0, H); }
       let e = tick(dt, z); if (e === undefined && rest <= 0) e = false;
       if (e === undefined) return requestAnimationFrame(bild);

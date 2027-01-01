@@ -32,7 +32,7 @@ export function eingabeStart(flaeche, stickEl) {
     const m = Math.min(l, 46) / (l || 1); knopf.style.transform = `translate(${dx * m}px, ${dy * m}px)`;
     const k = l < 8 ? 0 : Math.min(1, l / 34); eingabe.x = dx / (l || 1) * k; eingabe.y = dy / (l || 1) * k;
   });
-  const ende = (e) => { if (!stick || e.pointerId !== stick.id) return; if (!stick.weit && performance.now() - stick.t < 400 && e.type === 'pointerup') eingabe.tippen = { x: e.clientX, y: e.clientY }; loslassen(); };
+  const ende = (e) => { if (!stick || e.pointerId !== stick.id) return; if (!stick.weit && performance.now() - stick.t < 400 && e.type === 'pointerup') { const r = flaeche.getBoundingClientRect(); eingabe.tippen = { x: e.clientX - r.left, y: e.clientY - r.top }; } loslassen(); };
   flaeche.addEventListener('pointerup', ende); flaeche.addEventListener('pointercancel', ende);
   flaeche.addEventListener('contextmenu', (e) => e.preventDefault());
 }
