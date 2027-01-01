@@ -1,0 +1,40 @@
+# Versionen
+
+Was in welcher Version neu ist, das Neueste zuerst. Aufbau der Nummer: große Umbauten . neue Funktionen . Korrekturen.
+Bis 1.4.0 wurden die Nummern nachträglich aus der Git-Historie vergeben, im Spiel sichtbar sind sie ab 1.5.0.
+
+## 1.5.0 (2027-01-01)
+
+- Versionsnummer auf dem Startbildschirm und ganz unten in den Einstellungen
+- Einstellungen (Ton, Musik, Vibration, Tempo) lassen sich im Spiel direkt aus dem Menü öffnen, auch auf Schauplätzen
+- Diese Versionshistorie
+
+## 1.4.0 (2027-01-01)
+
+- Hinweis vor dem ersten Start: wo der Spielstand liegt und wie man das Spiel als App ablegt, passend zu Gerät und Browser
+- Warnung in Safari, dass der Spielstand nach 7 Tagen ohne Besuch gelöscht werden kann
+- Startbildschirm mit „Fortsetzen“ und „Neu starten“, Neustart mit Sicherheitsabfrage
+- App-Symbole für den Startbildschirm des Geräts
+
+## 1.3.0 (2027-01-01)
+
+- Lizenzhinweise auf dem Startbildschirm und in `LIZENZEN.md`
+- Das Spiel steht unter der MIT-Lizenz
+
+## 1.2.0 (2027-01-01)
+
+- Nachwuchs, Arbeit, Tagesquests und Elternkräfte
+- Kaffee oder Tee
+- Unmögliche Quests
+- Ansicht für große Bildschirme mit Seitenleiste
+
+## 1.1.0 (2027-01-01)
+
+- Tesafilm-Phase und neues Gebiss
+- Spürbare Level: Aufstiege immer um genau ein Level, jeder wird gemeldet, mit Rückblick
+- Bedürfnisse lassen sich antippen und erklären sich
+
+## 1.0.0 (2026-12-31)
+
+- Erste Fassung: Rollenspiel über das Elternleben, von der Geburt bis zur Einschulung
+- Skriptschutz (CSP) für GitHub Pages

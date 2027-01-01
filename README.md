@@ -59,4 +59,6 @@ Wie stark ein Level in den Minispielen wirkt, steht an einer Stelle: `js/wirkung
 
 Der Spielstand liegt nur im Browser des Geräts. Beim ersten Aufruf erklärt ein Overlay passend zu Gerät und Browser, wie man das Spiel als App ablegt. Auf iPhone, iPad und in Safari am Mac hat die App einen eigenen Spielstand, getrennt vom Browser. Die Rechercheliste steht in [docs/RECHERCHE.md](docs/RECHERCHE.md), der Sicherheitscheck in [SECURITY.md](SECURITY.md).
 
+Was in welcher Version neu ist, steht in [VERSIONEN.md](VERSIONEN.md). Die aktuelle Nummer steht im Spiel auf dem Startbildschirm und in den Einstellungen.
+
 Lizenz: [MIT](LICENSE). Ausgenommen sind die Schriften Pixelify Sans und Nunito Sans, SIL Open Font License 1.1. Alle Angaben stehen in [LIZENZEN.md](LIZENZEN.md) und im Spiel auf dem Startbildschirm unter „Lizenzen“ (gepflegt in `daten/lizenzen.js`).

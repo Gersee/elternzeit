@@ -10,7 +10,7 @@ import { iconEl } from './icons.js';
 import { intro } from './intro.js';
 import lizenzen from '../daten/lizenzen.js';
 import { spiele, verlasse, zeigeTq } from './spiel.js';
-import { menue, einstellungen } from './menue.js';
+import { menue, einstellungen, spielEinstellungen, versionZeile } from './menue.js';
 import { zeigeBedarf } from './anzeigen.js';
 import { M } from './karte.js';
 import { alsApp } from './geraet.js';
@@ -42,7 +42,7 @@ function titel() {
   G.S = null; schirm(el('div', {}, c, el('div', { class: 'seite titel' }, el('h1', {}, 'Elternzeit'), el('p', {}, 'Absurd anstrengend. Absolut wunderbar.'), el('div', { class: 'optionen' },
     alt ? el('button', { class: 'knopf haupt', type: 'button', onclick: los(() => { G.S = alt; G.kapitel = tagDaten(alt); schirmWeg(); starten(); }) }, 'Fortsetzen', el('small', {}, `${alt.kind.name}, ${tagDaten(alt).alter}`)) : null,
     el('button', { class: alt ? 'knopf' : 'knopf haupt', type: 'button', onclick: los(async () => { if (alt && !await dialog({ titel: 'Wirklich neu starten?', text: `Der Spielstand mit ${alt.kind.name} wird durch die neue Familie ersetzt. Das lässt sich nicht rückgängig machen.`, optionen: [{ text: 'Abbrechen' }, { text: 'Ja, neu starten' }] })) return titel(); editor(); }) }, alt ? 'Neu starten' : 'Eltern werden'),
-    el('button', { class: 'knopf', type: 'button', onclick: los(optionenSeite) }, 'Einstellungen'))), el('button', { class: 'knopf lizenzknopf', type: 'button', onclick: los(lizenzSeite) }, 'Lizenzen')));
+    el('button', { class: 'knopf', type: 'button', onclick: los(optionenSeite) }, 'Einstellungen')), versionZeile()), el('button', { class: 'knopf lizenzknopf', type: 'button', onclick: los(lizenzSeite) }, 'Lizenzen')));
   const halt = titelbild(c);
 }
 // Lizenzhinweise: Liste aus daten/lizenzen.js, der volle Text kommt beim Aufklappen aus der mitgelieferten Datei
@@ -52,7 +52,7 @@ function lizenzSeite() {
     lizenzen.map((l) => el('section', {}, el('h2', {}, l.name), el('p', {}, `${l.art}. ${l.rechte}.`), el('p', {}, `Lizenz: ${l.lizenz}`), el('p', {}, el('a', { href: l.quelle, target: '_blank', rel: 'noopener noreferrer' }, 'Zur Quelle')), volltext(l))),
     el('p', {}, 'Das Spiel selbst steht unter der MIT-Lizenz. Copyright (c) 2026 Gersee. ', el('a', { href: 'https://github.com/Gersee/elternzeit/blob/main/LICENSE', target: '_blank', rel: 'noopener noreferrer' }, 'Zur MIT-Lizenz')), el('p', {}, 'Weitere fremde Bibliotheken sind nicht enthalten.')), el('div', { class: 'reihe' }, el('button', { class: 'knopf haupt', type: 'button', onclick: titel }, 'Zurück'))));
 }
-function optionenSeite() { schirm(el('div', { class: 'seite' }, el('h1', {}, 'Einstellungen'), el('div', { class: 'bogen' }, einstellungen(optionenSeite)), el('div', { class: 'reihe' }, el('button', { class: 'knopf haupt', type: 'button', onclick: titel }, 'Zurück'), alsApp() ? null : el('button', { class: 'knopf', type: 'button', onclick: () => zeigeHinweis() }, 'Spielstand sichern'), laden() ? el('button', { class: 'knopf', type: 'button', onclick: async () => { if (!await dialog({ titel: 'Spielstand löschen?', text: 'Das lässt sich nicht rückgängig machen. Im Gegensatz zu Fingerfarbe. Nein, doch, genauso.', optionen: [{ text: 'Löschen' }, { text: 'Behalten' }] })) loeschen(); optionenSeite(); } }, 'Spielstand löschen') : null))); }
+function optionenSeite() { schirm(el('div', { class: 'seite' }, el('h1', {}, 'Einstellungen'), el('div', { class: 'bogen' }, einstellungen(optionenSeite)), el('div', { class: 'reihe' }, el('button', { class: 'knopf haupt', type: 'button', onclick: titel }, 'Zurück'), alsApp() ? null : el('button', { class: 'knopf', type: 'button', onclick: () => zeigeHinweis() }, 'Spielstand sichern'), laden() ? el('button', { class: 'knopf', type: 'button', onclick: async () => { if (!await dialog({ titel: 'Spielstand löschen?', text: 'Das lässt sich nicht rückgängig machen. Im Gegensatz zu Fingerfarbe. Nein, doch, genauso.', optionen: [{ text: 'Löschen' }, { text: 'Behalten' }] })) loeschen(); optionenSeite(); } }, 'Spielstand löschen') : null), versionZeile())); }
 
 function editor() {
   const ichW = Math.random() < 0.5, D = { ich: zufallsFigur(ichW), partner: zufallsFigur(!ichW), typ: wahl(Object.keys(typen)), punkte: {} }; D.kind = zufallsKind(D.ich, D.partner);
@@ -84,5 +84,5 @@ $('beduerfnisse').onclick = (e) => { const b = e.target.closest('[data-b]'); if 
 $('kindleiste').onclick = (e) => { const b = e.target.closest('[data-k]'); if (b) zeigeBedarf(b.dataset.wer, b.dataset.k); };
 $('tq').onclick = () => zeigeTq();
 $('herz').onclick = () => zeigeBedarf('herz');
-$('menue').onclick = async () => { if (G.halt || G.schau) return; tonBereit(); if (await menue() === 'titel') verlasse(); };
+$('menue').onclick = async () => { if (G.halt) return; tonBereit(); if (G.schau) return void await spielEinstellungen(false); if (await menue() === 'titel') verlasse(); };
 titel(); hinweisBeimStart();
