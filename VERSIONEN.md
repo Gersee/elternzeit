@@ -3,6 +3,16 @@
 Was in welcher Version neu ist, das Neueste zuerst. Aufbau der Nummer: große Umbauten . neue Funktionen . Korrekturen.
 Bis 1.4.0 wurden die Nummern nachträglich aus der Git-Historie vergeben, im Spiel sichtbar sind sie ab 1.5.0.
 
+## 1.7.0 (2027-01-01)
+
+- Der Partner überrascht dich: hat schon gekocht, nimmt dir das Kind ab, macht allein einen Ausflug oder hat einen Babysitter besorgt. 17 Ideen, je nach Beziehung, euren Fähigkeiten und dem, was du zuletzt für ihn getan hast
+- Gut gemeint, aber Eltern: Manchmal klingelt unterwegs das Telefon. Du hilfst, vertraust oder holst beide heim
+- Neuer Skill „Zu zweit bleiben“ mit zwölf Gesten, auf jedem Level kommt etwas dazu, vom langen Kuss bis zum echten Brief. Neuer Partner-Skill „Denkt an dich“
+- Neuer Skill „Heißgetränke“: Kaffee und Tee erholen mit jedem Level mehr, manchmal gelingt ein Kunstwerk, manchmal rettet der Deckel die Wärme
+- 17 Alltagskniffe: Ab bestimmten Leveln tauchen an vielen Orten neue Aktionen auf, zum Beispiel Vorkochen, Kuschelnest oder Spielzeugsprechstunde
+- Updates: Auf dem Startbildschirm lädt das Spiel eine neue Version von allein, mitten im Spiel erscheint oben eine Leiste zum Aktualisieren. Vorher wird gespeichert
+- Alte Spielstände laufen weiter. Was ihr miteinander schon geübt habt, zählt als Startlevel für „Zu zweit bleiben“
+
 ## 1.6.0 (2027-01-01)
 
 - Spielstände überstehen Updates: Vor dem ersten Speichern mit einer neuen Version wird der alte Stand automatisch auf dem Gerät gesichert

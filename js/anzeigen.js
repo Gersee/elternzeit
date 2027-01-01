@@ -8,7 +8,7 @@ import { eigene as sprEigene, kind as sprKind, partner as sprPartner } from '../
 import { G, babyBedarf, BEDARF, KINDBEDARF, fuelle, faktor, verlustFaktor, skillName, skillDaten, skillStand, stand, xpVon, bekannt, abzug, wahl } from './zustand.js';
 import { el, oeffne, schliesse, dialog, xpBalken } from './ui.js';
 import { iconEl } from './icons.js';
-import { wirkungVon } from './wirkung.js';
+import { wirkungVon, freischaltungen } from './wirkung.js';
 import { ton, vibriere } from './ton.js';
 
 // ---- Bedürfnis groß zeigen. Die Uhr steht, ein Tipp irgendwohin schließt.
@@ -36,8 +36,8 @@ const FARBEN = ['#ffc93c', '#e5484d', '#4f9fd8', '#6bb04a', '#ff9db0', '#ffffff'
 export const konfetti = (n = 26) => el('div', { class: 'konfetti', 'aria-hidden': 'true' }, Array.from({ length: n }, (_, i) => { const e = el('i'); e.style.left = Math.random() * 100 + '%'; e.style.background = FARBEN[i % 6]; e.style.animationDelay = Math.random() * 0.9 + 's'; e.style.animationDuration = 1.6 + Math.random() * 1.6 + 's'; return e; }));
 const punkteText = (st) => st.l >= 10 ? 'Legende. Mehr geht nicht.' : `${st.hat} von ${st.braucht} Punkten bis Level ${st.l + 1}`;
 export function skillZeile(id) {
-  const st = skillStand(id), s = skillDaten(id);
-  return el('div', { class: 'skillzeile' }, el('b', {}, s.name), el('span', { class: 'marke' }, `Level ${st.l}`), xpBalken(st), el('small', {}, punkteText(st)), el('p', {}, st.l > 1 ? fuelle(spruch(id, st.l)) : s.text), el('small', { class: 'wirkt' }, wirkungVon(id, st.l).map(([a, b]) => `${a}: ${b}`).join(' · ')));
+  const st = skillStand(id), s = skillDaten(id), bald = freischaltungen(id).find(([l]) => l > st.l);
+  return el('div', { class: 'skillzeile' }, el('b', {}, s.name), el('span', { class: 'marke' }, `Level ${st.l}`), xpBalken(st), el('small', {}, punkteText(st)), el('p', {}, st.l > 1 ? fuelle(spruch(id, st.l)) : fuelle(s.text)), el('small', { class: 'wirkt' }, wirkungVon(id, st.l).map(([a, b]) => `${a}: ${b}`).join(' · ')), bald ? el('small', { class: 'bald' }, fuelle(`Ab Level ${bald[0]}: ${bald[1]}`)) : null);
 }
 
 // Großer Auftritt für die ganz großen Nachrichten: Nachwuchs und Einschulung
@@ -48,12 +48,12 @@ export const grosseFeier = ({ titel, icon, gross, was, spruch: satz, klein, opti
 const RUFE = ['Level geschafft!', 'Aufgestiegen!', 'Schau an, schau an', 'Das hat niemand kommen sehen', 'Applaus. Von dir selbst.'];
 export async function zeigeAufstiege() {
   while (G.aufstiege.length) {
-    const a = G.aufstiege.shift(), st = skillStand(a.id), s = skillDaten(a.id), vor = wirkungVon(a.id, a.von), nach = wirkungVon(a.id, a.nach), legende = a.nach >= 10, satz = a.neu ? s.text : spruch(a.id, a.nach);
+    const a = G.aufstiege.shift(), st = skillStand(a.id), s = skillDaten(a.id), vor = wirkungVon(a.id, a.von), nach = wirkungVon(a.id, a.nach), legende = a.nach >= 10, frei = freischaltungen(a.id).filter(([l]) => l <= a.nach && (a.neu || l > a.von)), satz = a.neu ? s.text : spruch(a.id, a.nach);
     ton('aufstieg'); vibriere([30, 40, 60]);
     await dialog({ titel: a.neu ? s.kraft ? 'Neue Elternkraft entdeckt!' : 'Neue Fähigkeit entdeckt!' : legende ? 'Legende!' : wahl(RUFE), icon: 'stern', art: 'feier', optionen: [{ text: a.neu ? 'Interessant' : legende ? 'Ich verneige mich vor mir' : 'Weiter so' }], inhalt: el('div', { class: 'aufstieg' + (legende ? ' legende' : '') },
       konfetti(legende ? 50 : 26), el('div', { class: 'buehne' }, el('div', { class: 'strahlen', 'aria-hidden': 'true' }), el('div', { class: 'stufen' }, a.neu ? null : el('span', {}, String(a.von)), a.neu ? null : el('i', { 'aria-hidden': 'true' }), el('strong', {}, el('small', {}, 'Level'), String(a.nach)))),
       s.kraft ? el('span', { class: 'marke kraft' }, 'Elternkraft') : null, el('h3', {}, skillName(a.id)), el('blockquote', {}, fuelle(satz)),
-      el('ul', {}, nach.map(([n, w], i) => el('li', {}, `${n}: `, a.neu || vor[i][1] === w ? w : [vor[i][1], ' → ', el('b', {}, w)]))), xpBalken(st), el('small', {}, punkteText(st))) });
+      el('ul', {}, nach.map(([n, w], i) => el('li', {}, `${n}: `, a.neu || vor[i][1] === w ? w : [vor[i][1], ' → ', el('b', {}, w)]))), frei.length ? el('p', { class: 'frei' }, el('b', {}, 'Das geht jetzt: '), fuelle(frei.map(([, n]) => n).join(', '))) : null, xpBalken(st), el('small', {}, punkteText(st))) });
   }
 }
 

@@ -33,3 +33,15 @@ export const tee = {
 };
 // Kaffee wurde unterbrochen: kalt trinkst du ihn trotzdem
 export const kalterKaffee = ['Er ist kalt. Du trinkst ihn im Vorbeigehen, mit Haut.', 'Dreimal aufgewärmt, jetzt wieder kalt. Du nennst es Eiskaffee.', 'Es schwimmt ein Keksrest darin. Von wem? Egal. Proteine.'];
+
+// Skill "Heißgetränke": proLevel = so viel stärker wirkt jede Tasse je Level über 1.
+// kunst: Chance je Level auf ein kleines Kunstwerk | thermo: ab diesem Level rettet manchmal ein Deckel die Wärme
+export const zubereitung = {
+  proLevel: 0.05, kunst: 0.05, kunstGewinn: { ruhe: 5, ich: 5 }, thermo: 4, thermoProLevel: 0.09, thermoFaktor: 0.85,
+  kunstwerke: [
+    { level: 1, texte: ['Heute ist er dir aus Versehen perfekt gelungen. Du verrätst es niemandem.', 'Die Farbe stimmt. Der Duft stimmt. Kurz stimmt alles.'] },
+    { level: 4, texte: ['Oben drauf schwimmt ein Herz. Na gut, eine Niere. Sie kommt von Herzen.', 'Du hast die gute Tasse genommen. Die vom Flohmarkt. Die vor der Zeit der Plastikbecher.'] },
+    { level: 7, texte: ['Mit einer Prise Zimt und einem Lächeln. Du hast dir gerade selbst Trinkgeld gegeben.', 'So muss das schmecken. Du schließt die Augen und bist für einen Schluck in Wien.'] },
+  ],
+  deckel: ['Aber du hattest einen Deckel drauf. Er ist noch warm. Wer hätte gedacht, dass Glück einen Schraubverschluss hat?', 'Der Thermobecher hat auf dich gewartet. Treu. Dicht. Warm.'],
+};

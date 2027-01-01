@@ -24,6 +24,8 @@ export default {
   flecken: { name: 'Fleckenkunde', start: [1, 2], text: 'Ist das Schokolade? Bitte lass es Schokolade sein.' },
   multitasking: { name: 'Multitasking', start: [1, 2], text: 'Zwei Dinge gleichzeitig. Zum Beispiel arbeiten und arbeiten.' },
   reparieren: { name: 'Reparieren', start: [1, 3], text: '„Mach wieder ganz!“ Der Satz, der dich zum Ingenieur machte.' },
+  beziehung: { name: 'Zu zweit bleiben', start: [1, 1], text: 'Ihr wart zuerst da. Mit jedem Level fallen dir neue Ideen für {partner} ein, und {partner} kommt öfter auf welche für dich.' },
+  zubereiten: { name: 'Heißgetränke', start: [1, 2], text: 'Wasser, Hitze, Hingabe. Jede Tasse erholt dich mit jedem Level ein wenig mehr.' },
   magen: { name: 'Eisenmagen', kraft: true, start: [1, 2], text: 'Kalt, bitter, angebissen, vom Boden: Hauptsache, es bringt den Magen auf Vordermann.' },
   einhand: { name: 'Einhändigkeit', kraft: true, start: [1, 2], text: 'Auf dem einen Arm das Kind. Der andere regelt den Rest der Welt.' },
   radar: { name: 'Elternradar', kraft: true, start: [1, 2], text: 'Du hörst eine Bonbontüte durch zwei Wände. Und du hörst, wenn du nichts hörst.' },

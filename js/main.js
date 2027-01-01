@@ -13,6 +13,7 @@ import { spiele, verlasse, zeigeTq } from './spiel.js';
 import { menue, einstellungen, spielEinstellungen, versionZeile } from './menue.js';
 import { zeigeBedarf } from './anzeigen.js';
 import { M } from './karte.js';
+import { updateWache } from './aktualisieren.js';
 import { alsApp } from './geraet.js';
 import { zeigeHinweis, hinweisBeimStart, speicherSchuetzen } from './installieren.js';
 
@@ -91,4 +92,4 @@ $('kindleiste').onclick = (e) => { const b = e.target.closest('[data-k]'); if (b
 $('tq').onclick = () => zeigeTq();
 $('herz').onclick = () => zeigeBedarf('herz');
 $('menue').onclick = async () => { if (G.halt) return; tonBereit(); if (G.schau) return void await spielEinstellungen(false); if (await menue() === 'titel') verlasse(); };
-titel(); hinweisBeimStart();
+titel(); hinweisBeimStart(); updateWache();

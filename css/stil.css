@@ -194,3 +194,9 @@ dialog[open] { animation: rein .18s ease-out; }
 /* Versionsnummer, Menüende */
 .version { font-size: 13px; font-weight: 600; text-align: center; } .dlg > .version { font-size: 13px; } .titel .version { font-size: 13px; padding: 2px 10px; }
 .menueende { position: sticky; bottom: 0; background: var(--papier); margin: 0 -18px -18px; padding: 12px 21px 21px; grid-template-columns: 1fr 1fr; } .mitbild { display: flex; gap: 8px; align-items: center; justify-content: center; }
+/* Ihr zwei, Freischaltungen */
+.zwei { display: flex; gap: 10px; align-items: center; background: #ffe1e4; padding: 8px 12px; font-weight: 700; } .skillzeile .bald { color: #6b4226; font-weight: 700; } .aufstieg .frei { background: #ffe1e4; padding: 8px 12px; }
+/* Leiste oben: neue Version */
+#update { position: fixed; z-index: 3; inset: 0 0 auto; min-height: 52px; padding: max(6px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 6px max(12px, env(safe-area-inset-left)); display: flex; gap: 12px; align-items: center; justify-content: center; background: var(--gelb); color: var(--tinte); border-bottom: 3px solid var(--tinte); font-weight: 700; font-size: 15px; line-height: 1.25; }
+#update button { min-height: 44px; padding: 4px 12px; border: 0; flex: none; background: #fff; box-shadow: var(--rand); font-weight: 700; } #update button + button { background: none; box-shadow: none; padding: 4px 6px; text-decoration: underline; } #update button:disabled { opacity: .6; }
+.mitLeiste #hud, .mitLeiste #schirm, .mitLeiste #seite:not([hidden]) { top: var(--leisteHoch, 55px); } .mitLeiste .lizenzknopf { top: calc(var(--leisteHoch, 55px) + 12px); }

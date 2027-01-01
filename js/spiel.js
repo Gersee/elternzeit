@@ -4,14 +4,14 @@ import alltag from '../daten/alltag.js';
 import pausen from '../daten/pausen.js';
 import skills from '../daten/skills.js';
 import tagesquests, { regeln as tqr, ruf, ohneKind as tqOhne } from '../daten/tagesquests.js';
-import { tee, kalterKaffee, sorten } from '../daten/getraenke.js';
+import { tee, kalterKaffee, sorten, zubereitung as tasse } from '../daten/getraenke.js';
 import buecher from '../daten/buecher.js';
 import sprueche from '../daten/sprueche.js';
 import ausfluege from '../daten/ausfluege.js';
 import { speisekarte, partnerTexte, partner as partnerSkills } from '../daten/familie.js';
 import { eigenschaften, typen } from '../daten/charaktere.js';
 import { regeln, momente, freuden } from '../daten/herz.js';
-import { G, babysBrauchen, babyLaeuft, platzFuerKind, paarMoment, geburtKap, BEDARF, KINDBEDARF, opt, klemme, wahl, eigen, faktor, verlustFaktor, tqLeer, tqAktiv, tqGeschafft, skillName, skillStand, level, lerne, bekannt, chance, wirke, vergeht, uhr, minuten, speichern, tagLeer, tagDaten, herz, fuelle } from './zustand.js';
+import { G, babysBrauchen, babyLaeuft, platzFuerKind, paarMoment, geburtKap, BEDARF, KINDBEDARF, opt, klemme, wahl, eigen, faktor, verlustFaktor, tqLeer, tqAktiv, tqGeschafft, skillName, skillStand, level, lerne, bekannt, chance, wirke, vergeht, uhr, minuten, speichern, tagLeer, auszeitLeer, ziehe, tagDaten, herz, fuelle } from './zustand.js';
 import { $, el, warte, melde, dialog, blende, hudStart, hudNeu, tempoSek } from './ui.js';
 import { stadt } from './karte.js';
 import { eingabe } from './eingabe.js';
@@ -27,7 +27,10 @@ import { seitenleiste, zeigeAufstiege, rueckblick, grosseFeier } from './anzeige
 import { ping, geburt, unterwegs } from '../daten/nachwuchs.js';
 import jobs, { regeln as job, wirkung as jobWirkung, frage as jobFrage, betreuung, anruf, fehltag, fertig as feierabend } from '../daten/arbeit.js';
 import situationen, { regeln as spontan, arten, immer } from '../daten/situationen.js';
-import { erschwernis } from './wirkung.js';
+import { erschwernis, trankFaktor, thermoChance } from './wirkung.js';
+import { regeln as zwei } from '../daten/beziehung.js';
+import kniffe from '../daten/kniffe.js';
+import * as Zwei from './beziehung.js';
 
 setzeSchauplatz(schau.starte);
 const nah = (a, b, r = 22) => Math.hypot(a.x - b.x, a.y - b.y) < r;
@@ -41,7 +44,7 @@ export function spiele() { // läuft bis zum Finale oder bis zum Verlassen
   G.teleport = (o) => { const z = G.karte.orte[o]; if (z) { R.p.x = z.x; R.p.y = z.y + 4; R.spur = []; R.kind.x = R.p.x - 8; R.kind.y = R.p.y; R.weg = null; G.S.rad = false; folge(G.karte, R.p, true); } };
   const S = G.S, frisch = !S.x && !S.y;
   R = { p: { x: S.x || 10.5 * 16, y: S.y || 9.4 * 16, r: 0 }, kind: { x: S.x || 168, y: S.y || 150, r: 0 }, spur: [], weg: null, partner: { x: 11 * 16, y: 14 * 16, r: 0, da: false, t: 3, weg: [] }, leute: [], autos: [], blasen: [], partikel: [], hinweise: [], ziel: null, pause: null, drin: true, tuer: 0,
-    freude: S.min + 40, moment: 0, schreiT: 0, auto: 0, speicher: 0, hilfe: 0, nochmal: 0, erstesMal: {}, spontan: S.min + zwischen(spontan.abstand), geschwister: [] };
+    freude: S.min + 40, moment: 0, schreiT: 0, auto: 0, speicher: 0, hilfe: 0, nochmal: 0, erstesMal: {}, spontan: S.min + zwischen(spontan.abstand), idee: S.min + zwei.takt, geschwister: [] };
   // Die Karte kann sich seit dem Speichern geändert haben: Wer jetzt in einer Wand steckt, fängt zu Hause an
   if (G.karte.steckt(R.p.x, R.p.y)) { const o = G.karte.orte.elternbett; Object.assign(R.p, { x: o.x, y: o.y + 8 }); Object.assign(R.kind, { x: o.x - 8, y: o.y + 8 }); }
   S.x = R.p.x; S.y = R.p.y; R.drin = G.karte.innen(R.p.x, R.p.y);
@@ -61,11 +64,7 @@ const tagesplanSicher = () => { if (!G.S.min) G.S.min = cfg.tagBeginn; };
 const gewichtFuer = (art, id) => eigen().reduce((g, e) => g * (e[art]?.[id] ?? 1), typen[G.S.typ][art]?.[id] ?? 1);
 const orteIn = (q) => Object.values(q.szenen).flatMap((s) => (s.optionen || []).map((o) => o.schauplatz)).filter(Boolean);
 function erfuellt(w) { if (!w) return true; const S = G.S; return w.skill ? bekannt(w.skill[0]) && level(w.skill[0]) >= w.skill[1] : w.eigen ? S.eigen.includes(w.eigen) : w.typ ? S.typ === w.typ : w.merke ? !!S.flags[w.merke] : true; }
-export function ziehe(liste, n) { // gewichtetes Auslosen ohne Zurücklegen
-  const a = liste.filter(([, g]) => g > 0), aus = [];
-  while (a.length && aus.length < n) { let z = Math.random() * a.reduce((s, [, g]) => s + g, 0), i = 0; while (i < a.length - 1 && (z -= a[i][1]) > 0) i++; aus.push(a.splice(i, 1)[0][0]); }
-  return aus;
-}
+export { ziehe };
 export function tagesplan() {
   const S = G.S, K = G.kapitel, st = K.stufe, fest = K.quests.map((q) => q.id);
   const pool = [...alleQuests.values()].filter((q) => q.vorrat && q.ab <= st && q.bis >= st && !S.fertig.includes(q.id) && !fest.includes(q.id) && (!q.zweit || S.babys.length) && (!q.dritt || S.babys.length > 1) && (!q.kitaZeit || K.kita) && erfuellt(q.wenn))
@@ -78,10 +77,10 @@ export function tagesplan() {
 }
 async function tagAnfang(erster) {
   const S = G.S; G.halt++; G.kapitel = tagDaten(); const K = G.kapitel;
-  S.tag = tagLeer(); S.min = cfg.tagBeginn + eigen().reduce((s, e) => s + (e.beginn || 0), 0); S.letzteQuest = S.min - 20; S.sperre = {}; S.kita = K.kita ? 'zu' : 'fertig'; S.kindOrt = 'dabei'; S.kindBis = 0; S.imBett = false; S.rad = false; S.tee = 0; S.tq = tqLeer(); S.quest = null; delete S.flags.date;
-  if (!erster) { S.k = { hunger: 48, windel: 42, muede: 96, naehe: 72, luft: 92 }; S.geld += cfg.kindergeld; }
+  S.tag = tagLeer(); S.min = cfg.tagBeginn + eigen().reduce((s, e) => s + (e.beginn || 0), 0); S.letzteQuest = S.min - 20; S.sperre = {}; S.kita = K.kita ? 'zu' : 'fertig'; S.kindOrt = 'dabei'; S.kindBis = 0; S.imBett = false; S.rad = false; S.tee = 0; S.tq = tqLeer(); S.quest = null; S.auszeit = auszeitLeer(); delete S.flags.date;
+  if (!erster) { S.nachklang *= zwei.nachklangUeberNacht; S.k = { hunger: 48, windel: 42, muede: 96, naehe: 72, luft: 92 }; S.geld += cfg.kindergeld; }
   for (const b of S.babys) b.k = { hunger: 55, windel: 50, naehe: 70 };
-  const o = G.karte.orte.elternbett; Object.assign(R.p, { x: o.x, y: o.y + 8 }); Object.assign(R.kind, { x: o.x - 8, y: o.y + 8 }); R.spur = []; R.weg = null; R.pause = null; R.drin = true; R.freude = S.min + zwischen(regeln.freudeAlle); R.spontan = S.min + zwischen(spontan.abstand); R.geschwister = []; R.blasen = []; folge(G.karte, R.p, true); S.x = R.p.x; S.y = R.p.y;
+  const o = G.karte.orte.elternbett; Object.assign(R.p, { x: o.x, y: o.y + 8 }); Object.assign(R.kind, { x: o.x - 8, y: o.y + 8 }); R.spur = []; R.weg = null; R.pause = null; R.drin = true; R.freude = S.min + zwischen(regeln.freudeAlle); R.spontan = S.min + zwischen(spontan.abstand); R.idee = S.min + 21; R.geschwister = []; R.blasen = []; folge(G.karte, R.p, true); S.x = R.p.x; S.y = R.p.y;
   const frei = buecher.map((_, i) => i).filter((i) => !S.buecher.includes(buecher[i].titel)); S.buch = frei.length && Math.random() < 0.75 ? (([x, y]) => ({ nr: wahl(frei), x, y }))(wahl(G.karte.buchplaetze)) : null;
   tagesplan();
   await blende(K.titel, K.motto, 3200); await filmTag(K);
@@ -165,7 +164,8 @@ function laufe(p, k, dt, v, halter) {
 }
 
 // ---- Ein Augenblick Alltag
-const partnerDa = () => { const S = G.S, h = S.min / 60; return !!G.kapitel.partnerFrei || h < 8.5 || h >= 17; };
+const partnerDa = () => { const S = G.S, h = S.min / 60; return !!G.kapitel.partnerFrei || !!S.tag.frueh || h < 8.5 || h >= 17; };
+const unterwegsMitKind = () => G.S.kindOrt === 'partner' && !!Zwei.auszeit()?.weg;
 const schreit = () => G.S.kindOrt === 'dabei' && Object.entries(G.S.k).some(([k, v]) => v <= 5 && G.kapitel.bedarf[k]);
 const babySchreit = () => G.S.kindOrt !== 'partner' && G.S.babys.some((b) => Object.values(b.k).some((v) => v <= 5));
 function tick(dt) {
@@ -192,7 +192,7 @@ const kindPos = () => G.S.kindOrt === 'dabei' && G.kapitel.kind !== 'trage' ? R.
 export function sag(text, wer, t = 2.6, art) { R.blasen = R.blasen.filter((b) => b.wer !== wer); R.blasen.push({ text: fuelle(text), wer, t, art }); }
 function streue(icon, wo, n = 4) { for (let i = 0; i < n; i++) R.partikel.push({ icon, x: wo.x - 10 + Math.random() * 20, y: wo.y - 22 - Math.random() * 10, v: 14 + Math.random() * 12, t: 0.9 + Math.random() * 0.8, g: 0.7 + Math.random() * 0.5 }); }
 function geschwisterFolgen(dt) {
-  const S = G.S, l = S.babys.filter(babyLaeuft), P = R.p; while (R.geschwister.length < l.length) R.geschwister.push({ x: P.x + 8, y: P.y + 4, r: 0, oben: ['#ffc93c', '#9277c9'][R.geschwister.length] }); R.geschwister.length = l.length;
+  const S = G.S, l = unterwegsMitKind() ? [] : S.babys.filter(babyLaeuft), P = R.p; while (R.geschwister.length < l.length) R.geschwister.push({ x: P.x + 8, y: P.y + 4, r: 0, oben: ['#ffc93c', '#9277c9'][R.geschwister.length] }); R.geschwister.length = l.length;
   R.geschwister.forEach((q, i) => { const dx = P.x + (i ? -9 : 9) - q.x, dy = P.y + 3 - q.y, d = Math.hypot(dx, dy); q.geht = false; if (d > 90) { q.x = P.x; q.y = P.y; } else if (d > 17) { const v = Math.min(d - 16, 92 * dt); q.x += dx / d * v; q.y += dy / d * v; q.geht = true; q.r = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 3 : 2) : dy > 0 ? 0 : 1; } });
 }
 function kindFolgt() {
@@ -212,6 +212,16 @@ async function tu(f) { if (G.halt) return; G.halt++; eingabe.tippen = null; try 
 const quest = (id) => tu(() => starteQuest(id));
 const anziehen = () => tu(async () => { const ok = await minispiel('Anziehen', { art: 'anziehen' }, level('improvisation'), 'improvisation'); lerne('improvisation', 1); lerne('kind:selbst', 1); vergeht(ok ? 8 : 25); if (ok) herz(regeln.aufgabeGut); melde(ok ? 'gut' : 'schlecht', ok ? 'Angezogen!' : 'Teilweise angezogen', ok ? '{kind} betrachtet sich im Spiegel. „Schick.“' : 'Zwei verschiedene Schuhe, Pulli auf links. {kind} sagt: „Schick.“ Recht hat es.'); });
 
+// ---- {partner} hat eine Idee. Inhalte in daten/beziehung.js, Regeln in beziehung.js
+function heim() { const S = G.S; S.kindOrt = 'dabei'; Object.assign(R.kind, { x: R.p.x, y: R.p.y }); R.spur = []; for (const b in S.k) S.k[b] = Math.max(S.k[b], 55); for (const q of S.babys) for (const b in q.k) q.k[b] = Math.max(q.k[b], 55); }
+const anrufVonUnterwegs = async () => { R.weg = null; if (await Zwei.anrufen()) return; heim(); G.S.auszeit = auszeitLeer(); streue('herz', R.p, 4); };
+function idee() {
+  const S = G.S, K = G.kapitel; R.idee = S.min + zwei.takt; if (S.min - S.letzteQuest < zwei.abstand || schreit() || arbeitOffen() && S.min > job.beginnAb) return false;
+  const kitaQuest = S.quests.some((q) => alleQuests.get(q.id)?.ausloeser === 'aktion:kita'), bald = Math.min(...S.quests.filter((q) => K.quests.some((x) => x.id === q.id)).map((q) => q.ab), Infinity);
+  const u = Zwei.ziehen({ da: partnerDa(), drin: R.drin, kita: !!K.kita && S.kita === 'zu' && !kitaQuest, abendFrei: !festOffen() && !S.flags.date && !K.fest, bald }); if (!u) return false;
+  tu(async () => { R.weg = null; S.rad = false; if (await Zwei.ueberrasche(u) === 'kita') S.tag.schau = S.tag.schau.filter((x) => x !== 'garderobe'); streue('paar', R.partner.da ? R.partner : R.p, 6); if (S.imBett) musik('nacht'); }); return true;
+}
+
 // ---- Was von selbst passiert
 function nachlauf() { // offene Folgen eines Ereignisses abarbeiten
   if (G.halt || !laeuft || !G.S) return; const S = G.S;
@@ -226,7 +236,10 @@ function ereignisse() {
   if (arbeitOffen() && S.min > job.schlussStart) { S.tag.arbeit = 1; wirkeStill('ruhe', -6); melde('schlecht', 'Fehltag', fehltag); }
   for (const b in S.b) if (S.b[b] <= 0) return zusammenbruch(b);
   if (S.kindOrt === 'schlaeft' && !S.imBett && S.min >= S.kindBis) { S.kindOrt = 'dabei'; S.k.muede = 100; S.k.naehe = klemme(S.k.naehe, 35); const b = G.karte.orte.kinderbett; Object.assign(R.kind, { x: R.p.x, y: R.p.y }); R.spur = []; melde('info', '{kind} ist wach', wahl(['Gut gelaunt! Das hält nie lange, also schnell knutschen.', 'Ein roter Abdruck auf der Backe. Unfassbar niedlich.', 'Es steht im Bett und winkt.'])); ton('hinweis'); streue('herz', b, 3); }
-  if (S.kindOrt === 'partner' && (S.min >= S.kindBis || !partnerDa())) { S.kindOrt = 'dabei'; Object.assign(R.kind, { x: R.p.x, y: R.p.y }); R.spur = []; for (const b in S.k) S.k[b] = Math.max(S.k[b], 55); melde('info', 'Übergabe', wahl(partnerTexte.zurueck)); }
+  if (S.auszeit.id && S.kindOrt !== 'partner') S.auszeit = auszeitLeer();
+  if (S.auszeit.anruf && S.min >= S.auszeit.anruf) { R.pause = null; $('balken').hidden = true; return tu(anrufVonUnterwegs); }
+  if (S.auszeit.id && S.min >= S.kindBis) return tu(async () => { heim(); await Zwei.zurueck(); streue('herz', R.p, 6); });
+  if (S.kindOrt === 'partner' && !unterwegsMitKind() && (S.min >= S.kindBis || !partnerDa())) { S.kindOrt = 'dabei'; Object.assign(R.kind, { x: R.p.x, y: R.p.y }); R.spur = []; for (const b in S.k) S.k[b] = Math.max(S.k[b], 55); melde('info', 'Übergabe', wahl(partnerTexte.zurueck)); }
   if (K.kita && S.kita === 'zu' && S.min > cfg.kita.bringenBis) { S.kita = 'fertig'; melde('schlecht', 'Die Kita hat zugemacht', 'Bringzeit verpasst. Heute betreust du. Ganztags, offenes Konzept.'); }
   if (S.kita === 'dort' && S.min > cfg.kita.abholenBis + 45) return tu(async () => { holeKind(true); S.geld -= 10; herz(-6); await dialog({ titel: 'Die Kita klingelt an der Tür', text: 'Die Erzieherin bringt {kind} persönlich vorbei. Sie wohnt „eh in der Richtung“. {kind} fand es großartig. Du überweist 10 Euro in die Kaffeekasse und schämst dich in Raten.', icon: 'kita' }); });
   if (S.kita === 'dort' && S.min > cfg.kita.abholenAb && !S.sperre.abholinfo) { S.sperre.abholinfo = 1; melde('info', 'Abholzeit', '{kind} wartet ab jetzt in der Kita. Bis 16 Uhr, danach mit Blick.'); }
@@ -236,7 +249,7 @@ function ereignisse() {
   if (S.tq.id && S.min > minuten(tqAktiv().frist)) { const q = tqAktiv(); S.tq = tqLeer(); melde('schlecht', `Tagesquest verpasst: ${q.titel}`, wahl(ruf.verpasst), 6000); }
   if (R.pause) return;
   // Verabredung, Abend, Tagesquests
-  if (S.flags.date === S.kap + 1 && S.min > 20.25 * 60) { delete S.flags.date; if (!S.imBett || !partnerDa()) { melde('schlecht', 'Abendessen verschoben', '{kind} ist noch wach und möchte wissen, was „romantisch“ heißt.'); return; } const q = [...alleQuests.values()].find((q) => q.ausloeser === 'date' && !S.fertig.includes(q.id)); if (q) return quest(q.id); }
+  if (S.flags.date === S.kap + 1 && S.min > 20.25 * 60) { delete S.flags.date; if (!S.imBett || !partnerDa()) { melde('schlecht', 'Abendessen verschoben', '{kind} ist noch wach und möchte wissen, was „romantisch“ heißt.'); return; } const q = [...alleQuests.values()].find((q) => q.ausloeser === 'date' && !S.fertig.includes(q.id)); if (q) return tu(async () => { await starteQuest(q.id); lerne('beziehung', 3); S.nachklang = klemme(S.nachklang + 25); }); }
   if (S.imBett && S.min > S.tag.bettUm + 25 && S.tag.schau.includes('abend')) { S.tag.schau = S.tag.schau.filter((x) => x !== 'abend'); return tu(async () => { await dialog({ titel: 'Tapp, tapp, tapp', text: 'Du sitzt. {partner} sitzt. Eine Hand liegt auf einer anderen Hand. Da geht die Tür auf. „Ich kann nicht schlafen. Und ich hab Durst. Und warum ist der Mond?“', icon: 'mond', optionen: [{ text: 'Auf in die Abendbegleitung' }] }); await schau.starte('abend'); }); }
   if (S.quest) return;
   if (S.min - S.letzteQuest >= cfg.questAbstand) for (const e of [...S.quests].sort((a, b) => a.ab - b.ab)) {
@@ -244,6 +257,7 @@ function ereignisse() {
     const da = S.kindOrt === 'dabei' || q.ohneKind;
     if (q.ausloeser === 'zeit' ? da && (!q.kitaZeit || S.kita === 'dort') && !(S.imBett && !q.ohneKind) : q.ausloeser === 'abend' && S.imBett && S.min > S.tag.bettUm + 25) return quest(q.id);
   }
+  if (S.min > R.idee && !S.rad && S.min < 22.5 * 60 && idee()) return;
   if (S.min > R.spontan && S.kindOrt === 'dabei' && !S.imBett && !S.rad && S.min < 20 * 60 && S.min - S.letzteQuest > spontan.ruheNachQuest && !schreit()) return spontanes();
   if (S.min >= cfg.tagEnde && !(S.quest && S.min < 25 * 60)) return tagesende(true);
 }
@@ -290,8 +304,8 @@ function liesBuch() { return tu(async () => { const S = G.S, b = buecher[S.buch.
 
 // ---- Partner
 function partnerTick(dt, h) {
-  const S = G.S, Q = R.partner, k = G.karte, da = partnerDa();
-  if (da !== Q.da) { Q.da = da; if (da) { Q.x = 17 * 16; Q.y = 16.4 * 16; Q.weg = []; if (S.min > 17 * 60) melde('info', '{partner} ist da', S.kindOrt === 'dabei' ? '„Na, wie war euer Tag?“ Du lachst sehr lange.' : 'Verstärkung! Müde, aber Verstärkung.'); } }
+  const S = G.S, Q = R.partner, k = G.karte, fort = unterwegsMitKind(), da = partnerDa() && !fort; if (fort) Q.fort = true;
+  if (da !== Q.da) { Q.da = da; if (da && Q.fort) { Q.fort = false; Q.x = 17 * 16; Q.y = 16.4 * 16; Q.weg = []; } else if (da) { Q.x = 17 * 16; Q.y = 16.4 * 16; Q.weg = []; if (S.min > 17 * 60 && !S.tag.frueh) melde('info', '{partner} ist da', S.kindOrt === 'dabei' ? '„Na, wie war euer Tag?“ Du lachst sehr lange.' : 'Verstärkung! Müde, aber Verstärkung.'); } }
   if (!da) return; Q.geht = false; Q.t -= dt;
   if (Q.weg.length) { const [a, b] = Q.weg[0], l = Math.hypot(a - Q.x, b - Q.y); if (l < 2) Q.weg.shift(); else { const v = 42 * dt; Q.x += (a - Q.x) / l * Math.min(l, v); Q.y += (b - Q.y) / l * Math.min(l, v); Q.geht = true; Q.r = Math.abs(a - Q.x) > Math.abs(b - Q.y) ? (a > Q.x ? 3 : 2) : b > Q.y ? 0 : 1; } }
   else if (Q.t <= 0) { Q.t = 5 + Math.random() * 8; const z = k.orte[wahl(['sofa', 'herd', 'schreibtisch', 'wickeltisch', 'kaffeemaschine', 'kinderbett', 'elternbett'])]; Q.weg = k.weg(Q.x, Q.y, z.x, z.y) || []; }
@@ -303,7 +317,8 @@ const partnerMenue = () => tu(async () => {
   const S = G.S, frei = (k) => (S.sperre[k] || 0) <= S.min, z = pausen.find((p) => p.id === 'zweisam'), date = [...alleQuests.values()].find((q) => q.ausloeser === 'date' && !S.fertig.includes(q.id)); const o = [];
   if (S.kindOrt === 'dabei') o.push({ text: 'Übernimmst du mal {kind}?', zusatz: S.b.paar < 20 ? '„Ich bin auch müde.“ (Partnerschaft zu niedrig)' : frei('hilf') ? 'Kostet etwas Partnerschaft' : 'Gerade erst gefragt', aus: S.b.paar < 20 || !frei('hilf'), f: () => { const l = (level('partner:wickeln') + level('partner:kochen') + level('partner:einschlafen')) / 3; S.kindOrt = 'partner'; S.kindBis = S.min + 50 + l * 14; S.sperre.hilf = S.min + 170; wirkeStill('paar', -7); melde('info', '{partner} übernimmt', `Bis ungefähr ${uhr(S.kindBis)}. Jetzt schnell! Was wolltest du noch gleich?`); } });
   o.push({ text: 'Etwas zeigen, ohne „Nein, so!“ zu sagen', zusatz: frei('zeigen') ? '20 Minuten, trainiert {partner}' : 'Erst mal sacken lassen', aus: !frei('zeigen'), f: async () => { const ids = Object.keys(partnerSkills), i = await dialog({ titel: 'Was zeigst du {partner}?', icon: 'skill', optionen: ids.map((k) => ({ text: partnerSkills[k].name, zusatz: `Level ${level('partner:' + k)}` })) }); vergeht(20); S.sperre.zeigen = S.min + 90; lerne('partner:' + ids[i], 3); await dialog({ titel: partnerSkills[ids[i]].name, text: wahl(partnerTexte.zeigen), icon: 'paar', chips: wirke({ paar: 3 }) }); } });
-  o.push({ text: 'Einfach mal loben', zusatz: frei('loben') ? 'Kostet nichts. Wird trotzdem oft vergessen.' : 'Zu oft wirkt verdächtig', aus: !frei('loben'), f: async () => { S.sperre.loben = S.min + 130; lerne('partner:sehen', 2); herz(5); streue('paar', R.partner, 6); await dialog({ titel: 'Team', text: wahl(partnerTexte.loben), icon: 'paar', chips: wirke({ paar: 9 }) }); } });
+  { const l = Zwei.gestenListe(), n = l.filter((g) => !g.aus).length; o.push({ text: 'Etwas Schönes für euch zwei', zusatz: n ? `${n} ${n === 1 ? 'Idee' : 'Ideen'}. Mit jedem Level in „Zu zweit bleiben“ mehr` : 'Alles schon gemacht. Lass es wirken', f: async () => { if (await Zwei.gestenMenue()) { herz(4); streue('paar', R.partner, 7); } } }); }
+  o.push({ text: 'Einfach mal loben', zusatz: frei('loben') ? 'Kostet nichts. Wird trotzdem oft vergessen.' : 'Zu oft wirkt verdächtig', aus: !frei('loben'), f: async () => { S.sperre.loben = S.min + 130; lerne('partner:sehen', 2); lerne('beziehung', 1); S.nachklang = klemme(S.nachklang + 6); herz(5); streue('paar', R.partner, 6); await dialog({ titel: 'Team', text: wahl(partnerTexte.loben), icon: 'paar', chips: wirke({ paar: 9 }) }); } });
   o.push({ text: z.name, zusatz: S.kindOrt === 'dabei' ? 'Nicht mit Publikum' : frei(z.id) ? '45 Minuten, falls niemand ruft' : 'Kurz durchatmen', aus: S.kindOrt === 'dabei' || !frei(z.id), f: () => { pauseStart(z); } });
   if (G.kapitel.stufe >= 5 && !G.kapitel.fest && date && S.min < 19 * 60) o.push({ text: 'Abendessen zu zweit planen', zusatz: S.flags.date ? 'Steht. 20:15 Uhr.' : 'Heute, 20:15 Uhr. Was soll schon passieren?', aus: !!S.flags.date, f: () => { S.flags.date = S.kap + 1; melde('gut', 'Verabredet!', '20:15 Uhr. {kind} muss dann schlafen. Haha.'); } });
   o.push({ text: 'Nur mal gucken', f: () => {} }); const i = await dialog({ titel: '{partner}', text: S.b.paar < 30 ? 'Ihr habt heute vor allem Uhrzeiten ausgetauscht.' : S.b.paar > 70 ? '{partner} sieht dich an. Mit beiden Augen. Offen!' : '„Hast du an die Dings gedacht?“ „Welche Dings?“ „Na, die Dings.“', icon: 'paar', optionen: o }); await o[i].f();
@@ -317,9 +332,22 @@ function pauseStart(p) {
 function pauseTick(min) {
   const S = G.S, q = R.pause, p = q.p; q.stand += min; $('balken').querySelector('b').style.width = klemme(q.stand / p.minuten * 100) + '%';
   const gibt = (f) => { if (f === 1 && p.gewinn.paar) paarMoment(p.gewinn.paar); for (const [k, v] of Object.entries(p.gewinn)) if (k === 'geld') S.geld += Math.round(v * (v < 0 ? 1 : f)); else S.b[k] = klemme(S.b[k] + v * (v < 0 ? 1 : f)); };
-  if (q.bombe && q.stand >= q.bombe) { R.pause = null; $('balken').hidden = true; S.sperre[p.id] = S.min + p.sperre * 0.6; S.tag.stoer++; const kalt = p.id === 'kaffee'; gibt(kalt ? 0.35 + level('magen') * 0.06 : 0.35); melde('schlecht', `${p.name}: abgebrochen`, kalt ? `${wahl(p.gestoert)} ${wahl(kalterKaffee)}` : wahl(p.gestoert), 0, kalt ? 'magen' : undefined); if (kalt) lerne('magen', 1); }
-  else if (q.stand >= p.minuten) { R.pause = null; $('balken').hidden = true; S.sperre[p.id] = S.min + p.sperre; gibt(1); herz(5); streue(p.id === 'zweisam' ? 'paar' : 'stern', R.p, 5); if (p.id === 'nickerchen') lerne('sekundenschlaf', 1); melde('gut', p.name, wahl(p.fertig)); }
+  if (q.bombe && q.stand >= q.bombe) { R.pause = null; $('balken').hidden = true; S.sperre[p.id] = S.min + p.sperre * 0.6; S.tag.stoer++; const kalt = p.id === 'kaffee'; if (kalt) { lerne('zubereiten', 1); if (Math.random() < thermoChance(level('zubereiten'))) { gibt(tasse.thermoFaktor * trankFaktor(level('zubereiten'))); melde('gut', `${p.name}: gerettet`, `${wahl(p.gestoert.slice(1))} ${wahl(tasse.deckel)}`, 0, 'zubereiten'); return; } } gibt(kalt ? (0.35 + level('magen') * 0.06) * trankFaktor(level('zubereiten')) : 0.35); melde('schlecht', `${p.name}: abgebrochen`, kalt ? `${wahl(p.gestoert)} ${wahl(kalterKaffee)}` : wahl(p.gestoert), 0, kalt ? 'magen' : undefined); if (kalt) lerne('magen', 1); }
+  else if (q.stand >= p.minuten) { R.pause = null; $('balken').hidden = true; S.sperre[p.id] = S.min + p.sperre; const trank = p.id === 'kaffee'; gibt(trank ? trankFaktor(level('zubereiten')) : 1); if (p.id === 'zweisam') { lerne('beziehung', 2); S.nachklang = klemme(S.nachklang + 15); } herz(5); streue(p.id === 'zweisam' ? 'paar' : 'stern', R.p, 5); if (p.id === 'nickerchen') lerne('sekundenschlaf', 1); if (trank) { const k = kunstwerk(); lerne('zubereiten', 2); melde('gut', k ? 'Ein kleines Kunstwerk' : p.name, k || wahl(p.fertig), 0, 'zubereiten'); } else melde('gut', p.name, wahl(p.fertig)); }
 }
+
+// Manchmal gelingt eine Tasse besonders gut. Liefert den Satz dazu oder ''
+function kunstwerk() {
+  const l = level('zubereiten'); if (Math.random() >= l * tasse.kunst) return ''; for (const [b, v] of Object.entries(tasse.kunstGewinn)) wirkeStill(b, v); herz(3);
+  return wahl(tasse.kunstwerke.filter((k) => k.level <= l).at(-1).texte);
+}
+
+// ---- Alltagskniffe: neue Aktionen durch höhere Level. Inhalte in daten/kniffe.js
+const kniffDa = (k, st) => { const S = G.S; return k.ab <= st && k.bis >= st && bekannt(k.skill) && level(k.skill) >= k.level && (S.sperre['k_' + k.id] || 0) <= S.min && (k.kind !== 'dabei' || S.kindOrt === 'dabei') && (!k.partner || R.partner.da) && (!k.braucht || S.k[k.braucht] < 80) && (!(k.effekt.essen < 0) || S.inv.essen >= -k.effekt.essen); };
+const kniff = (k) => tu(async () => {
+  const { kunst, chips } = Zwei.kniffAnwenden(k); G.S.rad = false; herz(4); streue(k.partner ? 'paar' : 'stern', R.p, 5); ton('gut');
+  await dialog({ titel: kunst ? `Meisterstück: ${k.name}` : k.name, text: wahl(k.texte), icon: k.partner ? 'paar' : 'stern', chips, optionen: [{ text: 'Schön' }] });
+});
 
 // ---- Tagesquest: alle paar Tage ein großes kleines Vorhaben. Inhalte in daten/tagesquests.js
 const tqEtappe = (q) => q.schritte[G.S.tq.schritt], tqVon = (q) => minuten(tqEtappe(q).von || q.von || '06:00');
@@ -377,11 +405,12 @@ async function teeAufsetzen() {
   if (e === 'gut') await teeTrinken();
 }
 async function teeTrinken() {
-  const S = G.S, n = teeZeit(), t = tee.stufen.find((q) => n <= q.bis), rekord = n > 20 && n > S.teeRekord; S.tee = 0; S.sperre.kaffee = S.min + tee.sperre;
-  const mag = !t.bitter || Math.random() < chance(['magen', t.bitter]), f = t.bitter ? (0.35 + level('magen') * 0.06) * (mag ? 1.2 : 0.5) : t.faktor, e = Object.fromEntries(Object.entries(tee.gewinn).map(([k, v]) => [k, v * f]));
+  let t = tee.stufen.find((q) => teeZeit() <= q.bis); const S = G.S, n = teeZeit(), rekord = n > 20 && n > S.teeRekord; S.tee = 0; S.sperre.kaffee = S.min + tee.sperre;
+  const deckel = !!t.bitter && Math.random() < thermoChance(level('zubereiten')), kunst = t.perfekt ? kunstwerk() : ''; if (deckel) t = { faktor: tasse.thermoFaktor, text: wahl(tasse.deckel) };
+  const mag = !t.bitter || Math.random() < chance(['magen', t.bitter]), f = t.bitter ? (0.35 + level('magen') * 0.06) * (mag ? 1.2 : 0.5) : t.faktor, e = Object.fromEntries(Object.entries(tee.gewinn).map(([k, v]) => [k, v * f * trankFaktor(level('zubereiten'))]));
   if (t.bitter && !mag) { e.schlaf = 14; e.ruhe = -4; } if (rekord) S.teeRekord = n;
-  const chips = wirke(e); if (t.bitter) lerne('magen', mag ? 2 : 1); if (t.perfekt) { herz(5); streue('stern', R.p, 5); }
-  await dialog({ titel: `Der ${n}-Minuten-Tee`, icon: 'kaffee', text: `${t.text || (mag ? t.gut : t.schlecht)}${rekord ? ' Persönlicher Rekord!' : ''}`, chips, optionen: [{ text: t.perfekt ? 'Aaaaah' : t.bitter ? 'Runter damit' : 'Immerhin' }] });
+  const chips = wirke(e); lerne('zubereiten', t.perfekt ? 2 : 1); if (t.bitter) lerne('magen', mag ? 2 : 1); if (t.perfekt) { herz(5); streue('stern', R.p, 5); }
+  await dialog({ titel: `Der ${n}-Minuten-Tee`, icon: 'kaffee', text: `${t.text || (mag ? t.gut : t.schlecht)}${kunst ? ' ' + kunst : ''}${rekord ? ' Persönlicher Rekord!' : ''}`, chips, optionen: [{ text: t.perfekt ? 'Aaaaah' : t.bitter ? 'Runter damit' : 'Immerhin' }] });
 }
 
 // ---- Alltagsaufgaben
@@ -445,6 +474,7 @@ function angebote() {
   if (S.kindOrt === 'schlaeft' && !S.imBett && bei('kinderbett')) l.push({ text: 'Wecken', not: 6, tu: () => { S.kindBis = 0; S.k.muede = Math.max(S.k.muede, 55); wirkeStill('ruhe', -3); } });
   if (R.partner.da && nah(P, R.partner, 24)) l.push({ text: S.partner.name, not: 34, tu: partnerMenue });
   for (const p of pausen) if (p.ort !== 'partner' && bei(p.ort) && p.id === 'kaffee' && teeTyp()) l.push(teeAngebot(frei)); else if (p.ort !== 'partner' && bei(p.ort)) { const geht = !(p.ohneKind && da); l.push({ text: p.name, matt: !geht || !frei(p.id), not: geht && frei(p.id) ? 30 : 2, tu: () => !geht ? melde('info', p.name, 'Mit {kind} im Schlepptau? Süße Idee.') : !frei(p.id) ? melde('info', p.name, `Hattest du heute schon. Wieder ab ${uhr(S.sperre[p.id])}.`) : pauseStart(p) }); }
+  for (const k of kniffe) if (bei(k.ort) && kniffDa(k, st)) l.push({ text: k.name, zusatz: `${skillName(k.skill)} Level ${level(k.skill)}, ${k.minuten} Minuten`, not: 16, tu: () => kniff(k) });
   if (bei('elternbett') && (S.imBett || S.min > 21.5 * 60) && !S.quest) l.push({ text: 'Schlafen gehen', not: 50, tu: () => tagesende(false) });
   if (bei('rad') && !S.rad) l.push({ text: 'Lastenrad', not: 28, tu: () => { S.rad = true; ton('klick'); melde('info', 'Lastenrad', 'Schneller als das Auto. Und niemand sagt „Sind wir da?“, weil der Fahrtwind es verschluckt.', 2600); } });
   if (bei('auto') && da && st >= 2) l.push({ text: 'Ausflug', not: 27, tu: ausflug });
@@ -520,7 +550,7 @@ async function finale() {
   await film({ id: 'ende', szenen: [{ dauer: 5, buehne: 'strasse', text: '„Bis zum Mond?“ „Und dann links.“', akteure: [{ wer: 'ich', von: 10, nach: 56 }, { wer: 'kind', von: 18, nach: 64, huepft: true }, { wer: 'partner', von: 26, nach: 72 }], dinge: [{ icon: 'herz', x: 40, y: 55, fliegt: true }, { icon: 'herz', x: 62, y: 65, fliegt: true }] }] });
   await rueckblick('Von der Geburt bis zur Schule', true);
   const z = (a, b) => el('tr', {}, el('td', {}, a), el('td', {}, String(b))), kinder = [S.kind.name, ...S.babys.map((b) => b.name)];
-  const zeugnis = () => dialog({ titel: 'Zeugnis für {ich}', text: urteil, icon: 'schere', inhalt: el('table', { class: 'zeugnis' }, el('tbody', {}, z('Gewickelt', t.wickeln || 0), z('Gekocht', (t.kochen || 0) + (t.fuettern || 0)), z('Getröstet', t.troesten || 0), z('Quests', S.gesamt.quests), z('Spontane Ausnahmezustände', S.fertig.filter((q) => q.startsWith('s_')).length), z('Ausflüge ins Chaos', S.gesamt.schau), z('Nächte im Knast', S.gesamt.knast), z('Sterne', `${S.gesamt.sterne} von ${S.plan.length * 5}`), z('Herzmomente', S.album.length), ...tagesquests.filter((q) => S.fertig.includes('tg_' + q.id)).map((q) => z('Titel', q.sieg.titel)), S.teeRekord ? z('Am längsten gezogener Tee', `${S.teeRekord} Minuten`) : null, z('Kinder', `${kinder.length} (${kinder.join(', ')})`), z('Wert', 'unbezahlbar'))), optionen: [{ text: 'Zurück' }] });
+  const zeugnis = () => dialog({ titel: 'Zeugnis für {ich}', text: urteil, icon: 'schere', inhalt: el('table', { class: 'zeugnis' }, el('tbody', {}, z('Gewickelt', t.wickeln || 0), z('Gekocht', (t.kochen || 0) + (t.fuettern || 0)), z('Getröstet', t.troesten || 0), z('Quests', S.gesamt.quests), z('Spontane Ausnahmezustände', S.fertig.filter((q) => q.startsWith('s_')).length), z('Ausflüge ins Chaos', S.gesamt.schau), z('Nächte im Knast', S.gesamt.knast), z('Sterne', `${S.gesamt.sterne} von ${S.plan.length * 5}`), z('Herzmomente', S.album.length), ...tagesquests.filter((q) => S.fertig.includes('tg_' + q.id)).map((q) => z('Titel', q.sieg.titel)), Object.keys(S.ueber).length ? z(`Überraschungen von ${S.partner.name}`, Object.values(S.ueber).reduce((a, b) => a + b, 0)) : null, S.teeRekord ? z('Am längsten gezogener Tee', `${S.teeRekord} Minuten`) : null, z('Kinder', `${kinder.length} (${kinder.join(', ')})`), z('Wert', 'unbezahlbar'))), optionen: [{ text: 'Zurück' }] });
   const dasAlbum = () => dialog({ titel: 'Dein Album', text: S.album.length || tqGeschafft().length ? 'Das bleibt. Nicht die Wäsche, nicht die Formulare. Das hier.' : 'Dein Herz war nie leer. Kein einziges Mal. Wie hast du das gemacht?', icon: 'herz', inhalt: album(), optionen: [{ text: 'Zurück' }] });
   ton('aufstieg');
   for (;;) {

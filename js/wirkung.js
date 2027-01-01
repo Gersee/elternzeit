@@ -1,6 +1,9 @@
 // Was ein Skill-Level bewirkt: eine Stelle für die Minispiele, den Aufstieg, das Menü und die Tests.
 // l = Level 1-10, s = Zuschlag für die Schwierigkeit (Quest, Alter, Liegestreik ...)
 import alltag from '../daten/alltag.js';
+import { gesten, regeln as zwei } from '../daten/beziehung.js';
+import kniffe from '../daten/kniffe.js';
+import { zubereitung as tasse } from '../daten/getraenke.js';
 const kl = (v, a, b) => Math.max(a, Math.min(b, v));
 export const werte = {
   zeitpunkt: (l, s = 0) => ({ breite: kl(13.5 + l * 2 - s * 4, 8, 36), tempo: 100 - l * 3 + s * 9 }),
@@ -36,6 +39,11 @@ export const lesbar = (art, l, s) => LESBAR[art](werte[art](l, s));
 // Welches Minispiel einen Skill am besten zeigt
 const ART = { verhandeln: 'zaehne', basteln: 'tesafilm', buerokratie: 'formular', einbruch: 'zeitpunkt', reparieren: 'zeitpunkt', spuernase: 'suchen', flecken: 'flecken', multitasking: 'jonglieren' };
 for (const a of alltag) ART[a.skill] ||= a.spiel.art;
+// Kaffee und Tee: wie stark sie wirken und wie oft der Deckel drauf war
+export const trankFaktor = (l) => 1 + (l - 1) * tasse.proLevel;
+export const thermoChance = (l) => l < tasse.thermo ? 0 : (l - tasse.thermo + 1) * tasse.thermoProLevel;
+// Was ein Skill auf welchem Level freischaltet: [[Level, Name], ...]
+export const freischaltungen = (id) => [...(id === 'beziehung' ? gesten.map((g) => [g.level, g.name]) : []), ...kniffe.filter((k) => k.skill === id).map((k) => [k.level, k.name]), ...(id === 'zubereiten' ? [[tasse.thermo, 'Deckel drauf']] : [])].sort((a, b) => a[0] - b[0]);
 const EIGEN = {
   logistik: (l) => [['Zu Fuß schneller', `${l * 2} %`]],
   nerven: (l) => [['Geschrei kostet', `${l * 7} % weniger Ruhe`]],
@@ -44,6 +52,9 @@ const EIGEN = {
   einhand: (l) => [['Alltag mit Kind auf dem Arm', `${l * 3} % schneller`]],
   radar: (l) => [['Zwischenfälle kommen', `${l * 4} % später`]],
   sekundenschlaf: (l) => [['Du wirst', `${zahl(l * 2.5)} % langsamer müde`]],
+  beziehung: (l) => [['Überraschungen für dich', `${zahl(zwei.chance.proStufe * 50 * l)} % wahrscheinlicher`], ['Gut Gemeintes geht schief', `${zahl(zwei.panne.proDu * 100 * l)} % seltener`]],
+  zubereiten: (l) => [['Jede Tasse erholt', `${Math.round((trankFaktor(l) - 1) * 100)} % mehr`], ['Kleines Kunstwerk', `${Math.round(l * tasse.kunst * 100)} %`], ['Deckel rettet die Wärme', `${Math.round(thermoChance(l) * 100)} %`]],
+  'partner:aufmerksam': (l) => [['Überrascht dich', `${zahl(zwei.chance.proStufe * 50 * l)} % wahrscheinlicher`]],
   'kind:mut': (l) => [['Braucht Nähe', `${l * 3} % langsamer`]],
   'partner:sehen': (l) => [['Hilft ungefragt', `${6 + l * 7} % Chance`]],
 };

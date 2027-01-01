@@ -24,6 +24,8 @@ npm test         # prüft alle Inhalte und den Server
 - **Elternkräfte:** Eisenmagen, Einhändigkeit, Elternradar, Sekundenschlaf, Fangreflex. Sie werden im Alltag entdeckt und stehen im Menü in einem eigenen Abschnitt.
 - **Kaffee oder Tee:** Wird beim Charakter gewählt und verändert die Küche. Tee muss fünf Minuten ziehen. Meistens werden es mehr.
 - **Arbeit:** Mit 3, 4 und 5 Jahren entscheidest du, ob du arbeitest. Homeoffice oder Büro entscheidet das Los, 12 Zwischenfälle inklusive.
+- **Ihr zwei:** Zwölf Gesten, mit jedem Level in „Zu zweit bleiben“ kommt etwas dazu. Dafür überrascht dich dein Partner mit 17 eigenen Ideen, vom Abendessen bis zum Ausflug mit Kind. Manchmal klingelt dabei das Telefon.
+- **Alltagskniffe:** 17 zusätzliche Aktionen, die erst ab einem bestimmten Level auftauchen. Auch Kaffee und Tee werden mit Übung besser.
 - **Nachwuchs:** Bis zu drei Kinder. Auslöser ist lange hohe Partnerschaft oder ein einzelner Moment nach langer Dürre. Das Kind kommt neun Monate nach der Ankündigung.
 - **Jedes Spiel anders:** Elterntyp, zwei Eigenschaften des Kindes, Startlevel, Quests, Tagesquests, Schauplätze und der Weihnachtstag werden ausgelost.
 
@@ -41,6 +43,8 @@ Alles, was erzählt oder ausbalanciert wird, liegt in `daten/`. Jede Datei erkl�
 | `arbeit.js`, `nachwuchs.js` | Arbeitsfrage und Zwischenfälle, Ankündigung und Geburt |
 | `tagesquests.js` | Große kleine Vorhaben: Ankündigung, Etappen, Albumseite, Belohnung |
 | `getraenke.js` | Kaffee oder Tee: Ziehzeiten, Ablenkungen, Texte |
+| `beziehung.js` | Deine Gesten, Überraschungen vom Partner, Anrufe, dazu alle Chancen |
+| `kniffe.js` | Aktionen, die ein Skill ab einem Level freischaltet |
 | `aufstiege.js` | Sprüche zu jedem Level jeder Fähigkeit |
 | `schauplaetze.js`, `kinder.js` | Karten, Ziele, Verlockungen, andere Kinder |
 | `herz.js` | Herzmomente und kleine Freuden |
@@ -58,6 +62,8 @@ Wie stark ein Level in den Minispielen wirkt, steht an einer Stelle: `js/wirkung
 - **Mit Docker (Railway, Fly …):** Das `Dockerfile` startet `server.mjs` auf `$PORT` mit Sicherheitskopfzeilen. Healthcheck: `/gesund`.
 
 Der Spielstand liegt nur im Browser des Geräts. Beim ersten Aufruf erklärt ein Overlay passend zu Gerät und Browser, wie man das Spiel als App ablegt. Auf iPhone, iPad und in Safari am Mac hat die App einen eigenen Spielstand, getrennt vom Browser. Bevor eine neue Version einen Spielstand zum ersten Mal überschreibt, hebt sie den alten auf (bis zu fünf, zurückholen in den Einstellungen auf dem Startbildschirm). Die Rechercheliste steht in [docs/RECHERCHE.md](docs/RECHERCHE.md), der Sicherheitscheck in [SECURITY.md](SECURITY.md).
+
+Updates: Das Spiel vergleicht beim Start, bei jeder Rückkehr und alle 30 Minuten `daten/version.js` auf dem Server mit der laufenden Version (`js/aktualisieren.js`). Auf dem Startbildschirm lädt es eine neue von allein, mitten im Spiel erscheint oben eine Leiste. Ohne neue Versionsnummer merkt niemand etwas von einer Veröffentlichung.
 
 Was in welcher Version neu ist, steht in [VERSIONEN.md](VERSIONEN.md). Die aktuelle Nummer steht im Spiel auf dem Startbildschirm und in den Einstellungen.
 

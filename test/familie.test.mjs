@@ -5,6 +5,7 @@ let roh = null; globalThis.localStorage = { getItem: () => roh, setItem() {}, re
 const alles = new Proxy(function () {}, { get: (_, k) => k === Symbol.toPrimitive ? () => 0 : k === Symbol.iterator ? undefined : alles, set: () => true, apply: () => alles });
 globalThis.document = { createElement: () => alles, createElementNS: () => alles, getElementById: () => alles, documentElement: alles, body: alles, hidden: false, addEventListener() {} };
 globalThis.addEventListener = () => {}; globalThis.performance ||= { now: () => 0 }; const si = globalThis.setInterval; globalThis.setInterval = (...a) => { const t = si(...a); t.unref(); return t; };
+const B = await import('../daten/beziehung.js'), { default: kniffe } = await import('../daten/kniffe.js');
 const Z = await import('../js/zustand.js'), { spruch } = await import('../js/anzeigen.js'), { spontanZiehen } = await import('../js/spiel.js'), { iconNamen } = await import('../js/icons.js');
 const { default: cfg } = await import('../daten/einstellungen.js'), { default: skills } = await import('../daten/skills.js'), { kind, partner } = await import('../daten/familie.js'), { eigenschaften } = await import('../daten/charaktere.js'), { default: sit, arten, immer, regeln } = await import('../daten/situationen.js'), { default: quests } = await import('../daten/quests/index.js');
 const { G } = Z, f = { name: 'A', w: true, haut: '#ffffff', haar: '#000000', oben: '#111111', hose: '#222222' }, neu = (kap = 7) => { const s = Z.neu(f, f, { ...f, name: 'Kim' }); s.plan = ['1', '2', '3', '4', '5', '6', '7', '8', 'geburtstag', '9', 'weihnachten', '10', '11', '12', '13']; s.kap = kap; G.kapitel = Z.tagDaten(s); return s; };
@@ -26,7 +27,7 @@ test('Spontanes: drei Wege, keine Wiederholung, jedes Spiel anders', () => {
   const s = neu(), ids = []; for (;;) { const z = spontanZiehen(s, 8, true); if (!z) break; assert.equal(z.wege.length, 3); assert.equal(new Set(z.wege.map((w) => w[1])).size, 3, z.q.id); assert.notEqual(z.q.ort, 'draussen'); assert.ok(!ids.includes(z.q.id)); ids.push(z.q.id); s.fertig.push('s_' + z.q.id); }
   assert.ok(ids.length > 10); const erste = new Set(); for (let i = 0; i < 40; i++) erste.add(spontanZiehen(neu(), 8, true).q.id); assert.ok(erste.size > 8);
 });
-test('Jeder Skill wird irgendwo gefordert', () => { const t = JSON.stringify([quests, sit, A.default]); for (const k in skills) assert.ok(t.includes(`"${k}"`), k); });
+test('Jeder Skill wird irgendwo gefordert', () => { const t = JSON.stringify([quests, sit, A.default, B.abendanruf, kniffe]); for (const k in skills) assert.ok(t.includes(`"${k}"`), k); });
 test('Weitere Kinder: höchstens drei, mit Abstand, rechtzeitig vor der Schule', () => {
   const s = neu(5), k = () => ({ hunger: 50, windel: 50, naehe: 50 }); assert.ok(Z.platzFuerKind()); s.babyAb = 6; assert.ok(!Z.platzFuerKind(), 'schon unterwegs'); s.babyAb = 0;
   s.babys = [{ name: 'Ida', seit: 5, k: k() }]; assert.ok(!Z.platzFuerKind(), 'gerade erst geboren'); s.babys[0].seit = 3; assert.ok(Z.platzFuerKind(), 'drittes Kind möglich');

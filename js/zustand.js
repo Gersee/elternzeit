@@ -8,6 +8,7 @@ import kapitel, { festtage } from '../daten/kapitel.js';
 import { regeln } from '../daten/herz.js';
 import { kind as kindSkills, partner as partnerSkills } from '../daten/familie.js';
 import quests from '../daten/quests/index.js';
+import { ueberraschungen } from '../daten/beziehung.js';
 import buecher from '../daten/buecher.js';
 import version from '../daten/version.js';
 
@@ -65,7 +66,7 @@ export function neu(ich, partner, kind, start = {}) {
     b: { schlaf: 55, ruhe: 70, ich: 60, paar: 75, freunde: 70 }, k: { hunger: 60, windel: 55, muede: 90, naehe: 80, luft: 100 },
     kindOrt: 'dabei', kindBis: 0, kita: 'zu', imBett: false, inv: { ...cfg.vorratStart }, xp, kxp, pxp,
     bekannt: Object.keys(skills).filter((k) => skills[k].sichtbar), vorher: null, beginn: null, x: 0, y: 0, rad: false, quest: null, fertig: [], quests: [], letzteQuest: 0,
-    flags: {}, sperre: {}, tag: tagLeer(), gesamt: { taten: {}, quests: 0, knast: 0, sterne: 0, schau: 0 }, buch: null, buecher: [], partnerBis: 0, paarAbende: 0, babyAb: 0, babySeit: 0, paarNull: 0, tee: 0, teeRekord: 0, tq: tqLeer(), tqAb: zufall(...tqRegeln.erste), arbeit: '', arbeitGefragt: 0, babys: [], siege: {} };
+    flags: {}, sperre: {}, tag: tagLeer(), gesamt: { taten: {}, quests: 0, knast: 0, sterne: 0, schau: 0 }, buch: null, buecher: [], partnerBis: 0, paarAbende: 0, babyAb: 0, babySeit: 0, paarNull: 0, tee: 0, teeRekord: 0, tq: tqLeer(), tqAb: zufall(...tqRegeln.erste), arbeit: '', arbeitGefragt: 0, babys: [], siege: {}, nachklang: 0, ueber: {}, auszeit: auszeitLeer() };
   G.S.vorher = abzug(G.S); G.S.beginn = abzug(G.S); G.aufstiege = [];
   return G.S;
 }
@@ -76,7 +77,10 @@ export const tqLeer = () => ({ id: '', schritt: 0, pannen: 0, ab: 0, zeigen: 1 }
 export const tqAktiv = () => tagesquests.find((q) => q.id === G.S.tq.id) || null;
 // Geschaffte Tagesquests fürs Album, in der Reihenfolge, in der sie gelungen sind. siege: wie alt das Kind war (Kapitel) und wie oft du unterbrochen wurdest
 export const tqGeschafft = (s = G.S) => [...new Set(s.fertig)].filter((f) => f.startsWith('tg_')).map((f) => tagesquests.find((q) => 'tg_' + q.id === f)).filter(Boolean);
-export const tagLeer = () => ({ schrei: 0, taten: 0, gut: 0, kollaps: 0, bettUm: 0, stoer: 0, spontan: 0, arbeit: 0, anruf: 0, tq: '', schau: [] });
+// {partner} ist mit dem Kind beschäftigt (Überraschung): id aus daten/beziehung.js, anruf = Uhrzeit, zu der das Telefon klingelt. 0 = heute nicht
+export const auszeitLeer = () => ({ id: '', anruf: 0 });
+// ueber: Überraschungen heute, frueh: 1 = {partner} ist heute früher zu Hause
+export const tagLeer = () => ({ schrei: 0, taten: 0, gut: 0, kollaps: 0, bettUm: 0, stoer: 0, spontan: 0, arbeit: 0, anruf: 0, tq: '', ueber: 0, frueh: 0, schau: [] });
 
 // ---- Speichern, ohne fremde oder alte Stände zu verlieren
 // Bevor ein Stand überschrieben wird, den diese Version nicht selbst geschrieben hat (ältere oder neuere Version, unlesbar),
@@ -165,6 +169,10 @@ function uebernimm(d) {
   s.tee = klemme(s.tee, 0, s.min); s.teeRekord = klemme(Math.round(s.teeRekord), 0, 1440); s.arbeit = ['heim', 'buero'].includes(d.arbeit) ? d.arbeit : ''; s.babyAb = klemme(Math.round(s.babyAb), 0, s.plan.length - 1); s.babySeit = klemme(s.babySeit, 0, s.kap);
   const babys = Array.isArray(d.babys) ? d.babys : d.baby ? [d.baby] : [];
   s.babys = babys.filter((b) => b && typeof b === 'object' && b.k && typeof b.k === 'object').slice(0, cfg.zweites.max).map((b) => ({ name: saubereFigur(b).name, seit: Number.isInteger(b.seit) ? klemme(um(b.seit), 0, s.kap) : s.kap, k: Object.fromEntries(['hunger', 'windel', 'naehe'].map((k) => [k, klemme(Number(b.k[k]) || 0)])) }));
+  // Vor 1.7.0 gab es "Zu zweit bleiben" noch nicht: Was ihr miteinander schon geübt habt, zählt als Startlevel
+  if (!Number.isFinite(d.xp?.beziehung)) { s.xp.beziehung = cfg.levelXp[klemme(Math.round(['wickeln', 'kochen', 'einschlafen', 'sehen'].reduce((n, k) => n + levelAus(s.pxp[k]), 0) / 4), 1, 5) - 1]; s.vorher.xp.beziehung = s.xp.beziehung; }
+  s.nachklang = klemme(s.nachklang); s.ueber = Object.fromEntries(ueberraschungen.filter((u) => Number.isInteger(d.ueber?.[u.id]) && d.ueber[u.id] > 0).map((u) => [u.id, Math.min(d.ueber[u.id], 999)]));
+  if (s.kindOrt !== 'partner' || !ueberraschungen.some((u) => u.id === s.auszeit.id && u.art === 'auszeit')) s.auszeit = auszeitLeer();
   s.flags = zahlen(d.flags); if (s.flags.date) s.flags.date = s.kap + 1; // gilt immer für heute
   s.sperre = zahlen(d.sperre); s.gesamt.taten = zahlen(d.gesamt?.taten);
   return s;
@@ -179,7 +187,14 @@ export function saubereFigur(f) {
 export function fuelle(t) {
   const s = G.S;
   return String(t).replace(/\{w:([^|}]*)\|([^}]*)\}/g, (_, a, b) => s.ich.w ? a : b).replace(/\{p:([^|}]*)\|([^}]*)\}/g, (_, a, b) => s.partner.w ? a : b)
-    .replace(/\{(ich|kind|partner|baby|mittel|trank)\}/g, (_, k) => k === 'trank' ? sorten[s.ich.trinkt]?.name || 'Kaffee' : (k === 'baby' ? s.babys.at(-1) : k === 'mittel' ? s.babys[0] : s[k])?.name || 'das Baby');
+    .replace(/\{(ich|kind|partner|baby|mittel|p?trank)\}/g, (_, k) => k === 'ptrank' ? sorten[s.partner.trinkt]?.name || 'Kaffee' : k === 'trank' ? sorten[s.ich.trinkt]?.name || 'Kaffee' : (k === 'baby' ? s.babys.at(-1) : k === 'mittel' ? s.babys[0] : s[k])?.name || 'das Baby');
+}
+
+// Gewichtetes Auslosen ohne Zurücklegen: liste = [[Eintrag, Gewicht], ...]
+export function ziehe(liste, n) {
+  const a = liste.filter(([, g]) => g > 0), aus = [];
+  while (a.length && aus.length < n) { let z = Math.random() * a.reduce((s, [, g]) => s + g, 0), i = 0; while (i < a.length - 1 && (z -= a[i][1]) > 0) i++; aus.push(a.splice(i, 1)[0][0]); }
+  return aus;
 }
 
 // ---- Skills
