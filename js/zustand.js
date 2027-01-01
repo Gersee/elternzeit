@@ -3,6 +3,7 @@ import { sorten } from '../daten/getraenke.js';
 import tagesquests, { regeln as tqRegeln } from '../daten/tagesquests.js';
 import cfg from '../daten/einstellungen.js';
 import skills from '../daten/skills.js';
+import { motto as familie } from '../daten/familienwerte.js';
 import { typen, eigenschaften } from '../daten/charaktere.js';
 import kapitel, { festtage } from '../daten/kapitel.js';
 import { regeln } from '../daten/herz.js';
@@ -12,9 +13,12 @@ import { ueberraschungen, regeln as zwei } from '../daten/beziehung.js';
 import buecher from '../daten/buecher.js';
 import { gaeste } from '../daten/freunde.js';
 import version from '../daten/version.js';
+import { kinder, kindNr, fokusKind, fokusKinder, paar, dabei, insBett, alterVon, stufeBei, bedarfVon, monatAn, schulkind } from './kinder.js';
+import { bande, spiele, orden, spaeter } from '../daten/geschwister.js';
 
 // halt: Zähler, solange Dialoge oder Szenen laufen. pausiert: Pause-Knopf, hält wirklich alles an (js/pause.js)
-export const G = { S: null, halt: 0, pausiert: false, schau: null, karte: null, folge: null, aufstiege: [], melde: () => {}, teleport: () => {} };
+// fokus: um welches Kind es gerade geht, paar: um welche zwei (js/kinder.js)
+export const G = { S: null, fokus: 0, paar: null, halt: 0, pausiert: false, partnerDa: () => false, schau: null, karte: null, folge: null, aufstiege: [], melde: () => {}, teleport: () => {} };
 const KEY = 'elternzeit-spielstand', OPT = 'elternzeit-optionen', SICHERUNG = 'elternzeit-sicherung';
 export const BEDARF = { schlaf: ['Schlaf', 'bett'], ruhe: ['Ruhe', 'ruhe'], ich: ['Me-Time', 'stern'], paar: ['Partnerschaft', 'paar'], freunde: ['Freunde', 'reden'] };
 export const HERZ = ['Herz', 'herz'];
@@ -49,9 +53,14 @@ export function planen() {
 }
 // Der heutige Tag mit allen Werten. stufe = Kapitelnummer 1-13, auf die sich ab / bis überall beziehen
 export function tagDaten(S = G.S) {
-  const id = S.plan[S.kap]; let i = S.kap; while (!/^\d+$/.test(S.plan[i])) i--;
+  const id = S.plan[S.kap]; if (/^m\d+$/.test(id)) return spaeterTag(S, Number(id.slice(1))); let i = S.kap; while (!/^\d+$/.test(S.plan[i])) i--;
   const stufe = Number(S.plan[i]), basis = kapitel[stufe - 1];
   return Object.hasOwn(festtage, id) ? { ...basis, quests: [], ...festtage[id], stufe } : { ...basis, stufe };
+}
+// Ein Tag nach der Einschulung des ersten Kindes. Es geht jetzt selbst zur Schule, für die Kleinen steht Großes an
+function spaeterTag(S, monat) {
+  const n = schulkind(S), s = n >= 0 ? spaeter.schule : { titel: spaeter.titel, motto: spaeter.motto[S.kap % spaeter.motto.length] };
+  return { ...kapitel.at(-1), stufe: kapitel.length, spaeter: true, schule: n < 0, kita: n < 0, quests: [], extra: 2, monat, alter: `${Math.floor(monat / 12)}${monat % 12 >= 5.5 ? '½' : ''} Jahre`, ...s };
 }
 export const herz = (n) => { G.S.herz = klemme(G.S.herz + n); };
 
@@ -66,12 +75,18 @@ export function neu(ich, partner, kind, start = {}) {
     b: { schlaf: 55, ruhe: 70, ich: 60, paar: 75, freunde: 70 }, k: { hunger: 60, windel: 55, muede: 90, naehe: 80, luft: 100 },
     kindOrt: 'dabei', kindBis: 0, kita: 'zu', imBett: false, inv: { ...cfg.vorratStart }, xp, kxp, pxp,
     bekannt: Object.keys(skills).filter((k) => skills[k].sichtbar), vorher: null, beginn: null, x: 0, y: 0, rad: false, quest: null, fertig: [], quests: [], letzteQuest: 0,
-    flags: {}, sperre: {}, tag: tagLeer(), gesamt: { taten: {}, quests: 0, knast: 0, sterne: 0, schau: 0, schnee: 0, bad: 0, besuch: 0 }, buch: null, buecher: [], partnerBis: 0, paarAbende: 0, babyAb: 0, babySeit: 0, paarNull: 0, tee: 0, teeRekord: 0, tq: tqLeer(), tqAb: zufall(...tqRegeln.erste), arbeit: '', arbeitGefragt: 0, babys: [], siege: {}, nachklang: 0, ueber: {}, auszeit: auszeitLeer(), unordnung: 0 };
+    flags: {}, sperre: {}, tag: tagLeer(), gesamt: { taten: {}, quests: 0, knast: 0, sterne: 0, schau: 0, schnee: 0, bad: 0, besuch: 0, spiele: 0, streit: 0, frieden: 0, komplott: 0, helfer: 0, gerettet: 0 }, buch: null, buecher: [], partnerBis: 0, paarAbende: 0, babyAb: 0, babySeit: 0, paarNull: 0, tee: 0, teeRekord: 0, tq: tqLeer(), tqAb: zufall(...tqRegeln.erste), arbeit: '', arbeitGefragt: 0, babys: [], siege: {}, nachklang: 0, ueber: {}, auszeit: auszeitLeer(), unordnung: 0, gxp: Object.fromEntries(Object.keys(bande).map((k) => [k, 0])), spiel: spielLeer(), alarm: alarmLeer(), orden: [], team: { wer: [], kraft: 100, um: 0, notruf: 0 }, motto: '' };
   G.S.vorher = abzug(G.S); G.S.beginn = abzug(G.S); G.aufstiege = [];
   return G.S;
 }
 // Skill-Stand zu Beginn eines Abschnitts, für den Rückblick am Abend
-export const abzug = (s) => ({ xp: { ...s.xp }, kxp: { ...s.kxp }, pxp: { ...s.pxp }, bekannt: [...s.bekannt] });
+export const abzug = (s) => ({ xp: { ...s.xp }, kxp: { ...s.kxp }, pxp: { ...s.pxp }, gxp: { ...s.gxp }, bekannt: [...s.bekannt] });
+// Gerade spielen Geschwister zusammen: id aus daten/geschwister.js, wer = Nummern der Kinder, bis = Uhrzeit. id leer = nein
+export const spielLeer = () => ({ id: '', wer: [], bis: 0 });
+// Ein Kind schreit und steckt die anderen an: art 'nacht' | 'wut' | '' = niemand, wer = Nummern, von = Beginn, um = dann springt es auf das nächste über
+export const alarmLeer = () => ({ art: '', wer: [], von: 0, um: 0 });
+// Ein Geschwisterkind im Spielstand. figur wie beim ersten Kind, seit = Tag der Geburt im Plan, fertig = eigene Meilensteine, gestaltet: false = Name und Aussehen sind noch ausgelost
+export const geschwisterkind = (figur, seit) => { const kxp = Object.fromEntries(Object.keys(kindSkills).map((k) => [k, cfg.levelXp[zufall(1, 3) - 1]])); return { ...saubereFigur(figur), seit, k: { hunger: 70, windel: 70, muede: 80, naehe: 80, luft: 100 }, ort: 'dabei', bis: 0, imBett: false, kita: 'fertig', kxp, vorher: { ...kxp }, eigen: [wahl(Object.keys(eigenschaften))], fertig: [], gestaltet: true }; };
 // Laufende Tagesquest: id leer = heute keine
 export const tqLeer = () => ({ id: '', schritt: 0, pannen: 0, ab: 0, zeigen: 1 });
 export const tqAktiv = () => tagesquests.find((q) => q.id === G.S.tq.id) || null;
@@ -81,8 +96,8 @@ export const tqGeschafft = (s = G.S) => [...new Set(s.fertig)].filter((f) => f.s
 export const auszeitLeer = () => ({ id: '', anruf: 0 });
 // Eingeladener Besuch: id aus daten/freunde.js, um = Uhrzeit. id leer = niemand
 export const besuchLeer = () => ({ id: '', um: 0 });
-// sonder: '' | 'schnee' | 'bad' (daten/besonders.js) | paarXp: Punkte, die {partner} heute durch Paarmomente gelernt hat | ueber: Überraschungen heute, frueh: 1 = {partner} ist heute früher zu Hause
-export const tagLeer = () => ({ schrei: 0, taten: 0, gut: 0, kollaps: 0, bettUm: 0, stoer: 0, spontan: 0, arbeit: 0, anruf: 0, tq: '', ueber: 0, frueh: 0, paarXp: 0, schau: [], sonder: '', besuch: besuchLeer() });
+// sonder: '' | 'schnee' | 'bad' (daten/besonders.js) | paarXp: Punkte, die {partner} heute durch Paarmomente gelernt hat | ueber: Überraschungen heute, frueh: 1 = {partner} ist heute früher zu Hause | wach, wut: nächtliches Aufwachen und Wutanfälle heute | helfer, regeln: 1 = heute am Spielteppich so entschieden
+export const tagLeer = () => ({ schrei: 0, taten: 0, gut: 0, kollaps: 0, bettUm: 0, stoer: 0, spontan: 0, arbeit: 0, anruf: 0, tq: '', ueber: 0, frueh: 0, paarXp: 0, wach: 0, wut: 0, helfer: 0, regeln: 0, schau: [], sonder: '', besuch: besuchLeer() });
 
 // ---- Speichern, ohne fremde oder alte Stände zu verlieren
 // Bevor ein Stand überschrieben wird, den diese Version nicht selbst geschrieben hat (ältere oder neuere Version, unlesbar),
@@ -150,16 +165,19 @@ function uebernimm(d) {
   misch(s, d);
   Object.assign(s, { ich, partner, kind, version });
   const texte = (a) => Array.isArray(a) ? a.filter((x) => typeof x === 'string').slice(0, 2000) : [];
-  for (const t of ['xp', 'kxp', 'pxp']) for (const k in s[t]) s[t][k] = klemme(Math.round(s[t][k]), 0, 9999);
+  const TOEPFE = ['xp', 'kxp', 'pxp', 'gxp'];
+  for (const t of TOEPFE) for (const k in s[t]) s[t][k] = klemme(Math.round(s[t][k]), 0, 9999);
   s.fertig = texte(d.fertig); s.bekannt = texte(d.bekannt).filter((k) => Object.hasOwn(skills, k)); s.buecher = texte(d.buecher);
-  for (const v of ['vorher', 'beginn']) if (d[v] && typeof d[v] === 'object') { s[v].bekannt = texte(d[v].bekannt).filter((k) => Object.hasOwn(skills, k)); for (const t of ['xp', 'kxp', 'pxp']) for (const k in s[t]) s[v][t][k] = klemme(s[v][t][k], 0, s[t][k]); } else s[v] = abzug(s);
+  for (const v of ['vorher', 'beginn']) if (d[v] && typeof d[v] === 'object') { s[v].bekannt = texte(d[v].bekannt).filter((k) => Object.hasOwn(skills, k)); for (const t of TOEPFE) for (const k in s[t]) s[v][t][k] = klemme(s[v][t][k], 0, s[t][k]); } else s[v] = abzug(s);
   const gibts = (id) => quests.find((q) => q.id === id);
   s.quests = Array.isArray(d.quests) ? d.quests.filter((q) => q && gibts(q.id) && Number.isFinite(q.ab)).map((q) => ({ id: q.id, ab: q.ab })) : [];
   { const q = d.quest && gibts(d.quest.id), sz = q && typeof d.quest.szene === 'string' && Object.hasOwn(q.szenen, d.quest.szene) && q.szenen[d.quest.szene]; s.quest = sz?.gehe ? { id: q.id, szene: d.quest.szene } : null;
     if (q && !s.quest && !s.quests.some((x) => x.id === q.id)) s.quests.push({ id: q.id, ab: 0 }); } // Szene gibt es nicht mehr: Quest von vorn
   s.buch = d.buch && Number.isInteger(d.buch.nr) && buecher[d.buch.nr] && Number.isFinite(d.buch.x) && Number.isFinite(d.buch.y) ? { nr: d.buch.nr, x: d.buch.x, y: d.buch.y } : null;
-  s.album = texte(d.album); const plan = texte(d.plan); const soll = planen(); s.plan = [...plan].sort().join() === [...soll].sort().join() && plan[0] === '1' ? plan : soll;
+  // Tage nach der Einschulung ('m84') hängen hinten am Plan und werden getrennt vom festen Teil geprüft
+  s.album = texte(d.album); const ganz = texte(d.plan), spaet = ganz.filter((x, i) => /^m\d{2,3}$/.test(x) && ganz.indexOf(x) === i), plan = ganz.filter((x) => !/^m\d{2,3}$/.test(x)); const soll = planen(); s.plan = [...plan].sort().join() === [...soll].sort().join() && plan[0] === '1' ? plan : soll;
   let um = (i) => i; if (s.plan === soll) { const neuer = planAnpassen(plan, d.kap); if (neuer) { s.plan = neuer.plan; um = neuer.um; s.tqAb = Math.max(0, s.tqAb + um(d.kap) - d.kap); s.kap = um(d.kap); if (s.babyAb) s.babyAb = Math.max(s.kap + 1, um(s.babyAb)); s.babySeit = um(s.babySeit); } }
+  { const alt = um, n = s.plan.length, m = plan.length; if (s.plan === soll && d.kap >= m && spaet.length) s.kap = n + d.kap - m; um = (i) => i >= m && spaet.length ? n + i - m : alt(i); s.plan = [...s.plan, ...spaet]; }
   s.kap = Math.min(s.kap, s.plan.length - 1); s.herz = klemme(s.herz);
   s.tag.schau = texte(d.tag?.schau);
   s.eigen = texte(d.eigen).filter((e) => Object.hasOwn(eigenschaften, e)).slice(0, 2); if (s.eigen.length < 2) s.eigen = auslosen();
@@ -169,14 +187,29 @@ function uebernimm(d) {
   { const q = tagesquests.find((q) => q.id === s.tq.id); if (!q || !Number.isInteger(s.tq.schritt) || s.tq.schritt < 0 || s.tq.schritt >= q.schritte.length) s.tq = tqLeer(); s.tq.pannen = klemme(s.tq.pannen, 0, 99); s.tqAb = klemme(Math.round(s.tqAb), 0, 20); }
   s.siege = Object.fromEntries(tqGeschafft(s).map((q) => [q.id, d.siege?.[q.id]]).filter(([, v]) => v && Number.isInteger(v.stufe) && v.stufe >= 1 && v.stufe <= 13 && Number.isInteger(v.pannen)).map(([id, v]) => [id, { stufe: v.stufe, pannen: klemme(v.pannen, 0, 99) }]));
   s.tee = klemme(s.tee, 0, s.min); s.teeRekord = klemme(Math.round(s.teeRekord), 0, 1440); s.arbeit = ['heim', 'buero'].includes(d.arbeit) ? d.arbeit : ''; s.babyAb = klemme(Math.round(s.babyAb), 0, s.plan.length - 1); s.babySeit = klemme(s.babySeit, 0, s.kap);
-  const babys = Array.isArray(d.babys) ? d.babys : d.baby ? [d.baby] : [];
-  s.babys = babys.filter((b) => b && typeof b === 'object' && b.k && typeof b.k === 'object').slice(0, cfg.zweites.max).map((b) => ({ name: saubereFigur(b).name, seit: Number.isInteger(b.seit) ? klemme(um(b.seit), 0, s.kap) : s.kap, k: Object.fromEntries(['hunger', 'windel', 'naehe'].map((k) => [k, klemme(Number(b.k[k]) || 0)])) }));
+  const babys = Array.isArray(d.babys) ? d.babys : d.baby ? [d.baby] : [], wahr = (q, e) => Number.isFinite(Number(q)) ? klemme(Number(q)) : e;
+  s.babys = babys.filter((b) => b && typeof b === 'object' && b.k && typeof b.k === 'object').slice(0, cfg.zweites.max).map((b, i) => geschwisterLaden(b, i));
+  // Vor 1.10.0 hatten Geschwister nur Name, Geburtstag und drei Bedürfnisse und liefen immer mit: Der Rest wird fest ergänzt, ohne Zufall. Ausgesehen haben sie wie das erste Kind mit anderem Oberteil
+  function geschwisterLaden(b, i) {
+    const neu = !b.haut, seit = Number.isInteger(b.seit) ? klemme(um(b.seit), 0, s.kap) : s.kap, zahl = (o, e) => Object.fromEntries(Object.keys(kindSkills).map((k) => [k, Number.isFinite(o?.[k]) ? klemme(Math.round(o[k]), 0, 9999) : e]));
+    const kxp = zahl(b.kxp, cfg.levelXp[1]), ort = ['dabei', 'schlaeft', 'kita', 'partner'].includes(b.ort) ? b.ort : s.kindOrt === 'partner' ? 'partner' : s.imBett ? 'schlaeft' : 'dabei', imBett = typeof b.imBett === 'boolean' ? b.imBett : s.imBett;
+    const figur = saubereFigur(neu ? { ...s.kind, name: b.name, oben: ['#ffc93c', '#9277c9'][i] } : b), eigen = texte(b.eigen).filter((e) => Object.hasOwn(eigenschaften, e)).slice(0, 1);
+    return { ...figur, seit, k: Object.fromEntries(Object.keys(KINDBEDARF).map((k) => [k, wahr(b.k[k] ?? (['muede', 'luft'].includes(k) ? 75 : 0), 0)])), ort, bis: Number.isFinite(b.bis) ? b.bis : imBett ? 9999 : s.kindBis, imBett: imBett && ort === 'schlaeft',
+      kita: ['zu', 'dort', 'fertig'].includes(b.kita) ? b.kita : 'fertig', kxp, vorher: Object.fromEntries(Object.entries(zahl(b.vorher, 0)).map(([k, v]) => [k, neu ? kxp[k] : Math.min(v, kxp[k])])), eigen: eigen.length ? eigen : [Object.keys(eigenschaften)[(figur.name.length * 5 + i) % Object.keys(eigenschaften).length]], fertig: texte(b.fertig), gestaltet: !neu && b.gestaltet !== false };
+  }
+  s.team.wer = (Array.isArray(d.team?.wer) ? d.team.wer : []).filter((n, i, a) => Number.isInteger(n) && n >= 0 && n <= s.babys.length && a.indexOf(n) === i).slice(0, 2); s.team.kraft = klemme(s.team.kraft); // team: welche Kinder {partner} gerade nimmt und wie viel Kraft noch da ist
+  s.motto = Object.hasOwn(bande, d.motto) ? d.motto : '';
+  s.orden = texte(d.orden).filter((o, i, a) => orden.some((q) => q.id === o) && a.indexOf(o) === i);
+  { const q = d.spiel, wer = Array.isArray(q?.wer) ? q.wer.filter((n) => Number.isInteger(n) && n >= 0 && n <= s.babys.length) : []; s.spiel = q && spiele.some((x) => x.id === q.id) && Number.isFinite(q.bis) && wer.length > 1 ? { id: q.id, wer, bis: q.bis } : spielLeer(); }
+  { const q = d.alarm, wer = Array.isArray(q?.wer) ? q.wer.filter((n) => Number.isInteger(n) && n >= 0 && n <= s.babys.length) : []; s.alarm = q && ['nacht', 'wut'].includes(q.art) && wer.length && Number.isFinite(q.um) && Number.isFinite(q.von) ? { art: q.art, wer, von: q.von, um: q.um } : alarmLeer(); }
+  // Quests der Geschwister merken sich, um wen es geht
+  for (const [z, q] of [[s.quest, d.quest], ...s.quests.map((x) => [x, (d.quests || []).find((y) => y?.id === x.id)])]) if (z && Number.isInteger(q?.wer) && q.wer > 0 && q.wer <= s.babys.length) z.wer = q.wer;
   // Vor 1.7.0 gab es "Zu zweit bleiben" noch nicht: Was ihr miteinander schon geübt habt, zählt als Startlevel
   if (!Number.isFinite(d.xp?.beziehung)) { s.xp.beziehung = cfg.levelXp[klemme(Math.round(['wickeln', 'kochen', 'einschlafen', 'sehen'].reduce((n, k) => n + levelAus(s.pxp[k]), 0) / 4), 1, 5) - 1]; s.vorher.xp.beziehung = s.xp.beziehung; }
   // Vor 1.8.0 gab es "Entspanntheit" noch nicht: Startlevel aus Nerven und Beruhigen, fest berechnet, damit kein Zufall hineinspielt
   if (!Number.isFinite(d.xp?.entspanntheit)) { s.xp.entspanntheit = cfg.levelXp[klemme(Math.round((levelAus(s.xp.nerven) + levelAus(s.xp.beruhigen)) / 4), 1, 4) - 1]; s.vorher.xp.entspanntheit = s.xp.entspanntheit; s.beginn.xp.entspanntheit = 0; }
   s.unordnung = klemme(Math.round(s.unordnung)); if (!['', 'schnee', 'bad'].includes(s.tag.sonder)) s.tag.sonder = ''; if (!gaeste.some((g) => g.id === s.tag.besuch.id)) s.tag.besuch = besuchLeer();
-  for (const k of ['schnee', 'bad', 'besuch']) s.gesamt[k] = klemme(Math.round(s.gesamt[k]), 0, 999);
+  for (const k of ['schnee', 'bad', 'besuch', 'spiele', 'streit', 'frieden', 'komplott', 'helfer', 'gerettet']) s.gesamt[k] = klemme(Math.round(s.gesamt[k]), 0, 999);
   s.nachklang = klemme(s.nachklang); s.ueber = Object.fromEntries(ueberraschungen.filter((u) => Number.isInteger(d.ueber?.[u.id]) && d.ueber[u.id] > 0).map((u) => [u.id, Math.min(d.ueber[u.id], 999)]));
   if (s.kindOrt !== 'partner' || !ueberraschungen.some((u) => u.id === s.auszeit.id && u.art === 'auszeit')) s.auszeit = auszeitLeer();
   s.flags = zahlen(d.flags); if (s.flags.date) s.flags.date = s.kap + 1; // gilt immer für heute
@@ -193,7 +226,8 @@ export function saubereFigur(f) {
 export function fuelle(t) {
   const s = G.S;
   return String(t).replace(/\{w:([^|}]*)\|([^}]*)\}/g, (_, a, b) => s.ich.w ? a : b).replace(/\{p:([^|}]*)\|([^}]*)\}/g, (_, a, b) => s.partner.w ? a : b)
-    .replace(/\{(ich|kind|partner|baby|mittel|p?trank)\}/g, (_, k) => k === 'ptrank' ? sorten[s.partner.trinkt]?.name || 'Kaffee' : k === 'trank' ? sorten[s.ich.trinkt]?.name || 'Kaffee' : (k === 'baby' ? s.babys.at(-1) : k === 'mittel' ? s.babys[0] : s[k])?.name || 'das Baby');
+    .replace(/\{([gk]):([^|}]*)\|([^}]*)\}/g, (_, k, a, b) => paar()[k === 'g' ? 0 : 1].figur.w ? a : b)
+    .replace(/\{(ich|kind|partner|baby|mittel|gross|klein|p?trank)\}/g, (_, k) => k === 'kind' ? fokusKind().name : k === 'gross' ? paar()[0].name : k === 'klein' ? paar()[1].name : k === 'ptrank' ? sorten[s.partner.trinkt]?.name || 'Kaffee' : k === 'trank' ? sorten[s.ich.trinkt]?.name || 'Kaffee' : (k === 'baby' ? s.babys.at(-1) : k === 'mittel' ? s.babys[0] : s[k])?.name || 'das Baby');
 }
 
 // Gewichtetes Auslosen ohne Zurücklegen: liste = [[Eintrag, Gewicht], ...]
@@ -204,26 +238,32 @@ export function ziehe(liste, n) {
 }
 
 // ---- Skills
-const topf = (id) => id.startsWith('kind:') ? ['kxp', id.slice(5), kindSkills] : id.startsWith('partner:') ? ['pxp', id.slice(8), partnerSkills] : ['xp', id, skills];
-export const skillName = (id) => { const [t, k, d] = topf(id); return (t === 'kxp' ? G.S.kind.name + ': ' : t === 'pxp' ? G.S.partner.name + ': ' : '') + d[k].name; };
+// 'kind:mut' meint das Kind, um das es gerade geht, 'kind1:mut' immer das zweite. Liefert [Punkte, Schlüssel, Beschreibungen, Kind]
+const topf = (id, s = G.S) => {
+  const m = /^kind(\d?):(.+)$/.exec(id); if (m) { const q = m[1] ? kindNr(Number(m[1])) : fokusKind(); return [q.nr ? s === G.S ? q.kxp : q.b.vorher : s.kxp, m[2], kindSkills, q]; }
+  return id.startsWith('partner:') ? [s.pxp, id.slice(8), partnerSkills] : id.startsWith('bande:') ? [s.gxp || {}, id.slice(6), bande] : [s.xp, id, skills];
+};
+// Fest auf ein Kind bezogen, damit die Feier zum Aufstieg später noch das richtige nennt. Beim ersten Kind bleibt es 'kind:'
+const fest = (id) => { const q = /^kind\d?:/.test(id) && topf(id)[3]; return q ? id.replace(/^kind\d?:/, q.nr ? `kind${q.nr}:` : 'kind:') : id; };
+export const skillName = (id) => { const [, k, d, q] = topf(id); return (q ? q.name + ': ' : id.startsWith('partner:') ? G.S.partner.name + ': ' : '') + d[k].name; };
 export const levelAus = (xp) => { let l = 0; while (l < 10 && xp >= cfg.levelXp[l]) l++; return Math.max(1, l); };
-export const level = (id) => { const [t, k] = topf(id); return levelAus(G.S[t][k] || 0); };
+export const level = (id) => { const [t, k] = topf(id); return levelAus(t[k] || 0); };
 // Wo steht ein Punktestand? hat / braucht = Punkte innerhalb des Levels, anteil 0-1
 export function stand(xp) {
   const l = levelAus(xp); if (l >= 10) return { l, hat: 0, braucht: 0, anteil: 1 };
   const hat = xp - cfg.levelXp[l - 1], braucht = cfg.levelXp[l] - cfg.levelXp[l - 1]; return { l, hat, braucht, anteil: hat / braucht };
 }
-export const xpVon = (id, s = G.S) => { const [t, k] = topf(id); return s[t][k] || 0; };
+export const xpVon = (id, s = G.S) => { const [t, k] = topf(id, s); return t[k] || 0; };
 export const skillStand = (id) => stand(xpVon(id));
 export const bekannt = (id) => id.includes(':') || G.S.bekannt.includes(id);
 export const skillDaten = (id) => topf(id)[2][topf(id)[1]];
 // Punkte gutschreiben. Ein Gewinn hebt höchstens um ein Level: Nach 3 kommt immer 4.
 // Jeder Aufstieg landet in G.aufstiege und wird gezeigt, sobald kein Dialog mehr offen ist.
 export function lerne(id, n) {
-  if (!(n > 0)) return;
+  if (!(n > 0) || id.startsWith('bande:') && !G.S.babys.length) return; if (id === 'bande:' + G.S.motto) n *= familie.doppelt;
   const [t, k] = topf(id), von = level(id), neu = !bekannt(id);
-  G.S[t][k] = Math.min(xpVon(id) + n, von <= 8 ? cfg.levelXp[von + 1] - 1 : Infinity);
-  const nach = level(id); if (neu) G.S.bekannt.push(k);
+  t[k] = Math.min(xpVon(id) + n, von <= 8 ? cfg.levelXp[von + 1] - 1 : Infinity);
+  const nach = level(id); id = fest(id); if (neu) G.S.bekannt.push(k);
   if (!neu && nach === von) return;
   const alt = G.aufstiege.find((a) => a.id === id); if (alt) alt.nach = nach; else G.aufstiege.push({ id, von, nach, neu });
   if (G.schau) G.melde('level', neu ? `Neuer Skill: ${skillName(id)}` : `${skillName(id)}: Level ${nach}`);
@@ -237,17 +277,17 @@ export function wirke(e = {}) {
   for (const [k, v] of Object.entries(e)) {
     if (k === 'paar') { paarMoment(v); gemeinsam = paarLernen(v); }
     if (BEDARF[k]) { S.b[k] = klemme(S.b[k] + v); zeig(BEDARF[k][0], v); }
-    else if (KINDBEDARF[k]) { S.k[k] = klemme(S.k[k] + v); }
+    else if (KINDBEDARF[k]) { for (const q of fokusKinder()) q.k[k] = klemme(q.k[k] + v); }
     else if (VORRAT[k]) { const a = S.inv[k]; S.inv[k] = klemme(a + v, 0, 20); zeig(VORRAT[k][0], S.inv[k] - a); }
     else if (k === 'geld') { S.geld += v; zeig('Geld', v, ' €'); }
     else if (k === 'zeit') { if (!G.schau) { vergeht(v); aus.push([`${v} Minuten`, false]); } }
     else if (k === 'xp') for (const [i, n] of Object.entries(v)) lerne(i, n);
-    else if (k === 'kxp') for (const [i, n] of Object.entries(v)) { lerne('kind:' + i, n); aus.push([`${S.kind.name}: ${kindSkills[i].name} +${n}`, true]); }
+    else if (k === 'kxp') for (const [i, n] of Object.entries(v)) for (const q of fokusKinder()) { lerne(q.nr ? `kind${q.nr}:${i}` : 'kind0:' + i, n); aus.push([`${q.name}: ${kindSkills[i].name} +${n}`, true]); }
     else if (k === 'pxp') for (const [i, n] of Object.entries(v)) { lerne('partner:' + i, n); aus.push([`${S.partner.name}: ${partnerSkills[i].name} +${n}`, true]); }
     else if (k === 'merke') S.flags[v] = true;
     else if (k === 'film') G.film = v;
     else if (k === 'teleport') { G.teleport(v); if (v === 'zelle') S.gesamt.knast++; }
-    else if (k === 'kind') { S.kindOrt = v; if (v === 'dabei' && S.kita === 'dort') S.kita = 'fertig'; if (v === 'partner') S.kindBis = S.min + 180; if (v === 'schlaeft') { S.imBett = true; S.kindBis = 9999; S.tag.bettUm ||= S.min; } }
+    else if (k === 'kind') { const q = fokusKind(); q.ort = v; if (v === 'dabei' && q.kita === 'dort') q.kita = 'fertig'; if (v === 'partner') q.bis = S.min + 180; if (v === 'schlaeft') insBett(q); }
     else if (k === 'chaos' && G.schau) { G.schau.chaos = klemme(G.schau.chaos + v); aus.push([`Chaos ${v > 0 ? '+' : '−'}${Math.abs(v)}`, v < 0]); }
     else if (k === 'sek' && G.schau) { G.schau.rest += v; aus.push([`${v} Sekunden`, v > 0]); }
   }
@@ -259,11 +299,10 @@ export function paarLernen(v) {
   S.nachklang = klemme(S.nachklang + v * m.nachklang); lerne('beziehung', du); const aus = [[`${skills.beziehung.name} +${du}`, true]];
   if (er) { S.tag.paarXp += er; lerne('partner:aufmerksam', er); aus.push([`${S.partner.name}: ${partnerSkills.aufmerksam.name} +${er}`, true]); } return aus;
 }
-// ---- Geschwister. Größere brauchen weniger und laufen selbst
+// ---- Geschwister. Alles über einzelne Kinder steht in js/kinder.js
 export const babyAlter = (b, S = G.S) => Math.max(0, S.kap - b.seit);
-export const babyLaeuft = (b) => babyAlter(b) >= 3;
-export const babyBedarf = (b, k) => cfg.zweites.bedarf[k] * Math.max(0.5, 1 - babyAlter(b) * cfg.zweites.groesser) * (G.S.babys.length > 1 ? 0.8 : 1);
-export function babysBrauchen(h) { if (G.S.kindOrt !== 'partner') for (const b of G.S.babys) for (const k in b.k) b.k[k] = klemme(b.k[k] - babyBedarf(b, k) * h); }
+export const babyLaeuft = (b) => stufeBei(alterVon(b)) >= 5;
+export const babyBedarf = bedarfVon;
 // Erster Tag, der mindestens neun Monate entfernt ist. 0 = vor der Einschulung wird das nichts mehr
 export function geburtKap(S = G.S) {
   const m = (i) => tagDaten({ ...S, kap: i }).monat, ziel = m(S.kap) + cfg.zweites.monate; for (let i = S.kap + 1; i < S.plan.length; i++) if (m(i) >= ziel && !tagDaten({ ...S, kap: i }).fest) return i; return 0;
@@ -281,8 +320,7 @@ export function paarMoment(v) {
 export function vergeht(min, kapitel = G.kapitel) {
   const S = G.S, h = min / 60;
   S.min += min;
-  if (S.kindOrt === 'dabei' && kapitel) for (const k in S.k) S.k[k] = klemme(S.k[k] - kapitel.bedarf[k] * faktor('bedarf', k) * h * 0.5);
-  babysBrauchen(h * 0.5);
+  if (kapitel) for (const q of dabei()) for (const k in q.k) q.k[k] = klemme(q.k[k] - q.bedarf(k) * h * 0.5);
   for (const k in S.b) S.b[k] = klemme(S.b[k] - cfg.verlust[k] * verlustFaktor(k) * h * 0.5);
 }
 export const uhr = (m) => { m = Math.floor(m) % 1440; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(Math.floor(m % 60)).padStart(2, '0'); };

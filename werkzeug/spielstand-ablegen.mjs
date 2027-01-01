@@ -21,6 +21,10 @@ if ('babys' in s) Object.assign(s, { babys: [{ name: 'Theo', seit: 7, k: { hunge
 if (tq.length) { s.fertig.push('tg_' + tq[0].id); s.tq = { ...s.tq, id: tq[1].id, schritt: 1, pannen: 2 }; if ('siege' in s) s.siege = { [tq[0].id]: { stufe: 5, pannen: 3 } }; }
 if ('ueber' in s) Object.assign(s, { nachklang: 42, ueber: { gekocht: 3, spielplatz: 1 }, kindOrt: 'partner', kindBis: 930, auszeit: { id: 'grosserausflug', anruf: 880 } });
 if ('unordnung' in s) { s.unordnung = 45; s.tag.sonder = 'schnee'; s.tag.besuch = { id: 'kim', um: 905 }; Object.assign(s.gesamt, { schnee: 1, bad: 1, besuch: 2 }); }
+if (s.gxp) { // ab 1.10.0: Geschwister mit eigenem Leben, Familienwerte, Raumdeckung
+  const b = Z.geschwisterkind(figur('Theo', false), 7); Object.assign(b, { k: { hunger: 44, windel: 55, muede: 61, naehe: 66, luft: 72 }, ort: 'kita', kita: 'dort', fertig: ['g_brei', 'g_krabbeln'] }); Object.keys(b.kxp).forEach((k, i) => { b.kxp[k] = 3 + i; }); const c = Z.geschwisterkind(figur('Mila', true), 9); c.ort = 'schlaeft'; c.bis = 905;
+  Object.assign(s, { babys: [b, c], gxp: { harmonie: 17, unfug: 12, team: 8 }, motto: 'unfug', orden: ['lachen', 'grosses'], team: { wer: [], kraft: 47, um: 0, notruf: 11 } }); Object.assign(s.gesamt, { spiele: 9, streit: 5, frieden: 3, komplott: 2, helfer: 4, gerettet: 1 }); Object.assign(s.flags, { familienwerte: true, phase_a: true, wandel_a: true }); s.sperre.motto = 9999; s.quests[0].wer = 1;
+}
 Z.speichern();
 const ordner = new URL('../test/spielstaende/', import.meta.url); await mkdir(ordner, { recursive: true });
 await writeFile(new URL(`${version}.json`, ordner), text + '\n', { flag: 'wx' }).then(() => console.log(`test/spielstaende/${version}.json angelegt`), (e) => { if (e.code !== 'EEXIST') throw e; console.error(`${version}.json gibt es schon und bleibt unverändert.`); process.exitCode = 1; });

@@ -6,6 +6,7 @@ import { regeln } from '../daten/herz.js';
 import { filmId } from './film.js';
 import { minispiel } from './minispiele.js';
 import { ton } from './ton.js';
+import { mitFokus, kinder } from './kinder.js';
 
 export const alleQuests = new Map(quests.map((q) => [q.id, q]));
 const haken = { schauplatz: null };
@@ -51,19 +52,23 @@ export async function spieleSzenen(q, id, icon = 'ausruf') {
   }
   return zuletzt;
 }
-export async function starteQuest(id, szene = 'start') {
-  const q = alleQuests.get(id), S = G.S; if (!q) return;
-  G.halt++;
+// wer: Nummer des Kindes, um das es geht (js/kinder.js). Ohne Angabe das aus dem Tagesplan, sonst das erste
+export async function starteQuest(id, szene = 'start', wer = G.S.quests.find((x) => x.id === id)?.wer ?? 0) {
+  const q = alleQuests.get(id), S = G.S; if (!q) return; if (!kinder()[wer]) wer = 0;
+  const paar = G.paar; G.paar = wer ? [wer - 1, wer] : null; try { return await mitFokus(wer, () => ablauf(q, id, szene, wer)); } finally { G.paar = paar; }
+}
+async function ablauf(q, id, szene, wer) {
+  const S = G.S; G.halt++;
   try {
     if (szene === 'start') { ton('quest'); S.letzteQuest = S.min; S.quests = S.quests.filter((x) => x.id !== id); }
     S.quest = null;
     const e = await spieleSzenen(q, szene);
-    if (e === 'offen') { const sz = q.szenen[S.quest.szene]; melde('quest', 'Neues Ziel', sz.hinweis); return e; }
-    if (!S.fertig.includes(id)) S.fertig.push(id);
+    if (e === 'offen') { if (wer) S.quest.wer = wer; const sz = q.szenen[S.quest.szene]; melde('quest', 'Neues Ziel', sz.hinweis); return e; }
+    const l = wer && /^g_/.test(id) ? S.babys[wer - 1].fertig : S.fertig; if (!l.includes(id)) l.push(id); // eigene Meilensteine zählen für jedes Kind einzeln
     S.letzteQuest = S.min; S.gesamt.quests++;
     if (e === 'gut') { S.tag.gut++; herz(regeln.questGut); melde('gut', 'Quest erfüllt', q.titel); } else if (e === 'schlecht') melde('schlecht', 'Ging schief', `${q.titel}. Aber du hast was gelernt.`);
     return e;
   } finally { G.halt--; }
 }
 export const questZiel = () => { const q = G.S.quest && alleQuests.get(G.S.quest.id), s = q?.szenen[G.S.quest.szene]; return s?.gehe ? s : null; };
-export const ankunft = () => { const s = questZiel(); return starteQuest(G.S.quest.id, s.dann); };
+export const ankunft = () => { const s = questZiel(); return starteQuest(G.S.quest.id, s.dann, G.S.quest.wer || 0); };

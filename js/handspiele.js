@@ -3,6 +3,7 @@
 import { el, oeffne, schliesse, warte, spielKopf } from './ui.js';
 import { werte } from './wirkung.js';
 import { G, level, klemme, eigen, wahl } from './zustand.js';
+import { fokusKind } from './kinder.js';
 import { pauseKnopf } from './pause.js';
 import { figur } from './figuren.js';
 import { iconCanvas } from './icons.js';
@@ -102,9 +103,9 @@ function maleZimmer(p, x, partner, t) {
 
 export const HAND = {
   zaehne(titel, o, lvl, schwer) {
-    const geduld = ruhig(lvl), { kraft, zeit } = werte.zaehne(lvl), stufe = G.kapitel?.stufe || 9;
+    const geduld = ruhig(lvl), { kraft, zeit } = werte.zaehne(lvl), stufe = G.S?.babys ? fokusKind().stufe : 9;
     return flaeche('Zähne putzen', 'Über jeden Zahn schrubben. Finger weg, wenn der Mund zugeht!', zeit, (p, x, sag) => {
-      const S = G.S.kind, zahn = gebiss(stufe), schaum = [];
+      const S = fokusKind().figur, zahn = gebiss(stufe), schaum = [];
       let zu = 0, phase = 'offen', t = 2.4 + geduld * 1.6, bisse = 0, lx = 0, ly = 0, fest = 0, bx = B / 2, by = 118, stoss = 0;
       const spruch = ['„Neeeein!“', '„Fertig!“ (Nein.)', '„Ich kann das ALLEINE!“', '„Die Zahnpasta ist zu scharf!“', '„Hab schon gestern!“'];
       return (dt, z) => {
@@ -144,10 +145,10 @@ export const HAND = {
         p(0, 0, B, H, '#d9a066'); p(0, 0, B, 71, '#22313a'); p(3, 3, 164, 64, '#31546a'); p(6, 6, 74, 58, '#8fb7d9'); p(84, 6, 40, 27, '#d8c795'); p(84, 37, 40, 27, '#c5d8b8');
         x.save(); x.beginPath(); x.rect(6, 6, 74, 58); x.clip(); x.drawImage(figur(CHEF, 0, oben ? Math.floor(uhr * 8) % 3 : 0), 14, 8 + (chef < 28 ? Math.sin(uhr * 40) : 0), 58, 78); x.restore();
         LEUTE.forEach((l, i) => { x.save(); x.beginPath(); x.rect(84, 6 + i * 31, 40, 27); x.clip(); x.drawImage(figur(l, 0, 0), 88, 5 + i * 31, 32, 43); x.restore(); });
-        p(128, 6, 36, 36, aus ? '#22262e' : '#f3e3c3'); if (!aus) { x.save(); x.beginPath(); x.rect(128, 6, 36, 36); x.clip(); x.drawImage(figur(G.S.ich, 0, 0), 128, 8, 36, 48); if (lauf) { const X = 118 + lauf.t / 2.4 * 52; p(X + 2, 24, 15, 15, '#e5484d'); x.drawImage(figur(G.S.kind, 3, Math.floor(uhr * 10) % 3, { groesse: 3 }), X, 12, 24, 32); } x.restore(); }
+        p(128, 6, 36, 36, aus ? '#22262e' : '#f3e3c3'); if (!aus) { x.save(); x.beginPath(); x.rect(128, 6, 36, 36); x.clip(); x.drawImage(figur(G.S.ich, 0, 0), 128, 8, 36, 48); if (lauf) { const X = 118 + lauf.t / 2.4 * 52; p(X + 2, 24, 15, 15, '#e5484d'); x.drawImage(figur(fokusKind().figur, 3, Math.floor(uhr * 10) % 3, { groesse: 3 }), X, 12, 24, 32); } x.restore(); }
         const rot = lauf && !lauf.gut && Math.floor(uhr * 8) % 2; p(128, 46, 36, 18, '#fff6dc'); p(129, 47, 34, 16, rot ? '#e5484d' : '#5a6670'); zeig(x, 'kamera', 146, 55, 1.6); balken(12, 55, chef);
         p(0, 71, B, 2, '#8f5d3a'); for (let i = 0; i < 4; i++) p(0, 84 + i * 14, B, 1, '#c98e54'); p(50, 108, 70, 18, '#e9a6a6'); p(53, 111, 64, 12, '#dd9494');
-        x.drawImage(figur(G.S.kind, 0, unten ? 0 : Math.floor(uhr * (kind < 28 ? 12 : 4)) % 3, { groesse: 3 }), 66, 76 - (unten ? Math.abs(Math.sin(uhr * 9)) * 3 : 0), 38, 50); zeig(x, 'kloetze', 126, 116, 2); zeig(x, 'ente', 42, 117, 2); if (unten) zeig(x, 'herz', 112, 84 - uhr * 20 % 8, 1.6); else if (kind < 28) zeig(x, 'ausruf', 112, 84, 1.8); balken(6, 78, kind);
+        x.drawImage(figur(fokusKind().figur, 0, unten ? 0 : Math.floor(uhr * (kind < 28 ? 12 : 4)) % 3, { groesse: 3 }), 66, 76 - (unten ? Math.abs(Math.sin(uhr * 9)) * 3 : 0), 38, 50); zeig(x, 'kloetze', 126, 116, 2); zeig(x, 'ente', 42, 117, 2); if (unten) zeig(x, 'herz', 112, 84 - uhr * 20 % 8, 1.6); else if (kind < 28) zeig(x, 'ausruf', 112, 84, 1.8); balken(6, 78, kind);
       };
     });
   },
@@ -170,7 +171,7 @@ export const HAND = {
         for (const q of teile) zeig(x, q.i, q.x, q.y, q.g);
         if (blitz) { const q = teile.find((w) => w.ziel), s = Math.sin(uhr * 7); if (s > -0.2) zeig(x, 'stern', q.x + Math.sin(uhr * 3) * 4, q.y - 3, 0.7 + s * 0.3); }
         if (flug) zeig(x, flug.i, flug.x + (flug.tx - flug.x) * flug.t, flug.y + (flug.ty - flug.y) * flug.t - Math.sin(flug.t * 3.1) * 18, flug.g);
-        p(4, 2, 30, 17, '#22313a'); p(5, 3, 28, 15, '#fff6dc'); zeig(x, o.ziel, 19, 11, 1.4); x.drawImage(figur(G.S.kind, 0, Math.floor(uhr * 5) % 2, { groesse: 3 }), 138, -8, 24, 32);
+        p(4, 2, 30, 17, '#22313a'); p(5, 3, 28, 15, '#fff6dc'); zeig(x, o.ziel, 19, 11, 1.4); x.drawImage(figur(fokusKind().figur, 0, Math.floor(uhr * 5) % 2, { groesse: 3 }), 138, -8, 24, 32);
         if (z.taste) { p(z.x - 6, z.y - 1, 13, 3, '#22313a'); p(z.x - 1, z.y - 6, 3, 13, '#22313a'); p(z.x - 5, z.y, 11, 1, z.unten ? '#ffc93c' : '#fff'); p(z.x, z.y - 5, 1, 11, z.unten ? '#ffc93c' : '#fff'); }
       };
     }, true);
@@ -192,7 +193,7 @@ export const HAND = {
         p(0, 0, B, H, '#9fd3c7'); for (let i = 0; i < B; i += 17) p(i, 0, 8, 20, '#95c9bd'); p(4, 14, 162, 84, '#22313a'); p(5, 15, 160, 82, '#f4ead2'); p(5, 15, 160, 10, '#fff8e6'); p(5, 58, 160, 2, '#d8c9a6'); p(84, 60, 2, 37, '#d8c9a6'); p(5, 90, 160, 7, '#e2d4b2'); p(0, 98, B, 34, '#c98e54'); p(0, 98, B, 2, '#8f5d3a');
         for (const q of flecken) { x.globalAlpha = 0.25 + q.s * 0.7; for (const [a, b, g] of q.t) { const r = Math.round(q.r * g), X = Math.round(q.x + a * q.r * 0.6), Y = Math.round(q.y + b * q.r * 0.6); p(X - r, Y - r + 2, r * 2, r * 2 - 4, q.f); p(X - r + 2, Y - r, r * 2 - 4, r * 2, q.f); } x.globalAlpha = 1; }
         for (let i = schaum.length; i--;) { const q = schaum[i]; if ((q.t -= dt) <= 0) schaum.splice(i, 1); else p(q.x, q.y, 3, 3, '#ffffff'); }
-        x.drawImage(figur(G.S.kind, Math.abs(ziel - kx) > 2 ? (ziel > kx ? 3 : 2) : 1, Math.floor(uhr * 7) % 3, { groesse: 3 }), Math.round(kx - 13), 94, 27, 36);
+        x.drawImage(figur(fokusKind().figur, Math.abs(ziel - kx) > 2 ? (ziel > kx ? 3 : 2) : 1, Math.floor(uhr * 7) % 3, { groesse: 3 }), Math.round(kx - 13), 94, 27, 36);
         p(4, 106, 28, 22, '#22313a'); p(5, 107, 26, 20, '#4f9fd8'); p(7, 107, 22, 5, '#cdeef2'); p(38, 120, 62, 7, '#22313a'); p(39, 121, 60, 5, '#fff6dc'); p(39, 121, 60 * klemme(dreck / fassung, 0, 1), 5, dreck > fassung * 0.8 ? '#e5484d' : '#7a3f8f');
         const a = Math.round(z.x), b = Math.round(z.y), voll = dreck / fassung; p(a - 11, b - 7, 22, 14, '#22313a'); p(a - 10, b - 6, 20, 12, '#ffe27a'); x.globalAlpha = klemme(voll, 0, 1) * 0.8; p(a - 10, b - 6, 20, 12, '#7a3f8f'); x.globalAlpha = 1; p(a - 7, b - 3, 14, 1, '#ffffff88'); p(a - 7, b + 1, 14, 1, '#ffffff88');
       };
@@ -227,7 +228,7 @@ export const HAND = {
         }
         if (griff) { const q = griff, ex = q.x + q.ux * q.p, ey = q.y + q.uy * q.p; x.strokeStyle = '#f6ecc0'; x.lineWidth = 7; x.beginPath(); x.moveTo(ex, ey); x.lineTo(z.x, z.y - 4); x.stroke(); p(112, 124, 52, 6, '#22313a'); p(113, 125, 50 * klemme(tempo / halt, 0, 1), 4, tempo > halt * 0.75 ? '#e5484d' : tempo > halt * 0.5 ? '#f58b3c' : '#6bb04a'); }
         if (ab) { ab.t -= dt; ab.v += 150 * dt; ab.y += ab.v * dt; p(ab.x - 6, ab.y - 5, 12, 10, '#b99d52'); p(ab.x - 5, ab.y - 4, 10, 8, '#f6ecc0'); if (ab.t <= 0) ab = null; }
-        const geht = Math.abs(ziel - kx) > 2; x.drawImage(figur(G.S.kind, geht ? (ziel > kx ? 3 : 2) : 0, geht ? [0, 1, 0, 2][Math.floor(uhr * 8) % 4] : 0, { groesse: 3 }), Math.round(kx - 14), 94, 28, 37); zeig(x, 'tesa', kx + 13, 112, 1.3);
+        const geht = Math.abs(ziel - kx) > 2; x.drawImage(figur(fokusKind().figur, geht ? (ziel > kx ? 3 : 2) : 0, geht ? [0, 1, 0, 2][Math.floor(uhr * 8) % 4] : 0, { groesse: 3 }), Math.round(kx - 14), 94, 28, 37); zeig(x, 'tesa', kx + 13, 112, 1.3);
       };
     });
   },
@@ -241,7 +242,7 @@ export const HAND = {
         const hx = B / 2 + Math.sin(zeit * (1.5 + zappel() * 0.3 + gegessen * 0.12)) * klemme(28 - geduld * 14, 8, 34), hy = 46, mx = hx, my = hy + 21;
         if (!voll && Math.hypot(z.x - 28, z.y - 114) < 20) { voll = true; ton('klick'); }
         if (voll && sperr <= 0 && Math.abs(z.x - mx) < 16 && Math.abs(z.y - my) < 13) { voll = false; sperr = 0.3; if (off > 0.45) { gegessen++; ton('treffer'); vibriere(10); sag(wahl(['Nom.', '„Mehr!“', 'Drin! Teilweise.', 'Es hat geschluckt!'])); if (gegessen >= ziel) return true; } else { patzer++; ton('daneben'); vibriere(50); for (let i = 0; i < 9; i++) spritz.push([mx - 20 + Math.random() * 40, my - 16 + Math.random() * 24]); sag(wahl(['Mund zu. Wange getroffen.', 'Der Brei ist jetzt eine Gesichtsmaske.', 'Prfffft.'])); if (patzer > 3) return false; } }
-        p(0, 0, B, H, '#9fd3c7'); for (let i = 0; i < B; i += 17) p(i, 0, 8, 92, '#95c9bd'); p(0, 92, B, 40, '#c98e54'); p(0, 92, B, 3, '#2b2634'); kopf(p, G.S.kind, Math.round(hx), hy, off); for (const [a, b] of spritz) p(a + hx - mx, b, 4, 4, '#f0a04b');
+        p(0, 0, B, H, '#9fd3c7'); for (let i = 0; i < B; i += 17) p(i, 0, 8, 92, '#95c9bd'); p(0, 92, B, 40, '#c98e54'); p(0, 92, B, 3, '#2b2634'); kopf(p, fokusKind().figur, Math.round(hx), hy, off); for (const [a, b] of spritz) p(a + hx - mx, b, 4, 4, '#f0a04b');
         p(8, 104, 42, 22, '#2b2634'); p(10, 106, 38, 18, '#4f9fd8'); p(12, 106, 34, 7, '#f0a04b'); for (let i = 0; i < ziel; i++) p(120 + i * 12, 114, 9, 9, i < gegessen ? '#4d8f35' : '#8a5a38');
         const a = z.x, b = z.y; p(a - 1, b - 2, 46, 5, '#2b2634'); p(a, b - 1, 44, 3, '#dfe6e8'); p(a - 11, b - 6, 18, 12, '#2b2634'); p(a - 10, b - 5, 16, 10, '#dfe6e8'); if (voll) p(a - 9, b - 7, 14, 8, '#f0a04b');
       };
@@ -259,8 +260,8 @@ export const HAND = {
         if (!z.unten && warUnten && halt) { halt = false; if (Math.abs(z.x - (kx + q.z[0])) < 20 && Math.abs(z.y - (ky + q.z[1])) < 22) { an++; ton('treffer'); vibriere(10); sag(an < 4 ? `Sitzt. Jetzt: ${teile[an].n}` : ''); if (an >= 4) return true; } else sag('Daneben. Es wächst auch noch, während du ziehst.'); }
         warUnten = z.unten;
         p(0, 0, B, H, '#f3e3c3'); p(0, 84, B, 16, '#c98e54'); p(0, 100, B, 32, '#8f5d3a'); p(30, 86, 110, 10, '#8fb7d9');
-        const l = { ...G.S.kind, hose: an > 0 ? '#3f6b99' : G.S.kind.haut, oben: an > 1 ? G.S.kind.oben : G.S.kind.haut }; x.drawImage(figur(l, 0, Math.floor(zeit * 6) % 3, { groesse: 2 }), Math.round(kx - 36), ky - 56, 72, 96); if (an > 3) zeig(x, 'muetze', kx, ky - 24, 3);
-        if (an < 3) p(kx - 10, ky + 27, 20, 7, G.S.kind.haut);
+        const l = { ...fokusKind().figur, hose: an > 0 ? '#3f6b99' : fokusKind().figur.haut, oben: an > 1 ? fokusKind().figur.oben : fokusKind().figur.haut }; x.drawImage(figur(l, 0, Math.floor(zeit * 6) % 3, { groesse: 2 }), Math.round(kx - 36), ky - 56, 72, 96); if (an > 3) zeig(x, 'muetze', kx, ky - 24, 3);
+        if (an < 3) p(kx - 10, ky + 27, 20, 7, fokusKind().figur.haut);
         teile.forEach((t, i) => { if (i >= an && !(halt && i === an)) { if (i === an) p(t.x - 17, 101, 34, 30, '#ffc93c'); zeig(x, t.icon, t.x, 116, 2.6); } }); if (halt) zeig(x, q.icon, z.x, z.y, 3);
         if (flug) { flug.t -= dt; flug.v += 160 * dt; flug.y += flug.v * dt; flug.x += 60 * dt; zeig(x, flug.i, flug.x, flug.y, 3); if (flug.t <= 0) flug = null; }
       };

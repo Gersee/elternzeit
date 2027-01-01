@@ -3,6 +3,20 @@
 Was in welcher Version neu ist, das Neueste zuerst. Aufbau der Nummer: große Umbauten . neue Funktionen . Korrekturen.
 Bis 1.4.0 wurden die Nummern nachträglich aus der Git-Historie vergeben, im Spiel sichtbar sind sie ab 1.5.0.
 
+## 1.10.0 (2027-01-01)
+
+- Ab dem zweiten Kind wird es ein anderes Spiel. Getreu dem Motto: Es wird nie besser, nur anders
+- Alle Kinder sind jetzt gleich wichtig: Jedes hat eigene Bedürfnisse, eigene Fähigkeiten, einen eigenen Aufenthaltsort und geht einzeln ins Bett. Während das eine in der Kita ist, wickelst du das andere
+- Name, Aussehen und Mädchen oder Junge bestimmst du bei jedem Kind selbst, später auch im Menü unter „Name und Aussehen ändern“. In alten Spielständen fragt das Spiel einmal nach
+- Jedes Kind hat eigene Meilensteine im passenden Alter, vom ersten Brei über Kita bis zur Schule. Nach der Einschulung des ersten Kindes kannst du weiterspielen, bis auch die anderen so weit sind
+- Geschwister spielen miteinander, je nach Alter ganz verschieden: erst wird nur geguckt, dann gekämpft, dann verschworen. Du hast Zeit für dich, und danach manchmal einen Riesenstreit oder ein gemeinsames Komplott
+- Neu ab zwei Kindern, die Familienwerte: „Harmonie“, „Unfug“ und „Raumdeckung“ gehören euch allen und stehen auf dem Familienschild. Du förderst sie am Spielteppich, beim Schlichten und im Familienrat, wo ihr ein Motto wählt. Mit den Leveln kommen Rituale dazu. Alles hilft, und alles hat seinen Preis
+- Geschrei steckt an: Wacht nachts eines auf oder hat einen Wutanfall, ist bald auch das andere dran, wenn du nicht schnell genug bist
+- „Raumdeckung“: Dein Partner übernimmt auf Wunsch ein Kind, später zwei, und hilft im Notfall. Aber die Kraft ist begrenzt, und irgendwann bist du wieder dran
+- Das zweite Kind verdoppelt den Aufwand am Anfang fast, das dritte legt weniger drauf. Je älter sie werden, desto mehr trägt sie das gemeinsame Spielen. Dafür kommen neue Baustellen dazu
+- 19 Familienorden im Album, etwa für das stolze große Geschwisterkind
+- Korrektur: Blieb abends eine Quest offen, lief der Tag endlos weiter. Jetzt fallen dir spätestens um eins die Augen zu
+
 ## 1.9.1 (2027-01-01)
 
 - „Nur kurz raus“: Dauert das Anziehen zu lange, ist nicht mehr mittags um eins plötzlich Nacht. Jetzt ist die Zeit um, weil Hunger angesagt ist, und den hat dein Kind dann auch

@@ -2,10 +2,12 @@
 import skills from '../daten/skills.js';
 import cfg from '../daten/einstellungen.js';
 import { kind as kindSkills, partner as partnerSkills } from '../daten/familie.js';
-import { eigene, kinder, herz as herzText } from '../daten/beduerfnisse.js';
+import { eigene, kinder as kindTexte, herz as herzText } from '../daten/beduerfnisse.js';
 import { regeln } from '../daten/herz.js';
 import { eigene as sprEigene, kind as sprKind, partner as sprPartner } from '../daten/aufstiege.js';
-import { G, babyBedarf, BEDARF, KINDBEDARF, fuelle, faktor, verlustFaktor, skillName, skillDaten, skillStand, stand, xpVon, bekannt, abzug, wahl } from './zustand.js';
+import { bandeSprueche, bande } from '../daten/geschwister.js';
+import { kinder, kindNr } from './kinder.js';
+import { G, BEDARF, KINDBEDARF, fuelle, verlustFaktor, skillName, skillDaten, skillStand, stand, xpVon, bekannt, abzug, wahl } from './zustand.js';
 import { el, oeffne, schliesse, dialog, xpBalken } from './ui.js';
 import { iconEl } from './icons.js';
 import { wirkungVon, freischaltungen } from './wirkung.js';
@@ -16,7 +18,7 @@ export function zeigeBedarf(wer, k) {
   if (G.halt) return; const S = G.S; let v, name, icon, t, verlust = 0, wem = '';
   if (wer === 'herz') { v = S.herz; name = herzText.name; icon = 'herz'; t = herzText; verlust = regeln.proStunde; }
   else if (wer === 'ich') { v = S.b[k]; [name, icon] = BEDARF[k]; t = eigene[k]; verlust = cfg.verlust[k] * verlustFaktor(k); wem = 'Dein Bedürfnis'; }
-  else { const b = wer === 'kind' ? null : S.babys[Number(wer)]; if (wer !== 'kind' && !b) return; v = (b || S).k[k]; [name, icon] = KINDBEDARF[k]; t = kinder[k]; verlust = b ? babyBedarf(b, k) * 0.75 : G.kapitel.bedarf[k] * faktor('bedarf', k); wem = `${b ? b.name : S.kind.name} braucht`; if (!b && k === 'windel' && G.kapitel.stufe >= 8) { name = 'Toilette'; icon = 'tuch'; } }
+  else { const q = kindNr(Number(wer)); if (!kinder().includes(q)) return; v = q.k[k]; [name, icon] = KINDBEDARF[k]; t = kindTexte[k]; verlust = q.bedarf(k); wem = `${q.name} braucht`; if (k === 'windel' && q.stufe >= 8) { name = 'Toilette'; icon = 'tuch'; } }
   const art = v < 25 ? ' tief' : v < 50 ? ' mittel' : '', b = el('b'), std = v / (verlust || 1), start = performance.now(); b.style.width = v + '%';
   return new Promise((fertig) => {
     const zu = () => { if (performance.now() - start < 250) return; d.removeEventListener('click', zu); ton('klick'); schliesse(); document.activeElement?.blur?.(); fertig(); };
@@ -31,7 +33,7 @@ export function zeigeBedarf(wer, k) {
 
 // ---- Skill-Zeile mit Level, Punkten und Wirkung
 // Der Spruch zum Level: aus daten/aufstiege.js
-export function spruch(id, l) { const [art, k] = id.includes(':') ? id.split(':') : ['', id]; return (art === 'kind' ? sprKind : art === 'partner' ? sprPartner : sprEigene)[k]?.[l - 2] || ''; }
+export function spruch(id, l) { const [art, k] = id.includes(':') ? id.split(':') : ['', id]; return (art.startsWith('kind') ? sprKind : art === 'bande' ? bandeSprueche : art === 'partner' ? sprPartner : sprEigene)[k]?.[l - 2] || ''; }
 const FARBEN = ['#ffc93c', '#e5484d', '#4f9fd8', '#6bb04a', '#ff9db0', '#ffffff'];
 export const konfetti = (n = 26) => el('div', { class: 'konfetti', 'aria-hidden': 'true' }, Array.from({ length: n }, (_, i) => { const e = el('i'); e.style.left = Math.random() * 100 + '%'; e.style.background = FARBEN[i % 6]; e.style.animationDelay = Math.random() * 0.9 + 's'; e.style.animationDuration = 1.6 + Math.random() * 1.6 + 's'; return e; }));
 const punkteText = (st) => st.l >= 10 ? 'Legende. Mehr geht nicht.' : `${st.hat} von ${st.braucht} Punkten bis Level ${st.l + 1}`;
@@ -69,7 +71,7 @@ export function seitenleiste(t) {
 
 // ---- Rückblick: vorher und nachher für jeden Skill dieses Abschnitts
 export function entwicklung(S = G.S, alt = S.vorher) {
-  const ids = [...Object.keys(skills).filter(bekannt), ...Object.keys(kindSkills).filter((k) => G.kapitel.stufe >= kindSkills[k].ab).map((k) => 'kind:' + k), ...Object.keys(partnerSkills).map((k) => 'partner:' + k)];
+  const ids = [...Object.keys(skills).filter(bekannt), ...Object.keys(kindSkills).filter((k) => G.kapitel.stufe >= kindSkills[k].ab).map((k) => 'kind:' + k), ...kinder().slice(1).flatMap((q) => Object.keys(kindSkills).filter((k) => q.stufe >= kindSkills[k].ab).map((k) => `kind${q.nr}:${k}`)), ...Object.keys(partnerSkills).map((k) => 'partner:' + k), ...(S.babys.length ? Object.keys(bande).map((k) => 'bande:' + k) : [])];
   return ids.map((id) => { const xv = xpVon(id, alt), xn = xpVon(id, S); return { id, neu: !id.includes(':') && !alt.bekannt.includes(id), plus: xn - xv, vor: stand(xv), nach: stand(xn) }; });
 }
 // gesamt: true = Vergleich mit dem Tag der Geburt, für das Finale
@@ -80,5 +82,5 @@ export async function rueckblick(titel, gesamt) {
   G.aufstiege = []; // steht alles hier drin
   await dialog({ titel: gesamt ? 'Das kannst du jetzt alles' : 'Das hast du gelernt', icon: 'buch', text: `${titel}: ${auf ? `${auf} ${auf === 1 ? 'Aufstieg' : 'Aufstiege'}.` : 'kein Aufstieg, aber Übung zählt.'} ${gesamt ? 'Und angefangen hast du mit einer Windel verkehrt herum.' : 'Gelb ist neu dazugekommen.'}`, optionen: [{ text: 'Weiter' }],
     inhalt: el('div', { class: 'rueckblick' }, bewegt.length ? bewegt.map(zeile) : el('p', {}, 'Es wurde vor allem überlebt. Dafür gibt es keinen Balken.'), rest.length ? el('details', {}, el('summary', {}, `Unverändert (${rest.length})`), rest.map((e) => el('p', {}, el('span', {}, skillName(e.id)), el('b', {}, `Level ${e.nach.l}`)))) : null) });
-  G.S.vorher = abzug(G.S);
+  G.S.vorher = abzug(G.S); for (const b of G.S.babys) b.vorher = { ...b.kxp };
 }

@@ -10,11 +10,14 @@ import { iconEl } from './icons.js';
 import { spieleSzenen } from './quests.js';
 import { minispiel } from './minispiele.js';
 import { ton, musik, vibriere } from './ton.js';
+import { dabei as zuhause, fokusKind, mitFokus } from './kinder.js';
 
 export const alle = new Map(daten.map((d) => [d.id, d]));
 const ist = (a, b, r) => Math.hypot(a.x - b.x, a.y - b.y) < r;
 
-export async function starte(id) {
+// Ein eigenes Kind ist die Hauptperson, laufende Geschwister kommen als zusätzliche Verlockungssucher mit: Das macht es schwerer
+export function starte(id) { const l = zuhause().filter((q) => q.laeuft), f = fokusKind(); return mitFokus((l.includes(f) ? f : l[0] || f).nr, () => ablauf(id)); }
+async function ablauf(id) {
   const d = alle.get(id), S = G.S; if (!d || G.schau) return 'schlecht';
   const vorher = G.halt; G.halt++; // draußen bleibt alles stehen, hier drin läuft es
   await blende(d.titel, d.art === 'fahrt' ? 'Anschnallen.' : 'Die Uhr steht. Der Stress nicht.', 1300);
@@ -25,7 +28,8 @@ export async function starte(id) {
     const { karte, marken } = ausZeichen(d); s.karte = karte; s.p = { ...marken.P, r: 0 };
     s.ziele = d.ziele.map((z) => ({ ...z, ...marken[z.zeichen], ok: false, stand: 0 })); s.pfeil = schauZiel; s.lock = d.verlockungen.map((l) => ({ ...l, ...marken[l.zeichen], sperre: 0 })); s.aus = marken.A && { ...marken.A, name: d.ausgang };
     const gr = d.krabbelt ? -1 : 2, lust = (d.eigenLust || 8) * 0.7 * (0.75 + level('kind:geduld') * 0.1) * faktor('lust');
-    s.kinder = [d.eigenes === false ? null : { id: 'kind', eigen: true, name: S.kind.name, look: S.kind, g: d.krabbelt ? -1 : G.kapitel.groesse, tempo: 0.95 * faktor('tempo'), lust, folgt: 8, skill: 'verhandeln', spruch: [] },
+    const ich = fokusKind(); s.kinder = [d.eigenes === false ? null : { id: 'kind', eigen: true, name: ich.name, look: ich.figur, g: d.krabbelt ? -1 : ich.daten.groesse, tempo: 0.95 * faktor('tempo'), lust, folgt: 8, skill: 'verhandeln', spruch: [] },
+      ...(d.eigenes === false || d.krabbelt ? [] : zuhause().filter((q) => q.laeuft && q.nr !== ich.nr).map((q) => ({ id: 'geschwister', name: q.name, look: q.figur, g: q.daten.groesse, tempo: 0.9, lust: lust * 1.25, folgt: 8 + level('bande:harmonie') * 0.4, skill: 'verhandeln', spruch: [] }))),
       ...d.kinder.map((k) => ({ id: k, look: { haut: ['#f2c49b', '#c98f63', '#8d5a3b', '#f6d5b5'][k.length % 4], frisur: k === 'mia' || k === 'lotte' ? 'lang' : k === 'emil' ? 'locken' : 'kurz', hose: '#3b4a63', ...kinder[k] }, g: gr, ...kinder[k] }))].filter(Boolean)
       .map((k, i) => ({ ...k, x: s.p.x + ((i % 3) - 1) * 18, y: s.p.y - 14 - Math.floor(i / 3) * 14, r: 0, bei: 1.5 + i * 0.4, will: k.lust * (0.25 + Math.random() * 0.4), ziel: null, t: 0, weg: null, blase: null }));
     for (const k of s.kinder) if (karte.blockiert(Math.floor(k.x / 16), Math.floor(k.y / 16))) { k.x = s.p.x; k.y = s.p.y; }

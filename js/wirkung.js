@@ -4,6 +4,9 @@ import alltag from '../daten/alltag.js';
 import { gesten, regeln as zwei } from '../daten/beziehung.js';
 import cfg from '../daten/einstellungen.js';
 import kniffe from '../daten/kniffe.js';
+import { rituale } from '../daten/familienwerte.js';
+import { regeln as bund } from '../daten/geschwister.js';
+import { raumdeckung as team } from '../daten/familie.js';
 import { verdaddeln, unordnung } from '../daten/freunde.js';
 import { regeln as besonders } from '../daten/besonders.js';
 import { zubereitung as tasse } from '../daten/getraenke.js';
@@ -53,7 +56,7 @@ for (const a of alltag) ART[a.skill] ||= a.spiel.art;
 export const trankFaktor = (l) => 1 + (l - 1) * tasse.proLevel;
 export const thermoChance = (l) => l < tasse.thermo ? 0 : (l - tasse.thermo + 1) * tasse.thermoProLevel;
 // Was ein Skill auf welchem Level freischaltet: [[Level, Name], ...]
-export const freischaltungen = (id) => [...(id === 'beziehung' ? gesten.map((g) => [g.level, g.name]) : []), ...kniffe.filter((k) => k.skill === id).map((k) => [k.level, k.name]), ...(id === 'zubereiten' ? [[tasse.thermo, 'Deckel drauf']] : [])].sort((a, b) => a[0] - b[0]);
+export const freischaltungen = (id) => [...(id === 'beziehung' ? gesten.map((g) => [g.level, g.name]) : []), ...kniffe.filter((k) => k.skill === id).map((k) => [k.level, k.name]), ...rituale.filter((q) => 'bande:' + q.von === id).map((q) => [q.ab, `Ritual „${q.name}“`]), ...(id === 'zubereiten' ? [[tasse.thermo, 'Deckel drauf']] : [])].sort((a, b) => a[0] - b[0]);
 const EIGEN = {
   logistik: (l) => [['Zu Fuß schneller', `${l * 2} %`], ['Schnee bremst dich', `${Math.round((1 - schneeTempo(l)) * 100)} %`], ['Alles allein aufräumen', `${aufraeumZeit(l)} Minuten`]],
   entspanntheit: (l) => [['Die Uhr läuft', l > 1 ? `${Math.round((1 - uhrFaktor(l)) * 100)} % langsamer` : 'noch ganz normal'], ['Am Handy hängen bleiben', `${Math.round(Math.max(verdaddeln.min, verdaddeln.basis - (l - 1) * verdaddeln.proLevel) * 100)} %`]],
@@ -67,11 +70,14 @@ const EIGEN = {
   zubereiten: (l) => [['Jede Tasse erholt', `${Math.round((trankFaktor(l) - 1) * 100)} % mehr`], ['Kleines Kunstwerk', `${Math.round(l * tasse.kunst * 100)} %`], ['Deckel rettet die Wärme', `${Math.round(thermoChance(l) * 100)} %`]],
   'partner:aufmerksam': (l) => [['Überrascht dich', `${zahl(zwei.chance.proStufe * 50 * l)} % wahrscheinlicher`]],
   'kind:mut': (l) => [['Braucht Nähe', `${l * 3} % langsamer`]],
+  'bande:harmonie': (l) => [['Weniger Streit', `${Math.round((l - 1) * bund.streit.harmonie * 100)} %`], ['Spielen von allein länger', `${Math.round((l - 1) * bund.laenger.harmonie)} Minuten`], ['Große helfen Kleinen', `${Math.round((bund.helfer.basis + (l - 1) * bund.helfer.harmonie) * 100)} % Chance`], ['Preis: Kichern im Bett', `plus ${Math.round(l * bund.kichern.harmonie * 100)} %`]],
+  'bande:unfug': (l) => [['Spielen von allein länger', `${Math.round((l - 1) * bund.laenger.unfug)} Minuten`], ['Preis: Sie hecken etwas aus', `plus ${Math.round((l - 1) * bund.komplott.unfug * 100)} %`], ['Preis: Blödsinn bei Aufgaben', `${Math.round(Math.min(bund.bloedsinn.max, bund.bloedsinn.basis + (l - 1) * bund.bloedsinn.unfug) * 100)} % Chance`]],
+  'bande:team': (l) => [['Kraft reicht pro Kind', `${zahl(100 / (team.kostet - (l - 1) * team.proLevel))} Stunden`], ['Packt an', `alle ${Math.round(team.takt[0] - (l - 1) * team.takt[1])} Minuten`], ['Kommt bei Notruf', `${Math.round(Math.min(0.9, team.notruf.chance[0] + (l - 1) * team.notruf.chance[1]) * 100)} %`]],
   'partner:sehen': (l) => [['Hilft ungefragt', `${6 + l * 7} % Chance`]],
 };
 for (const k of ['wickeln', 'kochen', 'einschlafen']) EIGEN['partner:' + k] = (l) => [['Übernimmt allein', `${Math.round(50 + l * 14)} Minuten, wenn alles so sitzt`]];
 // Wirkung eines Skills auf diesem Level
-export function wirkungVon(id, l) { return EIGEN[id]?.(l) || (ART[id] ? lesbar(ART[id], l) : [['Chance bei schweren Proben', `${Math.round(Math.max(8, Math.min(95, 55 + (l - 5) * 12)))} %`]]); }
+export function wirkungVon(id, l) { id = id.replace(/^kind\d:/, 'kind:'); return EIGEN[id]?.(l) || (ART[id] ? lesbar(ART[id], l) : [['Chance bei schweren Proben', `${Math.round(Math.max(8, Math.min(95, 55 + (l - 5) * 12)))} %`]]); }
 // Was erschwert eine Alltagsaufgabe gerade? Erster passender Eintrag aus alltag.js, sonst null
 export function erschwernis(a, stufe, flags = {}) {
   return (a.erschwert || []).find((e) => stufe >= (e.ab ?? 1) && stufe <= (e.bis ?? 13) && (!e.wenn || flags[e.wenn]) && (!e.ausser || !flags[e.ausser])) || null;

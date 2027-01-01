@@ -35,8 +35,8 @@ export default {
   //   lange nichts: Partnerschaft so viele Stunden fast auf null, dann EIN Moment zu zweit -> Chance in diesem Moment
   zweites: { max: 2, partnerschaft: 65, abende: 2, chance: 0.7, abKapitel: 5, bisKapitel: 11, abstand: 1, monate: 9,
     durst: { unter: 5, stunden: 8, chance: 0.4, moment: 10 }, // moment: ab so viel Partnerschaft auf einmal zählt es
-    namen: ['Ida', 'Theo', 'Mila', 'Paul', 'Juna', 'Emil'], bedarf: { hunger: 20, windel: 19, naehe: 16 },
-    groesser: 0.13 },         // pro Kapitel braucht ein Geschwisterkind so viel weniger, höchstens die Hälfte
+    quest: 0.5,               // Chance pro Tag und Geschwisterkind auf eine eigene Zufallsquest
+    last: [1, 0.97, 0.8] }, // Faktor auf die Bedürfnisse JEDES Kindes bei einem, zwei, drei Kindern: Das zweite verdoppelt den Aufwand fast (1,9), das dritte legt weniger drauf (2,4). Sinkt mit dem Alter, siehe wandel in daten/geschwister.js
 
   unmoeglich: 0.85,           // Chance pro Tag auf eine unmögliche Forderung (daten/quests/unmoeglich.js). Sie ersetzt eine Zufallsquest
   questAbstand: 50,           // Mindestabstand zwischen zwei Sonderquests in Spielminuten
@@ -44,4 +44,5 @@ export default {
   radtempo: 138,
 
   kita: { bringenAb: 7 * 60 + 15, bringenBis: 9 * 60 + 30, abholenAb: 14 * 60 + 30, abholenBis: 16 * 60 },
+  schule: { bringenAb: 7 * 60, bringenBis: 8 * 60 + 45, abholenAb: 12 * 60 + 30, abholenBis: 14 * 60 }, // gilt für Kinder nach ihrer Einschulung
 };

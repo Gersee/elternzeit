@@ -168,7 +168,6 @@ dialog[open] { animation: rein .18s ease-out; }
 .aufstieg blockquote { margin: 0; font: 700 20px/1.3 var(--pixel); background: #fff; box-shadow: var(--rand); padding: 14px 16px; text-wrap: balance; } .aufstieg h3 { text-wrap: balance; } .legende .buehne { background: #7c1f1c; } .legende .strahlen { background: repeating-conic-gradient(#ff9db0 0 12deg, #ffc93c 12deg 24deg); } .finale .buehne .icon { position: relative; }
 .konfetti { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 2; } .konfetti i { position: absolute; top: -14px; width: 9px; height: 13px; animation: fall 2s ease-in forwards; } @keyframes fall { to { transform: translateY(900px) rotate(3turn); } }
 .skillzeile > p { font-size: 15px; }
-#kindleiste.viele { gap: 6px; } #kindleiste.viele section { padding: 4px; gap: 4px; } #kindleiste.viele section:not(:first-child) .ring { width: 32px; height: 32px; } #kindleiste.viele section:not(:first-child) .icon { width: 20px !important; height: 20px !important; }
 .bilanz .schoen.tat { background: #ffe9a8; }
 @media (prefers-reduced-motion: reduce) { .konfetti { display: none; } }
 @media (max-height: 480px) { .feier .buehne { height: 92px; } .feier .stufen strong { font-size: 38px; padding: 6px 16px; } }
@@ -184,8 +183,6 @@ dialog[open] { animation: rein .18s ease-out; }
   .kurz { display: grid; gap: 9px; } .kurz > div { display: grid; grid-template-columns: 1fr auto; gap: 3px 8px; font-size: 15px; font-weight: 700; } .kurz b { font: 700 18px/1 var(--pixel); } .kurz > div > :last-child { grid-column: 1 / -1; }
   dialog { margin-block: auto; }
 }
-/* Drei Kinder auf kleinen Handys */
-@media (max-height: 720px) and (min-height: 481px) { #kindleiste.viele { gap: 4px; } #kindleiste.viele section { padding: 3px; gap: 3px; } #kindleiste.viele .ring { width: 31px; height: 31px; } #kindleiste.viele section .icon { width: 20px !important; height: 20px !important; } #kindleiste.viele section:not(:first-child) .ring { width: 25px; height: 25px; } #kindleiste.viele section:not(:first-child) .icon { width: 17px !important; height: 17px !important; padding: 2px; } }
 .marke.kraft { background: #e5484d; }
 /* Lizenzhinweise */
 .lizenzknopf { position: fixed; top: max(12px, env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right)); width: auto; min-height: 44px; padding: 6px 12px; font-size: 14px; }
@@ -213,3 +210,22 @@ p.zwei { display: flex; gap: 10px; align-items: center; background: #ffe1e4; pad
 .pauseknopf { width: 44px; height: 44px; border: 0; background: var(--papier); box-shadow: var(--rand); display: grid; place-items: center; padding: 0; } .spiel { position: relative; outline: none; } .spiel > h2 { padding: 0 48px; } .spiel > .pauseknopf { position: absolute; top: 9px; right: 11px; }
 #schirm .pauseknopf { position: fixed; top: max(14px, env(safe-area-inset-top)); right: max(14px, env(safe-area-inset-right)); color: var(--tinte); }
 .punktzeile { gap: 4px 12px; } .punktzeile small { grid-column: 1 / -1; font-size: 14px; line-height: 1.3; }
+/* Ab zwei Kindern: alle gleich groß, je sechs Felder (fünf Bedürfnisse und der Ort), darunter das Familienschild */
+#links.viele { gap: 8px; } #links.viele #kindleiste { gap: 7px; }
+#links.viele section { grid-template-columns: 1fr 1fr; width: 66px; padding: 4px; gap: 4px; } #links.viele section h3 { grid-column: 1 / -1; max-width: 58px; line-height: 1.1; }
+#links.viele .ring, #links.viele .ort { width: 27px; height: 27px; } #links.viele .ring > .icon { width: 19px !important; height: 19px !important; padding: 2px; }
+#links.viele .ort { display: grid; place-items: center; background: #ffffff26; } #links.viele section.alarm { background: #a32a2fee; animation: puls .5s infinite alternate; }
+#hud.viele #mitte { left: max(90px, calc(env(safe-area-inset-left) + 90px)); }
+#familie { pointer-events: auto; border: 0; margin: 0; width: 66px; padding: 5px 4px; display: grid; gap: 4px; background: var(--papier); box-shadow: var(--rand); font: inherit; color: inherit; cursor: pointer; } #familie[hidden] { display: none; }
+#familie span { display: grid; grid-template-columns: 18px 14px 1fr; gap: 2px; align-items: center; } #familie strong { font: 700 15px/1 var(--pixel); text-align: center; } #familie i { height: 7px; background: #d8c795; border: 1px solid var(--tinte); } #familie i b { display: block; height: 100%; background: #e5707b; }
+#familie .unfug i b { background: #9277c9; } #familie .team i b { background: var(--blau); } #familie .motto { background: #ffe08a; }
+#familie.wuchs { animation: puls .25s 4 alternate; }
+.band { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; align-items: center; background: #ffe9a8; box-shadow: var(--rand); padding: 12px; margin: 3px; } .band .bonus { grid-column: 1 / -1; font-weight: 700; }
+.familie .wert { display: grid; gap: 8px; border-left: 8px solid #e5707b; padding-left: 12px; margin-top: 8px; } .familie .wert.unfug { border-color: #9277c9; } .familie .wert.team { border-color: var(--blau); }
+.wertkopf { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; } .familie ul { margin: 0; padding-left: 20px; display: grid; gap: 3px; }
+.ritual { background: #fff; padding: 8px 10px; display: grid; gap: 2px; } .ritual.zu { background: none; outline: 2px dashed #b9a97a; outline-offset: -2px; } .ritual p { font-size: 15px; } .ritual .plus::before { content: "+ "; font-weight: 900; color: #2f6b1c; } .ritual .preis::before { content: "− "; font-weight: 900; color: #a32a2f; }
+@media (max-height: 480px) { #links.viele #kindleiste { grid-auto-flow: column; } #links.viele section { grid-auto-flow: row; } }
+@media (max-height: 640px) and (min-height: 481px) { #links.viele .ring, #links.viele .ort { width: 23px; height: 23px; } #links.viele .ring > .icon { width: 16px !important; height: 16px !important; } #links.viele { gap: 5px; } #links.viele #kindleiste { gap: 4px; } }
+.band > div > * { display: block; margin: 0; }
+.figurwahl .wahl button { padding: 6px 9px; }
+.figurwahl .skills > .feld { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }

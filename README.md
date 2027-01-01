@@ -31,6 +31,7 @@ npm test         # prüft alle Inhalte und den Server
 - **Ihr zwei:** Zwölf Gesten, mit jedem Level in „Zu zweit bleiben“ kommt etwas dazu. Dafür überrascht dich dein Partner mit 17 eigenen Ideen, vom Abendessen bis zum Ausflug mit Kind. Manchmal klingelt dabei das Telefon.
 - **Alltagskniffe:** 17 zusätzliche Aktionen, die erst ab einem bestimmten Level auftauchen. Auch Kaffee und Tee werden mit Übung besser.
 - **Nachwuchs:** Bis zu drei Kinder. Auslöser ist lange hohe Partnerschaft oder ein einzelner Moment nach langer Dürre. Das Kind kommt neun Monate nach der Ankündigung.
+- **Geschwister:** Jedes Kind hat eigene Bedürfnisse, Meilensteine und Aufenthaltsorte. Dazu kommen ab zwei Kindern die gemeinsamen Familienwerte Harmonie, Unfug und Raumdeckung.
 - **Jedes Spiel anders:** Elterntyp, zwei Eigenschaften des Kindes, Startlevel, Quests, Tagesquests, Schauplätze und der Weihnachtstag werden ausgelost.
 
 ## Inhalte anpassen
@@ -53,6 +54,7 @@ Alles, was erzählt oder ausbalanciert wird, liegt in `daten/`. Jede Datei erkl�
 | `besonders.js` | Schneetag und Schwimmbadtag: wann sie kommen und was es dann zu tun gibt |
 | `freunde.js` | Treffen, Anrufe, Besuch, Hängenbleiben am Handy, Aufräumen |
 | `schauplaetze.js`, `kinder.js` | Karten, Ziele, Verlockungen, andere Kinder |
+| `geschwister.js`, `familienwerte.js` | Zusammenspiel der Kinder, Streit, Komplotte, Orden; Werte, Rituale, Mottos |
 | `herz.js` | Herzmomente und kleine Freuden |
 | `beduerfnisse.js` | Erklärungen beim Antippen der Bedürfnisse |
 | `charaktere.js`, `familie.js`, `skills.js` | Elterntypen, Eigenschaften, Skills |

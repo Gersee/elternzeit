@@ -1,5 +1,6 @@
 // Malt die Stadt und die Schauplätze: Kamera, Figuren, Schilder, Sprechblasen, Nachtlicht, Zielpfeil.
-import { G, babyLaeuft } from './zustand.js';
+import { G } from './zustand.js';
+import { dabei, kinder, schlaefer } from './kinder.js';
 import { $ } from './ui.js';
 import { zeichneFigur, kinderwagen, schrittVon } from './figuren.js';
 import { iconCanvas } from './icons.js';
@@ -68,20 +69,21 @@ function auto(a) { // von oben gezeichnet
 }
 
 export function maleStadt(R, dt) {
-  zeit += dt; const S = G.S, k = G.karte, st = G.kapitel.stufe, P = R.p, d = [], drin = k.innen(P.x, P.y), trage = S.kindOrt === 'dabei' && G.kapitel.kind === 'trage' ? S.kind.haar : S.babys.some((b) => !babyLaeuft(b)) && S.kindOrt !== 'partner' ? S.kind.haar : null;
+  zeit += dt; const S = G.S, k = G.karte, st = G.kapitel.stufe, P = R.p, d = [], drin = k.innen(P.x, P.y), mehrere = S.babys.length > 0, alle = kinder(), hier = dabei(), ort = (q) => q.nr ? R.geschwister[q.nr - 1] || P : R.kind,
+    klein = hier.filter((q) => !q.laeuft && !q.betreut), frei = (q) => mehrere && drin && q.stufe >= 4, getragen = S.rad ? null : klein.find((q) => q.daten.kind === 'trage' && !frei(q)) || (mehrere ? klein.find((q) => !frei(q)) : null), trage = getragen ? getragen.figur.haar : null;
   folge(k, P); boden(k);
   if (S.unordnung >= 8) for (const [i, a, b] of KRAM.slice(0, Math.ceil(S.unordnung / 100 * KRAM.length))) d.push({ s: b * 16 - 12, mal: () => icon(i, a * 16, b * 16, 1.1) });
   if (S.rad) d.push({ s: P.y + 1, mal: () => { radfahren(P, S); } }); 
   const rund = !!S.babyAb && S.kap > S.babySeit, traegt = S.ich.w || !S.partner.w ? 'ich' : 'partner';
-  d.push(person(S.ich, P, { groesse: 0, trage: S.rad ? null : trage, bauch: rund && traegt === 'ich' }, S.rad));
-  const kg = G.kapitel.groesse, K = R.kind;
-  if (S.kindOrt === 'dabei' && !S.rad) {
-    if (G.kapitel.kind === 'wagen') { if (drin) d.push(person(S.kind, K, { groesse: -1 })); else { const [a, b] = [[0, 13], [0, -11], [-15, 1], [15, 1]][P.r]; d.push({ s: P.y + b, mal: () => kinderwagen(x, Math.round(P.x + a), Math.round(P.y + b), P.r) }); } }
-    else if (G.kapitel.kind === 'laeuft') d.push(person(S.kind, K, { groesse: kg }));
-  }
-  if (S.kindOrt !== 'partner' && !S.rad) R.geschwister.forEach((q) => d.push(person({ ...S.kind, oben: q.oben }, q, { groesse: 1 })));
-  if (R.partner.da) d.push(person(S.partner, R.partner, { groesse: 0, trage: S.kindOrt === 'partner' && G.kapitel.kind === 'trage' ? S.kind.haar : null, bauch: rund && traegt === 'partner' }));
-  if (S.kindOrt === 'partner' && R.partner.da && G.kapitel.kind !== 'trage') d.push(person(S.kind, { x: R.partner.x + 11, y: R.partner.y + 2, r: R.partner.r, geht: R.partner.geht }, { groesse: G.kapitel.kind === 'wagen' ? -1 : kg }));
+  d.push(person(S.ich, P, { groesse: 0, trage, bauch: rund && traegt === 'ich' }, S.rad));
+  const malKind = (q, p, im) => {
+    if (!q.laeuft) { if (drin || im) d.push(person(q.figur, p, { groesse: -1 })); else { const [a, b] = [[0, 13], [0, -11], [-15, 1], [15, 1]][P.r]; d.push({ s: P.y + b, mal: () => kinderwagen(x, Math.round(P.x + a), Math.round(P.y + b), P.r) }); } }
+    else d.push(person(q.figur, p, { groesse: q.daten.groesse }));
+  };
+  const Q = R.partner, beiPartner = alle.filter((q) => Q.da && (q.ort === 'partner' || q.betreut && !S.rad)), pTrage = beiPartner.find((q) => q.daten.kind === 'trage');
+  if (!S.rad) for (const q of hier) if (q !== getragen && !beiPartner.includes(q)) malKind(q, ort(q));
+  beiPartner.filter((q) => q !== pTrage).forEach((q, i) => malKind(q, { x: Q.x + (i ? -11 : 11), y: Q.y + 2, r: Q.r, geht: Q.geht }, true));
+  if (R.partner.da) d.push(person(S.partner, R.partner, { groesse: 0, trage: pTrage ? pTrage.figur.haar : null, bauch: rund && traegt === 'partner' }));
   for (const w of R.leute) d.push(person(w.look, w, { groesse: w.g || 0 }));
   for (const a of R.autos) if (sicht(a.x, a.y)) d.push({ s: a.y + 7, mal: () => auto(a) });
   if (!S.rad && sicht(k.orte.rad.x, k.orte.rad.y)) d.push({ s: k.orte.rad.y - 2, mal: () => k.mal.rad(x, k.orte.rad.x - 11, k.orte.rad.y - 16) });
@@ -89,19 +91,21 @@ export function maleStadt(R, dt) {
   if (G.kapitel.fest === 'weihnachten') d.push({ s: 13 * 16 + 14, mal: () => { k.mal.baum(1)(x, 21.5 * 16, 12.6 * 16); const F = ['#e5484d', '#ffc93c', '#4f9fd8']; for (let i = 0; i < 7; i++) { x.fillStyle = F[(i + Math.floor(zeit * 2)) % 3]; x.fillRect(21.5 * 16 + [1, 12, 5, 9, 2, 14, 7][i], 12.6 * 16 + [-12, -11, -17, -6, -3, -3, 1][i], 2, 2); } icon('stern', 21.5 * 16 + 8, 12.6 * 16 - 23, 0.8); } });
   if (G.kapitel.fest === 'geburtstag') for (let i = 0; i < 6; i++) d.push({ s: 11 * 16, mal: () => { x.fillStyle = ['#e5484d', '#ffc93c', '#4f9fd8', '#6bb04a', '#ff9db0', '#9277c9'][i]; x.fillRect(13.6 * 16 + i * 24, 11 * 16 - 3 + Math.sin(zeit * 2 + i) * 2, 7, 9); x.fillStyle = '#2b2634'; x.fillRect(13.6 * 16 + i * 24 + 3, 11 * 16 + 6 + Math.sin(zeit * 2 + i) * 2, 1, 7); } });
   sortiert(k, d);
-  if (S.kindOrt === 'schlaeft') { const b = k.orte.kinderbett; x.fillStyle = S.kind.haar; x.fillRect(b.x - 4 - 5, 5 * 16 - 3, 8, 5); x.fillStyle = S.kind.haut; x.fillRect(b.x - 8, 5 * 16 + 1, 6, 3); }
+  const imBett = schlaefer(), b0 = k.orte.kinderbett; imBett.forEach((q, i) => { const a = b0.x - 9 + i * 9; x.fillStyle = q.figur.haar; x.fillRect(a, 5 * 16 - 3, 8, 5); x.fillStyle = q.figur.haut; x.fillRect(a + 1, 5 * 16 + 1, 6, 3); });
   partikel(R.partikel); if (schneit()) flocken(k);
   const h = S.min / 60, dunkel = h < 7 ? 0.45 * (7 - h) : h > 18.5 ? Math.min(0.58, (h - 18.5) * 0.23) : 0;
   nacht(Math.min(0.58, dunkel), [...k.lampen, [P.x, P.y - 8, 44]]);
   welt(); for (const [o, i] of R.hinweise) { const p = k.orte[o]; if (sicht(p.x, p.y)) { x.fillStyle = '#22313a'; x.fillRect(p.x - 9, p.y - 45 + Math.sin(zeit * 4) * 1.5, 18, 18); x.fillStyle = '#fff6dc'; x.fillRect(p.x - 8, p.y - 44 + Math.sin(zeit * 4) * 1.5, 16, 16); icon(i, p.x, p.y - 36 + Math.sin(zeit * 4) * 1.5, 1.2); } }
   if (R.ziel) pfeil({ ...R.ziel, hoch: R.hinweise.some(([o]) => o === R.ziel.ort) ? 50 : 26 }, P);
-  if (S.kindOrt === 'schlaeft' && sicht(k.orte.kinderbett.x, 80)) { x.setTransform(1, 0, 0, 1, 0, 0); schrift(17); x.fillStyle = '#fff'; x.textAlign = 'center'; const [a, b] = aufSchirm(k.orte.kinderbett.x + 4, 66 - (zeit * 6) % 10); x.fillText('z z z', a, b); }
+  welt(); for (const n of S.alarm.wer) { const q = alle[n], p = S.alarm.art === 'nacht' ? { x: b0.x - 4 + n * 9, y: 96 } : ort(q); icon('alarm', p.x, p.y - 34 - Math.abs(Math.sin(zeit * 7)) * 4, 1.3); }
+  if (S.spiel.id) { const l = S.spiel.wer.map((n) => ort(alle[n])); icon('kloetze', (l[0].x + l[1].x) / 2, Math.min(l[0].y, l[1].y) - 34 + Math.sin(zeit * 3) * 2, 1.1); }
+  if (imBett.length && !S.alarm.art && sicht(k.orte.kinderbett.x, 80)) { x.setTransform(1, 0, 0, 1, 0, 0); schrift(17); x.fillStyle = '#fff'; x.textAlign = 'center'; const [a, b] = aufSchirm(k.orte.kinderbett.x + 4, 66 - (zeit * 6) % 10); x.fillText('z z z', a, b); }
   for (const s of k.schilder) if (sicht(s.x, s.y) && Math.hypot(s.x - P.x, s.y - P.y) < 150) schild(s.text, s.x, s.y);
   for (const b of R.blasen) blase(b.text, b.wer ? b.wer.x : b.x, (b.wer ? b.wer.y : b.y) - (b.hoch || 30), b.art);
 }
 function radfahren(P, S) {
   const a = Math.round(P.x), b = Math.round(P.y); G.karte.mal.rad(x, a - 11, b - 12);
-  if (S.kindOrt === 'dabei') { x.fillStyle = S.kind.haar; x.fillRect(a - 1, b - 17, 7, 4); x.fillStyle = S.kind.haut; x.fillRect(a, b - 14, 6, 4); }
+  dabei().forEach((q, i) => { x.fillStyle = q.figur.haar; x.fillRect(a - 1 - i * 8, b - 17, 7, 4); x.fillStyle = q.figur.haut; x.fillRect(a - i * 8, b - 14, 6, 4); });
 }
 
 export function maleSchauplatz(s, dt) {
@@ -127,7 +131,7 @@ function maleFahrt(s) {
   for (let y = o - 40 + (s.strasse % 40); y < u; y += 40) { x.fillRect(-20, y, 2, 20); x.fillRect(18, y, 2, 20); }
   for (let i = -8; i < 9; i++) for (const q of [-1, 1]) { const y = ((i * 70 + s.strasse) % 1190 + 1190) % 1190 - 595; x.save(); x.translate(q * (92 + (i * 37 % 20)), y); G.stadt.mal.baum(i & 1)(x, -8, -8); x.restore(); }
   for (const v of s.verkehr) { auto({ x: v.x, y: v.y, dx: 0, dy: v.hit ? 1 : -1, f: v.f }); if (v.lkw) { x.fillStyle = '#2b2634'; x.fillRect(v.x - 9, v.y - 2, 18, 26); x.fillStyle = '#f4ead2'; x.fillRect(v.x - 8, v.y - 1, 16, 24); } }
-  const w = s.wackel > 0 ? Math.sin(s.zeit * 22) * 1.5 : 0; auto({ x: s.auto + w, y: 40, dx: 0, dy: -1, f: '#e5706b' }); x.fillStyle = G.S.kind.haar; x.fillRect(s.auto + w - 2, 44, 5, 4);
+  const w = s.wackel > 0 ? Math.sin(s.zeit * 22) * 1.5 : 0; auto({ x: s.auto + w, y: 40, dx: 0, dy: -1, f: '#e5706b' }); kinder().forEach((q, i, l) => { x.fillStyle = q.figur.haar; x.fillRect(s.auto + w - 2 + (i - (l.length - 1) / 2) * 6, 44, 5, 4); });
   if (s.blase) { kam.x = 0; kam.y = 0; blase(s.blase.text, (mx + s.auto * f) / z, (my + 10 * f) / z); }
   if (s.snack > 0) { x.setTransform(1, 0, 0, 1, 0, 0); schrift(14); x.fillStyle = '#22313a'; x.textAlign = 'center'; x.fillText('Mampf …', mx + s.auto * f, my + 74 * f); }
 }

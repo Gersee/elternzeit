@@ -2,9 +2,10 @@
 import { regeln as r, gesten, ueberraschungen, anruf, abendanruf, stimmung } from '../daten/beziehung.js';
 import { regeln as meister } from '../daten/kniffe.js';
 import { partner as partnerSkills } from '../daten/familie.js';
-import { G, klemme, wahl, ziehe, level, lerne, bekannt, chance, wirke, vergeht, minuten, herz, skillName, auszeitLeer, BEDARF, KINDBEDARF } from './zustand.js';
+import { G, klemme, wahl, ziehe, level, lerne, bekannt, chance, wirke, vergeht, minuten, herz, skillName, auszeitLeer, spielLeer, BEDARF, KINDBEDARF } from './zustand.js';
 import { dialog, blende } from './ui.js';
 import { ton, vibriere } from './ton.js';
+import { kinder, dabei, alleImBett, familienOrt, insBett } from './kinder.js';
 
 // Wie eingespielt seid ihr? Mittel aus deinem und dem Beziehungs-Skill von {partner}
 export const stufe = () => (level('beziehung') + level('partner:aufmerksam')) / 2;
@@ -19,8 +20,8 @@ export const auszeit = (S = G.S) => ueberraschungen.find((u) => u.id === S.ausze
 // lage: da = {partner} ist zu Hause, drin = du bist zu Hause, kita = Kind muss noch hin, abendFrei = heute Abend ist nichts geplant, bald = Uhrzeit der nächsten festen Quest
 export function moeglich(lage, S = G.S, st = G.kapitel.stufe) {
   return ueberraschungen.filter((u) => u.ab <= st && u.bis >= st && u.stufe <= stufe() && !S.sperre['u_' + u.id] && S.min >= minuten(u.zeit[0]) && S.min <= minuten(u.zeit[1])
-    && (u.wo === 'hier' ? lage.da && lage.drin : !lage.da) && (!u.kind || S.kindOrt === u.kind) && !(u.kind === 'schlaeft' && !S.imBett)
-    && S.kindOrt !== 'partner' && (u.art !== 'kita' || lage.kita) && (u.art !== 'abend' || lage.abendFrei) && (u.art !== 'auszeit' || lage.bald > S.min + u.minuten)
+    && (u.wo === 'hier' ? lage.da && lage.drin : !lage.da) && (!u.kind || familienOrt() === u.kind) && !(u.kind === 'schlaeft' && !alleImBett()) && !(u.art === 'auszeit' && kinder().some((q) => q.ort === 'schlaeft')) && !S.alarm.art
+    && !kinder().some((q) => q.ort === 'partner') && (u.art !== 'kita' || lage.kita) && (u.art !== 'abend' || lage.abendFrei) && (u.art !== 'auszeit' || lage.bald > S.min + u.minuten)
     && !(u.art === 'auszeit' && lage.kita && S.min + u.minuten > 8.5 * 60));
 }
 // Liefert eine Überraschung oder null. Seltenes und Neues hat Vorrang
@@ -35,7 +36,7 @@ export async function ueberrasche(u) {
   const S = G.S; S.sperre['u_' + u.id] = 9999; if (!u.nebenbei) S.tag.ueber++; S.ueber[u.id] = (S.ueber[u.id] || 0) + 1; S.letzteQuest = S.min; if (u.wo === 'frei') S.tag.frueh = 1;
   ton('kuss'); vibriere([20, 40, 20]); const schief = Math.random() < pannenChance();
   if (u.art === 'geste' || u.art === 'kita') {
-    const p = schief && u.panne, e = p || u; if (u.art === 'kita') { S.kindOrt = 'kita'; S.kita = 'dort'; } herz(8);
+    const p = schief && u.panne, e = p || u; if (u.art === 'kita') for (const q of dabei()) if (q.einrichtung && q.kita === 'zu') { q.ort = 'kita'; q.kita = 'dort'; } herz(8);
     await dialog({ titel: u.titel, text: wahl(e.texte), icon: u.icon, chips: wirke(e.effekt), optionen: [{ text: p ? 'Der Gedanke zählt. Komm her' : 'Danke, du' }] }); return u.art;
   }
   if (await dialog({ titel: u.titel, text: wahl(u.texte), icon: u.icon, optionen: [{ text: u.ja }, { text: u.nein, zusatz: 'Auch schön' }] }) === 1) {
@@ -43,12 +44,12 @@ export async function ueberrasche(u) {
   }
  
   if (u.art === 'abend') { await ausgehen(u, schief); return 'abend'; }
-  wirke(u.effekt); S.kindOrt = 'partner'; S.kindBis = S.min + u.minuten; S.auszeit = { id: u.id, anruf: u.weg && schief ? Math.round(S.min + u.minuten * (0.25 + Math.random() * 0.35)) : 0 }; herz(6); return 'auszeit';
+  wirke(u.effekt); S.team.wer = []; S.spiel = spielLeer(); for (const q of dabei()) { q.ort = 'partner'; q.bis = S.min + u.minuten; } S.auszeit = { id: u.id, anruf: u.weg && schief ? Math.round(S.min + u.minuten * (0.25 + Math.random() * 0.35)) : 0 }; herz(6); return 'auszeit';
 }
 // Ohne Zwischenfall zurück, das Kind ist schon wieder bei dir
 export async function zurueck() {
   const S = G.S, u = auszeit(); S.auszeit = auszeitLeer(); if (!u) return; const k = u.weg ? r.geschafft : { paar: 4 };
-  lerne('partner:einschlafen', 1); if (u.weg) S.k.luft = Math.max(S.k.luft, 90); S.letzteQuest = S.min; herz(8); await dialog({ titel: 'Sie sind wieder da', text: u.zurueck, icon: u.icon, chips: wirke(k), optionen: [{ text: 'Na, ihr zwei?' }] });
+  lerne('partner:einschlafen', 1); if (u.weg) for (const q of dabei()) q.k.luft = Math.max(q.k.luft, 90); S.letzteQuest = S.min; herz(8); await dialog({ titel: 'Sie sind wieder da', text: u.zurueck, icon: u.icon, chips: wirke(k), optionen: [{ text: 'Na, ihr zwei?' }] });
 }
 const prozent = (p) => !bekannt(p[0]) ? '??? Unbekannter Skill' : `${skillName(p[0])} Level ${level(p[0])}, ${Math.round(chance(p) * 100)} %`;
 // Der Anruf von unterwegs. true = der Ausflug geht weiter, false = sie kommen heim
@@ -61,8 +62,8 @@ export async function anrufen() {
 }
 // Babysitter: ein Abend zu zweit, vielleicht sogar ein ganzer
 async function ausgehen(u, schief) {
-  const S = G.S, a = abendanruf, bett = () => { S.kindOrt = 'schlaeft'; S.imBett = true; S.kindBis = 9999; S.tag.bettUm ||= Math.round(S.min); for (const b of S.babys) b.k = { hunger: 90, windel: 90, naehe: 90 }; };
-  S.kindOrt = 'partner'; await blende('Ihr zwei', 'Draußen. Im Dunkeln. Ohne Wickeltasche.', 2600, 'warm'); vergeht(45); let ganz = !schief;
+  const S = G.S, a = abendanruf, bett = () => { for (const q of kinder()) { insBett(q); if (q.nr) for (const k in q.k) q.k[k] = Math.max(q.k[k], 90); } };
+  S.team.wer = []; S.spiel = spielLeer(); for (const q of kinder()) q.ort = 'partner'; await blende('Ihr zwei', 'Draußen. Im Dunkeln. Ohne Wickeltasche.', 2600, 'warm'); vergeht(45); let ganz = !schief;
   if (schief) {
     const probe = a.hilf.slice(1); ton('schlecht'); vibriere([60, 60, 60]); const i = await dialog({ titel: a.titel, text: wahl(a.gruende), icon: 'alarm', optionen: [{ text: a.hilf[0], zusatz: prozent(probe) }, { text: a.heim, zusatz: 'Gut gemeint war es trotzdem' }] });
     ganz = i === 0 && Math.random() < chance(probe); if (i === 0) lerne(probe[0], ganz ? 2 : 1);
@@ -75,7 +76,7 @@ async function ausgehen(u, schief) {
 // ---- Deine Gesten
 // Alles, was du schon kannst, dazu die nächste Idee als Vorgeschmack
 export function gestenListe(S = G.S) {
-  const l = level('beziehung'), kann = gesten.filter((g) => g.level <= l).map((g) => { const zu = g.ohneKind && S.kindOrt === 'dabei' ? 'Erst, wenn {kind} schläft oder versorgt ist' : (S.sperre['g_' + g.id] || 0) > S.min ? 'Heute schon gemacht. Wirkt noch' : g.effekt.essen < 0 && S.inv.essen < -g.effekt.essen ? 'Dafür ist der Kühlschrank zu leer' : ''; return { g, text: g.name, zusatz: zu || g.zusatz, aus: !!zu }; });
+  const l = level('beziehung'), kann = gesten.filter((g) => g.level <= l).map((g) => { const zu = g.ohneKind && familienOrt() === 'dabei' ? 'Erst, wenn {kind} schläft oder versorgt ist' : (S.sperre['g_' + g.id] || 0) > S.min ? 'Heute schon gemacht. Wirkt noch' : g.effekt.essen < 0 && S.inv.essen < -g.effekt.essen ? 'Dafür ist der Kühlschrank zu leer' : ''; return { g, text: g.name, zusatz: zu || g.zusatz, aus: !!zu }; });
   const bald = gesten.find((g) => g.level > l); return [...kann.filter((x) => !x.aus).reverse(), ...kann.filter((x) => x.aus), ...(bald ? [{ text: bald.name, zusatz: `Ab Level ${bald.level} in „Zu zweit bleiben“`, aus: true }] : [])];
 }
 export async function gestenMenue() {
@@ -84,7 +85,7 @@ export async function gestenMenue() {
 }
 const halb = (e) => Object.fromEntries(Object.entries(e).map(([k, v]) => [k, (BEDARF[k] || KINDBEDARF[k]) && v > 0 ? v / 2 : v]));
 export async function geste(g) {
-  const S = G.S, dazwischen = !!g.stoer && Math.random() < g.stoer * (S.kindOrt === 'dabei' ? 1 : 0.5); S.sperre['g_' + g.id] = S.min + g.sperre; S.nachklang = klemme(S.nachklang + g.hall * (dazwischen ? 0.5 : 1)); ton('kuss');
+  const S = G.S, dazwischen = !!g.stoer && Math.random() < g.stoer * (familienOrt() === 'dabei' ? 1 : 0.5); S.sperre['g_' + g.id] = S.min + g.sperre; S.nachklang = klemme(S.nachklang + g.hall * (dazwischen ? 0.5 : 1)); ton('kuss');
   await dialog({ titel: g.name, text: dazwischen ? g.stoert : wahl(g.gut), icon: dazwischen ? 'herz' : 'paar', chips: wirke(dazwischen ? halb(g.effekt) : g.effekt), optionen: [{ text: dazwischen ? 'Eltern eben' : 'Schön' }] });
 }
 

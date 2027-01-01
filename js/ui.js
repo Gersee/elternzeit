@@ -5,6 +5,9 @@ import { iconEl } from './icons.js';
 import { ton } from './ton.js';
 import { eingabeStopp } from './eingabe.js';
 import cfg from '../daten/einstellungen.js';
+import { kinder } from './kinder.js';
+import { IDS, rangName } from './familienwerte.js';
+import { werte as familienwerte } from '../daten/familienwerte.js';
 
 export const $ = (id) => document.getElementById(id);
 export function el(name, attrs = {}, ...kinder) {
@@ -35,21 +38,34 @@ export function hudStart() {
   $('menue').replaceChildren(iconEl('buch', 34)); $('plan').replaceChildren(iconEl('karte', 32)); $('pause').replaceChildren(iconEl('pause', 32)); kindBau = '';
   $('hud').hidden = false; $('seite').hidden = false; document.body.classList.add('imSpiel');
 }
+// Wo ist das Kind, in einem Bild
+const wo = (q) => q.alarm ? ['alarm', 'schreit'] : q.spielt ? ['kloetze', 'spielt mit Geschwistern'] : q.betreut || q.ort === 'partner' ? ['paar', fuelle('bei {partner}')] : q.ort === 'schlaeft' ? ['mond', 'schläft'] : q.ort === 'kita' ? [q.einrichtung || 'kita', q.einrichtung === 'schule' ? 'in der Schule' : 'in der Kita'] : ['herz', 'bei dir'];
+// Das Familienschild: Harmonie, Unfug und Raumdeckung, immer im Blick. Gibt es erst ab zwei Kindern
+let schildStand = '';
+function familienschild() {
+  const S = G.S, b = $('familie'); b.hidden = !!G.schau || !S.babys.length; if (b.hidden) { schildStand = ''; return; }
+  const l = IDS.map((k) => [k, skillStand('bande:' + k)]), t = l.map(([, s]) => s.l + ':' + s.hat).join() + S.motto; if (t === schildStand) return; const neu = schildStand && t !== schildStand; schildStand = t;
+  b.title = rangName()[1]; b.setAttribute('aria-label', `Familienwerte ansehen. ${l.map(([k, s]) => `${familienwerte[k].kurz} Level ${s.l}`).join(', ')}`);
+  b.replaceChildren(...l.map(([k, s]) => { const f = el('b'); f.style.width = Math.max(6, s.anteil * 100) + '%'; return el('span', { class: k + (S.motto === k ? ' motto' : '') }, iconEl(familienwerte[k].icon, 18), el('strong', {}, String(s.l)), el('i', {}, f)); }));
+  if (neu) { b.classList.remove('wuchs'); void b.offsetWidth; b.classList.add('wuchs'); }
+}
 export function hudNeu(ziel) {
   const S = G.S; if (!S) return;
   $('uhr').textContent = uhr(S.min); $('tag').textContent = G.kapitel.fest ? G.kapitel.titel : G.kapitel.alter; $('geld').textContent = `${Math.round(S.geld)} €`;
   for (const k in messer) { const v = S.b[k], [m, b] = messer[k]; b.style.width = v + '%'; m.className = 'mess' + (v < 25 ? ' tief' : v < 50 ? ' mittel' : ''); m.setAttribute('aria-valuenow', Math.round(v)); }
   const box = $('kindleiste'); box.hidden = !!G.schau; $('plan').hidden = !!G.schau; $('herz').hidden = !!G.schau; $('herz').style.setProperty('--v', S.herz + '%'); $('herz').classList.toggle('not', S.herz < 25); $('herz').title = `Herz ${Math.round(S.herz)}`;
-  const bau = S.kind.name + S.babys.map((b) => b.name).join() + G.kapitel.titel;
+  const alle = kinder(), bau = alle.map((q) => q.name + q.stufe).join() + G.kapitel.titel;
   if (bau !== kindBau) {
     kindBau = bau;
-    const teil = (name, k, wer) => el('section', {}, el('h3', {}, name), Object.keys(k).filter((x) => x !== 'luft' || G.kapitel.bedarf.luft).map((x) => el('button', { type: 'button', class: 'ring', 'data-k': x, 'data-wer': wer, 'aria-label': `${KINDBEDARF[x][0]} ansehen` }, iconEl(x === 'windel' && wer === 'kind' && G.kapitel.stufe >= 8 ? 'tuch' : KINDBEDARF[x][1], 26))));
-    box.replaceChildren(teil(S.kind.name, S.k, 'kind'), ...S.babys.map((b, i) => teil(b.name, b.k, String(i)))); box.classList.toggle('viele', S.babys.length > 1);
+    const teil = (q) => el('section', { 'aria-label': q.name }, el('h3', {}, q.name), Object.keys(q.k).filter((x) => x !== 'luft' || q.daten.bedarf.luft).map((x) => el('button', { type: 'button', class: 'ring', 'data-k': x, 'data-wer': q.nr, 'aria-label': `${q.name}: ${KINDBEDARF[x][0]} ansehen` }, iconEl(x === 'windel' && q.stufe >= 8 ? 'tuch' : KINDBEDARF[x][1], 26))), alle.length > 1 ? el('span', { class: 'ort', role: 'img', 'data-wer': q.nr }) : null);
+    box.replaceChildren(...alle.map(teil)); document.getElementById('links').classList.toggle('viele', alle.length > 1); document.getElementById('hud').classList.toggle('viele', alle.length > 1);
   }
   if (!G.schau) for (const r of box.querySelectorAll('.ring')) {
-    const v = (r.dataset.wer === 'kind' ? S : S.babys[r.dataset.wer]).k[r.dataset.k], weg = r.dataset.wer === 'kind' && S.kindOrt !== 'dabei' || S.kindOrt === 'partner';
+    const q = alle[r.dataset.wer]; if (!q) continue; const v = q.k[r.dataset.k], weg = q.ort !== 'dabei' || q.betreut;
     r.style.setProperty('--v', Math.max(3, v)); r.style.setProperty('--f', v < 25 ? '#ff6b61' : v < 50 ? '#ffc93c' : '#7cc95a'); r.classList.toggle('not', v < 25 && !weg); r.style.opacity = weg ? 0.4 : 1;
   }
+  if (!G.schau) for (const o of box.querySelectorAll('.ort')) { const q = alle[o.dataset.wer], [i, t] = wo(q); if (o._i !== i) { o._i = i; o.replaceChildren(iconEl(i, 20)); o.setAttribute('aria-label', `${q.name}: ${t}`); o.title = t; o.parentElement.classList.toggle('alarm', i === 'alarm'); } }
+  familienschild();
   const tqb = $('tq'), tq = G.schau ? null : tqAktiv(); tqb.hidden = !tq; if (tq) { const t = `${fuelle(tq.titel)} (${G.S.tq.schritt}/${tq.schritte.length})`; if (tqb._t !== t) { tqb._t = t; tqb.setAttribute('aria-label', `Tagesquest ansehen. ${t}`); tqb.replaceChildren(iconEl('stern', 24), el('span', {}, t)); } }
   const z = $('ziel');
   if (G.schau) return;

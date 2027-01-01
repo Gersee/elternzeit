@@ -166,7 +166,7 @@ export function stadt() {
   k.ding(7, 11, 1, 1, M.kuehlschrank); k.ding(8, 11, 1, 1, M.herd); k.ding(11, 11, 1, 1, M.theke('kaffee')); k.ding(12, 11, 1, 1, M.theke('spuele'));
   k.ding(8, 14, 3, 2, M.esstisch); k.ding(18, 15, 3, 1, M.sofa); k.ding(18, 11, 2, 1, M.schreibtisch); k.ding(23, 11, 1, 1, M.bücher); k.ding(13, 16, 1, 1, M.icon('kaktus'));
   const o = (id, x, y, name) => { k.orte[id] = { x: x * T, y: y * T, name }; };
-  o('elternbett', 10.5, 8.6, 'Bett'); o('wickeltisch', 14, 6.8, 'Wickeltisch'); o('kinderbett', 17.4, 7.8, 'Kinderbett'); o('klo', 20.6, 6.8, 'Klo'); o('badewanne', 23, 6.8, 'Badewanne');
+  o('elternbett', 10.5, 8.6, 'Bett'); o('wickeltisch', 14, 6.8, 'Wickeltisch'); o('kinderbett', 17.4, 7.8, 'Kinderbett'); o('teppich', 15.5, 9.3, 'Spielteppich'); o('klo', 20.6, 6.8, 'Klo'); o('badewanne', 23, 6.8, 'Badewanne');
   o('herd', 8.6, 12.8, 'Herd'); o('kaffeemaschine', 11.5, 12.8, 'Kaffeemaschine'); o('sofa', 19.5, 14.7, 'Sofa'); o('schreibtisch', 19, 12.8, 'Schreibtisch'); o('haustuer', 17, 18.8, 'Haustür');
   // Garten
   for (let i = 3; i < 28; i++) if (i !== 16 && i !== 17 && !(i > 19 && i < 27)) k.ding(i, 20, 1, 1, haube(M.zaun, 'zaun'));

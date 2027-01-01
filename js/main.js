@@ -7,7 +7,8 @@ import { figur } from './figuren.js';
 import { eingabeStart } from './eingabe.js';
 import { tonBereit, ton, musik } from './ton.js';
 import { iconEl } from './icons.js';
-import { HAUT, HAAR, OBEN, HOSE, FRISUR, zufallsFigur, zufallsKind, stelleUm } from './figurwahl.js';
+import { zufallsFigur, zufallsKind, stelleUm } from './figurwahl.js';
+import { figurFelder } from './figureditor.js';
 import { intro } from './intro.js';
 import lizenzen from '../daten/lizenzen.js';
 import { spiele, verlasse, zeigeTq, lauf } from './spiel.js';
@@ -19,8 +20,6 @@ import { zeigePlan } from './stadtplan.js';
 import { zoomSperre } from './zoom.js';
 import { updateWache } from './aktualisieren.js';
 import { hinweisKnopf, speicherSchuetzen } from './installieren.js';
-
-const malen = (c, f, o) => { const x = c.getContext('2d'); x.clearRect(0, 0, 24, 32); x.drawImage(figur(f, 0, 0, o), 0, 0); };
 
 function titelbild(c) { // kleine Straßenszene: Familie läuft, Auto fährt
   const x = c.getContext('2d'); let an = true, t = 0, t0 = performance.now(); const a = zufallsFigur(true), b = zufallsFigur(false), k = { ...zufallsKind(a, b) };
@@ -75,11 +74,7 @@ function editor() {
     if (w === 'typ') mitte = el('div', { class: 'bogen' }, el('div', { class: 'typen' }, Object.entries(typen).map(([k, q]) => el('button', { class: 'knopf', type: 'button', 'aria-pressed': String(D.typ === k), onclick: () => { waehleTyp(k); zeichne(); } }, q.name, el('small', {}, q.text)))));
     else if (w === 'punkte') mitte = el('div', { class: 'bogen' }, el('p', { role: 'status' }, rest ? `Noch ${rest} ${rest === 1 ? 'Punkt' : 'Punkte'} verteilen:` : 'Alles verteilt. Mehr wusste der Kurs auch nicht.'), sicht.map((k) => el('div', { class: 'punktzeile' }, el('b', {}, skills[k].name), el('span', {}, `Level ${Math.min(6, grund(k) + (D.punkte[k] || 0))}`), el('button', { class: 'knopf', type: 'button', 'aria-label': `${skills[k].name} weniger`, disabled: !D.punkte[k], onclick: () => { D.punkte[k]--; zeichne(); } }, '−'), el('button', { class: 'knopf', type: 'button', 'aria-label': `${skills[k].name} mehr`, disabled: !rest || voll(k), onclick: () => { D.punkte[k] = (D.punkte[k] || 0) + 1; zeichne(); } }, '+'), el('small', {}, skills[k].text))));
     else {
-      const c = el('canvas', { width: 24, height: 32, role: 'img', 'aria-label': 'Vorschau' }), o = { groesse: w === 'kind' ? 3 : 0 }; malen(c, f, o);
-      const farben = (n, feld, l) => el('div', { class: 'feld' }, el('span', {}, n), el('div', { class: 'farben' }, l.map((q, i) => { const b = el('button', { type: 'button', 'aria-label': `${n} ${i + 1}`, 'aria-pressed': String(f[feld] === q), onclick: () => { f[feld] = q; zeichne(); } }); b.style.background = q; return b; })));
-      const wahlen = (n, feld, l) => el('div', { class: 'feld' }, el('span', {}, n), el('div', { class: 'wahl' }, l.map(([v, q]) => el('button', { type: 'button', 'aria-pressed': String(f[feld] === v), onclick: () => { if (feld === 'w') stelleUm(D, w, v); else f[feld] = v; zeichne(); } }, q))));
-      const name = el('input', { value: f.name, maxlength: 14, autocomplete: 'off', oninput: (e) => { f.name = e.target.value; } });
-      mitte = el('div', { class: 'bogen' }, el('div', { class: 'figurwahl' }, c, el('div', { class: 'skills' }, el('label', { class: 'feld' }, el('span', {}, 'Name'), name), w === 'kind' ? null : wahlen(w === 'ich' ? 'Ich bin' : 'Das ist', 'w', [[true, 'Mama'], [false, 'Papa']]))), w === 'ich' ? wahlen('Ohne das geht morgens nichts', 'trinkt', [['kaffee', 'Kaffee'], ['tee', 'Tee']]) : null, wahlen('Frisur', 'frisur', Object.entries(FRISUR).filter(([k]) => w !== 'kind' || k !== 'glatze')), farben('Haarfarbe', 'haar', HAAR), farben('Haut', 'haut', HAUT), farben('Oberteil', 'oben', OBEN), farben('Hose', 'hose', HOSE), w !== 'kind' && !f.w ? wahlen('Bart', 'bart', [[true, 'Ja'], [false, 'Nein']]) : null);
+      mitte = figurFelder(f, w, zeichne, w === 'kind' ? undefined : (v) => stelleUm(D, w, v));
     }
     const oben = $('schirm').scrollTop, gleich = zeichne.letzte === seite; schirm(el('div', { class: 'seite editor' }, el('div', {}, el('h2', {}, t), el('p', {}, u)), mitte, knoepfe)); if (gleich) $('schirm').scrollTop = oben; zeichne.letzte = seite;
   };
@@ -91,6 +86,7 @@ optionenLaden(); zoomSperre(); pauseStart(); eingabeStart($('welt'), $('stick'))
 addEventListener('pointerdown', tonBereit); addEventListener('keydown', tonBereit);
 $('beduerfnisse').onclick = (e) => { const b = e.target.closest('[data-b]'); if (b) zeigeBedarf('ich', b.dataset.b); };
 $('kindleiste').onclick = (e) => { const b = e.target.closest('[data-k]'); if (b) zeigeBedarf(b.dataset.wer, b.dataset.k); };
+$('familie').onclick = async () => { if (G.halt || G.schau) return; tonBereit(); if (await menue('familie') === 'titel') verlasse(); };
 $('tq').onclick = () => zeigeTq();
 $('herz').onclick = () => zeigeBedarf('herz');
 const plan = () => { const R = lauf(); if (R && document.body.classList.contains('imSpiel')) zeigePlan(R.p, R.ziel?.still ? null : R.ziel); };
