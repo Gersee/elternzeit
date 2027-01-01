@@ -35,4 +35,4 @@ export function zeigeHinweis() {
   });
 }
 // Knopf für den Startbildschirm. In der installierten App gibt es nichts mehr zu erklären, dort fehlt er
-export const hinweisKnopf = () => alsApp() ? null : el('button', { class: 'knopf', type: 'button', onclick: () => { ton('klick'); zeigeHinweis(); } }, 'Komforthinweise');
+export const hinweisKnopf = () => alsApp() ? null : el('button', { class: 'knopf schraffiert', type: 'button', onclick: () => { ton('klick'); zeigeHinweis(); } }, 'Komforthinweise', el('small', {}, T.knopfZeile));

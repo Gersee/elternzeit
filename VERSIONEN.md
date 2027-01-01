@@ -12,6 +12,7 @@ Bis 1.4.0 wurden die Nummern nachträglich aus der Git-Historie vergeben, im Spi
 - Kein Zoom mehr durch den Browser: Die Namenseingabe auf dem iPhone verschiebt nichts mehr, und Tippen trifft das Ziel
 - Neues Spiel: Der Partner hat von sich aus das andere Geschlecht, wechseln geht weiterhin. Der Startbonus hat eine eigene Seite, los geht es erst, wenn alle drei Punkte verteilt sind
 - Die Anleitung zur App öffnet sich nicht mehr von allein, sondern über den Knopf „Komforthinweise“ auf dem Startbildschirm. In der App fehlt er
+- Alle Knöpfe sind jetzt mittig beschriftet
 - Behoben: Im Wiegen-Minispiel waren die Knöpfe „Links“ und „Rechts“ verrutscht
 
 ## 1.7.1 (2027-01-01)

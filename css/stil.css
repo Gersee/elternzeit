@@ -42,7 +42,7 @@ p { margin: 0; }
 @keyframes puls { to { transform: scale(1.16); } }
 #rechts { position: absolute; right: max(12px, env(safe-area-inset-right), 100% - 772px); top: calc(max(12px, env(safe-area-inset-top)) + 74px); display: grid; gap: 12px; } #rechts .rund { height: 48px; }
 #mitte { position: absolute; left: max(76px, calc(env(safe-area-inset-left) + 76px)); right: calc(max(12px, env(safe-area-inset-right), 100% - 772px) + 64px); top: calc(max(12px, env(safe-area-inset-top)) + 74px); display: grid; gap: 9px; justify-items: start; }
-#tq { pointer-events: auto; background: var(--gelb); border: 0; font-family: inherit; font-size: 14px; font-weight: 700; line-height: 1.2; color: inherit; padding: 5px 10px; min-height: 38px; display: flex; gap: 8px; align-items: center; cursor: pointer; text-align: left; } #tq[hidden] { display: none; }
+#tq { pointer-events: auto; background: var(--gelb); border: 0; font-family: inherit; font-size: 14px; font-weight: 700; line-height: 1.2; color: inherit; padding: 5px 10px; min-height: 38px; display: flex; gap: 8px; align-items: center; cursor: pointer; text-align: center; } #tq[hidden] { display: none; }
 #ziel { padding: 6px 10px; font-size: 14px; font-weight: 700; line-height: 1.25; display: flex; gap: 8px; align-items: center; width: fit-content; max-width: 420px; }
 #ziel ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px 6px; }
 #ziel li { display: flex; align-items: center; opacity: .95; } #ziel li.ok { opacity: .3; }
@@ -70,7 +70,7 @@ dialog[open] { animation: rein .18s ease-out; }
 .dlg > p { font-size: 17px; line-height: 1.5; user-select: text; -webkit-user-select: text; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; } .chips span { font-size: 14px; font-weight: 800; padding: 1px 8px; background: #d5e8c4; color: #24491a; } .chips .minus { background: #f7cfc6; color: #7c1f1c; }
 .optionen { display: grid; gap: 11px; margin: 3px; }
-.knopf { color: var(--tinte); min-height: 48px; padding: 9px 13px; border: 0; background: #fff; box-shadow: var(--rand); text-align: left; font-weight: 700; line-height: 1.25; display: grid; gap: 3px; align-content: center; }
+.knopf { color: var(--tinte); min-height: 48px; padding: 9px 13px; border: 0; background: #fff; box-shadow: var(--rand); text-align: center; font-weight: 700; line-height: 1.25; display: grid; gap: 3px; align-content: center; }
 .knopf:hover:not(:disabled) { background: #ffe9a8; } .knopf:active:not(:disabled) { translate: 0 2px; } .knopf:disabled { opacity: .55; cursor: default; }
 .knopf small { font-size: 14px; font-weight: 700; color: var(--blau); } .knopf small.riskant { color: #a62e2b; } .knopf small.sicher { color: #2f6a1d; }
 .knopf.haupt { background: var(--gelb); text-align: center; font: 700 20px/1.1 var(--pixel); }
@@ -192,6 +192,7 @@ dialog[open] { animation: rein .18s ease-out; }
 .lizenzen section { display: grid; gap: 4px; justify-items: start; } .lizenzen details { width: 100%; } .lizenzen summary { padding: 10px 0; cursor: pointer; font-weight: 700; } .lizenzen a { color: var(--blau); font-weight: 700; display: inline-block; padding: 8px 0; }
 .lizenzen pre { white-space: pre-wrap; overflow-wrap: anywhere; font: 13px/1.45 ui-monospace, monospace; max-height: 50vh; overflow: auto; background: #fff; box-shadow: var(--rand); padding: 10px; margin: 4px 3px; }
 /* Komforthinweise: Spielstand und App */
+.knopf.schraffiert, .knopf.schraffiert:hover:not(:disabled) { background: repeating-linear-gradient(-45deg, #fff 0 9px, #ffedb8 9px 18px); } .knopf.schraffiert:hover:not(:disabled) { background-color: #ffe9a8; background-blend-mode: multiply; }
 .hinweis > p { font-size: 16px; } .hinweis .warnung { background: #f7cfc6; color: #7c1f1c; font-weight: 700; padding: 8px 10px; } .hinweis section { background: #fff; box-shadow: var(--rand); padding: 12px 14px; margin: 3px; display: grid; gap: 8px; } .hinweis h3 { font-size: 20px; } .hinweis ol { margin: 0; padding-left: 24px; display: grid; gap: 8px; } .hinweis li::marker { font: 700 18px/1 var(--pixel); color: var(--blau); } .hinweis > small { font-size: 14px; } .hinweis .optionen { position: sticky; bottom: 0; background: var(--papier); margin: 0 -18px -18px; padding: 12px 21px 21px; } .hinweis .knopf { text-align: center; }
 /* Versionsnummer, Menüende */
 .version { font-size: 13px; font-weight: 600; text-align: center; } .dlg > .version { font-size: 13px; } .titel .version { font-size: 13px; padding: 2px 10px; }

@@ -23,7 +23,7 @@ test('App-Symbole sind da und haben die angegebene Größe', async () => {
 });
 test('Komforthinweise: Knopf nur im Browser, nicht in der App', async () => {
   let app = false; globalThis.addEventListener = () => {}; globalThis.matchMedia = () => ({ matches: app }); globalThis.localStorage = { getItem: () => null, setItem() {}, removeItem() {} };
-  globalThis.document = { createElement: () => ({ addEventListener() {}, setAttribute() {}, append(...t) { this.text = t.join(''); }, getContext: () => new Proxy({}, { get: () => () => {}, set: () => true }) }), getElementById: () => null, hidden: false };
+  globalThis.document = { createElement: () => ({ addEventListener() {}, setAttribute() {}, append(...t) { this.text = t.map((x) => x.text ?? x).join('|'); }, getContext: () => new Proxy({}, { get: () => () => {}, set: () => true }) }), getElementById: () => null, hidden: false };
   const si = globalThis.setInterval; globalThis.setInterval = (...a) => { const t = si(...a); t.unref(); return t; };
-  const { hinweisKnopf } = await import('../js/installieren.js'); assert.equal(hinweisKnopf().text, 'Komforthinweise'); app = true; assert.equal(hinweisKnopf(), null);
+  const { hinweisKnopf } = await import('../js/installieren.js'); assert.equal(hinweisKnopf().text, 'Komforthinweise|So bleibt dein Spielstand sicher'); app = true; assert.equal(hinweisKnopf(), null);
 });

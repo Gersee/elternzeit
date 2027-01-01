@@ -3,6 +3,7 @@
 // eigenerSpeicher: Die installierte App sieht den Spielstand aus dem Browser nicht und fängt leer an.
 // "Menüpunkte heißen je nach Version anders" steht in der Fußzeile, deshalb hier nur der übliche Name.
 export const texte = {
+  knopfZeile: 'So bleibt dein Spielstand sicher',
   titel: 'Damit eure Familie bleibt',
   speicher: 'Das Spiel speichert von allein, und zwar nur hier auf diesem Gerät. Kein Konto, keine Cloud.',
   app: 'Am besten legst du es wie eine App ab. Das dauert kürzer als Zähneputzen:',
