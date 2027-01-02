@@ -103,7 +103,7 @@ export function aktion() { // was der Knopf gerade tut: { text, tu, aus }
   const flieht = nah((k) => k.ziel); if (flieht) return { text: `${flieht.name}!`, tu: () => fange(s, flieht) };
   const offen = s.ziele.filter((z) => !z.ok), z = (s.d.reihenfolge ? offen.slice(0, 1) : offen).find((q) => ist(q, s.p, 24));
   if (z) { const n = z.kinder ? dabei(s, z) : 0; if (z.kinder && n < z.kinder) return { text: z.eigenes ? 'Kind fehlt' : `${n} von ${z.kinder}`, aus: true, tu: () => melde('info', z.name, z.eigenes ? `Dafür muss {kind} neben dir stehen.` : `Du brauchst ${z.kinder} Kinder in deiner Nähe. Sammel sie ein!`) }; return { text: z.tun, tu: () => erledige(s, z) }; }
-  if (!offen.length && s.aus && ist(s.aus, s.p, 24)) return { text: s.aus.name, tu: () => s.fertig('gut') };
+  if (!offen.length && s.aus && ist(s.aus, s.p, 24)) return { text: s.aus.name, tu: () => amAusgang(s) };
   const los = nah((k) => k.bei < 3); if (los) return { text: 'Komm mit!', tu: () => fange(s, los) };
   return null;
 }
@@ -115,8 +115,14 @@ async function erledige(s, z) {
   if (!z.dauer && !z.szene && !z.spiel) z.dauer = 1.8; // auch Einpacken dauert
   if (z.dauer) { s.redet = z; return; }
   if (z.szene) { const e = await szene(s, z.szene); if (e === 'flucht') return; }
-  if (z.spiel) { G.halt++; const ok = await minispiel(z.name, z.spiel, level(z.skill), z.skill); G.halt--; lerne(z.skill, ok ? 2 : 1); if (!ok) { s.chaos = klemme(s.chaos + 15); melde('schlecht', 'Wieder wach', 'Noch mal von vorn.', 1600); return; } }
+  if (z.spiel) { G.halt++; const ok = await minispiel(z.name, z.spiel, level(z.skill), z.skill); G.halt--; lerne(z.skill, (z.punkte || [2, 1])[ok ? 0 : 1]); const sz = ok ? z.dann : z.sonst; if (sz) await szene(s, sz); else if (!ok) { s.chaos = klemme(s.chaos + 15); melde('schlecht', 'Wieder wach', 'Noch mal von vorn.', 1600); return; } }
   geschafft(s, z);
+}
+// Vor dem Ausgang kann noch etwas kommen, etwa die Schlange an der Kasse. Danach geht es hinaus, so oder so
+async function amAusgang(s) {
+  const q = s.d.amAusgang; if (!q || s.warDa || fokusKind().stufe < q.ab) return s.fertig('gut'); s.warDa = true;
+  G.halt++; const ok = await minispiel(q.name, q.spiel, level(q.skill), q.skill); lerne(q.skill, q.punkte[ok ? 0 : 1]);
+  await dialog({ titel: q.name, text: ok ? q.gut : q.schlecht, icon: ok ? 'stern' : 'bonbon', chips: ok ? [] : wirke(q.effektSchlecht) }); G.halt--; s.fertig('gut');
 }
 async function geschafft(s, z) {
   z.ok = true; ton('gut'); vibriere(15); if (z.effekt) wirke(z.effekt); if (z.dauer && z.szene) { const e = await szene(s, z.szene); if (e === 'flucht') return; }

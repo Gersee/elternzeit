@@ -36,8 +36,8 @@ test('Schauplätze: Karten, Ziele, Szenen', () => {
     for (const e of ['gut', 'schlecht', 'flucht']) if (d.ergebnis[e]) { assert.ok(d.ergebnis[e].text); effekt(d.ergebnis[e].effekt, d.id); if (d.ergebnis[e].folge) assert.ok(qid.has(d.ergebnis[e].folge)); }
     if (d.art === 'fahrt') { szenen(d.szenen, d.ereignisse.map((e) => e.szene), d.id, ['weiter', 'flucht']); continue; }
     const { karte, marken } = ausZeichen(d), b = d.karte[0].length; d.karte.forEach((r, i) => assert.equal(r.length, b, `${d.id} Zeile ${i}`)); assert.ok(marken.P, d.id); d.kinder.forEach((k) => assert.ok(k in kinder, k)); if (d.ausgang) assert.ok(marken.A, d.id);
-    for (const z of [...d.ziele, ...d.verlockungen]) { const m = marken[z.zeichen]; assert.ok(m, `${d.id}: ${z.zeichen}`); assert.ok(icons.has(z.bild), `${d.id}: ${z.bild}`); assert.ok(karte.weg(marken.P.x, marken.P.y, m.x, m.y), `${d.id}: ${z.name} nicht erreichbar`); if (z.spiel) { spiel(z.spiel, d.id); assert.ok(z.skill in skills); } }
-    szenen(d.szenen, [...d.ziele, ...d.verlockungen].map((z) => z.szene).filter(Boolean), d.id, ['weiter', 'flucht']);
+    for (const z of [...d.ziele, ...d.verlockungen]) { const m = marken[z.zeichen]; assert.ok(m, `${d.id}: ${z.zeichen}`); assert.ok(icons.has(z.bild), `${d.id}: ${z.bild}`); assert.ok(karte.weg(marken.P.x, marken.P.y, m.x, m.y), `${d.id}: ${z.name} nicht erreichbar`); if (z.spiel) { spiel(z.spiel, d.id); assert.ok(z.skill in skills); if (z.dann) assert.ok(d.szenen[z.dann] && d.szenen[z.sonst], `${d.id}: ${z.name}`); } } if (d.amAusgang) { const q = d.amAusgang; assert.ok(d.ausgang && q.name && q.gut && q.schlecht && q.ab >= 1, d.id); spiel(q.spiel, d.id); assert.ok(q.skill in skills); assert.equal(q.punkte.length, 2); effekt(q.effektSchlecht, d.id); }
+    szenen(d.szenen, [...d.ziele, ...d.verlockungen].flatMap((z) => [z.szene, z.dann, z.sonst]).filter(Boolean), d.id, ['weiter', 'flucht']);
   }
 });
 test('Filme und Herzmomente', () => {

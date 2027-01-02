@@ -17,6 +17,7 @@ export const arten = {
 export const immer = [
   ['Tief durchatmen und danebensitzen', 'nerven', 3, 'Du sitzt. Du atmest. Irgendwann sitzt ein kleiner Mensch auf deinem Schoß und atmet mit.', 'Du hast so tief geatmet, dass dir schwindlig wurde. Jetzt liegt ihr beide auf dem Boden.'],
   ['Nichts tun und hoffen', 'glueck', 5, 'Es löst sich auf. Einfach so. Du bewegst dich nicht, um es nicht zu erschrecken.', 'Hoffnung ist keine Strategie, sagt die Lage und verschlimmert sich.'],
+  ['Immer leiser werden, bis alle lauschen', 'deeskalation', 4, 'Du flüsterst. {kind} muss aufhören zu brüllen, um dich zu verstehen. Du hast gar nichts gesagt. Es wirkt trotzdem.', 'Du flüsterst. {kind} brüllt: „LAUTER!“'],
   ['In den Arm nehmen', 'beruhigen', 4, 'Erst ein Brett, dann ein Pudding. Alles ist gut. Worum ging es?', '„NICHT KUSCHELN!“ Kurze Pause. „DOCH KUSCHELN!“ Es dauert, bis beides gleichzeitig geht.'],
   ['Würdevoll weitermachen, als wäre nichts', 'haltung', 4, 'Du strahlst so viel Ruhe aus, dass kurz alle glauben, das gehöre so.', 'Deine Würde hat den Raum verlassen. Sie hat nicht gesagt, wann sie wiederkommt.'],
   ['Lächeln. Es ist nur eine Phase', 'entspanntheit', 3, 'Du hast keine Eile, und das ist ansteckend. {kind} vergisst mitten im Satz, worum es ging.', 'Es ist eine Phase. Sie dauert seit heute Morgen und möchte offenbar bleiben.'],

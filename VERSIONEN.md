@@ -3,6 +3,19 @@
 Was in welcher Version neu ist, das Neueste zuerst. Aufbau der Nummer: große Umbauten . neue Funktionen . Korrekturen.
 Bis 1.4.0 wurden die Nummern nachträglich aus der Git-Historie vergeben, im Spiel sichtbar sind sie ab 1.5.0.
 
+## 1.13.0 (2027-01-02)
+
+- Acht neue Minispiele, damit sind es 21
+- „Nicht lachen!“: Dein Kind regiert mit Unterhose auf dem Kopf, und du musst ernst bleiben. Oder du lachst einfach mit: gut fürs Herz, schlecht fürs Wohnzimmer
+- „Ab in die Kiste“: Aufräumen auf Zeit. Spielzeug nach links, Wäsche nach rechts, Müll nach unten. Dein Kind hilft, leider in beide Richtungen
+- „Leiser als du“: Bei einem Wutanfall führst du das Geschrei mit deiner Stimme nach unten. Wutanfälle gibt es jetzt zwischen 1½ und 5 Jahren auch ohne Geschwister, höchstens einen am Tag
+- „Und dann?“: Ab 2 Jahren will dein Kind abends manchmal eine neue Geschichte. Du erfindest sie, und es merkt sich jedes Detail
+- „Guck mal da!“: An der Supermarktkasse ablenken, bevor der Blick bei den Süßigkeiten ankommt
+- „Burg gegen Meer“ am Strand, „Rodelpartie“ am Rodelhügel und eine richtige Schneeballschlacht bei Schnee. Tipp: Lass dein Kind knapp gewinnen
+- Neuer Skill für dich: Deeskalation. Wutanfälle legen sich schneller und stecken Geschwister später an. Ab Level 4 dürft ihr zusammen über den Teich brüllen
+- Neuer Skill für jedes Kind: Albernheit. Langeweile kommt langsamer, und zusammen lachen tut dir besser. Dafür gibt es mehr Quatsch und mehr Unordnung
+- Alte Spielstände laufen weiter wie gewohnt. Deeskalation richtet sich dort am Anfang danach, wie gut du schon beruhigen kannst
+
 ## 1.12.0 (2027-01-02)
 
 - „Probieren“ hält jetzt, was es verspricht: Mit jedem Level wird dein Kind 3 % langsamer hungrig, auf Level 10 also 30 %. Das gilt für jedes Kind einzeln und sofort auch in alten Spielständen. Neue Gerichte auf den Tisch zu stellen, lohnt sich damit auf Dauer

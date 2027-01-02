@@ -11,9 +11,10 @@ const f = (name) => ({ name, w: true, haut: '#ffffff', haar: '#000000', oben: '#
 
 test('Jedes Level macht 3 % langsamer hungrig, jedes Kind für sich', () => {
   const s = Z.G.S = Z.neu(f('A'), f('B'), f('C')); s.babys = [Z.geschwisterkind(f('D'), 3)]; const [a, b] = K.kinder();
-  s.kxp.essen = lv(10); s.kxp.mut = lv(1); s.babys[0].kxp.essen = lv(4); s.babys[0].kxp.mut = lv(6);
+  s.kxp.essen = lv(10); s.kxp.mut = lv(1); s.babys[0].kxp.essen = lv(4); s.babys[0].kxp.mut = lv(6); s.kxp.albern = lv(10); s.babys[0].kxp.albern = lv(2);
   nah(brauchtFaktor(a, 'hunger'), 0.7); nah(brauchtFaktor(b, 'hunger'), 0.88); nah(brauchtFaktor(a, 'naehe'), 0.97); nah(brauchtFaktor(b, 'naehe'), 0.82);
-  for (const k of ['windel', 'muede', 'luft']) assert.equal(brauchtFaktor(a, k), 1, k);
+  nah(brauchtFaktor(a, 'luft'), 0.7); nah(brauchtFaktor(b, 'luft'), 0.94);
+  for (const k of ['windel', 'muede']) assert.equal(brauchtFaktor(a, k), 1, k);
   assert.deepEqual(wirkungVon('kind:essen', 10), [['Wird hungrig', '30 % langsamer']]);
 });
 test('Gilt sofort in allen alten Spielständen, der gelernte Wert bleibt', async () => {

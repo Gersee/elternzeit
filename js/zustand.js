@@ -96,8 +96,8 @@ export const tqGeschafft = (s = G.S) => [...new Set(s.fertig)].filter((f) => f.s
 export const auszeitLeer = () => ({ id: '', anruf: 0 });
 // Eingeladener Besuch: id aus daten/freunde.js, um = Uhrzeit. id leer = niemand
 export const besuchLeer = () => ({ id: '', um: 0 });
-// sonder: '' | 'schnee' | 'bad' (daten/besonders.js) | paarXp: Punkte, die {partner} heute durch Paarmomente gelernt hat | ueber: Überraschungen heute, frueh: 1 = {partner} ist heute früher zu Hause | wach, wut: nächtliches Aufwachen und Wutanfälle heute | helfer, regeln: 1 = heute am Spielteppich so entschieden
-export const tagLeer = () => ({ schrei: 0, taten: 0, gut: 0, kollaps: 0, bettUm: 0, stoer: 0, spontan: 0, arbeit: 0, anruf: 0, tq: '', ueber: 0, frueh: 0, paarXp: 0, wach: 0, wut: 0, helfer: 0, regeln: 0, schau: [], sonder: '', besuch: besuchLeer() });
+// sonder: '' | 'schnee' | 'bad' (daten/besonders.js) | paarXp: Punkte, die {partner} heute durch Paarmomente gelernt hat | ueber: Überraschungen heute, frueh: 1 = {partner} ist heute früher zu Hause | wach, wut: nächtliches Aufwachen und Wutanfälle heute | quatsch, geschichte: „Nicht lachen!“ und „Und dann?“ heute | helfer, regeln: 1 = heute am Spielteppich so entschieden
+export const tagLeer = () => ({ schrei: 0, taten: 0, gut: 0, kollaps: 0, bettUm: 0, stoer: 0, spontan: 0, arbeit: 0, anruf: 0, tq: '', ueber: 0, frueh: 0, paarXp: 0, wach: 0, wut: 0, quatsch: 0, geschichte: 0, helfer: 0, regeln: 0, schau: [], sonder: '', besuch: besuchLeer() });
 
 // ---- Speichern, ohne fremde oder alte Stände zu verlieren
 // Bevor ein Stand überschrieben wird, den diese Version nicht selbst geschrieben hat (ältere oder neuere Version, unlesbar),
@@ -195,7 +195,7 @@ function uebernimm(d) {
     const kxp = zahl(b.kxp, cfg.levelXp[1]), ort = ['dabei', 'schlaeft', 'kita', 'partner'].includes(b.ort) ? b.ort : s.kindOrt === 'partner' ? 'partner' : s.imBett ? 'schlaeft' : 'dabei', imBett = typeof b.imBett === 'boolean' ? b.imBett : s.imBett;
     const figur = saubereFigur(neu ? { ...s.kind, name: b.name, oben: ['#ffc93c', '#9277c9'][i] } : b), eigen = texte(b.eigen).filter((e) => Object.hasOwn(eigenschaften, e)).slice(0, 1);
     return { ...figur, seit, k: Object.fromEntries(Object.keys(KINDBEDARF).map((k) => [k, wahr(b.k[k] ?? (['muede', 'luft'].includes(k) ? 75 : 0), 0)])), ort, bis: Number.isFinite(b.bis) ? b.bis : imBett ? 9999 : s.kindBis, imBett: imBett && ort === 'schlaeft',
-      kita: ['zu', 'dort', 'fertig'].includes(b.kita) ? b.kita : 'fertig', kxp, vorher: Object.fromEntries(Object.entries(zahl(b.vorher, 0)).map(([k, v]) => [k, neu ? kxp[k] : Math.min(v, kxp[k])])), eigen: eigen.length ? eigen : [Object.keys(eigenschaften)[(figur.name.length * 5 + i) % Object.keys(eigenschaften).length]], fertig: texte(b.fertig), gestaltet: !neu && b.gestaltet !== false };
+      kita: ['zu', 'dort', 'fertig'].includes(b.kita) ? b.kita : 'fertig', kxp, vorher: Object.fromEntries(Object.entries(zahl(b.vorher, 0)).map(([k, v]) => [k, neu || !Number.isFinite(b.kxp?.[k]) ? kxp[k] : Math.min(v, kxp[k])])), eigen: eigen.length ? eigen : [Object.keys(eigenschaften)[(figur.name.length * 5 + i) % Object.keys(eigenschaften).length]], fertig: texte(b.fertig), gestaltet: !neu && b.gestaltet !== false };
   }
   s.team.wer = (Array.isArray(d.team?.wer) ? d.team.wer : []).filter((n, i, a) => Number.isInteger(n) && n >= 0 && n <= s.babys.length && a.indexOf(n) === i).slice(0, 2); s.team.kraft = klemme(s.team.kraft); // team: welche Kinder {partner} gerade nimmt und wie viel Kraft noch da ist
   s.motto = Object.hasOwn(bande, d.motto) ? d.motto : '';
@@ -208,6 +208,9 @@ function uebernimm(d) {
   if (!Number.isFinite(d.xp?.beziehung)) { s.xp.beziehung = cfg.levelXp[klemme(Math.round(['wickeln', 'kochen', 'einschlafen', 'sehen'].reduce((n, k) => n + levelAus(s.pxp[k]), 0) / 4), 1, 5) - 1]; s.vorher.xp.beziehung = s.xp.beziehung; }
   // Vor 1.8.0 gab es "Entspanntheit" noch nicht: Startlevel aus Nerven und Beruhigen, fest berechnet, damit kein Zufall hineinspielt
   if (!Number.isFinite(d.xp?.entspanntheit)) { s.xp.entspanntheit = cfg.levelXp[klemme(Math.round((levelAus(s.xp.nerven) + levelAus(s.xp.beruhigen)) / 4), 1, 4) - 1]; s.vorher.xp.entspanntheit = s.xp.entspanntheit; s.beginn.xp.entspanntheit = 0; }
+  // Vor 1.13.0 gab es "Deeskalation" und "Albernheit" noch nicht: wieder fest berechnet. Geschwister bekommen ihren Wert in geschwisterLaden
+  if (!Number.isFinite(d.xp?.deeskalation)) { s.xp.deeskalation = cfg.levelXp[klemme(Math.round(levelAus(s.xp.beruhigen) / 2), 1, 4) - 1]; for (const v of [s.vorher, s.beginn]) v.xp.deeskalation = s.xp.deeskalation; }
+  if (!Number.isFinite(d.kxp?.albern)) { s.kxp.albern = cfg.levelXp[1]; for (const v of [s.vorher, s.beginn]) v.kxp.albern = s.kxp.albern; }
   s.unordnung = klemme(Math.round(s.unordnung)); if (!['', 'schnee', 'bad'].includes(s.tag.sonder)) s.tag.sonder = ''; if (!gaeste.some((g) => g.id === s.tag.besuch.id)) s.tag.besuch = besuchLeer();
   for (const k of ['schnee', 'bad', 'besuch', 'spiele', 'streit', 'frieden', 'komplott', 'helfer', 'gerettet']) s.gesamt[k] = klemme(Math.round(s.gesamt[k]), 0, 999);
   s.nachklang = klemme(s.nachklang); s.ueber = Object.fromEntries(ueberraschungen.filter((u) => Number.isInteger(d.ueber?.[u.id]) && d.ueber[u.id] > 0).map((u) => [u.id, Math.min(d.ueber[u.id], 999)]));

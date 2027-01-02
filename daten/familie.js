@@ -5,6 +5,7 @@ export const kind = {
   geduld: { name: 'Geduld', ab: 5, text: 'Drei Minuten warten zu können ist ein Skill. Verlockungen wirken langsamer.' },
   selbst: { name: 'Selber machen', ab: 5, text: 'Dauert erst dreimal so lang und später halb so lang.' },
   mut: { name: 'Mut', ab: 5, text: 'Loslassen, rutschen, winken. Trösten hält länger an.' },
+  albern: { name: 'Albernheit', ab: 5, text: 'Unterhosen sind Hüte. Langeweile kommt langsamer, Lachen füllt dein Herz. Nur das Wohnzimmer leidet.' },
 };
 export const partner = {
   wickeln: { name: 'Wickeln', text: 'Findet inzwischen auch die Windeln.' },

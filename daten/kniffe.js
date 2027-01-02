@@ -11,6 +11,8 @@ export default [
     texte: ['Vier Dosen, beschriftet. „Dienstag“, „Notfall“, „Notfall 2“ und „Frag nicht“. Das Gefrierfach lächelt.', 'Du kochst heute für dein zukünftiges, müdes Ich. Es wird weinen vor Dankbarkeit.'] },
   { id: 'festessen', skill: 'kochen', level: 7, ort: 'herd', ab: 5, bis: 13, name: 'Alle essen dasselbe. Gemeinsam', kind: 'dabei', partner: true, braucht: 'hunger', minuten: 40, sperre: 1440, effekt: { hunger: 60, naehe: 20, paar: 12, essen: -1, kxp: { essen: 2 } },
     texte: ['Ein Topf, drei Teller, EIN Gericht. Niemand sagt „Bäh“. Ihr wagt nicht, euch anzusehen, aus Angst, es könnte aufhören.', '{kind} sagt „Mmmh“. {partner} sagt „Mmmh“. Du sagst nichts, du speicherst.'] },
+  { id: 'bruellen', skill: 'deeskalation', level: 4, ort: 'teich', ab: 6, bis: 13, name: 'Zusammen über den Teich brüllen', kind: 'dabei', braucht: 'naehe', minuten: 12, sperre: 480, effekt: { naehe: 26, ruhe: 10, kxp: { geduld: 1 } },
+    texte: ['Einmal tief Luft holen, dann alles raus. Danach sagt {kind}: „Jetzt du.“ Du hast elf Gründe.', '{kind} brüllt, bis es kichert. Die Enten haben schon Schlimmeres gehört. Von dir.'] },
   { id: 'nest', skill: 'beruhigen', level: 4, ort: 'sofa', ab: 1, bis: 13, name: 'Kuschelnest bauen', kind: 'dabei', braucht: 'naehe', minuten: 20, sperre: 300, effekt: { naehe: 45, ruhe: 8, schlaf: 4 },
     texte: ['Drei Decken, alle Kissen, ein Kopf auf deinem Arm. Der Arm schläft ein. Der Rest von dir hat Urlaub.', 'Ihr seid jetzt zwei Siebenschläfer. {kind} bestimmt, wann Frühling ist.'] },
   { id: 'ritze', skill: 'spuernase', level: 4, ort: 'sofa', ab: 1, bis: 13, name: 'In die Sofaritze greifen', minuten: 5, sperre: 1440, effekt: { geld: 6, tuecher: 1, ich: 4 },

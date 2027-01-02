@@ -94,11 +94,15 @@ export const haken = {
 export const unordnung = { allein: [38, 2.5], proStunde: 6, sichtbarAb: 8, rest: 30, mehr: 12, titel: 'Wo fängt man da an?', fertig: 'Man sieht wieder Boden. Er ist aus Holz! Das hattest du anders in Erinnerung.', fertigRuhe: 8,
   text: 'Bausteine, Kekse, ein fremder Socken. Auf dem Sofa liegt eine Gurke. Ihr hattet gar keine Gurke.',
   szenen: {
+    // ende 'kiste': aufgeräumt im Minispiel, die Punkte dafür stehen in punkte
     start: { optionen: [
+      { text: 'Ab in die Kiste! Auf Zeit', spiel: { art: 'kiste' }, skill: 'logistik', punkte: [2, 1], dann: 'sortiert', sonst: 'voll' },
       { text: 'Alles selbst, in aller Ruhe', effekt: { zeit: 38, ruhe: -3 }, dann: 'fertig' },
       { text: 'Zuerst das Wichtigste: den fremden Schnuller finden', spiel: { art: 'suchen', ziel: 'schnuller' }, skill: 'spuernase', dann: 'gefunden', sonst: 'rest' },
       { text: '„Wer zuerst zehn Teile hat!“', probe: ['verhandeln', 4], dann: 'wette', sonst: 'mehr' },
       { text: 'Alles in EINE große Kiste', probe: ['improvisation', 4], dann: 'kiste', sonst: 'rest' } ] },
+    sortiert: { text: 'Spielzeug links, Wäsche rechts, Banane unten. Fast alles liegt da, wo es hingehört. Die Banane war das Schwierigste.', effekt: { zeit: 14, kxp: { selbst: 1 } }, ende: 'kiste' },
+    voll: { text: 'Die Zeit ist um, die Kiste voll, der Boden auch. Immerhin gibt es jetzt einen Weg. Er führt am Keks vorbei.', effekt: { zeit: 16, ruhe: -2 }, ende: 'halb' },
     fertig: { text: 'Teil für Teil, Kiste für Kiste. Du findest dabei elf Haargummis und einen Gedanken, den du im Mai verloren hattest.', ende: 'gut' },
     gefunden: { text: 'Gefunden! Und beim Suchen ist irgendwie alles andere in die Kisten gewandert. Die Eltern rufen an und weinen vor Glück.', effekt: { zeit: 15, freunde: 4 }, ende: 'gut' },
     wette: { text: 'Zwölf Minuten, zwei Rennende, ein sauberer Teppich. {kind} gewinnt. {kind} gewinnt IMMER. Du hast da eine Strategie.', effekt: { zeit: 12, naehe: 12, kxp: { selbst: 1 } }, ende: 'gut' },

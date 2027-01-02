@@ -3,7 +3,7 @@
 // Elterntypen für den Start. skills: Startlevel (überschreibt den Zufall), verlust: Faktor auf eigene Bedürfnisse,
 // quests / schau: Gewicht, mit dem Quests und Schauplätze ausgelost werden (1 = normal, 0 = nie, 3 = dreimal so oft)
 export const typen = {
-  ruhepol: { name: 'Der ruhige Typ', text: 'Puls 58, auch bei Brechdurchfall. Papierkram macht Angst.', skills: { nerven: 4, haltung: 4, beruhigen: 3, entspanntheit: 3, buerokratie: 1, einbruch: 1 }, verlust: { ruhe: 0.75, paar: 1.15 } },
+  ruhepol: { name: 'Der ruhige Typ', text: 'Puls 58, auch bei Brechdurchfall. Papierkram macht Angst.', skills: { nerven: 4, haltung: 4, deeskalation: 3, beruhigen: 3, entspanntheit: 3, buerokratie: 1, einbruch: 1 }, verlust: { ruhe: 0.75, paar: 1.15 } },
   paedagoge: { name: 'Pädagogisch wertvoll', text: 'Hat alle Bücher gelesen. Das Kind leider keins davon.', skills: { verhandeln: 4, erzaehlen: 4, basteln: 3, einschlafen: 2, ausreden: 1 }, verlust: { ich: 1.2 }, schau: { puppentheater: 2 } },
   planer: { name: 'Generalstab', text: 'Packlisten für die Packliste. Spontanität ab Donnerstag, 15 Uhr.', skills: { logistik: 4, buerokratie: 4, spuernase: 3, improvisation: 1 }, verlust: { ruhe: 1.15 }, quests: { elternchat: 2, hast_du_mal: 2 } },
   chaos: { name: 'Wird schon', text: 'Kein Plan, aber Klebeband. Bisher hat es immer gereicht.', skills: { improvisation: 4, glueck: 4, reparieren: 4, logistik: 1 }, verlust: { ruhe: 0.9 }, quests: { mottotag: 2, bobbycar: 2 } },
@@ -25,9 +25,9 @@ export const eigenschaften = {
   nachteule: { name: 'Nachteule', text: 'Wird um 20 Uhr richtig wach und hat dann Fragen.', bedarf: { muede: 0.75 }, quests: { abend_kerze: 3, abend_folge: 3, abend_grundsatz: 3 }, abendWach: 0.35, nicht: 'fruehstarter' },
   fruehstarter: { name: 'Frühstarter', text: 'Der Tag beginnt um 5:10 Uhr. Jeder Tag. Auch Sonntag.', beginn: -50, bedarf: { muede: 1.2 }, nicht: 'nachteule' },
   sirene: { name: 'Supermarktsirene', text: 'Überall ein Engel. Außer zwischen Regalen.', schau: { supermarkt: 4 }, lust: 0.9 },
-  gruppenkind: { name: 'Gruppenkind', text: 'Je mehr Kinder, desto entspannter. Im Gegensatz zu dir.', kind: { mut: 3 }, lust: 1.2, quests: { krabbelgruppe: 4, andere_eltern: 3 }, bedarf: { luft: 1.2 } },
+  gruppenkind: { name: 'Gruppenkind', text: 'Je mehr Kinder, desto entspannter. Im Gegensatz zu dir.', kind: { mut: 3, albern: 4 }, lust: 1.2, quests: { krabbelgruppe: 4, andere_eltern: 3 }, bedarf: { luft: 1.2 } },
   philosoph: { name: 'Philosoph', text: 'Stellt mit zwei die Sinnfrage. Und mit drei die Gegenfrage.', kind: { geduld: 4 }, quests: { warum: 4, mond: 3, abend_grundsatz: 3, schnecke: 2 } },
-  tornado: { name: 'Tornado', text: 'Räume haben ein Vorher und ein Nachher.', lust: 0.7, zappelig: 1, kind: { geduld: 1, selbst: 3 }, quests: { fernbedienung: 3, liegestreik: 2 }, bedarf: { luft: 1.2 } },
+  tornado: { name: 'Tornado', text: 'Räume haben ein Vorher und ein Nachher.', lust: 0.7, zappelig: 1, kind: { geduld: 1, selbst: 3, albern: 4 }, quests: { fernbedienung: 3, liegestreik: 2 }, bedarf: { luft: 1.2 } },
   wasserratte: { name: 'Wasserratte', text: 'Pfütze, Klo, Aquarium: Hauptsache nass.', schau: { strand: 3 }, quests: { pfuetze: 4 }, zappelig: -1, bedarf: { windel: 1.1 } },
   gemuetlich: { name: 'Gemütlich', text: 'Für die Strecke zum Auto braucht ihr 45 Minuten. Jeder Stock wird gewürdigt.', kind: { geduld: 4, selbst: 1 }, lust: 1.3, bedarf: { luft: 0.8, hunger: 0.9 }, quests: { steine: 4, bagger: 2 }, tempo: 0.8, nicht: 'tornado' },
 };

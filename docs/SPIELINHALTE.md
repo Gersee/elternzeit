@@ -4,7 +4,7 @@ Alle Minispiele, Quests und Fähigkeiten im Überblick: was hilft und was steigt
 
 Diese Datei wird erzeugt. Nicht von Hand ändern, sondern `npm run uebersicht` ausführen. `npm test` meldet, wenn sie veraltet ist.
 
-- [Minispiele](#minispiele) (13)
+- [Minispiele](#minispiele) (21)
 - [Quests](#quests) (143)
 - [Tagesquests](#tagesquests) (12)
 - [Skills](#skills)
@@ -52,7 +52,7 @@ Links und rechts im Rhythmus drücken, immer die gelbe Seite. Beim dritten Fehle
 - **Skills, die helfen:** Beruhigen (3×), Nerven aus Stahl (1×)
 - **Was ein höheres Level bringt (Level 1 → 10):** Wiegeschritte 10 → 5, Zeit pro Schritt 0,77 s → 1,22 s
 - **Skills, die steigen:** der eingesetzte Skill, +2 bis 3 bei Erfolg und +1, wenn es schiefgeht
-- **Kommt vor in:** Alltag: Trösten · Geschwister: nachts aufgewacht · Quest „Neun Kinder, ein Wohnzimmer“ · Geschwister: Wutanfall
+- **Kommt vor in:** Alltag: Trösten · Geschwister: nachts aufgewacht · Quest „Neun Kinder, ein Wohnzimmer“ · Wutanfall, von 1½ bis 5 Jahren
 - **Name im Code:** `takt`
 
 ### Reihenfolge merken
@@ -72,7 +72,7 @@ Gedrückt halten, um voranzukommen. Sobald „Augen auf!“ kommt, loslassen. Zw
 - **Skills, die helfen:** Rausschleichen (6×), Einbruch (2×)
 - **Was ein höheres Level bringt (Level 1 → 10):** Schleichtempo 18 → 33, Vorwarnung 0,45 s → 0,77 s
 - **Skills, die steigen:** der eingesetzte Skill, +2 bis 3 bei Erfolg und +1, wenn es schiefgeht
-- **Kommt vor in:** Alltag: Schlafen legen · Alltag: alle Kinder zugleich ins Bett · Quest „Kein Hase, keine Nacht“ · Quest „Wer macht den Elternbeirat?“ · Quest „Der Elefant kann fliegen“ · Quest „Der nasse Rucksack“ · Quest „Ich geh heute in die Schule“ · Schauplatz „Abendbegleitung“
+- **Kommt vor in:** Alltag: Schlafen legen · Alltag: alle Kinder zugleich ins Bett · Quest „Kein Hase, keine Nacht“ · Quest „Wer macht den Elternbeirat?“ · Quest „Der Elefant kann fliegen“ · Quest „Der nasse Rucksack“ · Quest „Ich geh heute in die Schule“ · Schauplatz „Abendbegleitung“: Bett, und raus
 - **Name im Code:** `schleichen`
 
 ### Formular ausfüllen
@@ -132,7 +132,7 @@ Kram beiseiteziehen, bis das Gesuchte frei liegt, dann antippen. Das Kind wirft 
 - **Skills, die helfen:** Spürnase (8×)
 - **Was ein höheres Level bringt (Level 1 → 10):** Kram im Weg 31 Teile → 19 Teile, Zeit 21 s → 30 s, Es glitzert nach 13 s → 11 s
 - **Skills, die steigen:** der eingesetzte Skill, +3 bei Erfolg und +1, wenn es schiefgeht
-- **Kommt vor in:** Quest „Einer von neun“ · Quest „Es juckt“ · Quest „Zu gut versteckt“ · Quest „Das kann weg“ · Quest „999 von 1000“ · Quest „Dreh um“ · Quest „Du hast die Rakete weggeworfen“ · Aufräumen nach Besuch
+- **Kommt vor in:** Quest „Einer von neun“ · Quest „Es juckt“ · Quest „Zu gut versteckt“ · Quest „Das kann weg“ · Quest „999 von 1000“ · Quest „Dreh um“ · Quest „Du hast die Rakete weggeworfen“ · Aufräumen nach Besuch, Streichen und Quatsch
 - **Name im Code:** `suchen`
 
 ### Beides gleichzeitig
@@ -154,6 +154,86 @@ Flecken wegwischen und den vollen Lappen rechtzeitig im Eimer auswaschen. Das Ki
 - **Skills, die steigen:** der eingesetzte Skill, +3 bei Erfolg und +1, wenn es schiefgeht
 - **Kommt vor in:** Quest „Bruno kommt übers Wochenende“ · Quest „Das helle Sofa“ · Quest „Einer nach dem anderen“ · Quest „Es ist still“
 - **Name im Code:** `flecken`
+
+### Nicht lachen!
+
+Das Kind regiert mit Unterhose auf dem Kopf, und du musst ernst bleiben. Immer den Mundwinkel festhalten, der gerade nach oben zuckt, links oder rechts. Ist der Lachdruck voll, prustest du los: gut fürs Herz, schlecht fürs Wohnzimmer. Ab „Albernheit“ 5 schwerer.
+
+- **Skills, die helfen:** Haltung bewahren (1×)
+- **Was ein höheres Level bringt (Level 1 → 10):** Lachdruck steigt um 29,6 pro Sekunde → 17,0 pro Sekunde, Seitenwechsel nach 1,09 s → 1,45 s
+- **Skills, die steigen:** der eingesetzte Skill, +2 bei Erfolg und +1, wenn es schiefgeht
+- **Kommt vor in:** Alltag: Quatsch, ab und zu zu Hause, ab 1 Jahr, mit hoher „Albernheit“ öfter
+- **Name im Code:** `lachen`
+
+### Ab in die Kiste
+
+Aufräumen auf Zeit: Spielzeug nach links wischen, Wäsche nach rechts, Müll nach unten. Das Kind räumt zwischendurch mit, mal hinein, mal wieder heraus.
+
+- **Skills, die helfen:** Logistik (1×). Dazu immer: Kind: Selber machen
+- **Was ein höheres Level bringt (Level 1 → 10):** Zeit zum Aufräumen 22,3 s → 34,0 s
+- **Skills, die steigen:** der eingesetzte Skill, +2 bei Erfolg und +1, wenn es schiefgeht. Außerdem Kind: Selber machen +1 (Aufräumen nach Besuch, Streichen und Quatsch)
+- **Kommt vor in:** Aufräumen nach Besuch, Streichen und Quatsch
+- **Name im Code:** `kiste`
+
+### Leiser als du
+
+Wutanfall. Die eigene Stimme mit dem Finger immer knapp unter dem Geschrei halten und es so nach unten führen. Zu laut macht es schlimmer, zu leise kommt nicht an.
+
+- **Skills, die helfen:** Deeskalation (1×). Dazu immer: Kind: Geduld
+- **Was ein höheres Level bringt (Level 1 → 10):** Der richtige Ton 15,1 % breit → 25,0 % breit, Zeit 28 s → 37 s
+- **Skills, die steigen:** der eingesetzte Skill, +3 bei Erfolg und +1, wenn es schiefgeht. Außerdem Kind: Geduld +1 (Wutanfall, von 1½ bis 5 Jahren)
+- **Kommt vor in:** Wutanfall, von 1½ bis 5 Jahren
+- **Name im Code:** `leiser`
+
+### Und dann?
+
+Dreimal ein Bild wählen, daraus wird eine Gutenachtgeschichte. Danach fragt das Kind nach Farbe, Namen und Anzahl. Beim zweiten Widerspruch sitzt es senkrecht im Bett. Gelingt die Geschichte, ist das Kind müder und das Rausschleichen leichter.
+
+- **Skills, die helfen:** Geschichten erfinden (1×)
+- **Was ein höheres Level bringt (Level 1 → 10):** Rückfragen 5 → 2, Zeit pro Antwort 6,5 s → 11,0 s
+- **Skills, die steigen:** der eingesetzte Skill, +3 bei Erfolg und +1, wenn es schiefgeht
+- **Kommt vor in:** Alltag: ab und zu abends vor dem Schlafenlegen, ab 2 Jahren
+- **Name im Code:** `unddann`
+
+### Guck mal da!
+
+An der Kasse wandert der Blick des Kindes zu den Süßigkeiten. Auf Ballon, Hund oder Opa tippen, bevor er ankommt. Nichts wirkt zweimal hintereinander.
+
+- **Skills, die helfen:** Ablenken (1×). Dazu immer: Kind: Geduld
+- **Was ein höheres Level bringt (Level 1 → 10):** Der Blick wandert 32,70 % pro Sekunde → 21,00 % pro Sekunde
+- **Skills, die steigen:** der eingesetzte Skill, +3 bei Erfolg und +1, wenn es schiefgeht
+- **Kommt vor in:** Schauplatz „Supermarkt“: beim Bezahlen, ab 1 Jahr
+- **Name im Code:** `guckmal`
+
+### Burg gegen Meer
+
+Eimer auf die drei Türme ziehen und den Graben ausheben. Drei Wellen kommen, jede größer. Steht danach noch genug, ist es geschafft. Das Kind drückt Muscheln hinein oder setzt sich drauf.
+
+- **Skills, die helfen:** Basteln (1×). Dazu immer: Kind: Selber machen
+- **Was ein höheres Level bringt (Level 1 → 10):** Türme halten 2,2 % der Welle aus → 22,0 % der Welle aus, Zeit zwischen den Wellen 10,2 s → 12,0 s
+- **Skills, die steigen:** der eingesetzte Skill, +3 bei Erfolg und +1, wenn es schiefgeht. Außerdem Kind: Selber machen +1 (Schauplatz „Am Strand“: Burg mit Graben)
+- **Kommt vor in:** Schauplatz „Am Strand“: Burg mit Graben
+- **Name im Code:** `burg`
+
+### Schneeballschlacht
+
+Ziehen, zielen, loslassen und rechtzeitig ducken. Gewinnst du zu hoch, kippt die Laune. Am besten gewinnt das Kind knapp.
+
+- **Skills, die helfen:** Fangreflex (1×)
+- **Was ein höheres Level bringt (Level 1 → 10):** Zeit zum Ducken 0,78 s → 1,32 s
+- **Skills, die steigen:** der eingesetzte Skill, +3 bei Erfolg und +1, wenn es schiefgeht. Außerdem Kind: Mut +1 (Schneetag: Schneeballschlacht, ab 2 Jahre). Außerdem Kind: Albernheit +1 (Schneetag: Schneeballschlacht, ab 2 Jahre)
+- **Kommt vor in:** Schneetag: Schneeballschlacht, ab 2 Jahre
+- **Name im Code:** `schneeball`
+
+### Rodelpartie
+
+Den Schlitten um Bäume, Hunde und Väter lenken. Das Kind lehnt sich mit, meist in die falsche Richtung. Beim dritten Zusammenstoß landet ihr im Busch.
+
+- **Skills, die helfen:** Fangreflex (1×). Dazu immer: Kind: Mut
+- **Was ein höheres Level bringt (Level 1 → 10):** Schlitten gehorcht 30 → 84, Platz zwischen den Hindernissen 38 → 51
+- **Skills, die steigen:** der eingesetzte Skill, +2 bei Erfolg und +1, wenn es schiefgeht. Außerdem Kind: Mut +2 (Schauplatz „Rodelhügel“: Abfahrt zu zweit)
+- **Kommt vor in:** Schauplatz „Rodelhügel“: Abfahrt zu zweit
+- **Name im Code:** `rodeln`
 
 ### Quer im Bett
 
@@ -428,6 +508,7 @@ Die Zahlen sagen, in wie vielen Quests, Tagesquests, spontanen Situationen und s
 | **Wickeln** | Weniger Handgriffe, größere Trefferzone. Ab Level 7 im Halbschlaf. | Grüner Bereich: 16 % → 34 %<br>Zeigertempo: 97 → 70<br>Schaltet frei: Kitzelpause auf dem Wickeltisch (Level 5) | 2 | 1 | 2 | 5 | Ratgeber „Origami der Exkremente: Falttechniken für die Windel“ (+5) |
 | **Kochen** | Nudeln ohne alles sind auch ein Rezept. | Zu merken: 5 Schritte → 3 Schritte<br>Jeder leuchtet: 0,41 s → 0,63 s<br>Schaltet frei: Vorkochen für schlechte Zeiten (Level 4), Alle essen dasselbe. Gemeinsam (Level 7) | 4 | 1 | 3 | 6 | Ratgeber „101 Rezepte, die niemand isst“ (+5) |
 | **Beruhigen** | Wiegen, summen, atmen. Vor allem selbst atmen. | Wiegeschritte: 10 → 5<br>Zeit pro Schritt: 0,77 s → 1,22 s<br>Schaltet frei: Kuschelnest bauen (Level 4) | 6 | 1 | 3 | 19 | Kind beruhigen, das nachts wach wird (+2, sonst +1)<br>Ratgeber „Wippen mit Haltung“ (+5) |
+| **Deeskalation** | Je lauter das Kind, desto leiser du. Wutanfälle legen sich schneller und stecken Geschwister langsamer an. | Der richtige Ton: 15,1 % breit → 25,0 % breit<br>Zeit: 28 s → 37 s<br>Wutanfälle legen sich: nach 55 Minuten → nach 28 Minuten<br>Geschwister halten durch: 0 Minuten länger → 7 Minuten länger<br>Schaltet frei: Zusammen über den Teich brüllen (Level 4) | – | – | – | 1 | – |
 | **Rausschleichen** | Die Kunst, einen Raum zu verlassen, ohne dass eine Diele davon erfährt. | Schleichtempo: 18 → 33<br>Vorwarnung: 0,45 s → 0,77 s | 6 | 2 | 1 | 3 | Ratgeber „Jedes Kind kann schlafen, meins halt woanders“ (+4) |
 | **Improvisation** | Aus drei Dingen in der Jackentasche eine Lösung bauen. | Grüner Bereich: 16 % → 34 %<br>Zeigertempo: 97 → 70<br>Schaltet frei: Ein Königreich aus Stöcken (Level 5) | 30 | 5 | 12 | 19 | Anziehen beim Rausgehen (+1) |
 | **Verhandeln** | Mit Gegnern, die nichts zu verlieren haben und keine Schuhe tragen. | Putzkraft: 17 → 30<br>Zeit: 27 s → 36 s | 24 | 4 | 9 | 25 | Zähneputzen am Abend (+2, sonst +1)<br>Ratgeber „Geiselverhandlung leicht gemacht (Edition Sandkasten)“ (+5) |
@@ -437,13 +518,13 @@ Die Zahlen sagen, in wie vielen Quests, Tagesquests, spontanen Situationen und s
 | **Hausapotheke** | Fieber messen am bewegten Objekt. | bessere Chance bei Proben | 8 | – | 3 | 3 | Ratgeber „Der Wal hat Husten: Hausmittel von A bis Zwiebel“ (+5) |
 | **Basteln** | Heißkleber ist eine Lebenseinstellung. | Ziehtempo ohne Reißen: 118 → 235<br>Zeit: 28 s → 37 s<br>Schaltet frei: Aus dem Karton wird eine Rakete (Level 4) | 20 | 1 | 4 | 6 | Ratgeber „Heißkleber: Fluch und Segen“ (+5) |
 | **Entspanntheit** | Wer entspannt bleibt, hat mehr vom Tag: Die Uhr läuft mit jedem Level ein klein wenig langsamer. | Die Uhr läuft: noch ganz normal → 18 % langsamer<br>Am Handy hängen bleiben: 50 % → 5 % | 3 | – | 5 | 6 | gelungene Treffen und Schneeaktionen, entspannter Besuch (+1)<br>gelungene spontane Situationen (+1), Pausen zu Ende bringen (+1, ohne Kind +2) |
-| **Logistik** | Jedes Level macht dich ein wenig schneller zu Fuß. | Zu Fuß schneller: 2 % → 20 %<br>Schnee bremst dich: 15 % → 4 %<br>Alles allein aufräumen: 38 Minuten → 15.5 Minuten<br>Spielraum im vollen Bett: 3 Handgriffe → 8 Handgriffe<br>Schaltet frei: Die Wickeltasche neu packen (Level 4) | 9 | 3 | 5 | 12 | Aufräumen (+2, sonst +1)<br>Abends das volle Bett umsortieren (+3, sonst +1) |
+| **Logistik** | Jedes Level macht dich ein wenig schneller zu Fuß. | Zu Fuß schneller: 2 % → 20 %<br>Schnee bremst dich: 15 % → 4 %<br>Alles allein aufräumen: 38 Minuten → 15.5 Minuten<br>Spielraum im vollen Bett: 3 Handgriffe → 8 Handgriffe<br>Schaltet frei: Die Wickeltasche neu packen (Level 4) | 9 | 3 | 5 | 13 | Aufräumen (+2, sonst +1)<br>Abends das volle Bett umsortieren (+3, sonst +1) |
 | **Nerven aus Stahl** | Geschrei kostet pro Level weniger Ruhe. | Geschrei kostet: 7 % weniger Ruhe → 70 % weniger Ruhe<br>Schaltet frei: Drei Minuten auf dem Wannenrand (Level 4) | 16 | 6 | 6 | 22 | Ratgeber „Atmen. Ein Praxisbuch“ (+5) |
 | **Glück** | Einfach nichts tun und hoffen. Unterschätzt. | Gestörte Pausen: 1,5 % seltener → 15,0 % seltener | 3 | 3 | 4 | 11 | – |
-| **Ablenken** | „Oh, guck mal da!“ Da ist nichts. Aber es guckt. | Kind stört seltener beim Telefonieren<br>Schaltet frei: Farben suchen an der Kasse (Level 4) | 7 | 6 | 11 | 10 | Telefonieren, während ein Kind da ist (+1) |
-| **Geschichten erfinden** | Es war einmal. Und dann? Und dann? Und DANN? | Schaltet frei: Eine Geschichte aus dem Hut ziehen (Level 4) | 11 | 4 | 11 | 10 | – |
+| **Ablenken** | „Oh, guck mal da!“ Da ist nichts. Aber es guckt. | Der Blick wandert: 32,70 % pro Sekunde → 21,00 % pro Sekunde<br>Kind stört seltener beim Telefonieren<br>Schaltet frei: Farben suchen an der Kasse (Level 4) | 7 | 6 | 11 | 11 | Telefonieren, während ein Kind da ist (+1) |
+| **Geschichten erfinden** | Es war einmal. Und dann? Und dann? Und DANN? | Rückfragen: 5 → 2<br>Zeit pro Antwort: 6,5 s → 11,0 s<br>Schaltet frei: Eine Geschichte aus dem Hut ziehen (Level 4) | 11 | 4 | 11 | 11 | Gutenachtgeschichte erfinden (+3, sonst +1) |
 | **Gefährliches Halbwissen** | Antworten auf alles. Manche stimmen. | Schaltet frei: Vortrag über Enten (Level 4) | 7 | 1 | 7 | 2 | – |
-| **Haltung bewahren** | Würde ist, wenn man trotzdem bezahlt und freundlich nickt. | bessere Chance bei Proben | 12 | 7 | 14 | 17 | Familienregeln am Spielteppich festlegen (+1) |
+| **Haltung bewahren** | Würde ist, wenn man trotzdem bezahlt und freundlich nickt. | Lachdruck steigt um: 29,6 pro Sekunde → 17,0 pro Sekunde<br>Seitenwechsel nach: 1,09 s → 1,45 s | 12 | 7 | 14 | 18 | Familienregeln am Spielteppich festlegen (+1)<br>bei Quatsch ernst bleiben (+2, sonst +1) |
 | **Spürnase** | Findet Schnuller, Schlüssel und die Quelle des Geruchs. | Kram im Weg: 31 Teile → 19 Teile<br>Zeit: 21 s → 30 s<br>Es glitzert nach: 13 s → 11 s<br>Schaltet frei: In die Sofaritze greifen (Level 4) | 8 | 3 | 5 | 3 | – |
 | **Fleckenkunde** | Ist das Schokolade? Bitte lass es Schokolade sein. | Lappen hält: 23 Züge → 45 Züge<br>Zeit: 26 s → 35 s | 4 | 2 | 5 | 1 | – |
 | **Multitasking** | Zwei Dinge gleichzeitig. Zum Beispiel arbeiten und arbeiten. | Geduld von Chef und Kind sinkt um: 30,9 pro Sekunde → 21,0 pro Sekunde<br>Reaktionszeit: 1,6 s → 2,7 s | – | 3 | – | 12 | Videokonferenz oder Kind im Büro (+3, sonst +1) |
@@ -460,7 +541,7 @@ Die Zahlen sagen, in wie vielen Quests, Tagesquests, spontanen Situationen und s
 | **Einhändigkeit** | Auf dem einen Arm das Kind. Der andere regelt den Rest der Welt. | Alltag mit Kind auf dem Arm: 3 % schneller → 30 % schneller<br>ab Level 4 zwei Kinder auf einmal trösten | 2 | 6 | 3 | 2 | Alltagsaufgaben mit Kind dabei (30 % Chance auf +1) |
 | **Elternradar** | Du hörst eine Bonbontüte durch zwei Wände. Und du hörst, wenn du nichts hörst. | Zwischenfälle kommen: 4 % später → 40 % später | 1 | 3 | 4 | – | – |
 | **Sekundenschlaf** | Du schläfst im Stehen, im Sitzen und mitten im Gespräch. Erholt davon bist du nicht. Aber es zählt. | Du wirst: 2,5 % langsamer müde → 25,0 % langsamer müde<br>Schaltet frei: Dich kurz dazulegen (Level 4) | 2 | 3 | 2 | 1 | ungestört hinlegen (+1) |
-| **Fangreflex** | Glas, Löffel, Kind: Du fängst es, bevor es weiß, dass es fällt. | bessere Chance bei Proben | 3 | 6 | 4 | 4 | – |
+| **Fangreflex** | Glas, Löffel, Kind: Du fängst es, bevor es weiß, dass es fällt. | Schlitten gehorcht: 30 → 84<br>Platz zwischen den Hindernissen: 38 → 51 | 3 | 6 | 4 | 4 | – |
 
 ### Skills des Kindes
 
@@ -469,7 +550,8 @@ Die Zahlen sagen, in wie vielen Quests, Tagesquests, spontanen Situationen und s
 | **Probieren** | Von „Bäh“ zu „Darf ich noch?“. Mahlzeiten machen länger satt. | Wird hungrig: 3 % langsamer → 30 % langsamer<br>neues Essen kommt öfter gut an | – | – | – | 2 | – |
 | **Geduld** | Drei Minuten warten zu können ist ein Skill. Verlockungen wirken langsamer. | Zähneputzen, Brei und Anziehen leichter, Verlockungen auf Schauplätzen wirken langsamer, Autofahrten ruhiger | 2 | – | – | 3 | Zähneputzen am Abend (+1) |
 | **Selber machen** | Dauert erst dreimal so lang und später halb so lang. | mehr Zeit beim Anziehen, Kleidung fliegt seltener weg, Schneeanzug geht schneller | 6 | 1 | – | 3 | großes Kind hilft beim kleinen (+1)<br>Anziehen beim Rausgehen (+1) |
-| **Mut** | Loslassen, rutschen, winken. Trösten hält länger an. | Braucht Nähe: 3 % langsamer → 30 % langsamer | 3 | – | – | 7 | – |
+| **Mut** | Loslassen, rutschen, winken. Trösten hält länger an. | Braucht Nähe: 3 % langsamer → 30 % langsamer | 3 | – | – | 6 | – |
+| **Albernheit** | Unterhosen sind Hüte. Langeweile kommt langsamer, Lachen füllt dein Herz. Nur das Wohnzimmer leidet. | Langweilt sich: 3 % langsamer → 30 % langsamer<br>Zusammen lachen füllt dein Herz um: 7 → 16<br>Preis: Quatsch kommt: ab und zu → 49 % früher | – | – | – | – | zusammen lachen, wenn das Kind Quatsch macht (+2) |
 
 ### Skills des Partners
 
@@ -529,16 +611,16 @@ Eigene Karten mit eigener Uhr. Überall hilft „Logistik“, denn du läufst sc
 | **Kurz vor der Bescherung** | Kerzen, Musik, Geschenke unter den Baum, Glöckchen. Alles, bevor [Kind] oder Leopold die Tür aufbekommen. Und niemand darf den Baum anfassen. | Improvisation (3), Nerven aus Stahl (4), Beruhigen (4), Kreative Wahrheit (4), Kind: Geduld (4), Charme (Kinder einfangen) | Logistik +3 | Nerven aus Stahl +2 |
 | **Autofahrt** | Sicher ankommen. Die Rückbank ist lauter als der Motor. Reich Reiswaffeln nach hinten, bevor das Chaos voll ist. | Kreative Wahrheit (4), Nerven aus Stahl (4), Improvisation (5), Glück (4), Nerven aus Stahl (Reiswaffeln beruhigen mehr) | Nerven aus Stahl +2, Logistik +2 | Nerven aus Stahl +3 |
 | **Zoo** | Du hast 32 Euro Eintritt gezahlt. [Kind] soll wenigstens ein Tier sehen, das keine Taube ist. | Kreative Wahrheit (4), Nerven aus Stahl (4), Wickeln (5), Verhandeln (5), Charme (Kinder einfangen), Nerven aus Stahl (Kinder einfangen) | Logistik +3, Kind: Mut +2 | Nerven aus Stahl +3 |
-| **Am Strand** | Eincremen, Hut, Burg. Und ein einziges Mal selbst ins Wasser. Die Sonne wartet nicht. | Basteln (4 bis 5), Wickeln (5), Kreative Wahrheit (5 bis 6), Charme (3), Glück (5), Verhandeln (Kinder einfangen) | Logistik +3 | Nerven aus Stahl +3 |
+| **Am Strand** | Eincremen, Hut, Burg. Und ein einziges Mal selbst ins Wasser. Die Sonne wartet nicht. | Basteln (4 bis 5), Wickeln (5), Kreative Wahrheit (5 bis 6), Charme (3), Glück (5), Basteln (Minispiel „Burg gegen Meer“), Verhandeln (Kinder einfangen) | Logistik +3 | Nerven aus Stahl +3 |
 | **Hotelbuffet** | Alle satt bekommen. Auch dich. Das Hotel nennt sich „familienfreundlich“, die weißen Tischdecken wissen davon nichts. | Kind: Probieren (4), Basteln (4), Machtbürokratie (5), Charme (5), Nerven aus Stahl (5), Charme (Kinder einfangen), Nerven aus Stahl (Kinder einfangen), Beruhigen (Kinder einfangen) | Zu zweit bleiben +2, Partner: Denkt an dich +1 | Nerven aus Stahl +2 |
-| **Rodelhügel** | Handschuhe an, Schlitten hoch, Schlitten runter, Kakao. Die Reihenfolge ist egal. Die Handschuhe sehen das anders. | Geschichten erfinden (4), Beruhigen (4), Fangreflex (4), Kind: Mut (3), Glück (4), Kreative Wahrheit (4), Basteln (4), Charme (4), Logistik (geht schneller), Charme (geht schneller), Glück (Kinder einfangen), Nerven aus Stahl (Kinder einfangen) | Fangreflex +2 | Nerven aus Stahl +2 |
+| **Rodelhügel** | Handschuhe an, Schlitten hoch, Schlitten runter, Kakao. Die Reihenfolge ist egal. Die Handschuhe sehen das anders. | Geschichten erfinden (4), Beruhigen (4), Fangreflex (4), Kreative Wahrheit (4), Basteln (4), Charme (4), Logistik (geht schneller), Fangreflex (Minispiel „Rodelpartie“), Charme (geht schneller), Glück (Kinder einfangen), Nerven aus Stahl (Kinder einfangen) | Fangreflex +2 | Nerven aus Stahl +2 |
 | **Schwimmbad** | Umziehen, Ringe tauchen, Rutsche. Und eine ganze Bahn nur für dich. Es hallt. Alles hallt. | Fangreflex (5), Haltung bewahren (5), Kind: Mut (4), Nerven aus Stahl (4 bis 5), Geschichten erfinden (4), Einhändigkeit (4), Verhandeln (5), Kreative Wahrheit (5), Ablenken (4), Entspanntheit (geht schneller), Verhandeln (Kinder einfangen), Beruhigen (Kinder einfangen) | Nerven aus Stahl +2, Kind: Mut +1 | Nerven aus Stahl +3 |
 
 ## Spontane Situationen
 
 Platzen zufällig in den Alltag, höchstens zwei am Tag. Gelingt eine, steigt auch „Entspanntheit“.
 
-Zwei dieser Auswege werden jeweils ausgelost, dazu kommt ein allgemeiner. Allgemeine Auswege: Nerven aus Stahl (3), Glück (5), Beruhigen (4), Haltung bewahren (4), Entspanntheit (3 bis 4), Improvisation (4).
+Zwei dieser Auswege werden jeweils ausgelost, dazu kommt ein allgemeiner. Allgemeine Auswege: Nerven aus Stahl (3), Glück (5), Deeskalation (4), Beruhigen (4), Haltung bewahren (4), Entspanntheit (3 bis 4), Improvisation (4).
 
 | Situation | Alter | Ort | Skills, die helfen |
 | --- | --- | --- | --- |
@@ -618,6 +700,7 @@ Zwei dieser Auswege werden jeweils ausgelost, dazu kommt ein allgemeiner. Allgem
 | Zwei Tassen zubereiten | Heißgetränke ab Level 3 | immer | Partnerschaft +11, Ruhe +6, Schlaf +4 | Zu zweit bleiben +1, Partner: Denkt an dich +1 |
 | Vorkochen für schlechte Zeiten | Kochen ab Level 4 | immer | Essen +4, Geld −8 €, Ruhe +5 | – |
 | Alle essen dasselbe. Gemeinsam | Kochen ab Level 7 | ab 1 Jahr | Hunger +60, Nähe +20, Partnerschaft +12, Essen −1 | Kind: Probieren +2, Zu zweit bleiben +2, Partner: Denkt an dich +1 |
+| Zusammen über den Teich brüllen | Deeskalation ab Level 4 | ab 1½ Jahre | Nähe +26, Ruhe +10 | Kind: Geduld +1 |
 | Kuschelnest bauen | Beruhigen ab Level 4 | immer | Nähe +45, Ruhe +8, Schlaf +4 | – |
 | In die Sofaritze greifen | Spürnase ab Level 4 | immer | Geld +6 €, Feuchttücher +1, Me-Time +4 | – |
 | Aus dem Karton wird eine Rakete | Basteln ab Level 4 | ab 1 Jahr | Abwechslung +45, Nähe +15, Me-Time +5 | Kind: Geduld +1 |
@@ -714,7 +797,7 @@ Gelungene Treffen trainieren auch „Entspanntheit“. Sie schützt zugleich dav
 | **Besuch: Sie haben Mia und Emil mitgebracht** | nach einer Einladung | Verhandeln (4), Kochen (4), Nerven aus Stahl (5) | Kind: Mut +1 |
 | **Besuch: Sie gehen nicht** | nach einer Einladung | Charme (4), Kreative Wahrheit (4), Sekundenschlaf (3) | – |
 | **Besuch: Nur ein gut gemeinter Hinweis** | nach einer Einladung | Haltung bewahren (4), Gefährliches Halbwissen (4), Kind: Mut (4) | – |
-| **Aufräumen** | nach Besuch mit Kindern oder Streichen | Verhandeln (4), Improvisation (4), Spürnase (Minispiel „Wo ist es?“) | Kind: Selber machen +1 |
+| **Aufräumen** | nach Besuch mit Kindern, Streichen oder Quatsch | Verhandeln (4), Improvisation (4), Logistik (Minispiel „Ab in die Kiste“), Spürnase (Minispiel „Wo ist es?“) | Kind: Selber machen +1 |
 
 ## Arbeit
 
@@ -746,13 +829,13 @@ Gelungene Aktionen trainieren auch „Entspanntheit“.
 | **Die erste Schneeflocke** | 3 Monate bis 10 Monate | Entspanntheit (2), Multitasking (3), Beruhigen (3) | – |
 | **Einen Schneemann bauen** | ab 1 Jahr | Basteln (4), Improvisation (4), Kind: Selber machen (3) | Kind: Geduld +1 |
 | **Schnee schippen, gleich für alle** | ab 3 Monate | Logistik (3), Haltung bewahren (3), Ablenken (4) | – |
-| **Schneeballschlacht** | ab 2 Jahre | Fangreflex (4), Geschichten erfinden (3), Verhandeln (5) | – |
+| **Schneeballschlacht** | ab 2 Jahre | Geschichten erfinden (3), Verhandeln (5), Fangreflex (Minispiel „Schneeballschlacht“) | Kind: Mut +1, Kind: Albernheit +1 |
 | **Zum Rodelhügel** | ab 1 Jahr | Schauplatz „Rodelhügel“ | – |
 | **Kakao nach dem Schnee** | ab 1 Jahr | Heißgetränke (3), Beruhigen (3) | – |
 
 ## Geschwister
 
-Erst ab zwei Kindern.
+Erst ab zwei Kindern, bis auf den Wutanfall.
 
 | Was | Wann | Skills, die helfen | Steigt zusätzlich |
 | --- | --- | --- | --- |
@@ -780,7 +863,7 @@ Erst ab zwei Kindern.
 | **Neue Baustelle: Der Plan** | zufällig | Logistik (7), Entspanntheit (6) | Familie: Harmonie |
 | **Streiche: Die Fütterung, Lieferung, Frisch geschnitten, Es war sehr ruhig, Die Schönheitspraxis, Das Familienporträt, Räuberleiter, Abreise, Die Unterwasserwelt** | nach gemeinsamem Spielen | Entspanntheit (4), Haltung bewahren (6), Nerven aus Stahl (5) | Familie: Die hecken was aus, Familie: Harmonie |
 | **Kind wacht nachts auf** | abends und nachts | Beruhigen (Minispiel „Wiegen im Takt“) | Familie: Harmonie, wenn niemand angesteckt wird |
-| **Wutanfall** | tagsüber | Ablenken (4), Familie: Harmonie (4), Beruhigen (Minispiel „Wiegen im Takt“) | Familie: Harmonie, wenn niemand angesteckt wird |
+| **Wutanfall** | tagsüber, auch beim ersten Kind allein | Ablenken (4), Familie: Harmonie (4), Deeskalation (Minispiel „Leiser als du“), Beruhigen (Minispiel „Wiegen im Takt“) | Familie: Harmonie, wenn niemand angesteckt wird |
 | **Spielteppich: Etwas machen, das nur zusammen geht** | mit sehr jungem Geschwisterkind | Nerven aus Stahl (3), Geschichten erfinden (3), Improvisation (4) | Familie: Harmonie |
 | **Spielteppich: Etwas machen, das nur zusammen geht** | später | Basteln (4), Geschichten erfinden (4), Kochen (4) | Familie: Harmonie |
 
@@ -810,7 +893,7 @@ Erst ab zwei Kindern.
 
 | Typ | Startlevel | Kommt öfter oder seltener |
 | --- | --- | --- |
-| **Der ruhige Typ** | Nerven aus Stahl 4, Haltung bewahren 4, Beruhigen 3, Entspanntheit 3, Machtbürokratie 1, Einbruch 1 | – |
+| **Der ruhige Typ** | Nerven aus Stahl 4, Haltung bewahren 4, Deeskalation 3, Beruhigen 3, Entspanntheit 3, Machtbürokratie 1, Einbruch 1 | – |
 | **Pädagogisch wertvoll** | Verhandeln 4, Geschichten erfinden 4, Basteln 3, Rausschleichen 2, Kreative Wahrheit 1 | Schauplatz „Puppentheater“ öfter |
 | **Generalstab** | Logistik 4, Machtbürokratie 4, Spürnase 3, Improvisation 1 | „148 neue Nachrichten“ öfter, „„Hättest du doch was gesagt““ öfter |
 | **Wird schon** | Improvisation 4, Glück 4, Reparieren 4, Logistik 1 | „Heute ist Mottotag“ öfter, „Falschparker“ öfter |
@@ -829,9 +912,9 @@ Erst ab zwei Kindern.
 | **Nachteule** | – | – | „Endlich zu zweit“ öfter, „Folge 1, Minute 4“ öfter, „Eine letzte Frage“ öfter |
 | **Frühstarter** | – | – | – |
 | **Supermarktsirene** | – | – | Schauplatz „Supermarkt“ öfter |
-| **Gruppenkind** | Mut 3 | – | „Krabbelgruppe“ öfter, „Freunde mit Kindern“ öfter |
+| **Gruppenkind** | Mut 3, Albernheit 4 | – | „Krabbelgruppe“ öfter, „Freunde mit Kindern“ öfter |
 | **Philosoph** | Geduld 4 | – | „Die Warum-Kette“ öfter, „Der Mond, bitte“ öfter, „Eine letzte Frage“ öfter, „Gerlinde“ öfter |
-| **Tornado** | Geduld 1, Selber machen 3 | zappelig, schwerer | „Wo ist die Fernbedienung?“ öfter, „Liegestreik“ öfter |
+| **Tornado** | Geduld 1, Selber machen 3, Albernheit 4 | zappelig, schwerer | „Wo ist die Fernbedienung?“ öfter, „Liegestreik“ öfter |
 | **Wasserratte** | – | ruhig, leichter | „Nur eine Pfütze“ öfter, Schauplatz „Am Strand“ öfter |
 | **Gemütlich** | Geduld 4, Selber machen 1 | – | „Die Steinsammlung“ öfter, „Der Bagger“ öfter |
 

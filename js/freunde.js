@@ -73,7 +73,7 @@ export async function empfangen(g = gaeste.find((q) => q.id === G.S.tag.besuch.i
   S.letzteQuest = S.min; return art;
 }
 export async function aufraeumen() {
-  const S = G.S, kann = kindNr(0).ort === 'dabei' && G.kapitel.stufe >= 5, szenen = structuredClone(un.szenen); szenen.start.text = un.text; szenen.start.optionen[0].effekt.zeit = Math.round(aufraeumZeit(level('logistik'))); if (!kann) szenen.start.optionen = szenen.start.optionen.filter((o) => o.dann !== 'wette');
-  const e = await spieleSzenen({ id: 'aufraeumen', titel: un.titel, szenen }, 'start', 'besen'); S.unordnung = e === 'gut' ? 0 : e === 'egal' ? Math.min(S.unordnung, un.rest) : klemme(S.unordnung + un.mehr);
-  lerne('logistik', e === 'gut' ? 2 : 1); if (e === 'gut') { herz(6); const c = wirke({ ruhe: un.fertigRuhe }); melde('gut', 'Aufgeräumt', `${un.fertig} ${c[0]?.[0] || ''}`); } return e;
+  const S = G.S, kann = kindNr(0).ort === 'dabei' && G.kapitel.stufe >= 5, szenen = structuredClone(un.szenen); szenen.start.text = un.text; szenen.start.optionen.find((o) => o.dann === 'fertig').effekt.zeit = Math.round(aufraeumZeit(level('logistik'))); if (!kann) { szenen.start.optionen = szenen.start.optionen.filter((o) => o.dann !== 'wette'); delete szenen.sortiert.effekt.kxp; }
+  const ende = await spieleSzenen({ id: 'aufraeumen', titel: un.titel, szenen }, 'start', 'besen'), e = { kiste: 'gut', halb: 'egal' }[ende] || ende; S.unordnung = e === 'gut' ? 0 : e === 'egal' ? Math.min(S.unordnung, un.rest) : klemme(S.unordnung + un.mehr);
+  if (ende === e) lerne('logistik', e === 'gut' ? 2 : 1); if (e === 'gut') { herz(6); const c = wirke({ ruhe: un.fertigRuhe }); melde('gut', 'Aufgeräumt', `${un.fertig} ${c[0]?.[0] || ''}`); } return e;
 }

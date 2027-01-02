@@ -33,6 +33,8 @@ import kniffe from '../daten/kniffe.js';
 import * as Zwei from './beziehung.js';
 import * as Freunde from './freunde.js';
 import { unordnung, besuch as besuchRegeln } from '../daten/freunde.js';
+import * as Quatsch from '../daten/quatsch.js';
+import * as Erzaehlt from '../daten/geschichten.js';
 import * as Sonder from './besonders.js';
 import * as Bande from './geschwister.js';
 import * as Team from './team.js';
@@ -63,7 +65,7 @@ export function spiele() { // läuft bis zum Finale oder bis zum Verlassen
   G.fokus = 0; G.paar = null; G.partnerDa = () => partnerDa() && !unterwegsMitKind();
   const S = G.S, frisch = !S.x && !S.y;
   R = { p: { x: S.x || 10.5 * 16, y: S.y || 9.4 * 16, r: 0 }, kind: { x: S.x || 168, y: S.y || 150, r: 0 }, spur: [], weg: null, partner: { x: 11 * 16, y: 14 * 16, r: 0, da: false, t: 3, weg: [] }, leute: [], autos: [], blasen: [], partikel: [], hinweise: [], ziel: null, pause: null, drin: true, tuer: 0,
-    freude: S.min + 40, moment: 0, schreiT: 0, auto: 0, speicher: 0, hilfe: 0, nochmal: 0, erstesMal: {}, spontan: S.min + zwischen(spontan.abstand), idee: S.min + zwei.takt, geschwister: [], blick: S.min + 25, puls: S.min, front: Infinity };
+    freude: S.min + 40, moment: 0, schreiT: 0, auto: 0, speicher: 0, hilfe: 0, nochmal: 0, erstesMal: {}, spontan: S.min + zwischen(spontan.abstand), quatsch: S.min + quatschPause(), idee: S.min + zwei.takt, geschwister: [], blick: S.min + 25, puls: S.min, front: Infinity };
   // Die Karte kann sich seit dem Speichern geändert haben: Wer jetzt in einer Wand steckt, fängt zu Hause an
   if (G.karte.steckt(R.p.x, R.p.y)) { const o = G.karte.orte.elternbett; Object.assign(R.p, { x: o.x, y: o.y + 8 }); Object.assign(R.kind, { x: o.x - 8, y: o.y + 8 }); }
   S.x = R.p.x; S.y = R.p.y; R.drin = G.karte.innen(R.p.x, R.p.y);
@@ -118,7 +120,7 @@ async function tagAnfang(erster) {
   S.tag = tagLeer(); S.min = cfg.tagBeginn + eigen().reduce((s, e) => s + (e.beginn || 0), 0); S.letzteQuest = S.min - 20; S.sperre = {}; G.fokus = 0; G.paar = null; S.spiel = spielLeer(); S.alarm = alarmLeer(); for (const q of kinder()) { q.kita = q.einrichtung ? 'zu' : 'fertig'; q.ort = 'dabei'; q.bis = 0; q.imBett = false; } S.rad = false; S.tee = 0; S.tq = tqLeer(); S.quest = null; S.auszeit = auszeitLeer(); delete S.flags.date;
   if (!erster) { S.nachklang *= zwei.nachklangUeberNacht; S.k = { hunger: 48, windel: 42, muede: 96, naehe: 72, luft: 92 }; S.geld += cfg.kindergeld; }
   for (const b of S.babys) b.k = { hunger: 46, windel: 40, muede: 96, naehe: 70, luft: 92 };
-  const o = G.karte.orte.elternbett; Object.assign(R.p, { x: o.x, y: o.y + 8 }); Object.assign(R.kind, { x: o.x - 8, y: o.y + 8 }); R.spur = []; R.weg = null; R.pause = null; R.drin = true; R.freude = S.min + zwischen(regeln.freudeAlle); R.spontan = S.min + zwischen(spontan.abstand); R.idee = S.min + 21; R.blick = S.min + 30; R.puls = S.min; R.geschwister = []; R.blasen = []; folge(G.karte, R.p, true); S.x = R.p.x; S.y = R.p.y;
+  const o = G.karte.orte.elternbett; Object.assign(R.p, { x: o.x, y: o.y + 8 }); Object.assign(R.kind, { x: o.x - 8, y: o.y + 8 }); R.spur = []; R.weg = null; R.pause = null; R.drin = true; R.freude = S.min + zwischen(regeln.freudeAlle); R.spontan = S.min + zwischen(spontan.abstand); R.quatsch = S.min + quatschPause(); R.idee = S.min + 21; R.blick = S.min + 30; R.puls = S.min; R.geschwister = []; R.blasen = []; folge(G.karte, R.p, true); S.x = R.p.x; S.y = R.p.y;
   const frei = buecher.map((_, i) => i).filter((i) => !S.buecher.includes(buecher[i].titel)); S.buch = frei.length && Math.random() < 0.75 ? (([x, y]) => ({ nr: wahl(frei), x, y }))(wahl(G.karte.buchplaetze)) : null;
   Sonder.auslosen(); tagesplan();
   await blende(K.titel, K.motto, 3200); await filmTag(K); await Sonder.morgen();
@@ -216,8 +218,8 @@ const auffuellen = (q, n) => { for (const b in q.k) q.k[b] = Math.max(q.k[b], n)
 const brichSpielAb = () => { if (G.S.spiel.id) Bande.brichAb(); };
 // Spielminuten in dt Sekunden. Entspanntheit bremst nur die Uhr, nicht die Figuren. In Pausen für dich läuft sie schneller
 export const minutenIn = (dt, pause = false) => dt * 60 / cfg.sekundenProStunde * (pause ? 3.2 : uhrFaktor(level('entspanntheit')));
-// „Mut“ lässt die Nähe länger reichen, „Probieren“ macht länger satt: 3 % je Level des jeweiligen Kindes
-const RUHIGER = { naehe: 'mut', hunger: 'essen' };
+// „Mut“ lässt die Nähe länger reichen, „Probieren“ macht länger satt, mit „Albernheit“ wird es nicht so schnell langweilig: 3 % je Level des jeweiligen Kindes
+const RUHIGER = { naehe: 'mut', hunger: 'essen', luft: 'albern' };
 export const brauchtFaktor = (q, b) => RUHIGER[b] ? 1 - level(`kind${q.nr}:${RUHIGER[b]}`) * 0.03 : 1;
 function tick(dt) {
   const S = G.S, K = G.kapitel, min = minutenIn(dt, !!R.pause), h = min / 60, k = G.karte, P = R.p;
@@ -325,7 +327,7 @@ function ereignisse() {
   }
   if (S.min > cfg.bettzeitAb && !alleImBett() && !S.sperre.bettinfo && !K.quests.some((q) => S.quests.some((x) => x.id === q.id))) { S.sperre.bettinfo = 1; melde('info', 'Bettzeit', mehrere() ? `Die gefährlichste Stunde des Tages, mal ${kinder().length}. Jedes Kind einzeln oder, mutig, alle auf einmal. Und wenn {partner} da ist: teilt euch auf.` : 'Die gefährlichste Stunde des Tages. {kind} ist „gar nicht müde“.'); }
   if (S.min > R.freude && dabei().length && !schreit() && !S.alarm.art) freude();
-  if (mehrere() && S.min - R.puls >= 1) { const h = Math.min(30, S.min - R.puls) / 60, da = G.partnerDa(); R.puls = S.min; if (Bande.alarmTick(h, da && S.team.kraft > 15) && R.pause) pauseAus(); const t = Team.teamTick(h, da); if (t === 'bett' && alleImBett()) return tu(alleSchlafen); if (!R.pause) { const a = S.alarm.art; Bande.alarmPruefen(h); if (!a && S.alarm.art) R.weg = null; } else if (alleImBett()) { Bande.alarmPruefen(h); if (S.alarm.art) pauseAus(); } }
+  if (S.min - R.puls >= 1) { const h = Math.min(30, S.min - R.puls) / 60, da = G.partnerDa(); R.puls = S.min; if (Bande.alarmTick(h, da && S.team.kraft > 15) && R.pause) pauseAus(); const t = mehrere() && Team.teamTick(h, da); if (t === 'bett' && alleImBett()) return tu(alleSchlafen); if (!R.pause) { const a = S.alarm.art; Bande.alarmPruefen(h); if (!a && S.alarm.art) R.weg = null; } else if (alleImBett()) { Bande.alarmPruefen(h); if (S.alarm.art) pauseAus(); } }
   if (S.spiel.id && (S.min >= S.spiel.bis || Bande.spielPaar().some((q) => q.schreit || q.ort !== 'dabei'))) { const [a, b] = Bande.spielPaar(); if ([a, b].some((q) => q.ort !== 'dabei')) return Bande.brichAb(); const wie = Bande.ausgang(a, b); if (wie !== 'gut' && R.pause) pauseAus(); return tu(() => Bande.endet(wie)); }
   if (S.min > R.nochmal && !R.drin && !S.rad) passant();
   if (S.tq.id && S.min > minuten(tqAktiv().frist)) { const q = tqAktiv(); S.tq = tqLeer(); melde('schlecht', `Tagesquest verpasst: ${q.titel}`, wahl(ruf.verpasst), 6000); }
@@ -347,6 +349,7 @@ function ereignisse() {
   }
   if (S.min > R.idee && !S.rad && S.min < 22.5 * 60 && idee()) return;
   if (S.min > R.spontan && umDich().length && !S.rad && S.min < 20 * 60 && S.min - S.letzteQuest > spontan.ruheNachQuest && !schreit()) return spontanes();
+  if (S.min > R.quatsch && R.drin && !S.rad && S.min < 19.5 * 60 && S.min - S.letzteQuest > spontan.ruheNachQuest && !schreit() && quatschMacher().length) return quatsch();
   if (S.min >= cfg.tagEnde && !(S.quest && S.min < 25 * 60)) return tagesende(true);
 }
 // Schwimmbad: nur an Schwimmbadtagen, mit Kind und genug Luft bis zur nächsten festen Quest
@@ -367,6 +370,22 @@ function spontanes() {
   return tu(() => mitFokus(k.nr, async () => {
     const { q, wege } = z, a = arten[q.art], titel = wahl(a.titel); S.fertig.push('s_' + q.id); S.tag.spontan++; S.letzteQuest = S.min; R.weg = null; ton(q.art === 'wut' ? 'weinen' : 'hinweis');
     const e = await spieleSzenen({ id: 's_' + q.id, titel, szenen: situationSzenen(q.text, wege, a) }, 'start', a.icon); if (e === 'gut') { herz(4); lerne('entspanntheit', 1); streue('herz', kindPos(), 4); }
+  }));
+}
+// ---- Quatsch: Ein Kind macht Blödsinn, du bleibst ernst oder lachst mit. Inhalte in daten/quatsch.js
+const albern = (q) => level(`kind${q.nr}:albern`);
+export const quatschMacher = () => umDich().filter((q) => q.stufe >= Quatsch.regeln.abStufe && q.stufe <= Quatsch.regeln.bis);
+export const quatschProTag = (l) => l.some((q) => albern(q) >= Quatsch.regeln.proTag[1]) ? 2 : 1;
+const quatschPause = () => zwischen(Quatsch.regeln.abstand) * Quatsch.regeln.pause(Math.max(1, ...kinder().filter((q) => q.stufe >= Quatsch.regeln.abStufe).map(albern)));
+function quatsch() {
+  const S = G.S, r = Quatsch.regeln, l = quatschMacher(); R.quatsch = S.min + quatschPause(); if (S.tag.quatsch >= quatschProTag(l)) return;
+  const [q] = ziehe(l.map((x) => [x, albern(x)]), 1), nr = Math.floor(Math.random() * Quatsch.auftritte.length), a = Quatsch.auftritte[nr], f = Quatsch.frage;
+  return tu(() => mitFokus(q.nr, async () => {
+    S.tag.quatsch++; S.letzteQuest = S.min; R.weg = null; ton('hinweis'); const wer = albern(q);
+    const i = await dialog({ titel: wahl(f.titel), text: a.text, icon: a.hut, optionen: [{ text: f.ernst, zusatz: `${f.ernstZusatz}. ${skillName('haltung')} Level ${level('haltung')}` }, { text: f.lachen, zusatz: f.lachenZusatz }] });
+    const ernst = !i && await minispiel('Nicht lachen!', { art: 'lachen', auftritt: nr, schwer: wer >= r.schwerAb ? 1 : 0, hinweis: wer >= r.schwerAb ? `${q.name} ist heute besonders albern.` : '' }, level('haltung'), 'haltung'); if (!i) lerne('haltung', ernst ? 2 : 1); vergeht(r.minuten);
+    if (ernst) { const c = wirke(r.ernst); herz(3); return dialog({ titel: 'Ernst geblieben', text: wahl(Quatsch.gut), icon: 'krone', chips: c }); }
+    lerne(`kind${q.nr}:albern`, 2); herz(r.herz(wer)); S.unordnung = Math.round(klemme(S.unordnung + r.unordnung)); streue('herz', kindPos(q), 8); ton('kuss'); await dialog({ titel: 'Gelacht', text: wahl(Quatsch.schlecht), icon: 'herz', chips: [...wirke(r.lachen), ['Unordnung', false]], optionen: [{ text: 'Das war es wert' }] });
   }));
 }
 function freude() {
@@ -525,7 +544,8 @@ async function aufgabe(a, k) {
   if (a.id === 'kochen' && st >= 5) { const i = await dialog({ titel: 'Was kommt auf den Tisch?', icon: 'topf', optionen: speisekarte.map((g) => ({ text: g.name, zusatz: g.text + (g.probe ? ` (${Math.round(chance(g.probe) * 100)} %)` : '') })) }); gericht = speisekarte[i]; }
   const alt = a.spielAlternative, anders = alt && st >= alt.ab && st <= alt.bis && Math.random() < alt.chance, stoer = a.id === 'schlafen' || a.einkauf && !dabei().length ? null : Bande.stoerung(k.nr), grund = anders ? null : erschwernis(a, st, k.merkmale), hart = stoer ? { schwer: (grund?.schwer || 0) + stoer.schwer, wandert: grund?.wandert, text: stoer.text } : grund, hilfe = a.braucht ? Bande.helfer(k) : null, spiel = anders ? { art: alt.art, ...(stoer && { schwer: stoer.schwer, hinweis: stoer.text }) } : hart ? { ...a.spiel, schwer: (a.spiel.schwer || 0) + hart.schwer, wandert: hart.wandert, hinweis: hart.text } : a.spiel;
   if (a.id === 'schlafen' && abend() && st >= 4) { const z = await minispiel('Zähne putzen', { art: 'zaehne' }, level('verhandeln'), 'verhandeln'); lerne('verhandeln', z ? 2 : 1); lerne('kind:geduld', 1); vergeht(z ? 8 : 18); if (z) herz(regeln.aufgabeGut); else melde('schlecht', 'Zähne: ungefähr geputzt', 'Die vorderen. Statistisch gesehen fallen die eh raus.'); }
-  if (!(l >= 7 && !hart?.wandert && Math.random() < 0.3)) ok = await minispiel(name, spiel, Math.min(10, l + (hilfe ? 1 : 0)), a.skill); else melde('info', 'Im Halbschlaf erledigt', `${a.name} auf Level ${l}. Du hast nicht mal hingesehen.`);
+  const erzaehlt = a.id === 'schlafen' && abend() && await gutenachtgeschichte(k);
+  if (!(l >= 7 && !hart?.wandert && Math.random() < 0.3)) ok = await minispiel(name, spiel, Math.min(10, l + (hilfe ? 1 : 0) + (erzaehlt ? Erzaehlt.regeln.leichter : 0)), a.skill); else melde('info', 'Im Halbschlaf erledigt', `${a.name} auf Level ${l}. Du hast nicht mal hingesehen.`);
   if (a.verbrauch) for (const [v, n] of Object.entries(a.verbrauch)) S.inv[v] -= n;
   S.tag.taten++; S.gesamt.taten[a.id] = (S.gesamt.taten[a.id] || 0) + 1; lerne(a.skill, ok ? 2 : 1);
   if (a.id === 'schlafen') return schlafGelegt(a, k, ok);
@@ -546,6 +566,13 @@ async function aufgabe(a, k) {
 }
 const abend = () => G.S.min >= cfg.bettzeitAb;
 const festOffen = () => G.S.quest || G.kapitel.quests.some((q) => G.S.quests.some((x) => x.id === q.id && alleQuests.get(x.id).ausloeser === 'zeit'));
+// Ab und zu will das Kind vor dem Einschlafen eine neue Geschichte. Gelingt sie, wird es müder und das Rausschleichen leichter
+async function gutenachtgeschichte(k) {
+  const S = G.S, r = Erzaehlt.regeln, t = Erzaehlt.abend; if (k.stufe < r.abStufe || S.tag.geschichte || Math.random() >= r.chance) return false; S.tag.geschichte = 1;
+  if (await dialog({ titel: t.titel, text: t.text, icon: 'buch', optionen: [{ text: t.ja, zusatz: `${t.jaZusatz}. ${skillName('erzaehlen')} Level ${level('erzaehlen')}` }, { text: t.nein, zusatz: t.neinZusatz }] })) return false;
+  const ok = await minispiel('Und dann?', { art: 'unddann' }, level('erzaehlen'), 'erzaehlen'); lerne('erzaehlen', ok ? 3 : 1); vergeht(r.minuten[ok ? 0 : 1]); if (ok) { k.k.muede = klemme(k.k.muede - r.muede); k.k.naehe = klemme(k.k.naehe + 12); herz(regeln.aufgabeGut); }
+  await dialog({ titel: ok ? 'z z z' : 'Hellwach', text: wahl(ok ? t.gut : t.schlecht), icon: ok ? 'mond' : 'ausruf' }); return ok;
+}
 async function schlafGelegt(a, k, ok) {
   const S = G.S; if (!ok) { vergeht(25); melde('schlecht', 'Fehlstart', wahl(a.schlecht), 0, a.skill); wirkeStill('ruhe', -4); return; }
   vergeht(a.minuten); herz(regeln.aufgabeGut + 2); melde('gut', mehrere() ? `${k.name} schläft` : 'Es schläft', wahl(a.gut), 0, a.skill);
@@ -593,7 +620,7 @@ async function fahreZu(a) {
 function angebote() {
   const S = G.S, K = G.kapitel, st = K.stufe, P = R.p, o = G.karte.orte, l = [], da = dabei().length > 0, um = umDich(), frei = (k) => (S.sperre[k] || 0) <= S.min, bei = (n, r) => o[n] && nah(P, o[n], r);
   if (R.pause) return [{ text: 'Aufhören', tu: () => { R.pause = null; $('balken').hidden = true; } }];
-  for (const n of S.alarm.wer) if (S.alarm.art === 'nacht' ? bei('kinderbett', 30) : true) l.push({ text: `${kindNr(n).name} beruhigen`, zusatz: S.alarm.wer.length < kinder().length ? `Sonst steckt es an, gegen ${uhr(S.alarm.um)}` : 'Jetzt sind es alle', not: 140, tu: () => tu(() => Bande.beruhige(n)) });
+  for (const n of S.alarm.wer) if (S.alarm.art === 'nacht' ? bei('kinderbett', 30) : true) l.push({ text: `${kindNr(n).name} beruhigen`, zusatz: !mehrere() ? 'Wut. Große Wut' : S.alarm.wer.length < kinder().length ? `Sonst steckt es an, gegen ${uhr(S.alarm.um)}` : 'Jetzt sind es alle', not: 140, tu: () => tu(() => Bande.beruhige(n)) });
   const z = questZiel(); if (z && bei(z.gehe, 24)) return [{ text: 'Quest!', icon: 'ausruf', tu: () => tu(ankunft) }];
   { const q = tqAktiv(); if (q && nah(P, tqOrt(q), 24)) { const von = tqVon(q); l.push(S.min < Math.max(von, S.tq.ab) ? { text: q.titel, matt: true, not: 1, tu: () => melde('info', q.titel, S.min < von ? `Geht erst ab ${uhr(von)}.` : `Kurz durchatmen. Nächster Anlauf ab ${uhr(S.tq.ab)}.`) } : { text: `Tagesquest: ${q.titel}`, not: 58, tu: () => tu(tqSchritt) }); } }
   for (const a of alltag) {
@@ -623,7 +650,7 @@ function angebote() {
   for (const k of kniffe) if (bei(k.ort) && kniffDa(k, st)) l.push({ text: k.name, zusatz: `${skillName(k.skill)} Level ${level(k.skill)}, ${k.minuten} Minuten`, not: 16, tu: () => kniff(k) });
   for (const t of Freunde.aktionen()) if (bei(t.ort) && Freunde.darf(t)) l.push({ text: t.name, zusatz: t.haken || (t.minuten ? `${t.minuten} Minuten` : 'Schauplatz: Hier wird es ernst'), not: t.haken ? 20 : 31, tu: () => tu(async () => { R.weg = null; if (t.schauplatz) { S.sperre['m_' + t.id] = S.min + t.sperre; await schau.starte(t.schauplatz); return; } if (await Freunde.triff(t) === 'gut') streue(t.icon, R.p, 6); }) });
   if (bei('sofa') && mehrere() && !partnerDa() && da && S.kap >= S.team.notruf) l.push({ text: 'Notruf an {partner}', zusatz: `„Kannst du früher kommen?“ ${Math.round(Team.notrufChance() * 100)} %`, not: 27, tu: () => tu(Team.notruf) });
-  if (bei('sofa')) { l.push({ text: 'Freunde anrufen', zusatz: 'Oder Besuch einladen', not: 26, tu: () => tu(Freunde.telefonMenue) }); if (S.unordnung >= unordnung.sichtbarAb) l.push({ text: 'Aufräumen', zusatz: 'Hier war Besuch', not: 42, tu: () => tu(Freunde.aufraeumen) }); }
+  if (bei('sofa')) { l.push({ text: 'Freunde anrufen', zusatz: 'Oder Besuch einladen', not: 26, tu: () => tu(Freunde.telefonMenue) }); if (S.unordnung >= unordnung.sichtbarAb) l.push({ text: 'Aufräumen', zusatz: 'Spielzeug bis zur Decke', not: 42, tu: () => tu(Freunde.aufraeumen) }); }
   if (bei('elternbett') && !S.alarm.art && (alleImBett() || S.min > 21.5 * 60) && !S.quest) l.push({ text: 'Schlafen gehen', not: 50, tu: () => tagesende(false) });
   if (bei('rad') && !S.rad) l.push({ text: 'Lastenrad', not: 28, tu: () => { S.rad = true; ton('klick'); melde('info', 'Lastenrad', 'Schneller als das Auto. Und niemand sagt „Sind wir da?“, weil der Fahrtwind es verschluckt.', 2600); } });
   if (bei('auto') && da && st >= 2) l.push({ text: 'Ausflug', not: 27, tu: ausflug });
@@ -646,7 +673,7 @@ function hinweise() { // wohin als Nächstes: Pfeil, Text und kleine Bilder übe
   for (const [b, v, w] of not) if (v < 50) { const a = stat(b, w); if (a && R.hinweise.length < 4 && !R.hinweise.some(([q]) => q === a.ort[0])) R.hinweise.push([a.ort[0], KINDBEDARF[b][1]]); }
   if (Sonder.schneit()) for (const t of Freunde.aktionen()) if (!t.haken && R.hinweise.length < 5 && Freunde.darf(t) && !R.hinweise.some(([q]) => q === t.ort)) R.hinweise.push([t.ort, t.icon]);
   const zeig = ([b, v, w]) => { const n = kindNr(w).name; if (b === 'naehe') { R.ziel ||= { x: R.p.x, y: R.p.y - 14, icon: 'herz', text: `${n} braucht dich: Trösten` }; return; } const a = stat(b, w); if (!a) return; if (a.verbrauch && Object.entries(a.verbrauch).some(([q, m]) => S.inv[q] < m)) return setz('supermarkt', 'moehre', 'Vorräte alle: Supermarkt'); setz(a.ort[0], KINDBEDARF[b][1], `${n}: ${a.name}`); };
-  if (S.alarm.art) { const k = kindNr(S.alarm.wer[0]), wo = S.alarm.art === 'nacht' ? o.kinderbett : kindPos(k); R.ziel = { x: wo.x, y: wo.y, icon: 'alarm', text: `${namen(S.alarm.wer.map(kindNr))} beruhigen${S.alarm.wer.length < kinder().length ? `, bis ${uhr(S.alarm.um)}` : ''}` }; }
+  if (S.alarm.art) { const k = kindNr(S.alarm.wer[0]), wo = S.alarm.art === 'nacht' ? o.kinderbett : kindPos(k); R.ziel = { x: wo.x, y: wo.y, icon: 'alarm', text: `${namen(S.alarm.wer.map(kindNr))} beruhigen${mehrere() && S.alarm.wer.length < kinder().length ? `, bis ${uhr(S.alarm.um)}` : ''}` }; }
   const q = questZiel(); if (q) setz(q.gehe, 'ausruf', fuelle(q.hinweis));
   if (!R.ziel && not[0]?.[1] < 14) zeig(not[0]);
   const heute = tqAktiv(); if (!R.ziel && heute && S.tq.zeigen && S.min >= Math.max(tqVon(heute), S.tq.ab) && (!not[0] || not[0][1] >= 25)) { const p = tqOrt(heute); R.ziel = { x: p.x, y: p.y, icon: 'stern', text: '', still: true }; }

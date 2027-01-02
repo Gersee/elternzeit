@@ -1,6 +1,11 @@
 // Kleine Pixelbilder, 8x8. Buchstabe = Farbe, Punkt = leer. Eine dunkle Kontur kommt automatisch dazu.
 export const FARBEN = { k: '#22313a', w: '#ffffff', r: '#e5484d', o: '#f58b3c', y: '#ffc93c', g: '#6bb04a', G: '#3b7a3a', b: '#4f9fd8', B: '#2c5f8f', n: '#a86b3c', N: '#6b4226', p: '#ff9db0', s: '#f6cba4', l: '#dfe6e8', m: '#93a4ab', c: '#9fe0e6', v: '#9277c9' };
 const B = {
+  unterhose: 'wwwwwwww/wrwwwwrw/wwwwwwww/wwrwwrww/.wwwwww./..wwww../...ww.../........', ballon: '..rrr.../.rwrrr../.rrrrr../.rrrrr../..rrr.../...m..../....m.../...m....',
+  hund: 'N.....N./NnnnnnN./nknnnkn./nnnnnnn./nnwkwnn./.nwwwn../.nnpnn../........', lampe: '...m..../...m..../..yyy.../.yyyyy../yyyyyyy./..www.../...w..../........',
+  kaese: '......../.....yy./...yyyyy/.yyyyoyy/yyyyyyyy/yyoyyyoy/yyyyyyyy/........', opa: '..lll.../.lsssl../.sksks../.ssnss../.lllll../..lll.../.BBBBB../BBBBBBB.',
+  fahrrad: '......../.rr..kk./..r...k./..rrrr../.kkrrkk./k..kk..k/k..kk..k/.kk..kk.', muschel: '......../..p.p.../.pwpwpp./.pwpwpwp/.pwpwpwp/..wpwpw./...ppp../........',
+  eimer: '..mmmm../.m....m./rrrrrrrr/yyyyyyyy/.yyyyyy./.yyyyyy./..yyyy../........',
   flasche: '..oo..../..oo..../.wwww.../.wllw.../.wwww.../.wwww.../.wwww.../.wwww...', windel: '......../wwwwwwww/bwwwwwwb/wwwwwwww/.wwwwww./..wwww../...ww.../........',
   mond: '..yyy.../.yy...../yy....../yy....../yy....../yyy...y./.yyyyy../..yyy...', herz: '......../.rr..rr./rprrrrrr/rrrrrrrr/.rrrrrr./..rrrr../...rr.../........',
   baum: '..ggg.../.ggggg../gggggGg./ggGgggg./.ggggg../...n..../...n..../...n....', bett: '......../n......./n......./nwwbbbbb/nwwbbbbb/nnnnnnnn/n......n/........',

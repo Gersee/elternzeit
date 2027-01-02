@@ -10,41 +10,43 @@ import { iconCanvas } from './icons.js';
 import { ton, vibriere } from './ton.js';
 import { haufen, greife, wurf } from './wuehlen.js';
 
-const B = 170, H = 132;
-// aufbau(p, x) liefert tick(dt, zeiger, rest 0-1) -> true | false | undefined. zeiger = { x, y, unten, taste }
+export const B = 170, H = 132;
+// aufbau(p, x, sag) liefert tick(dt, zeiger, rest 0-1) -> true | false | undefined. zeiger = { x, y, unten, taste, tasten }
+// zeiger.tipp = { x, y }, wenn der Finger gerade aufgesetzt hat, zeiger.druck = gerade gedrückte Taste. Beides gilt nur für ein Bild, auch wenn es kürzer war
+// zeiger.schluss = eigener Satz am Ende statt „Geschafft!“
 // greifen: true = Pfeiltasten bewegen nur, die Leertaste hält fest. Sonst gilt jede Pfeiltaste auch als Druck
-function flaeche(titel, hinweis, zeit, aufbau, greifen = false) {
+export function flaeche(titel, hinweis, zeit, aufbau, greifen = false) {
   return new Promise((fertig) => {
     const c = el('canvas', { width: B * 3, height: H * 3, 'aria-label': titel }), info = el('p', { class: 'info' }, hinweis), band = el('b'), x = c.getContext('2d');
     c.style.cssText = 'width:100%;aspect-ratio:170/132;max-height:52dvh;object-fit:contain;touch-action:none;display:block;image-rendering:pixelated;margin:auto';
     oeffne(el('div', { class: 'spiel', tabindex: -1, autofocus: true }, el('h2', {}, titel), pauseKnopf(), spielKopf(), info, c, el('div', { class: 'uhrband' }, band)), titel);
     x.scale(3, 3); x.imageSmoothingEnabled = false;
-    const p = (a, b, w, h, f) => { x.fillStyle = f; x.fillRect(a, b, w, h); }, z = { x: B / 2, y: H - 20, unten: false }, tasten = new Set(), sag = (t) => { info.textContent = t; };
+    const p = (a, b, w, h, f) => { x.fillStyle = f; x.fillRect(a, b, w, h); }, z = { x: B / 2, y: H - 20, unten: false, tasten: new Set(), tipp: null, druck: '' }, tasten = z.tasten, sag = (t) => { info.textContent = t; };
     const ort = (e) => { const r = c.getBoundingClientRect(), s = Math.min(r.width / B, r.height / H); z.x = klemme((e.clientX - r.left - (r.width - B * s) / 2) / s, 0, B); z.y = klemme((e.clientY - r.top - (r.height - H * s) / 2) / s, 0, H); };
-    c.addEventListener('pointerdown', (e) => { e.preventDefault(); z.unten = true; z.taste = false; ort(e); try { c.setPointerCapture(e.pointerId); } catch { /* egal */ } });
+    c.addEventListener('pointerdown', (e) => { e.preventDefault(); z.unten = true; z.taste = false; ort(e); z.tipp = { x: z.x, y: z.y }; try { c.setPointerCapture(e.pointerId); } catch { /* egal */ } });
     c.addEventListener('pointermove', (e) => { if (z.unten || e.pointerType === 'mouse') ort(e); }); c.addEventListener('pointerup', () => { z.unten = false; }); c.addEventListener('pointercancel', () => { z.unten = false; });
-    const td = (e) => { if (e.code.startsWith('Arrow') || e.code === 'Space') { e.preventDefault(); tasten.add(e.code); } }, tu = (e) => tasten.delete(e.code);
+    const td = (e) => { if (e.code.startsWith('Arrow') || e.code === 'Space') { e.preventDefault(); if (!e.repeat) z.druck = e.code; tasten.add(e.code); } }, tu = (e) => tasten.delete(e.code);
     document.addEventListener('keydown', td, true); document.addEventListener('keyup', tu, true);
     const tick = aufbau(p, x, sag); let rest = zeit, t0 = performance.now(), an = true;
     const bild = async (t) => {
       if (!an) return; const dt = Math.min(0.05, (t - t0) / 1000); t0 = t; if (G.pausiert) return void requestAnimationFrame(bild); rest -= dt; band.style.width = klemme(rest / zeit * 100) + '%';
       const v = 95 * dt; if (greifen && (tasten.size || z.taste)) { z.taste ||= true; z.unten = tasten.has('Space'); } if (tasten.size) { if (!greifen) z.unten = true; if (tasten.has('ArrowLeft')) z.x -= v; if (tasten.has('ArrowRight')) z.x += v; if (tasten.has('ArrowUp')) z.y -= v; if (tasten.has('ArrowDown')) z.y += v; z.x = klemme(z.x, 0, B); z.y = klemme(z.y, 0, H); }
-      let e = tick(dt, z, rest / zeit); if (e === undefined && rest <= 0) e = false;
+      let e = tick(dt, z, rest / zeit); z.tipp = null; z.druck = ''; if (e === undefined && rest <= 0) e = false;
       if (e === undefined) return requestAnimationFrame(bild);
-      an = false; document.removeEventListener('keydown', td, true); document.removeEventListener('keyup', tu, true); sag(e ? 'Geschafft!' : 'Das war wohl nichts.'); ton(e ? 'gut' : 'schlecht'); vibriere(e ? 20 : 80); await warte(700); schliesse(); fertig(e);
+      an = false; document.removeEventListener('keydown', td, true); document.removeEventListener('keyup', tu, true); sag(z.schluss || (e ? 'Geschafft!' : 'Das war wohl nichts.')); ton(e ? 'gut' : 'schlecht'); vibriere(e ? 20 : 80); await warte(700); schliesse(); fertig(e);
     };
     requestAnimationFrame(bild);
   });
 }
 const zappel = () => eigen().reduce((s, e) => s + (e.zappelig || 0), 0);
 const ruhig = (lvl) => klemme(level('kind:geduld') * 0.09 + lvl * 0.06 - zappel() * 0.15, 0, 1.1);
-const kopf = (p, l, x, y, offen, augen = 1) => { // großes Gesicht, Mitte x/y
+export const kopf = (p, l, x, y, offen, augen = 1) => { // großes Gesicht, Mitte x/y
   p(x - 41, y - 40, 82, 80, '#2b2634'); p(x - 40, y - 39, 80, 78, l.haut); p(x - 47, y - 6, 8, 16, '#2b2634'); p(x - 46, y - 5, 7, 14, l.haut); p(x + 39, y - 6, 8, 16, '#2b2634'); p(x + 39, y - 5, 7, 14, l.haut);
   p(x - 40, y - 39, 80, 18, l.haar); p(x - 40, y - 22, 8, 14, l.haar); p(x + 32, y - 22, 8, 14, l.haar); p(x - 12, y - 22, 20, 5, l.haar);
   for (const s of [-1, 1]) { if (augen) { p(x + s * 18 - 3, y - 8, 6, 10, '#22313a'); p(x + s * 18 - 2, y - 7, 2, 3, '#fff'); } else p(x + s * 18 - 5, y - 3, 10, 2, '#22313a'); p(x + s * 27 - 5, y + 8, 10, 5, '#f09a86'); }
   const h = offen * 17; p(x - 14, y + 13, 28, 4 + h, '#2b2634'); if (h > 3) { p(x - 12, y + 15, 24, h, '#8f2f3b'); p(x - 7, y + 12 + h, 14, 3, '#e5706b'); }
 };
-const zeig = (x, icon, a, b, g) => x.drawImage(iconCanvas(icon), Math.round(a - 5 * g), Math.round(b - 5 * g), 10 * g, 10 * g);
+export const zeig = (x, icon, a, b, g) => x.drawImage(iconCanvas(icon), Math.round(a - 5 * g), Math.round(b - 5 * g), 10 * g, 10 * g);
 
 // ---- Milchgebiss: 8 Zähne oben, 8 unten. Maße in Pixeln, von links nach rechts symmetrisch
 const FORM = [['backe', 15, 17], ['eck', 12, 20], ['schneide', 12, 20], ['schneide', 16, 23]], FORM_U = [['backe', 16, 16], ['eck', 12, 18], ['schneide', 12, 18], ['schneide', 12, 18]];

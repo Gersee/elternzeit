@@ -43,6 +43,14 @@ export const MINISPIELE = {
   suchen: { name: 'Wo ist es?', text: 'Kram beiseiteziehen, bis das Gesuchte frei liegt, dann antippen. Das Kind wirft Neues dazu.' },
   jonglieren: { name: 'Beides gleichzeitig', text: 'In der Videokonferenz Chef und Kind abwechselnd bei Laune halten und die Kamera ausschalten, wenn das Kind ins Bild läuft.' },
   flecken: { name: 'Das muss raus', text: 'Flecken wegwischen und den vollen Lappen rechtzeitig im Eimer auswaschen. Das Kind macht neue.' },
+  lachen: { name: 'Nicht lachen!', text: 'Das Kind regiert mit Unterhose auf dem Kopf, und du musst ernst bleiben. Immer den Mundwinkel festhalten, der gerade nach oben zuckt, links oder rechts. Ist der Lachdruck voll, prustest du los: gut fürs Herz, schlecht fürs Wohnzimmer. Ab „Albernheit“ 5 schwerer.' },
+  kiste: { name: 'Ab in die Kiste', text: 'Aufräumen auf Zeit: Spielzeug nach links wischen, Wäsche nach rechts, Müll nach unten. Das Kind räumt zwischendurch mit, mal hinein, mal wieder heraus.', zusatz: ['kind:selbst'] },
+  leiser: { name: 'Leiser als du', text: 'Wutanfall. Die eigene Stimme mit dem Finger immer knapp unter dem Geschrei halten und es so nach unten führen. Zu laut macht es schlimmer, zu leise kommt nicht an.', zusatz: ['kind:geduld'] },
+  unddann: { name: 'Und dann?', text: 'Dreimal ein Bild wählen, daraus wird eine Gutenachtgeschichte. Danach fragt das Kind nach Farbe, Namen und Anzahl. Beim zweiten Widerspruch sitzt es senkrecht im Bett. Gelingt die Geschichte, ist das Kind müder und das Rausschleichen leichter.' },
+  guckmal: { name: 'Guck mal da!', text: 'An der Kasse wandert der Blick des Kindes zu den Süßigkeiten. Auf Ballon, Hund oder Opa tippen, bevor er ankommt. Nichts wirkt zweimal hintereinander.', zusatz: ['kind:geduld'] },
+  burg: { name: 'Burg gegen Meer', text: 'Eimer auf die drei Türme ziehen und den Graben ausheben. Drei Wellen kommen, jede größer. Steht danach noch genug, ist es geschafft. Das Kind drückt Muscheln hinein oder setzt sich drauf.', zusatz: ['kind:selbst'] },
+  schneeball: { name: 'Schneeballschlacht', text: 'Ziehen, zielen, loslassen und rechtzeitig ducken. Gewinnst du zu hoch, kippt die Laune. Am besten gewinnt das Kind knapp.' },
+  rodeln: { name: 'Rodelpartie', text: 'Den Schlitten um Bäume, Hunde und Väter lenken. Das Kind lehnt sich mit, meist in die falsche Richtung. Beim dritten Zusammenstoß landet ihr im Busch.', zusatz: ['kind:mut'] },
   querbett: { name: 'Quer im Bett', text: 'Abends liegt schon ein Kind im Elternbett. Kind, Partner, dich und alle Kuscheltiere drehen und verschieben, bis alle hineinpassen. Keine Uhr, aber mit jedem Handgriff am Kind schläft es leichter. Wird es wach, ist es vorbei. Wer aufs Sofa ausweicht, spielt nicht.' },
 };
 // Minispiele, die direkt im Code gestartet werden: [Datei in js/, Minispiel, Skill, wo, [Punkte geschafft, nicht geschafft], steigt außerdem]
@@ -52,6 +60,8 @@ export const FEST_SPIELE = [
   ['spiel.js', 'jonglieren', 'multitasking', 'Arbeit: im Homeoffice oder mit Kind im Büro', [3, 1]],
   ['spiel.js', 'schleichen', 'einschlafen', 'Alltag: alle Kinder zugleich ins Bett', [3, 1]],
   ['spiel.js', 'querbett', 'logistik', 'Abends: Besetzt, ab und zu, sobald ein Kind 1 Jahr alt ist', [3, 1]],
+  ['spiel.js', 'lachen', 'haltung', 'Alltag: Quatsch, ab und zu zu Hause, ab 1 Jahr, mit hoher „Albernheit“ öfter', [2, 1]],
+  ['spiel.js', 'unddann', 'erzaehlen', 'Alltag: ab und zu abends vor dem Schlafenlegen, ab 2 Jahren', [3, 1]],
   ['geschwister.js', 'takt', 'beruhigen', 'Geschwister: nachts aufgewacht', [2, 1]],
 ];
 // Alles, was im Code feste Punkte bringt: [Datei in js/, Skill, wofür]
@@ -67,6 +77,9 @@ export const FEST_PUNKTE = [
   ['geschwister.js', 'haltung', 'Familienregeln am Spielteppich festlegen (+1)'],
   ['geschwister.js', 'kind0:selbst', 'großes Kind hilft beim kleinen (+1)'],
   ['spiel.js', 'multitasking', 'Videokonferenz oder Kind im Büro (+3, sonst +1)'],
+  ['spiel.js', 'haltung', 'bei Quatsch ernst bleiben (+2, sonst +1)'],
+  ['spiel.js', 'kind:albern', 'zusammen lachen, wenn das Kind Quatsch macht (+2)'],
+  ['spiel.js', 'erzaehlen', 'Gutenachtgeschichte erfinden (+3, sonst +1)'],
   ['spiel.js', 'improvisation', 'Anziehen beim Rausgehen (+1)'],
   ['spiel.js', 'kind:selbst', 'Anziehen beim Rausgehen (+1)'],
   ['spiel.js', 'entspanntheit', 'gelungene spontane Situationen (+1), Pausen zu Ende bringen (+1, ohne Kind +2)'],
@@ -122,7 +135,7 @@ const zeigProben = (m) => [...m].map(([k, w]) => `${skillName(k)} (${spanne(w)})
 const zeigSpiele = (m) => [...m].flatMap(([k, arten]) => [...new Set(arten)].map((a) => `${k ? skillName(k) : 'kein Skill'} (Minispiel „${MINISPIELE[a].name}“)`));
 const hilft = (a) => liste([...zeigProben(a.proben), ...zeigSpiele(a.spiele), ...[...a.orte].map((o) => `Schauplatz „${ortName(o)}“`)]);
 const steigt = (a) => liste([...a.plus].map(([k, n]) => `${skillName(k)} +${n}`));
-const ausWegen = (wege, effekte = []) => auswerten([{ optionen: wege.map(([, s, w]) => ({ probe: [s, w] })) }], effekte);
+const ausWegen = (wege, effekte = []) => auswerten([{ optionen: wege.map(([, s, w, , , extra]) => ({ ...(w.art ? { spiel: w, skill: s } : { probe: [s, w] }), effekt: extra })) }], effekte);
 
 // ---- Quests
 const AUSLOESER = { tuer: 'beim Rausgehen', abend: 'abends, wenn das Kind schläft', nacht: 'nachts', date: 'am geplanten Abend zu zweit', meilenstein: 'eigener Meilenstein jüngerer Kinder', folge: 'als Folge eines Ereignisses' };
@@ -160,21 +173,24 @@ function tagesquestTeil() {
 }
 
 // ---- Minispiele: alle Einsätze aus den Daten und aus dem Code
+// extra = was außer dem eingesetzten Skill steigt: [Skill, Punkte, Skill, Punkte, ...]
+const plusAus = (e) => { const l = Object.entries(e?.kxp || {}).flatMap(([k, n]) => ['kind:' + k, n]); return l.length ? l : undefined; };
 function einsaetze() {
-  const l = [], szenen = (bereich, sz, p = [3, 1]) => { for (const s of sz) for (const o of s.optionen || []) if (o.spiel) l.push({ art: o.spiel.art, skill: o.skill, bereich, p }); };
+  const l = [], szenen = (bereich, sz, p = [3, 1]) => { for (const s of sz) for (const o of s.optionen || []) if (o.spiel) l.push({ art: o.spiel.art, skill: o.skill, bereich, p: o.punkte || p }); };
   for (const a of alltag) for (const art of new Set([a.spiel.art, a.spielAlternative?.art].filter(Boolean))) l.push({ art, skill: a.skill, bereich: `Alltag: ${a.name}`, p: [2, 1] });
   for (const [, art, skill, bereich, p, extra] of FEST_SPIELE) l.push({ art, skill, bereich, p, extra });
   for (const q of quests) szenen(`Quest „${dreh(q.titel)}“`, Object.values(q.szenen));
-  for (const s of schauplaetze) { for (const z of s.ziele || []) if (z.spiel) l.push({ art: z.spiel.art, skill: z.skill, bereich: `Schauplatz „${s.titel}“`, p: [2, 1] }); szenen(`Schauplatz „${s.titel}“`, Object.values(s.szenen || {})); }
-  szenen('Aufräumen nach Besuch', Object.values(unordnung.szenen)); for (const w of alarm.wut.wege) if (w.spiel) l.push({ art: w.spiel.art, skill: w.skill, bereich: 'Geschwister: Wutanfall', p: [2, 1] });
+  for (const s of schauplaetze) { for (const z of s.ziele || []) if (z.spiel) l.push({ art: z.spiel.art, skill: z.skill, bereich: `Schauplatz „${s.titel}“: ${z.name}`, p: z.punkte || [2, 1], extra: plusAus(s.szenen?.[z.dann]?.effekt) }); if (s.amAusgang) l.push({ art: s.amAusgang.spiel.art, skill: s.amAusgang.skill, bereich: `Schauplatz „${s.titel}“: beim Bezahlen, ab ${ALTER[s.amAusgang.ab - 1]}`, p: s.amAusgang.punkte }); szenen(`Schauplatz „${s.titel}“`, Object.values(s.szenen || {})); }
+  for (const o of unordnung.szenen.start.optionen) if (o.spiel) l.push({ art: o.spiel.art, skill: o.skill, bereich: 'Aufräumen nach Besuch, Streichen und Quatsch', p: o.punkte || [3, 1], extra: plusAus(unordnung.szenen[o.dann].effekt) }); for (const w of alarm.wut.wege) if (w.spiel) l.push({ art: w.spiel.art, skill: w.skill, bereich: 'Wutanfall, von 1½ bis 5 Jahren', p: w.punkte || [2, 1], extra: plusAus(w) });
+  for (const q of schnee) for (const [, s, w, , , e] of q.wege || []) if (w.art) l.push({ art: w.art, skill: s, bereich: `Schneetag: ${q.name}, ${alter(q.ab, q.bis)}`, p: [3, 1], extra: plusAus(e) });
   return l;
 }
 function minispielTeil() {
   const alle = einsaetze();
   return Object.entries(MINISPIELE).map(([art, m]) => {
-    const l = alle.filter((e) => e.art === art), ids = [...new Set(l.map((e) => e.skill).filter(Boolean))], a = lesbar(art, 1, 0), b = lesbar(art, 10, 0), extra = [...new Map(l.filter((e) => e.extra).map((e) => [e.extra[0], e])).values()], orte = [...new Set(l.map((e) => e.bereich))], punkte = (i) => spanne(l.map((e) => e.p[i]));
+    const l = alle.filter((e) => e.art === art), ids = [...new Set(l.map((e) => e.skill).filter(Boolean))], a = lesbar(art, 1, 0), b = lesbar(art, 10, 0), extra = [...new Map(l.filter((e) => e.extra).flatMap((e) => Array.from({ length: e.extra.length / 2 }, (_, i) => [e.extra[i * 2], { bereich: e.bereich, id: e.extra[i * 2], n: e.extra[i * 2 + 1] }]))).values()], orte = [...new Set(l.map((e) => e.bereich))], punkte = (i) => spanne(l.map((e) => e.p[i]));
     const je = ids.map((id) => `${skillName(id)} (${new Set(l.filter((e) => e.skill === id).map((e) => e.bereich)).size}×)`);
-    return `### ${m.name}\n\n${m.text}\n\n- **Skills, die helfen:** ${liste(je)}${m.zusatz ? `. Dazu immer: ${liste(m.zusatz.map(skillName))}` : ''}\n- **Was ein höheres Level bringt (Level 1 → 10):** ${a.map(([n, v], i) => `${n} ${v} → ${b[i][1]}`).join(', ')}\n- **Skills, die steigen:** der eingesetzte Skill, +${punkte(0)}${punkte(0) === punkte(1) ? ', auch wenn es schiefgeht' : ` bei Erfolg und +${punkte(1)}, wenn es schiefgeht`}${extra.map((e) => `. Außerdem ${skillName(e.extra[0])} +${e.extra[1]} (${e.bereich})`).join('')}\n- **Kommt vor in:** ${orte.join(' · ')}\n- **Name im Code:** \`${art}\`\n`;
+    return `### ${m.name}\n\n${m.text}\n\n- **Skills, die helfen:** ${liste(je)}${m.zusatz ? `. Dazu immer: ${liste(m.zusatz.map(skillName))}` : ''}\n- **Was ein höheres Level bringt (Level 1 → 10):** ${a.map(([n, v], i) => `${n} ${v} → ${b[i][1]}`).join(', ')}\n- **Skills, die steigen:** der eingesetzte Skill, +${punkte(0)}${punkte(0) === punkte(1) ? ', auch wenn es schiefgeht' : ` bei Erfolg und +${punkte(1)}, wenn es schiefgeht`}${extra.map((e) => `. Außerdem ${skillName(e.id)} +${e.n} (${e.bereich})`).join('')}\n- **Kommt vor in:** ${orte.join(' · ')}\n- **Name im Code:** \`${art}\`\n`;
   }).join('\n');
 }
 
@@ -191,7 +207,7 @@ function gefragt() {
   const z = {}, zaehl = (spalte, ids) => { for (const id of new Set(ids.filter(Boolean).map(normal))) ((z[id] ||= {})[spalte] = (z[id][spalte] || 0) + 1); }, aus = (a) => [...a.proben.keys(), ...a.spiele.keys()];
   for (const q of quests) zaehl('quests', aus(questWert(q))); for (const q of tagesquests) zaehl('tq', q.schritte.flatMap((s) => s.wege.map((w) => w[1]))); for (const q of situationen) zaehl('spontan', q.wege.map((w) => w[1]));
   const sonst = (...ids) => zaehl('sonst', ids); for (const a of alltag) sonst(a.skill); for (const g of speisekarte) sonst(g.probe?.[0]); for (const e of FEST_SPIELE) sonst(e[2]); for (const q of [...jobs, ...treffen, ...schnee, ...Object.values(haken), ...streite, ...fronten]) sonst(...(q.wege || []).map((w) => w[1]));
-  sonst(...komplottWege.map((w) => w[1])); for (const w of alarm.wut.wege) sonst(w.probe?.[0] || w.skill); for (const s of schauplaetze) sonst(...aus(auswerten(Object.values(s.szenen || {}))), ...(s.ziele || []).map((x) => x.skill), ...(s.kinder || []).map((k) => andereKinder[k].skill));
+  sonst(...komplottWege.map((w) => w[1])); for (const w of alarm.wut.wege) sonst(w.probe?.[0] || w.skill); for (const s of schauplaetze) sonst(s.amAusgang?.skill, ...aus(auswerten(Object.values(s.szenen || {}))), ...(s.ziele || []).map((x) => x.skill), ...(s.kinder || []).map((k) => andereKinder[k].skill));
   for (const f of Object.values(jobFrage)) sonst(...aus(auswerten(Object.values(f.szenen)))); for (const q of [betreuung.oma, kitaAnruf.partner, kitaAnruf.bluff]) sonst(q.probe[0]); for (const g of anruf.gruende) sonst(g.hilf[1], g.vertraut[0]); sonst(abendanruf.hilf[1]); sonst(...aus(auswerten(Object.values(unordnung.szenen))));
   for (const l of [zeit.zusammen.jung, zeit.zusammen.wege]) sonst(...l.map((w) => w[1])); sonst('bande:harmonie'); return z;
 }
@@ -211,7 +227,7 @@ const arbeitTeil = () => tabelle(KOPF, [
   ...Object.values(jobFrage).map((f) => { const a = auswerten(Object.values(f.szenen)); return [`**${f.titel}**`, 'morgens, mit 3, 4 und 5 Jahren', hilft(a), steigt(a)]; }),
   ['**Oma anrufen**', 'wenn niemand aufpasst', `${skillName(betreuung.oma.probe[0])} (${betreuung.oma.probe[1]})`, '–'], ['**Kita ruft an**', 'während der Arbeit', liste([kitaAnruf.partner, kitaAnruf.bluff].map((q) => `${skillName(q.probe[0])} (${q.probe[1]})`)), steigt(auswerten([], [{ paar: 5 }]))],
   ...jobs.map((q) => wegeZeile(q, kurz(q.text, 90), q.wo === 'heim' ? 'Homeoffice' : 'Büro'))]);
-const freundeTeil = () => tabelle(KOPF, [...treffen.map((q) => wegeZeile(q, q.name, alter(q.ab, q.bis), [q.gut, q.schlecht])), ...Object.values(haken).map((q) => wegeZeile(q, `Besuch: ${q.titel}`, 'nach einer Einladung', [q.gut, q.schlecht])), (() => { const a = auswerten(Object.values(unordnung.szenen)); return ['**Aufräumen**', 'nach Besuch mit Kindern oder Streichen', hilft(a), steigt(a)]; })()]);
+const freundeTeil = () => tabelle(KOPF, [...treffen.map((q) => wegeZeile(q, q.name, alter(q.ab, q.bis), [q.gut, q.schlecht])), ...Object.values(haken).map((q) => wegeZeile(q, `Besuch: ${q.titel}`, 'nach einer Einladung', [q.gut, q.schlecht])), (() => { const a = auswerten(Object.values(unordnung.szenen)); return ['**Aufräumen**', 'nach Besuch mit Kindern, Streichen oder Quatsch', hilft(a), steigt(a)]; })()]);
 const schneeTeil = () => tabelle(KOPF, schnee.map((q) => wegeZeile(q, q.name, alter(q.ab, q.bis), [q.gut, q.schlecht])));
 const paarTeil = () => '**Deine Gesten**, freigeschaltet durch „Zu zweit bleiben“:\n\n' + tabelle(['Geste', 'Ab Level', 'Wirkung', 'Skills, die steigen'], gesten.map((g) => [dreh(g.name), g.level, wirkungen(g.effekt), steigt(auswerten([], [g.effekt]))]))
   + '\n**Überraschungen vom Partner.** „Zu zweit bleiben“ und „Partner: Denkt an dich“ machen sie wahrscheinlicher, alle Partner-Skills senken die Gefahr, dass etwas schiefgeht:\n\n' + tabelle(['Überraschung', 'Ab Stufe', 'Wirkung', 'Skills, die steigen'], ueberraschungen.map((u) => [dreh(u.titel), u.stufe, wirkungen(u.effekt), steigt(auswerten([], [u.effekt]))]))
@@ -223,7 +239,7 @@ function geschwisterTeil() {
   const h = skillName('bande:harmonie'), x = (n, wo, hilf, st) => [`**${dreh(n)}**`, wo, hilf, st], wege = (w) => hilft(ausWegen(w));
   return tabelle(KOPF, [...streite.map((q) => x(`Streit: ${q.titel}`, 'nach gemeinsamem Spielen', `${wege(q.wege)}, oder selbst klären lassen: ${h} (${selbst.wert})`, h)), ...fronten.map((q) => x(`Neue Baustelle: ${q.titel}`, 'zufällig', wege(q.wege), h)),
     x(`Streiche: ${komplotte.map((k) => k.titel).join(', ')}`, 'nach gemeinsamem Spielen', wege(komplottWege), `${skillName('bande:unfug')}, ${h}`), x('Kind wacht nachts auf', 'abends und nachts', `Beruhigen (Minispiel „${MINISPIELE.takt.name}“)`, `${h}, wenn niemand angesteckt wird`),
-    x('Wutanfall', 'tagsüber', hilft(auswerten([{ optionen: alarm.wut.wege }])), `${h}, wenn niemand angesteckt wird`), x(`Spielteppich: ${zeit.zusammen.name}`, 'mit sehr jungem Geschwisterkind', wege(zeit.zusammen.jung), h), x(`Spielteppich: ${zeit.zusammen.name}`, 'später', wege(zeit.zusammen.wege), h)])
+    x('Wutanfall', 'tagsüber, auch beim ersten Kind allein', hilft(auswerten([{ optionen: alarm.wut.wege }])), `${h}, wenn niemand angesteckt wird`), x(`Spielteppich: ${zeit.zusammen.name}`, 'mit sehr jungem Geschwisterkind', wege(zeit.zusammen.jung), h), x(`Spielteppich: ${zeit.zusammen.name}`, 'später', wege(zeit.zusammen.wege), h)])
     + '\n**Familienwerte fördern:**\n\n' + Object.entries(familienwerte).map(([k, w]) => `- ${skillName('bande:' + k)}: ${w.fuer.map(dreh).join('; ')}`).join('\n') + '\n\n**Rituale** werden durch Familienwerte freigeschaltet:\n\n' + tabelle(['Ritual', 'Nötig', 'Vorteil', 'Preis'], rituale.map((r) => [r.name, `${skillName('bande:' + r.von)} ab Level ${r.ab}`, dreh(r.plus), dreh(r.preis)]));
 }
 function startTeil() {
@@ -267,7 +283,7 @@ const EINLEITUNG = {
   Schauplätze: 'Eigene Karten mit eigener Uhr. Überall hilft „Logistik“, denn du läufst schneller. „Kind: Geduld“ hält dein Kind länger von Verlockungen ab. Wer andere Kinder einfängt, trainiert den genannten Skill bis zu dreimal pro Besuch.',
   'Spontane Situationen': 'Platzen zufällig in den Alltag, höchstens zwei am Tag. Gelingt eine, steigt auch „Entspanntheit“.',
   'Freunde und Besuch': 'Gelungene Treffen trainieren auch „Entspanntheit“. Sie schützt zugleich davor, nach dem Telefonieren am Handy hängen zu bleiben.',
-  Schneetag: 'Gelungene Aktionen trainieren auch „Entspanntheit“.', Geschwister: 'Erst ab zwei Kindern.',
+  Schneetag: 'Gelungene Aktionen trainieren auch „Entspanntheit“.', Geschwister: 'Erst ab zwei Kindern, bis auf den Wutanfall.',
 };
 
 if (import.meta.url === pathToFileURL(process.argv[1] || '').href) { await writeFile(new URL('../docs/SPIELINHALTE.md', import.meta.url), erzeuge()); console.log('docs/SPIELINHALTE.md geschrieben'); }

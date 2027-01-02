@@ -91,6 +91,7 @@ dialog[open] { animation: rein .18s ease-out; }
 .querbett { width: 100%; aspect-ratio: 176/182; max-height: 43dvh; object-fit: contain; touch-action: none; display: block; image-rendering: pixelated; margin: auto; cursor: grab; } .querbett.neben { aspect-ratio: 232/104; } .spiel:has(.querbett) .info { min-height: 2.9em; display: grid; place-content: center; } .schlaftiefe { display: grid; gap: 4px; font-size: 14px; font-weight: 700; } .schlaftiefe .uhrband b { background: var(--blau); }
 .uhrband { height: 10px; border: 2px solid var(--tinte); } .uhrband b { display: block; height: 100%; background: var(--rot); }
 .formular { background: #fff; border: 2px solid #93a4ab; padding: 16px; text-align: left; font-weight: 700; font-size: 17px; min-height: 96px; }
+.geschichte { min-height: 124px; } .bilder { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; } .bilder > :only-child { grid-column: 1 / -1; } .knopf.bild { display: grid; justify-items: center; align-content: center; gap: 6px; text-align: center; min-height: 96px; padding: 8px 4px; font-size: 14px; line-height: 1.15; overflow-wrap: anywhere; hyphens: auto; } .knopf.bild .farbe { width: 44px; height: 44px; border: 3px solid var(--tinte); } .uhrband.schlaf b { background: var(--blau); transition: width .4s; }
 
 /* Ganze Bildschirme */
 #schirm { position: fixed; inset: 0; overflow: auto; background: var(--nacht); color: #fff; touch-action: pan-y; }

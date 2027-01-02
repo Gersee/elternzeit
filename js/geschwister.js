@@ -11,6 +11,7 @@ import { spieleSzenen, situationSzenen } from './quests.js';
 import { minispiel } from './minispiele.js';
 import { grosseFeier } from './anzeigen.js';
 import { ton, vibriere, musik } from './ton.js';
+import { wutKuerzer, wutFrist } from './wirkung.js';
 
 const zwischen = ([a, b]) => a + Math.random() * (b - a), harmonie = () => level('bande:harmonie'), unfug = () => level('bande:unfug');
 const mitPaar = async (a, b, tu) => { const alt = G.paar; G.paar = [a.nr, b.nr]; try { return await tu(); } finally { G.paar = alt; } };
@@ -105,19 +106,19 @@ export function halfMit(h, q) { const S = G.S; S.gesamt.helfer++; h.k.naehe = kl
 
 // ---- Alarm: Ein Kind wacht nachts auf oder hat einen Wutanfall. Dauert es zu lange, steckt es das nächste an
 const nochRuhig = (art) => (art === 'nacht' ? kinder().filter((q) => q.imBett) : dabei().filter((q) => q.stufe >= 3)).filter((q) => !q.alarm);
-const frist = (art) => plus('kette') + (art === 'nacht' ? r.nacht.frist + (harmonie() - 1) * r.nacht.proLevel : r.wut.frist + (harmonie() - 1) * r.wut.proLevel);
+const frist = (art) => plus('kette') + (art === 'nacht' ? r.nacht.frist + (harmonie() - 1) * r.nacht.proLevel : r.wut.frist + (harmonie() - 1) * r.wut.proLevel + wutFrist(level('deeskalation')));
 // Wer wird als Nächstes laut? Chance pro Stunde und Kind
 export const wachChance = (q) => Math.max(0.04, (q.stufe <= 4 ? r.nacht.baby : q.stufe <= 8 ? r.nacht.chance : r.nacht.chance / 2) - (harmonie() - 1) * r.nacht.harmonie) * plus('bett', 1);
 export const wutChance = (q) => q.stufe < r.wut.ab || q.stufe > r.wut.bis || q.spielt ? 0 : r.wut.chance * (Math.min(q.k.hunger, q.k.muede, q.k.naehe) < 30 ? r.wut.not : 1);
 export function alarmPruefen(h) {
-  const S = G.S; if (!S.babys.length || S.alarm.art || S.quest) return;
-  if (alleImBett()) { if (S.tag.wach < r.nacht.hoechstens && S.min > S.tag.bettUm + 30 && S.min < 22.5 * 60) for (const q of kinder()) if (Math.random() < wachChance(q) * h) return schlageAlarm('nacht', q); return; }
-  if (S.tag.wut >= r.wut.proTag || (S.sperre.wut || 0) > S.min || S.min > 20 * 60 || S.min < 7.5 * 60) return; const da = dabei(); if (da.length < 2) return;
+  const S = G.S; const allein = !S.babys.length; if (S.alarm.art || S.quest) return;
+  if (alleImBett()) { if (allein) return; if (S.tag.wach < r.nacht.hoechstens && S.min > S.tag.bettUm + 30 && S.min < 22.5 * 60) for (const q of kinder()) if (Math.random() < wachChance(q) * h) return schlageAlarm('nacht', q); return; }
+  if (S.tag.wut >= (allein ? r.wut.alleinProTag : r.wut.proTag) || (S.sperre.wut || 0) > S.min || S.min > 20 * 60 || S.min < 7.5 * 60) return; const da = dabei(); if (da.length < (allein ? 1 : 2)) return;
   for (const q of da) if (Math.random() < wutChance(q) * h) return schlageAlarm('wut', q);
 }
 export function schlageAlarm(art, q) {
   const S = G.S, t = alarmTexte[art], andere = nochRuhig(art).filter((x) => x.nr !== q.nr); if (S.spiel.id && art === 'wut') brichAb(); delete S.flags.alarm_max; S.alarm = { art, wer: [q.nr], von: S.min, um: S.min + frist(art) }; S.tag[art === 'nacht' ? 'wach' : 'wut']++; if (art === 'wut') S.sperre.wut = S.min + r.wut.pause;
-  ton('weinen'); vibriere([60, 40, 60]); melde('schlecht', namen(t.titel, q), `${namen(wahl(t.start), q, wahl(andere))} Zeit bis ungefähr ${uhr(S.alarm.um)}.`, 7500);
+  ton('weinen'); vibriere([60, 40, 60]); melde('schlecht', namen(t.titel, q), S.babys.length ? `${namen(wahl(t.start), q, wahl(andere))} Zeit bis ungefähr ${uhr(S.alarm.um)}.` : namen(wahl(t.startAllein), q), 7500);
 }
 // Läuft jede Spielminute mit. Liefert true, wenn gerade eines angesteckt wurde
 export function alarmTick(h, partnerDa) {
@@ -125,7 +126,7 @@ export function alarmTick(h, partnerDa) {
   const nacht = a.art === 'nacht'; a.wer = a.wer.filter((n) => nacht ? kindNr(n).imBett : kindNr(n).ort === 'dabei'); if (!a.wer.length) { S.alarm = alarmLeer(); return false; }
   S.b.ruhe = klemme(S.b.ruhe - r.ruheProStunde * a.wer.length * (1 - level('nerven') * 0.06) * h); S.tag.schrei += h * 0.5; if (nacht) S.b.schlaf = klemme(S.b.schlaf + r.nacht.schlaf * h);
   for (const n of a.wer) { const q = kindNr(n); q.k.naehe = klemme(q.k.naehe - 14 * h); }
-  if (!nacht && S.min - a.von > r.wut.vorbei) { for (const n of a.wer) { const q = kindNr(n); q.k.naehe = Math.min(q.k.naehe, 35); } S.alarm = alarmLeer(); melde('info', 'Vorbei', t.vorbei, 6000); return false; }
+  if (!nacht && S.min - a.von > r.wut.vorbei - wutKuerzer(level('deeskalation'))) { for (const n of a.wer) { const q = kindNr(n); q.k.naehe = Math.min(q.k.naehe, 35); } S.alarm = alarmLeer(); melde('info', 'Vorbei', t.vorbei, 6000); return false; }
   if (S.min < a.um) return false;
   const laut = kindNr(a.wer.at(-1)), l = nochRuhig(a.art); a.um = S.min + frist(a.art);
   if (partnerDa && a.wer.length && Math.random() < r.partnerHilft[0] + level('partner:sehen') * r.partnerHilft[1] + (a.wer.length > 1 ? 0.25 : 0)) { const q = kindNr(a.wer.shift()); beruhigt(q, a.art); if (!a.wer.length) S.alarm = alarmLeer(); lerne('partner:sehen', 1); melde('gut', '{partner} nimmt ' + q.name, a.wer.length ? 'Ohne ein Wort. Ihr seht euch kurz an. Raumdeckung.' : 'Ungefragt, auf Socken. Du bleibst liegen und bist verliebt.'); return false; }
@@ -139,15 +140,15 @@ export async function beruhige(nr) {
     let gut, text;
     if (art === 'nacht') { gut = await minispiel(fuelle(t.knopf), { art: 'takt', schwer: q.stufe <= 4 ? 0 : 1 }, level('beruhigen'), 'beruhigen'); lerne('beruhigen', gut ? 2 : 1); text = namen(wahl(gut ? t.gut : t.schlecht), q, leise); vergeht(r.nacht.minuten); }
     else {
-      const o = t.wege.filter((w) => !w.ab || [q, leise].every((x) => x.stufe >= w.ab) && dabei().includes(leise)), noch = nochRuhig(art).length > 0, l = o.filter((w) => !w.rettet || noch);
+      const o = t.wege.filter((w) => !w.ab || leise && [q, leise].every((x) => x.stufe >= w.ab) && dabei().includes(leise)), noch = nochRuhig(art).length > 0, l = o.filter((w) => !w.rettet || noch);
       const i = await dialog({ titel: namen(t.titel, q), text: `${q.name} ist außer sich.${a.wer.length > 1 ? ` ${a.wer.filter((n) => n !== nr).map((n) => kindNr(n).name).join(' und ')} auch.` : ''}`, icon: t.icon, optionen: l.map((w) => ({ text: namen(w.text, q, leise), zusatz: w.probe ? `${skillName(w.probe[0])} Level ${level(w.probe[0])}, ${Math.round(chance(w.probe) * 100)} %${w.rettet ? '. Steckt dann niemanden mehr an' : ''}` : `Geschicklichkeit, ${skillName(w.skill)} Level ${level(w.skill)}` })) }), w = l[i];
-      gut = w.probe ? Math.random() < chance(w.probe) : await minispiel(fuelle(t.knopf), w.spiel, level(w.skill), w.skill); lerne(w.probe?.[0] || w.skill, gut ? 2 : 1); text = namen(gut ? w.gut : w.schlecht, q, leise); vergeht(r.wut.minuten);
+      gut = w.probe ? Math.random() < chance(w.probe) : await minispiel(fuelle(t.knopf), w.spiel, level(w.skill), w.skill); lerne(w.probe?.[0] || w.skill, (w.punkte || [2, 1])[gut ? 0 : 1]); if (gut) for (const [k, n] of Object.entries(w.kxp || {})) lerne(`kind${nr}:${k}`, n); text = namen(gut ? w.gut : w.schlecht, q, leise); vergeht(r.wut.minuten);
       if (w.rettet) { if (gut) a.um = Math.max(a.um, S.min + 45); melde(gut ? 'gut' : 'schlecht', fuelle(namen(w.text, q, leise)), text, 6000); return; }
     }
     if (!gut) { melde('schlecht', fuelle(t.knopf), text, 5200); return; }
     a.wer = a.wer.filter((n) => n !== nr); beruhigt(q, art); herz(5); ton('gut'); const ende = !a.wer.length, rechtzeitig = ende && allein && anfangs === 1;
     if (ende) { S.alarm = alarmLeer(); delete S.flags.alarm_max; if (rechtzeitig) { S.gesamt.gerettet++; lerne('bande:harmonie', r.xp.getroestet); } if (art === 'nacht') musik('nacht'); }
-    melde('gut', q.name, `${text}${rechtzeitig ? ' ' + t.schnell : ende ? '' : ` Bleibt noch: ${a.wer.map((n) => kindNr(n).name).join(' und ')}.`}`, 6000, 'beruhigen');
+    melde('gut', q.name, `${text}${rechtzeitig ? ' ' + (S.babys.length ? t.schnell : t.schnellAllein) : ende ? '' : ` Bleibt noch: ${a.wer.map((n) => kindNr(n).name).join(' und ')}.`}`, 6000, 'beruhigen');
     if (ende && anfangs >= kinder().length && anfangs > 1) await verleihe('domino');
   });
 }

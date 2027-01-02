@@ -40,7 +40,8 @@ export const schnee = [
     gut: { freunde: 15, ruhe: 5, luft: 10 }, schlecht: { ruhe: -6, schlaf: -4, freunde: 4 } },
   { id: 'schneeball', icon: 'ball', ort: 'spielplatz', ab: 7, bis: 13, name: 'Schneeballschlacht', kind: 'dabei', sperre: 1440, minuten: 25,
     text: '{kind} hat einen Schneeball. Er ist so groß wie {kind}s Kopf und wird mit beiden Armen getragen. Der Blick sagt: Du.', wege: [
-      ['Ausweichen wie im Film', 'reflexe', 4, 'In Zeitlupe, rückwärts, der Ball streift deinen Schal. Der ganze Spielplatz macht „Ooooh“.', 'Du weichst aus. In den zweiten Ball. Es gab einen zweiten Ball. Mats hat geworfen.'],
+      // Statt einer Schwierigkeit ein Minispiel. Dahinter: was zusätzlich wirkt, wenn es klappt
+      ['Annehmen! Zur Schlacht!', 'reflexe', { art: 'schneeball' }, 'Knapp verloren, sagst du. {kind} reißt die Arme hoch und fällt vor Freude um. Du hast Schnee im Ohr und bist der glücklichste Zweite der Stadt.', 'Das war zu ernst, zu einseitig oder zu nass. {kind} setzt sich in den Schnee und möchte neue Regeln. Und eine neue Familie.', { kxp: { mut: 1, albern: 1 } }],
       ['Dramatisch getroffen umfallen', 'erzaehlen', 3, '„Sagt meiner Familie … die Brotdose ist … in der Spülmaschine …“ {kind} lacht, bis der Schluckauf kommt.', 'Du fällst sehr echt. Ein fremder Vater ruft fast den Notarzt. Du winkst ihm aus dem Schnee.'],
       ['Regeln aushandeln. Genfer Art', 'verhandeln', 5, 'Keine Köpfe, kein Eis, Kakaopause um drei. Beide Seiten unterzeichnen im Schnee.', '„Regel eins: Ich werfe.“ „Und Regel zwei?“ „ICH WERFE.“ Die Verhandlung ist gescheitert. An deinem Ohr.'] ],
     gut: { luft: 45, naehe: 22, freunde: 8, ich: 6 }, schlecht: { luft: 32, naehe: 12, ruhe: -5 } },

@@ -5,6 +5,7 @@ export default {
   wickeln: { name: 'Wickeln', sichtbar: true, start: [1, 1], text: 'Weniger Handgriffe, größere Trefferzone. Ab Level 7 im Halbschlaf.' },
   kochen: { name: 'Kochen', sichtbar: true, start: [1, 1], text: 'Nudeln ohne alles sind auch ein Rezept.' },
   beruhigen: { name: 'Beruhigen', sichtbar: true, start: [1, 1], text: 'Wiegen, summen, atmen. Vor allem selbst atmen.' },
+  deeskalation: { name: 'Deeskalation', start: [1, 2], text: 'Je lauter das Kind, desto leiser du. Wutanfälle legen sich schneller und stecken Geschwister langsamer an.' },
   einschlafen: { name: 'Rausschleichen', start: [1, 2], text: 'Die Kunst, einen Raum zu verlassen, ohne dass eine Diele davon erfährt.' },
   improvisation: { name: 'Improvisation', start: [1, 3], text: 'Aus drei Dingen in der Jackentasche eine Lösung bauen.' },
   verhandeln: { name: 'Verhandeln', start: [1, 2], text: 'Mit Gegnern, die nichts zu verlieren haben und keine Schuhe tragen.' },

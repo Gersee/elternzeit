@@ -24,8 +24,8 @@ function beschriftung(o) {
 }
 // Baut aus [Antwort, Skill, Wert, klappt, klappt nicht] spielbare Szenen
 export function situationSzenen(text, wege, w) {
-  const szenen = { start: { text, optionen: wege.map(([t, skill, wert], i) => ({ text: t, probe: [skill, wert], dann: 'ja' + i, sonst: 'nein' + i })) } };
-  wege.forEach(([, , , ja, nein], i) => { szenen['ja' + i] = { text: ja, effekt: w.gut, ende: 'gut' }; szenen['nein' + i] = { text: nein, effekt: w.schlecht, ende: 'schlecht' }; }); return szenen;
+  const szenen = { start: { text, optionen: wege.map(([t, skill, wert], i) => ({ text: t, ...(wert?.art ? { spiel: wert, skill } : { probe: [skill, wert] }), dann: 'ja' + i, sonst: 'nein' + i })) } };
+  wege.forEach(([, , , ja, nein, extra], i) => { szenen['ja' + i] = { text: ja, effekt: extra ? { ...w.gut, ...extra } : w.gut, ende: 'gut' }; szenen['nein' + i] = { text: nein, effekt: w.schlecht, ende: 'schlecht' }; }); return szenen;
 }
 // Führt eine Option aus und liefert die nächste Szene
 export async function waehle(o) {
@@ -34,7 +34,7 @@ export async function waehle(o) {
   if (o.probe) {
     const c = chance(o.probe), neu = !bekannt(o.probe[0]); ok = Math.random() < c;
     lerne(o.probe[0], ok ? 2 : 1); if (!neu) ton(ok ? 'gut' : 'schlecht');
-  } else if (o.spiel) { const l = o.skill ? level(o.skill) : 1; ok = await minispiel(fuelle(o.text), o.spiel, l, o.skill); if (o.skill) lerne(o.skill, ok ? 3 : 1); }
+  } else if (o.spiel) { const l = o.skill ? level(o.skill) : 1; ok = await minispiel(fuelle(o.text), o.spiel, l, o.skill); if (o.skill) lerne(o.skill, (o.punkte || [3, 1])[ok ? 0 : 1]); }
   else if (o.schauplatz) ok = (await haken.schauplatz(o.schauplatz)) === 'gut';
   return ok ? o.dann : o.sonst;
 }

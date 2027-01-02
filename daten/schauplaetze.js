@@ -5,6 +5,8 @@
 //              R Regal  K Kasse   S Stuhl   T Tisch   C Sofa   B Busch   Y Baum   Z Zaun   G Garderobe   O Bühne
 //              Ziffern = Ziele, kleine Buchstaben = Verlockungen (beide unten beschrieben)
 // ziele      { zeichen, name, bild, tun, szene?, kinder?: so viele müssen dabei sein, dauer?: Sekunden stehen bleiben, skill?: macht es pro Level 5 % schneller }
+//            spiel: { art } statt dauer, skill macht es leichter, punkte: [geschafft, nicht geschafft], sonst [2, 1]. Mit dann / sonst geht es danach in einer Szene weiter, geschafft oder nicht. Ohne sonst muss man es noch mal versuchen
+// amAusgang  Minispiel, bevor es durch den Ausgang geht: { ab: Kapitel, name, spiel, skill, punkte, gut, schlecht, effektSchlecht }
 // verlockungen { zeichen, name, bild, ruf, chaos, szene? }   zieht Kinder an. Kommt eines an, steigt das Chaos.
 // gross      optional: Bild größer malen (Standard 1.8)
 // kinder     Namen aus kinder.js. Das eigene Kind ist immer dabei ('eigenes: false' schaltet es ab).
@@ -35,6 +37,7 @@ export default [
       { zeichen: '1', name: 'Windeln', bild: 'windel', tun: 'Einpacken' }, { zeichen: '2', name: 'Feuchttücher', bild: 'tuch', tun: 'Einpacken' },
       { zeichen: '3', name: 'Möhren', bild: 'moehre', tun: 'Einpacken' }, { zeichen: '4', name: 'Nudeln', bild: 'nudel', tun: 'Einpacken' }, { zeichen: '5', name: 'Kaffee', bild: 'kaffee', tun: 'Einpacken' } ],
     ausgang: 'Kasse',
+    amAusgang: { ab: 5, name: 'Guck mal da!', spiel: { art: 'guckmal' }, skill: 'ablenken', punkte: [3, 1], gut: 'Bezahlt, eingepackt, draußen. {kind} hat die Schokolade nicht gesehen. Du hast ihr im Vorbeigehen zugezwinkert.', schlecht: 'Der Blick ist angekommen. Jetzt liegt auf dem Band eine Tüte mit Glitzer. Niemand weiß, was drin ist. Sie kostet 4 Euro.', effektSchlecht: { geld: -4, ruhe: -5 } },
     verlockungen: [
       { zeichen: 's', name: 'Süßigkeitenwand', bild: 'bonbon', ruf: 'DAS DA!', chaos: 10, szene: 'suess' },
       { zeichen: 't', name: 'Tomatenturm', bild: 'tomaten', ruf: 'Ich schieb den Wagen!', chaos: 25, szene: 'turm' },
@@ -494,12 +497,14 @@ export default [
     kinder: ['mia', 'lotte'],
     ziele: [
       { zeichen: '1', name: 'Eincremen, ganz', bild: 'creme', tun: 'Cremen', kinder: 1, eigenes: true, szene: 'creme' }, { zeichen: '2', name: 'Hut (zum 4. Mal)', bild: 'hut', tun: 'Aufsetzen', kinder: 1, eigenes: true },
-      { zeichen: '3', name: 'Burg mit Graben', bild: 'burg', tun: 'Buddeln', kinder: 1, eigenes: true }, { zeichen: '4', name: 'Du. Im Meer. Allein.', bild: 'welle', tun: 'Schwimmen', dauer: 6, effekt: { ich: 25 } } ],
+      { zeichen: '3', name: 'Burg mit Graben', bild: 'burg', tun: 'Buddeln', kinder: 1, eigenes: true, spiel: { art: 'burg' }, skill: 'basteln', punkte: [3, 1], dann: 'burgsteht', sonst: 'burgweg' }, { zeichen: '4', name: 'Du. Im Meer. Allein.', bild: 'welle', tun: 'Schwimmen', dauer: 6, effekt: { ich: 25 } } ],
     ausgang: null,
     verlockungen: [
       { zeichen: 'q', name: 'Qualle', bild: 'qualle', ruf: 'Wackelpudding!', chaos: 20, szene: 'qualle' }, { zeichen: 'u', name: 'Fremde Sandburg', bild: 'burg', ruf: 'Ich bin ein Riese!', chaos: 20, szene: 'riese' },
       { zeichen: 'e', name: 'Eisbude', bild: 'eis', ruf: 'EIIIIS!', chaos: 12 }, { zeichen: 'o', name: 'Müllmöwe', bild: 'taube', ruf: 'Die hat meinen Keks!', chaos: 14 } ],
     szenen: {
+      burgsteht: { text: 'Die dritte Welle zieht sich zurück. Die Burg steht. {kind} salutiert. Ein fremder Opa auch. Du bist jetzt offiziell Bauleitung.', effekt: { chaos: -15, naehe: 8, kxp: { selbst: 1 } }, ende: 'weiter' },
+      burgweg: { text: 'Das Meer hat gewonnen. {kind} winkt der Burg nach: „Die wohnt jetzt in Dänemark.“ Ihr habt beide nasse Hosen und keine Reue.', effekt: { chaos: 8, naehe: 5 }, ende: 'weiter' },
       creme: { text: 'Lichtschutzfaktor 50. Einzucremen: ein nasser, sandiger, kichernder Aal. Ergebnis bisher: paniert.', optionen: [
         { text: '„Ich male dir ein Tigerfell“', probe: ['basteln', 4], dann: 'tiger', sonst: 'paniert' }, { text: 'Technik vom Wickeltisch', probe: ['wickeln', 5], dann: 'griff', sonst: 'paniert' } ] },
       tiger: { text: 'Streifen für Streifen, bis alles voll ist. Der Tiger brüllt zufrieden.', effekt: { chaos: -15, naehe: 10 }, ende: 'weiter' },
@@ -572,7 +577,7 @@ export default [
     kinder: ['mats', 'frida'],
     ziele: [
       { zeichen: '1', name: 'Handschuhe (zum 3. Mal)', bild: 'handschuh', tun: 'Anziehen', kinder: 1, eigenes: true, szene: 'handschuh' }, { zeichen: '2', name: 'Schlitten hochziehen', bild: 'schlitten', tun: 'Ziehen', dauer: 4, skill: 'logistik' },
-      { zeichen: '3', name: 'Abfahrt zu zweit', bild: 'stern', tun: 'Festhalten!', kinder: 1, eigenes: true, szene: 'abfahrt' }, { zeichen: '4', name: 'Kakao am Stand', bild: 'kaffee', tun: 'Anstehen', dauer: 4, skill: 'charme', effekt: { ich: 10, freunde: 8, geld: -5 } } ],
+      { zeichen: '3', name: 'Abfahrt zu zweit', bild: 'stern', tun: 'Festhalten!', kinder: 1, eigenes: true, spiel: { art: 'rodeln' }, skill: 'reflexe', punkte: [2, 1], dann: 'flug', sonst: 'busch' }, { zeichen: '4', name: 'Kakao am Stand', bild: 'kaffee', tun: 'Anstehen', dauer: 4, skill: 'charme', effekt: { ich: 10, freunde: 8, geld: -5 } } ],
     ausgang: null,
     verlockungen: [
       { zeichen: 'g', name: 'Gelber Schnee', bild: 'banane', ruf: 'Zitroneneis!', chaos: 20, szene: 'gelb' }, { zeichen: 'e', name: 'Eiszapfen', bild: 'eiszapfen', ruf: 'Ein SCHWERT!', chaos: 18 },
@@ -582,8 +587,6 @@ export default [
         { text: '„Der Daumen wohnt allein. Der will das so“', probe: ['erzaehlen', 4], dann: 'sitzt', sonst: 'faust' }, { text: 'Pusten, zählen, schieben', probe: ['beruhigen', 4], dann: 'sitzt', sonst: 'faust' } ] },
       sitzt: { text: 'Alle fünf in ihren Zimmern. {kind} winkt jedem einzeln gute Nacht.', effekt: { chaos: -15, naehe: 8 }, ende: 'weiter' },
       faust: { text: 'Es ist jetzt ein Fäustling. Aus einem Fingerhandschuh. Geht auch.', effekt: { chaos: 6, sek: -4 }, ende: 'weiter' },
-      abfahrt: { text: 'Oben. Unten sieht weit weg aus. {kind} sitzt vor dir und sagt: „Ich lenke.“ Das Kind lenkt. WER HAT DAS ERLAUBT?', optionen: [
-        { text: 'Mit beiden Füßen bremsen', probe: ['reflexe', 4], dann: 'flug', sonst: 'busch' }, { text: 'Loslassen und jubeln', probe: ['kind:mut', 3], dann: 'flug', sonst: 'busch' }, { text: 'Augen zu', probe: ['glueck', 4], dann: 'flug', sonst: 'busch' } ] },
       flug: { text: 'Fahrtwind, Schnee im Gesicht, zwei Stimmen, ein Ton: „AAAAAAAH!“ Unten ist es kurz still. Dann: „NOCH MAL!“ Das warst du.', effekt: { chaos: -25, ich: 12, naehe: 10, kxp: { mut: 2 } }, ende: 'weiter' },
       busch: { text: 'Der Busch war weich. Ihr sitzt drin und spuckt Schnee. {kind} sagt: „Da wollte ich hin.“', effekt: { chaos: 8, ruhe: -3, naehe: 8 }, ende: 'weiter' },
       gelb: { text: '{kind} hält eine Handvoll gelben Schnee hoch. Der Mund ist schon offen. Du siehst den Dackel am Hang. Der Dackel sieht weg.', optionen: [

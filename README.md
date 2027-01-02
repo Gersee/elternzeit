@@ -15,7 +15,7 @@ npm test         # prüft alle Inhalte und den Server
 
 - **Alltag:** Das Kind hat fünf Bedürfnisse, du auch. Beides gleichzeitig geht nicht. Das ist Absicht.
 - **Herz:** Stress lässt das Herz sinken. Bevor es leer ist, kommt ein *Herzmoment*: Das Kind tut etwas, das alles aufwiegt, und das Herz ist wieder voll. Die Momente sammeln sich im Album, und das Album ist am Ende die eigentliche Bilanz. Auch jede geschaffte Tagesquest bekommt dort ihre gefeierte Seite.
-- **Skills:** 31 für dich (die meisten entdeckst du erst unterwegs), je 4 für Kind und Partner. Jeder Aufstieg wird gefeiert, mit Spruch und dem, was er bringt, und am Ende jedes Abschnitts siehst du deine Entwicklung. Das Kind hält dagegen: Liegestreik und Trotzphase machen Aufgaben wieder schwerer.
+- **Skills:** 32 für dich (die meisten entdeckst du erst unterwegs), 5 für jedes Kind, 4 für deinen Partner. Jeder Aufstieg wird gefeiert, mit Spruch und dem, was er bringt, und am Ende jedes Abschnitts siehst du deine Entwicklung. Das Kind hält dagegen: Liegestreik und Trotzphase machen Aufgaben wieder schwerer.
 - **Stadtplan und Pause:** Rechts oben, oder Taste M und P. Die Pause hält auch Minispiele, Filme und Schauplätze an.
 - **Tempo:** Langsam, Normal oder Schnell gilt für Uhr und Bewegung zugleich. Der Skill „Entspanntheit“ bremst nur die Uhr, ein wenig pro Level.
 - **Bedürfnisse antippen:** Jede Anzeige oben und links lässt sich antippen. Die Uhr steht, solange die Erklärung offen ist.
@@ -29,7 +29,8 @@ npm test         # prüft alle Inhalte und den Server
 - **Kaffee oder Tee:** Wird beim Charakter gewählt und verändert die Küche. Tee muss fünf Minuten ziehen. Meistens werden es mehr.
 - **Arbeit:** Mit 3, 4 und 5 Jahren entscheidest du, ob du arbeitest. Homeoffice oder Büro entscheidet das Los, 12 Zwischenfälle inklusive.
 - **Ihr zwei:** Zwölf Gesten, mit jedem Level in „Zu zweit bleiben“ kommt etwas dazu. Dafür überrascht dich dein Partner mit 17 eigenen Ideen, vom Abendessen bis zum Ausflug mit Kind. Manchmal klingelt dabei das Telefon.
-- **Alltagskniffe:** 17 zusätzliche Aktionen, die erst ab einem bestimmten Level auftauchen. Auch Kaffee und Tee werden mit Übung besser.
+- **21 Minispiele:** Vom Wiegen im Takt bis zum Aufräumen auf Zeit. Manche gibt es nur an einem Ort: Burg gegen Meer am Strand, Rodelpartie am Hügel, Schneeballschlacht bei Schnee. Alle stehen in `docs/SPIELINHALTE.md`.
+- **Alltagskniffe:** 18 zusätzliche Aktionen, die erst ab einem bestimmten Level auftauchen. Auch Kaffee und Tee werden mit Übung besser.
 - **Nachwuchs:** Bis zu drei Kinder. Auslöser ist lange hohe Partnerschaft oder ein einzelner Moment nach langer Dürre. Das Kind kommt neun Monate nach der Ankündigung.
 - **Geschwister:** Jedes Kind hat eigene Bedürfnisse, Meilensteine und Aufenthaltsorte. Dazu kommen ab zwei Kindern die gemeinsamen Familienwerte Harmonie, Unfug und Raumdeckung.
 - **Jedes Spiel anders:** Elterntyp, zwei Eigenschaften des Kindes, Startlevel, Quests, Tagesquests, Schauplätze und der Weihnachtstag werden ausgelost.
@@ -55,6 +56,8 @@ Alles, was erzählt oder ausbalanciert wird, liegt in `daten/`. Jede Datei erkl�
 | `freunde.js` | Treffen, Anrufe, Besuch, Hängenbleiben am Handy, Aufräumen |
 | `schauplaetze.js`, `kinder.js` | Karten, Ziele, Verlockungen, andere Kinder |
 | `geschwister.js`, `familienwerte.js` | Zusammenspiel der Kinder, Streit, Komplotte, Orden; Werte, Rituale, Mottos |
+| `quatsch.js` | „Nicht lachen!“: wann das Kind Quatsch macht, Auftritte, Folgen (Minispiel in `js/chaosspiele.js`) |
+| `geschichten.js` | „Und dann?“: Orte, Helden, Dinge und Rückfragen der Gutenachtgeschichte |
 | `querbett.js` | „Quer im Bett“: wann es kommt, Schlafposen, Kuscheltiere, Texte (Minispiel in `js/querbett.js`, Regeln in `js/bettplan.js`) |
 | `herz.js` | Herzmomente und kleine Freuden |
 | `beduerfnisse.js` | Erklärungen beim Antippen der Bedürfnisse |
@@ -62,7 +65,7 @@ Alles, was erzählt oder ausbalanciert wird, liegt in `daten/`. Jede Datei erkl�
 | `installieren.js` | Komforthinweise: wo der Spielstand liegt, Anleitung zur App je Gerät und Browser (Erkennung in `js/geraet.js`) |
 | `filme.js`, `sprueche.js`, `buecher.js`, `formulare.js`, `ausfluege.js` | Zwischensequenzen und Texte |
 
-Wie stark ein Level in den Minispielen wirkt, steht an einer Stelle: `js/wirkung.js`.
+Wie stark ein Level in den Minispielen wirkt, steht an einer Stelle: `js/wirkung.js`. Die Spiele selbst stehen in `js/minispiele.js`, `js/handspiele.js`, `js/chaosspiele.js` (zu Hause und unterwegs) und `js/draussenspiele.js` (Strand, Schnee, Rodelhügel).
 
 ## Veröffentlichen
 
