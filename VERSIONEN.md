@@ -3,6 +3,11 @@
 Was in welcher Version neu ist, das Neueste zuerst. Aufbau der Nummer: große Umbauten . neue Funktionen . Korrekturen.
 Bis 1.4.0 wurden die Nummern nachträglich aus der Git-Historie vergeben, im Spiel sichtbar sind sie ab 1.5.0.
 
+## 1.12.0 (2027-01-02)
+
+- „Probieren“ hält jetzt, was es verspricht: Mit jedem Level wird dein Kind 3 % langsamer hungrig, auf Level 10 also 30 %. Das gilt für jedes Kind einzeln und sofort auch in alten Spielständen. Neue Gerichte auf den Tisch zu stellen, lohnt sich damit auf Dauer
+- Für alle, die es genau wissen wollen: Im Projekt gibt es jetzt eine Liste aller Minispiele, Quests, Tagesquests und Skills, mit allem, was hilft und was steigt (docs/SPIELINHALTE.md)
+
 ## 1.11.0 (2027-01-02)
 
 - Neues Minispiel „Quer im Bett“: Ab und zu willst du abends ins Bett, und da liegt schon ein Kind. Quer. Dann heißt es drehen und schieben wie beim Kofferraumpacken, bis Kind, Partner, du und alle Kuscheltiere hineinpassen

@@ -22,7 +22,7 @@ npm test         # prüft alle Inhalte und den Server
 - **Schauplätze:** 15 eigene Karten mit eigener Uhr: Supermarkt, Spielplatz, Garderobe, Puppentheater, Schnitzeljagd, Freundeabend, Krabbelgruppe, Abendbegleitung, Autofahrt, Zoo, Strand, Buffet, Heiligabend, Rodelhügel, Schwimmbad.
 - **Besondere Tage:** Mal liegt Schnee, und ab 4 Jahren ist mit den passenden Fähigkeiten mal Schwimmbadtag.
 - **Freunde:** Anrufen, Besuch einladen, kleine Treffen in der Stadt. Alles hat einen Haken, und fast jeder Haken hängt an einer Fähigkeit.
-- **131 Quests** und 24 Herzmomente im Vorrat, pro Spiel siehst du nur einen Teil. 16 davon sind unmögliche Forderungen („Dreh um“, nach neun Stunden Fahrt) mit mehreren Lösungswegen.
+- **143 Quests** und 24 Herzmomente im Vorrat, pro Spiel siehst du nur einen Teil. 16 davon sind unmögliche Forderungen („Dreh um“, nach neun Stunden Fahrt) mit mehreren Lösungswegen.
 - **54 spontane Situationen** platzen zufällig in den Alltag: Wutausbrüche, Forderungen, Fragen in voller Bahn.
 - **Tagesquests:** Alle drei bis fünf Tage kündigt sich morgens ein großes kleines Vorhaben an („Heute wird geduscht“), passend zu deinen Fähigkeiten, in Etappen und mit dicker Belohnung.
 - **Elternkräfte:** Eisenmagen, Einhändigkeit, Elternradar, Sekundenschlaf, Fangreflex. Sie werden im Alltag entdeckt und stehen im Menü in einem eigenen Abschnitt.

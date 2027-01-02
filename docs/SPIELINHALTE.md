@@ -4,7 +4,7 @@ Alle Minispiele, Quests und Fähigkeiten im Überblick: was hilft und was steigt
 
 Diese Datei wird erzeugt. Nicht von Hand ändern, sondern `npm run uebersicht` ausführen. `npm test` meldet, wenn sie veraltet ist.
 
-- [Minispiele](#minispiele) (12)
+- [Minispiele](#minispiele) (13)
 - [Quests](#quests) (143)
 - [Tagesquests](#tagesquests) (12)
 - [Skills](#skills)
@@ -154,6 +154,16 @@ Flecken wegwischen und den vollen Lappen rechtzeitig im Eimer auswaschen. Das Ki
 - **Skills, die steigen:** der eingesetzte Skill, +3 bei Erfolg und +1, wenn es schiefgeht
 - **Kommt vor in:** Quest „Bruno kommt übers Wochenende“ · Quest „Das helle Sofa“ · Quest „Einer nach dem anderen“ · Quest „Es ist still“
 - **Name im Code:** `flecken`
+
+### Quer im Bett
+
+Abends liegt schon ein Kind im Elternbett. Kind, Partner, dich und alle Kuscheltiere drehen und verschieben, bis alle hineinpassen. Keine Uhr, aber mit jedem Handgriff am Kind schläft es leichter. Wird es wach, ist es vorbei. Wer aufs Sofa ausweicht, spielt nicht.
+
+- **Skills, die helfen:** Logistik (1×)
+- **Was ein höheres Level bringt (Level 1 → 10):** Handgriffe Spielraum 3 → 8, Tipp nach 75 s → 30 s
+- **Skills, die steigen:** der eingesetzte Skill, +3 bei Erfolg und +1, wenn es schiefgeht
+- **Kommt vor in:** Abends: Besetzt, ab und zu, sobald ein Kind 1 Jahr alt ist
+- **Name im Code:** `querbett`
 
 ## Quests
 
@@ -427,7 +437,7 @@ Die Zahlen sagen, in wie vielen Quests, Tagesquests, spontanen Situationen und s
 | **Hausapotheke** | Fieber messen am bewegten Objekt. | bessere Chance bei Proben | 8 | – | 3 | 3 | Ratgeber „Der Wal hat Husten: Hausmittel von A bis Zwiebel“ (+5) |
 | **Basteln** | Heißkleber ist eine Lebenseinstellung. | Ziehtempo ohne Reißen: 118 → 235<br>Zeit: 28 s → 37 s<br>Schaltet frei: Aus dem Karton wird eine Rakete (Level 4) | 20 | 1 | 4 | 6 | Ratgeber „Heißkleber: Fluch und Segen“ (+5) |
 | **Entspanntheit** | Wer entspannt bleibt, hat mehr vom Tag: Die Uhr läuft mit jedem Level ein klein wenig langsamer. | Die Uhr läuft: noch ganz normal → 18 % langsamer<br>Am Handy hängen bleiben: 50 % → 5 % | 3 | – | 5 | 6 | gelungene Treffen und Schneeaktionen, entspannter Besuch (+1)<br>gelungene spontane Situationen (+1), Pausen zu Ende bringen (+1, ohne Kind +2) |
-| **Logistik** | Jedes Level macht dich ein wenig schneller zu Fuß. | Zu Fuß schneller: 2 % → 20 %<br>Schnee bremst dich: 15 % → 4 %<br>Alles allein aufräumen: 38 Minuten → 15.5 Minuten<br>Schaltet frei: Die Wickeltasche neu packen (Level 4) | 9 | 3 | 5 | 11 | Aufräumen (+2, sonst +1) |
+| **Logistik** | Jedes Level macht dich ein wenig schneller zu Fuß. | Zu Fuß schneller: 2 % → 20 %<br>Schnee bremst dich: 15 % → 4 %<br>Alles allein aufräumen: 38 Minuten → 15.5 Minuten<br>Spielraum im vollen Bett: 3 Handgriffe → 8 Handgriffe<br>Schaltet frei: Die Wickeltasche neu packen (Level 4) | 9 | 3 | 5 | 12 | Aufräumen (+2, sonst +1)<br>Abends das volle Bett umsortieren (+3, sonst +1) |
 | **Nerven aus Stahl** | Geschrei kostet pro Level weniger Ruhe. | Geschrei kostet: 7 % weniger Ruhe → 70 % weniger Ruhe<br>Schaltet frei: Drei Minuten auf dem Wannenrand (Level 4) | 16 | 6 | 6 | 22 | Ratgeber „Atmen. Ein Praxisbuch“ (+5) |
 | **Glück** | Einfach nichts tun und hoffen. Unterschätzt. | Gestörte Pausen: 1,5 % seltener → 15,0 % seltener | 3 | 3 | 4 | 11 | – |
 | **Ablenken** | „Oh, guck mal da!“ Da ist nichts. Aber es guckt. | Kind stört seltener beim Telefonieren<br>Schaltet frei: Farben suchen an der Kasse (Level 4) | 7 | 6 | 11 | 10 | Telefonieren, während ein Kind da ist (+1) |
@@ -456,7 +466,7 @@ Die Zahlen sagen, in wie vielen Quests, Tagesquests, spontanen Situationen und s
 
 | Skill | Beschreibung | Was er bringt (Level 1 → 10) | Quests | Tagesquests | Spontan | Sonst | Steigt auch durch |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| **Probieren** | Von „Bäh“ zu „Darf ich noch?“. Mahlzeiten machen länger satt. | Chance bei „Was Neues, offen auf dem Tisch“ | – | – | – | 2 | – |
+| **Probieren** | Von „Bäh“ zu „Darf ich noch?“. Mahlzeiten machen länger satt. | Wird hungrig: 3 % langsamer → 30 % langsamer<br>neues Essen kommt öfter gut an | – | – | – | 2 | – |
 | **Geduld** | Drei Minuten warten zu können ist ein Skill. Verlockungen wirken langsamer. | Zähneputzen, Brei und Anziehen leichter, Verlockungen auf Schauplätzen wirken langsamer, Autofahrten ruhiger | 2 | – | – | 3 | Zähneputzen am Abend (+1) |
 | **Selber machen** | Dauert erst dreimal so lang und später halb so lang. | mehr Zeit beim Anziehen, Kleidung fliegt seltener weg, Schneeanzug geht schneller | 6 | 1 | – | 3 | großes Kind hilft beim kleinen (+1)<br>Anziehen beim Rausgehen (+1) |
 | **Mut** | Loslassen, rutschen, winken. Trösten hält länger an. | Braucht Nähe: 3 % langsamer → 30 % langsamer | 3 | – | – | 7 | – |

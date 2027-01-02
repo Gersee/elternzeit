@@ -71,6 +71,7 @@ const EIGEN = {
   beziehung: (l) => [['Überraschungen für dich', `${zahl(zwei.chance.proStufe * 50 * l)} % wahrscheinlicher`], ['Gut Gemeintes geht schief', `${zahl(zwei.panne.proDu * 100 * l)} % seltener`]],
   zubereiten: (l) => [['Jede Tasse erholt', `${Math.round((trankFaktor(l) - 1) * 100)} % mehr`], ['Kleines Kunstwerk', `${Math.round(l * tasse.kunst * 100)} %`], ['Deckel rettet die Wärme', `${Math.round(thermoChance(l) * 100)} %`]],
   'partner:aufmerksam': (l) => [['Überrascht dich', `${zahl(zwei.chance.proStufe * 50 * l)} % wahrscheinlicher`]],
+  'kind:essen': (l) => [['Wird hungrig', `${l * 3} % langsamer`]],
   'kind:mut': (l) => [['Braucht Nähe', `${l * 3} % langsamer`]],
   'bande:harmonie': (l) => [['Weniger Streit', `${Math.round((l - 1) * bund.streit.harmonie * 100)} %`], ['Spielen von allein länger', `${Math.round((l - 1) * bund.laenger.harmonie)} Minuten`], ['Große helfen Kleinen', `${Math.round((bund.helfer.basis + (l - 1) * bund.helfer.harmonie) * 100)} % Chance`], ['Preis: Kichern im Bett', `plus ${Math.round(l * bund.kichern.harmonie * 100)} %`]],
   'bande:unfug': (l) => [['Spielen von allein länger', `${Math.round((l - 1) * bund.laenger.unfug)} Minuten`], ['Preis: Sie hecken etwas aus', `plus ${Math.round((l - 1) * bund.komplott.unfug * 100)} %`], ['Preis: Blödsinn bei Aufgaben', `${Math.round(Math.min(bund.bloedsinn.max, bund.bloedsinn.basis + (l - 1) * bund.bloedsinn.unfug) * 100)} % Chance`]],

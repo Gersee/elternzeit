@@ -43,6 +43,7 @@ export const MINISPIELE = {
   suchen: { name: 'Wo ist es?', text: 'Kram beiseiteziehen, bis das Gesuchte frei liegt, dann antippen. Das Kind wirft Neues dazu.' },
   jonglieren: { name: 'Beides gleichzeitig', text: 'In der Videokonferenz Chef und Kind abwechselnd bei Laune halten und die Kamera ausschalten, wenn das Kind ins Bild läuft.' },
   flecken: { name: 'Das muss raus', text: 'Flecken wegwischen und den vollen Lappen rechtzeitig im Eimer auswaschen. Das Kind macht neue.' },
+  querbett: { name: 'Quer im Bett', text: 'Abends liegt schon ein Kind im Elternbett. Kind, Partner, dich und alle Kuscheltiere drehen und verschieben, bis alle hineinpassen. Keine Uhr, aber mit jedem Handgriff am Kind schläft es leichter. Wird es wach, ist es vorbei. Wer aufs Sofa ausweicht, spielt nicht.' },
 };
 // Minispiele, die direkt im Code gestartet werden: [Datei in js/, Minispiel, Skill, wo, [Punkte geschafft, nicht geschafft], steigt außerdem]
 export const FEST_SPIELE = [
@@ -50,6 +51,7 @@ export const FEST_SPIELE = [
   ['spiel.js', 'anziehen', 'improvisation', 'Alltag: beim Rausgehen, ab 1 Jahr, bei Schnee immer', [1, 1], ['kind:selbst', 1]],
   ['spiel.js', 'jonglieren', 'multitasking', 'Arbeit: im Homeoffice oder mit Kind im Büro', [3, 1]],
   ['spiel.js', 'schleichen', 'einschlafen', 'Alltag: alle Kinder zugleich ins Bett', [3, 1]],
+  ['spiel.js', 'querbett', 'logistik', 'Abends: Besetzt, ab und zu, sobald ein Kind 1 Jahr alt ist', [3, 1]],
   ['geschwister.js', 'takt', 'beruhigen', 'Geschwister: nachts aufgewacht', [2, 1]],
 ];
 // Alles, was im Code feste Punkte bringt: [Datei in js/, Skill, wofür]
@@ -74,6 +76,7 @@ export const FEST_PUNKTE = [
   ['spiel.js', 'magen', 'kalten Kaffee oder bitteren Tee trinken (+1 bis +2)'],
   ['spiel.js', 'sekundenschlaf', 'ungestört hinlegen (+1)'],
   ['spiel.js', 'verhandeln', 'Zähneputzen am Abend (+2, sonst +1)'],
+  ['spiel.js', 'logistik', 'Abends das volle Bett umsortieren (+3, sonst +1)'],
   ['spiel.js', 'kind:geduld', 'Zähneputzen am Abend (+1)'],
   ['spiel.js', 'einhand', 'Alltagsaufgaben mit Kind dabei (30 % Chance auf +1)'],
   ['spiel.js', 'bande:harmonie', 'Kichern beim gemeinsamen Zubettgehen (+1)'],
@@ -86,7 +89,7 @@ export const FEST_PUNKTE = [
 const NEBENBEI = {
   charme: 'Besuch sagt seltener ab und verläuft öfter entspannt', ablenken: 'Kind stört seltener beim Telefonieren', einhand: 'ab Level 4 zwei Kinder auf einmal trösten',
   'kind:geduld': 'Zähneputzen, Brei und Anziehen leichter, Verlockungen auf Schauplätzen wirken langsamer, Autofahrten ruhiger', 'kind:selbst': 'mehr Zeit beim Anziehen, Kleidung fliegt seltener weg, Schneeanzug geht schneller',
-  'kind:essen': 'Chance bei „Was Neues, offen auf dem Tisch“',
+  'kind:essen': 'neues Essen kommt öfter gut an',
 };
 
 // ---- Texte und Namen

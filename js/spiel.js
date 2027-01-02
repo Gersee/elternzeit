@@ -216,11 +216,14 @@ const auffuellen = (q, n) => { for (const b in q.k) q.k[b] = Math.max(q.k[b], n)
 const brichSpielAb = () => { if (G.S.spiel.id) Bande.brichAb(); };
 // Spielminuten in dt Sekunden. Entspanntheit bremst nur die Uhr, nicht die Figuren. In Pausen für dich läuft sie schneller
 export const minutenIn = (dt, pause = false) => dt * 60 / cfg.sekundenProStunde * (pause ? 3.2 : uhrFaktor(level('entspanntheit')));
+// „Mut“ lässt die Nähe länger reichen, „Probieren“ macht länger satt: 3 % je Level des jeweiligen Kindes
+const RUHIGER = { naehe: 'mut', hunger: 'essen' };
+export const brauchtFaktor = (q, b) => RUHIGER[b] ? 1 - level(`kind${q.nr}:${RUHIGER[b]}`) * 0.03 : 1;
 function tick(dt) {
   const S = G.S, K = G.kapitel, min = minutenIn(dt, !!R.pause), h = min / 60, k = G.karte, P = R.p;
   S.min += min;
   for (const b in S.b) S.b[b] = klemme(S.b[b] - cfg.verlust[b] * verlustFaktor(b) * h);
-  for (const q of kinder()) { const da = q.ort === 'dabei', f = da ? 1 : q.ort === 'schlaeft' && !q.imBett ? 0.35 : 0; if (f) for (const b in q.k) if (b !== 'muede' || da) q.k[b] = klemme(q.k[b] - q.bedarf(b) * h * f * (b === 'naehe' ? 1 - level(`kind${q.nr}:mut`) * 0.03 : 1)); }
+  for (const q of kinder()) { const da = q.ort === 'dabei', f = da ? 1 : q.ort === 'schlaeft' && !q.imBett ? 0.35 : 0; if (f) for (const b in q.k) if (b !== 'muede' || da) q.k[b] = klemme(q.k[b] - q.bedarf(b) * h * f * brauchtFaktor(q, b)); }
   Bande.spielWirkt(h);
   if (R.drin && S.unordnung >= unordnung.sichtbarAb) S.b.ruhe = klemme(S.b.ruhe - unordnung.proStunde * S.unordnung / 100 * h);
   if (S.b.paar <= cfg.zweites.durst.unter) S.paarNull += h;
