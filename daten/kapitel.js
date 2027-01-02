@@ -54,4 +54,6 @@ export const festtage = {
     extra: 0, quests: [{ id: 'weihnachtsbaum', ab: '07:15' }, { id: 'plaetzchen', ab: '09:30' }, { id: 'heiligabend', ab: '16:00' }] },
   geburtstag: { titel: 'Dritter Geburtstag', nach: [8], alter: 'heute genau 3', monat: 36, motto: 'Drei Kerzen, ein Wunsch, sehr viel Konfetti.', kita: false, partnerFrei: true, fest: 'geburtstag',
     extra: 0, quests: [{ id: 'heute_drei', ab: '06:30' }, { id: 'das_pferd', ab: '08:45' }, { id: 'gast_will_auch', ab: '14:30' }, { id: 'geburtstagsbett', ab: '18:00' }] },
+  // Ein Tag Besuch. Titel, Motto und Quests kommen vom ausgelosten Gast (daten/hausgast.js, zusammengesetzt in tagDaten)
+  hausgast: { titel: 'Besuch', nach: [9, 10, 11], motto: 'Es ist jemand da. Den ganzen Tag.', kita: true, fest: 'hausgast', extra: 0, quests: [] },
 };

@@ -29,6 +29,7 @@ if (s.absurd) { // ab 1.16.0: absurde Situationen mit Ausgang und Nachspiel
   const l = quests.filter((q) => q.unmoeglich && s.fertig.includes(q.id)), ende = (q) => Object.keys(q.szenen).find((k) => q.szenen[k].ende); s.absurd = l.map((q) => q.id); l.slice(0, 2).forEach((q, i) => { s.ausgang[q.id] = [ende(q), i]; }); s.nachspiel = { id: l[1].id, um: 940 };
 }
 if (s.filme) { s.filme = ['kita', 'wut']; s.tag.film = 1; } // ab 1.17.0: schon gezeigte erste Male
+if (s.gast) s.gast = { id: 'basti', stand: 2, gut: 3 }; // ab 1.20.0: wer am Besuchstag da war
 Z.speichern();
 const ordner = new URL('../test/spielstaende/', import.meta.url); await mkdir(ordner, { recursive: true });
 await writeFile(new URL(`${version}.json`, ordner), text + '\n', { flag: 'wx' }).then(() => console.log(`test/spielstaende/${version}.json angelegt`), (e) => { if (e.code !== 'EEXIST') throw e; console.error(`${version}.json gibt es schon und bleibt unverändert.`); process.exitCode = 1; });

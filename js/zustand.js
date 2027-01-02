@@ -12,6 +12,7 @@ import quests from '../daten/quests/index.js';
 import { ueberraschungen, regeln as zwei } from '../daten/beziehung.js';
 import buecher from '../daten/buecher.js';
 import { gaeste } from '../daten/freunde.js';
+import hausgaeste, { regeln as gastRegeln } from '../daten/hausgast.js';
 import version from '../daten/version.js';
 import { kinder, kindNr, fokusKind, fokusKinder, paar, dabei, insBett, alterVon, stufeBei, bedarfVon, monatAn, schulkind } from './kinder.js';
 import { erste } from '../daten/kurzfilme.js';
@@ -56,8 +57,12 @@ export function planen() {
 export function tagDaten(S = G.S) {
   const id = S.plan[S.kap]; if (/^m\d+$/.test(id)) return spaeterTag(S, Number(id.slice(1))); let i = S.kap; while (!/^\d+$/.test(S.plan[i])) i--;
   const stufe = Number(S.plan[i]), basis = kapitel[stufe - 1];
-  return Object.hasOwn(festtage, id) ? { ...basis, quests: [], ...festtage[id], stufe } : { ...basis, stufe };
+  return Object.hasOwn(festtage, id) ? { ...basis, quests: [], ...festtage[id], ...(id === 'hausgast' && gastTag(S)), stufe } : { ...basis, stufe };
 }
+// Der Besuch zum Besuchstag: gast = { id, stand: 0 = war noch nicht da, 1 = ist gerade da, 2 = ist wieder weg, gut: Zahl der gut gelösten Auftritte }
+export const gastLeer = () => ({ id: '', stand: 0, gut: 0 });
+export const hausgast = (S = G.S) => hausgaeste.find((g) => g.id === S.gast?.id) || null;
+function gastTag(S) { const g = hausgast(S); return g ? { titel: `Besuch: ${g.name}`, motto: g.motto, ...g.tag, quests: Object.entries(gastRegeln.zeiten).map(([a, ab]) => ({ id: `hg_${g.id}_${a}`, ab })) } : {}; }
 // Ein Tag nach der Einschulung des ersten Kindes. Es geht jetzt selbst zur Schule, für die Kleinen steht Großes an
 function spaeterTag(S, monat) {
   const n = schulkind(S), s = n >= 0 ? spaeter.schule : { titel: spaeter.titel, motto: spaeter.motto[S.kap % spaeter.motto.length] };
@@ -78,7 +83,7 @@ export function neu(ich, partner, kind, start = {}) {
     b: { schlaf: 55, ruhe: 70, ich: 60, paar: 75, freunde: 70 }, k: { hunger: 60, windel: 55, muede: 90, naehe: 80, luft: 100 },
     kindOrt: 'dabei', kindBis: 0, kita: 'zu', imBett: false, inv: { ...cfg.vorratStart }, xp, kxp, pxp,
     bekannt: Object.keys(skills).filter((k) => skills[k].sichtbar), vorher: null, beginn: null, x: 0, y: 0, rad: false, quest: null, fertig: [], quests: [], letzteQuest: 0,
-    flags: {}, sperre: {}, tag: tagLeer(), gesamt: { taten: {}, quests: 0, knast: 0, sterne: 0, schau: 0, schnee: 0, bad: 0, besuch: 0, spiele: 0, streit: 0, frieden: 0, komplott: 0, helfer: 0, gerettet: 0 }, buch: null, buecher: [], partnerBis: 0, paarAbende: 0, babyAb: 0, babySeit: 0, paarNull: 0, tee: 0, teeRekord: 0, tq: tqLeer(), tqAb: zufall(...tqRegeln.erste), arbeit: '', arbeitGefragt: 0, babys: [], filme: [], siege: {}, nachklang: 0, ueber: {}, auszeit: auszeitLeer(), unordnung: 0, gxp: Object.fromEntries(Object.keys(bande).map((k) => [k, 0])), spiel: spielLeer(), alarm: alarmLeer(), orden: [], team: { wer: [], kraft: 100, um: 0, notruf: 0 }, motto: '', absurd: [], ausgang: {}, nachspiel: nachspielLeer() };
+    flags: {}, sperre: {}, tag: tagLeer(), gesamt: { taten: {}, quests: 0, knast: 0, sterne: 0, schau: 0, schnee: 0, bad: 0, besuch: 0, spiele: 0, streit: 0, frieden: 0, komplott: 0, helfer: 0, gerettet: 0 }, buch: null, buecher: [], partnerBis: 0, paarAbende: 0, babyAb: 0, babySeit: 0, paarNull: 0, tee: 0, teeRekord: 0, tq: tqLeer(), tqAb: zufall(...tqRegeln.erste), arbeit: '', arbeitGefragt: 0, babys: [], filme: [], siege: {}, nachklang: 0, ueber: {}, auszeit: auszeitLeer(), unordnung: 0, gxp: Object.fromEntries(Object.keys(bande).map((k) => [k, 0])), spiel: spielLeer(), alarm: alarmLeer(), orden: [], team: { wer: [], kraft: 100, um: 0, notruf: 0 }, motto: '', absurd: [], ausgang: {}, nachspiel: nachspielLeer(), gast: gastLeer() };
   G.S.vorher = abzug(G.S); G.S.beginn = abzug(G.S); G.aufstiege = [];
   return G.S;
 }
@@ -243,6 +248,7 @@ function uebernimm(d) {
   s.nachklang = klemme(s.nachklang); s.ueber = Object.fromEntries(ueberraschungen.filter((u) => Number.isInteger(d.ueber?.[u.id]) && d.ueber[u.id] > 0).map((u) => [u.id, Math.min(d.ueber[u.id], 999)]));
   if (s.kindOrt !== 'partner' || !ueberraschungen.some((u) => u.id === s.auszeit.id && u.art === 'auszeit')) s.auszeit = auszeitLeer();
   s.flags = zahlen(d.flags); if (s.flags.date) s.flags.date = s.kap + 1; // gilt immer für heute
+  s.gast = hausgaeste.some((g) => g.id === d.gast?.id) ? { id: d.gast.id, stand: klemme(Math.round(s.gast.stand), 0, 2), gut: klemme(Math.round(s.gast.gut), 0, 4) } : gastLeer();
   s.sperre = zahlen(d.sperre); s.gesamt.taten = zahlen(d.gesamt?.taten);
   return s;
 }
@@ -318,6 +324,7 @@ export function wirke(e = {}) {
     else if (k === 'merke') S.flags[v] = true;
     else if (k === 'film') G.film = v;
     else if (k === 'teleport') { G.teleport(v); if (v === 'zelle') S.gesamt.knast++; }
+    else if (k === 'kind' && v === 'kita') { for (const q of kinder()) if (q.einrichtung === 'kita' && q.kita === 'zu' && q.ort === 'dabei') { q.ort = 'kita'; q.kita = 'dort'; } }
     else if (k === 'kind') { const q = fokusKind(); q.ort = v; if (v === 'dabei' && q.kita === 'dort') q.kita = 'fertig'; if (v === 'partner') q.bis = S.min + 180; if (v === 'schlaeft') insBett(q); }
     else if (k === 'chaos' && G.schau) { G.schau.chaos = klemme(G.schau.chaos + v); aus.push([`Chaos ${v > 0 ? '+' : '−'}${Math.abs(v)}`, v < 0]); }
     else if (k === 'sek' && G.schau) { G.schau.rest += v; aus.push([`${v} Sekunden`, v > 0]); }

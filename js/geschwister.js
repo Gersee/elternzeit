@@ -11,6 +11,7 @@ import { spieleSzenen, situationSzenen } from './quests.js';
 import { minispiel } from './minispiele.js';
 import { grosseFeier } from './anzeigen.js';
 import { ton, vibriere, musik } from './ton.js';
+import { wutMal, streitPlus } from './hausgast.js';
 import { wutKuerzer, wutFrist } from './wirkung.js';
 
 const zwischen = ([a, b]) => a + Math.random() * (b - a), harmonie = () => level('bande:harmonie'), unfug = () => level('bande:unfug');
@@ -34,7 +35,7 @@ export const spielPaare = () => G.S.spiel.id || G.S.alarm.art ? [] : paare(dabei
 export const spielChance = (a, b) => klemme(phasen[phase(a, b) - 1].chance + (harmonie() - 1) * r.chance.harmonie + mottoWert('chance', 0), 0, 0.8);
 export const spielDauer = (p) => (zwischen(phasen[p - 1].dauer) + (harmonie() - 1) * r.laenger.harmonie + (p > 2 ? (unfug() - 1) * r.laenger.unfug : 0) + plus('bude')) * mottoWert('dauer', 1) * (G.S.tag.regeln ? zeit.regeln.kuerzer : 1);
 // Wie wahrscheinlich es kracht, und wie wahrscheinlich sie stattdessen etwas aushecken
-export function streitChance(a, b) { const not = [a, b].some((q) => q.k.hunger < 25 || q.k.muede < 25), s = r.streit; return klemme(phasen[phase(a, b) - 1].streit - (harmonie() - 1) * s.harmonie + Math.abs(a.k.naehe - b.k.naehe) * s.unfair + (not ? s.not : 0) + mottoWert('streit', 0), s.min, s.max); }
+export function streitChance(a, b) { const not = [a, b].some((q) => q.k.hunger < 25 || q.k.muede < 25), s = r.streit; return klemme(phasen[phase(a, b) - 1].streit - (harmonie() - 1) * s.harmonie + Math.abs(a.k.naehe - b.k.naehe) * s.unfair + (not ? s.not : 0) + mottoWert('streit', 0) + streitPlus(), s.min, s.max); }
 export function komplottChance(a, b) { const g = phasen[phase(a, b) - 1].komplott, k = r.komplott; return g ? klemme((g + (harmonie() - 1) * k.harmonie + (unfug() - 1) * k.unfug + preis('wir') + mottoWert('komplott', 0)) * (G.S.tag.regeln ? k.regeln : 1), 0, k.max) : 0; }
 export function beginne(a, b) {
   const S = G.S, p = phase(a, b), q = wahl(spiele.filter(passt(p))), neu = !S.flags['phase_' + 'abcde'[p - 1]], d = spielDauer(p); S.flags['phase_' + 'abcde'[p - 1]] = true;
@@ -109,7 +110,7 @@ const nochRuhig = (art) => (art === 'nacht' ? kinder().filter((q) => q.imBett) :
 const frist = (art) => plus('kette') + (art === 'nacht' ? r.nacht.frist + (harmonie() - 1) * r.nacht.proLevel : r.wut.frist + (harmonie() - 1) * r.wut.proLevel + wutFrist(level('deeskalation')));
 // Wer wird als Nächstes laut? Chance pro Stunde und Kind
 export const wachChance = (q) => Math.max(0.04, (q.stufe <= 4 ? r.nacht.baby : q.stufe <= 8 ? r.nacht.chance : r.nacht.chance / 2) - (harmonie() - 1) * r.nacht.harmonie) * plus('bett', 1);
-export const wutChance = (q) => q.stufe < r.wut.ab || q.stufe > r.wut.bis || q.spielt ? 0 : r.wut.chance * (Math.min(q.k.hunger, q.k.muede, q.k.naehe) < 30 ? r.wut.not : 1);
+export const wutChance = (q) => q.stufe < r.wut.ab || q.stufe > r.wut.bis || q.spielt ? 0 : wutMal() * r.wut.chance * (Math.min(q.k.hunger, q.k.muede, q.k.naehe) < 30 ? r.wut.not : 1);
 export function alarmPruefen(h) {
   const S = G.S; const allein = !S.babys.length; if (S.alarm.art || S.quest) return;
   if (alleImBett()) { if (allein) return; if (S.tag.wach < r.nacht.hoechstens && S.min > S.tag.bettUm + 30 && S.min < 22.5 * 60) for (const q of kinder()) if (Math.random() < wachChance(q) * h) return schlageAlarm('nacht', q); return; }

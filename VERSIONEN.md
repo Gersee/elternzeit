@@ -3,6 +3,16 @@
 Was in welcher Version neu ist, das Neueste zuerst. Aufbau der Nummer: große Umbauten . neue Funktionen . Korrekturen.
 Bis 1.4.0 wurden die Nummern nachträglich aus der Git-Historie vergeben, im Spiel sichtbar sind sie ab 1.5.0.
 
+## 1.20.0 (2027-01-02)
+
+- Neu: der Tag Besuch. Einmal pro Spiel, mit 3, 4 oder 5 Jahren, klingelt es, und jemand bleibt. Den ganzen Tag. Wer, wird ausgelost: Basti, Onkel Dieter, Tante Renate, Opa Horst, Oma Gisela, Onkel Jörg, Cousine Saskia, Yannick, Tante Moni oder Patenonkel Falk
+- Jeder Gast wird groß vorgestellt: mit Auftritt, Lieblingssatz, Werten, und was er bringt und was er kostet
+- Fünf eigene Auftritte je Gast, von morgens an der Tür bis zum Abschied. Meist kannst du geschickt umlenken, eine Grenze setzen oder es laufen lassen
+- Der Besuch läuft durch die Wohnung und redet dazwischen. Freunde steigt von allein, dafür kosten die Kommentare Ruhe, und Wutanfälle und Streit kommen leichter. Du kannst dich dazusetzen und einmal um Hilfe bitten
+- Bei Onkel Dieter ist Samstag: Die Kita hat zu, dafür seid ihr beide zu Hause. Opa Horst bringt das Kind dafür sehr, sehr pünktlich hin
+- Wenn die Tür zu ist, gehört der Flur wieder euch. Je besser ihr den Tag gemeistert habt, desto schöner. Im Album steht, wer da war
+- Laufende Spiele bekommen den Tag auch noch, wenn er in der Zukunft liegt. Alte Spielstände laufen weiter
+
 ## 1.19.0 (2027-01-02)
 
 - Das Geld ist erst mal raus: kein Kontostand mehr neben der Uhr, keine Preise bei Ausflügen und beim Einkaufen. Es hatte nie eine Wirkung. Später soll es mit einem richtigen Sinn zurückkommen

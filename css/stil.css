@@ -175,6 +175,16 @@ dialog[open] { animation: rein .18s ease-out; }
 .skillzeile > p { font-size: 15px; }
 .bilanz .schoen.tat { background: #ffe9a8; }
 @media (prefers-reduced-motion: reduce) { .konfetti { display: none; } }
+/* Besuchstag: Vorstellungskarte. Erst Schatten, dann Auftritt, dann der Rest */
+.gastkarte { display: grid; gap: 10px; text-align: left; } .gastkarte .buehne { height: 150px; align-items: end; background: #5b3a8f; } .gastkarte .strahlen { top: 50%; left: 50%; margin: -360px; background: repeating-conic-gradient(#ff9db0 0 12deg, #9277c9 12deg 24deg); }
+.gastbild { position: relative; width: 105px; height: 140px; image-rendering: pixelated; animation: gastauftritt 1.5s steps(12) backwards; } @keyframes gastauftritt { 0% { transform: translateX(-170px); filter: brightness(0); } 55%, 75% { transform: none; filter: brightness(0); } 80% { filter: brightness(2.2); } }
+.gastname { text-align: center; background: var(--gelb); box-shadow: var(--rand); padding: 8px 12px; animation: stempel .6s cubic-bezier(.2, 1.6, .4, 1) 1.2s backwards; } .gastname h3 { font-size: clamp(26px, 8vw, 36px); line-height: 1.05; margin: 0; } .gastname p { margin: 0; }
+.gastkarte blockquote { margin: 0; font: 700 19px/1.3 var(--pixel); background: #fff; box-shadow: var(--rand); padding: 12px 14px; text-align: center; text-wrap: balance; }
+.gastwerte { display: grid; gap: 8px; } .gastwerte > div { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; font-size: 16px; line-height: 1.2; } .gastwerte em { font-style: normal; font-weight: 700; } .gastwerte .xp { grid-column: 1 / -1; }
+.gastbilanz { display: grid; gap: 8px; } .gastbilanz p { display: flex; gap: 8px; align-items: center; margin: 0; } .gastbleibt { margin: 8px 0 0; text-align: center; font-weight: 700; }
+.gastkarte.fest .gastbild, .gastkarte.fest .gastname { animation: none; } .album .gastkarte .buehne { position: relative; display: grid; justify-items: center; overflow: hidden; } .album .gastkarte .strahlen { position: absolute; width: 720px; height: 720px; }
+@media (prefers-reduced-motion: reduce) { .gastbild, .gastname { animation: none; } }
+@media (max-height: 480px) { .gastkarte .buehne { height: 110px; } .gastbild { width: 78px; height: 104px; } }
 @media (max-height: 480px) { .feier .buehne { height: 92px; } .feier .stufen strong { font-size: 38px; padding: 6px 16px; } }
 .was { display: block; font-size: 30px; color: var(--rot); margin-top: 6px; }
 

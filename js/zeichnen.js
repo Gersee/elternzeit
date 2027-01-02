@@ -1,5 +1,5 @@
 // Malt die Stadt und die Schauplätze: Kamera, Figuren, Schilder, Sprechblasen, Nachtlicht, Zielpfeil.
-import { G } from './zustand.js';
+import { G, hausgast } from './zustand.js';
 import { dabei, kinder, schlaefer } from './kinder.js';
 import { $ } from './ui.js';
 import { zeichneFigur, kinderwagen, schrittVon } from './figuren.js';
@@ -83,6 +83,7 @@ export function maleStadt(R, dt) {
   const Q = R.partner, beiPartner = alle.filter((q) => Q.da && (q.ort === 'partner' || q.betreut && !S.rad)), pTrage = beiPartner.find((q) => q.daten.kind === 'trage');
   if (!S.rad) for (const q of hier) if (q !== getragen && !beiPartner.includes(q)) malKind(q, ort(q));
   beiPartner.filter((q) => q !== pTrage).forEach((q, i) => malKind(q, { x: Q.x + (i ? -11 : 11), y: Q.y + 2, r: Q.r, geht: Q.geht }, true));
+  if (R.gast) d.push(person(hausgast().figur, R.gast, { groesse: 0 }));
   if (R.partner.da) d.push(person(S.partner, R.partner, { groesse: 0, trage: pTrage ? pTrage.figur.haar : null, bauch: rund && traegt === 'partner' }));
   for (const w of R.leute) d.push(person(w.look, w, { groesse: w.g || 0 }));
   for (const a of R.autos) if (sicht(a.x, a.y)) d.push({ s: a.y + 7, mal: () => auto(a) });

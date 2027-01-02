@@ -5,7 +5,7 @@ import { kind as kindSkills, partner as partnerSkills } from '../daten/familie.j
 import { typen, eigenschaften } from '../daten/charaktere.js';
 import { momente } from '../daten/herz.js';
 import kapitel from '../daten/kapitel.js';
-import { G, tqGeschafft, VORRAT, opt, optionenSpeichern, bekannt, fuelle, level } from './zustand.js';
+import { G, tqGeschafft, VORRAT, opt, optionenSpeichern, bekannt, fuelle, level, hausgast } from './zustand.js';
 import { el, oeffne, schliesse } from './ui.js';
 import { skillZeile, konfetti } from './anzeigen.js';
 import { stimmungText } from './beziehung.js';
@@ -16,6 +16,7 @@ import { kinder, paare, phase, lage } from './kinder.js';
 import { bande, phasen, wandelSatz, orden, ordenLeer } from '../daten/geschwister.js';
 import { werte, rituale, motto as rat, band } from '../daten/familienwerte.js';
 import { IDS, rang, rangName, summe, entlastung } from './familienwerte.js';
+import { karte } from './hausgast.js';
 import { figurEditor } from './figureditor.js';
 import { alleQuests, folgeVon } from './quests.js';
 
@@ -36,6 +37,7 @@ export function album() {
     el('h3', {}, 'Geschafft!'), t.length ? t.map(heldentat) : el('p', {}, 'Noch leer. Hier wird jede geschaffte Tagesquest gefeiert. Auch Duschen. Gerade Duschen.'),
     S.babys.length || S.orden.length ? [el('h3', {}, `Familienorden (${S.orden.length} von ${orden.length})`), ...(S.orden.length ? orden.filter((o) => S.orden.includes(o.id)).map((o) => el('details', {}, el('summary', {}, iconEl(o.icon, 40), el('b', {}, fuelle(o.titel))), el('p', {}, fuelle(o.text)))) : [el('p', {}, ordenLeer)])] : null,
     el('h3', {}, `Absurde Situationen (${S.absurd.length}${S.absurd.length > cfg.absurd.max ? '' : ` von höchstens ${cfg.absurd.max}`})`), S.absurd.length ? S.absurd.map(absurdes) : el('p', {}, 'Noch keine. Das ist die Ruhe, in der man noch glaubt, man könne Nein sagen.'),
+    S.gast.stand === 2 ? [el('h3', {}, 'Der Tag Besuch'), el('details', {}, el('summary', {}, iconEl(hausgast().icon, 40), el('b', {}, hausgast().name)), el('p', {}, fuelle(hausgast().album)), karte(hausgast(), true))] : null,
     el('h3', {}, 'Herzmomente'), l.length ? l.map((m) => el('details', {}, el('summary', {}, iconEl(m.bild, 40), el('b', {}, fuelle(m.titel))), el('p', {}, fuelle(m.text)))) : el('p', {}, 'Noch leer. Sie kommen, wenn du sie am nötigsten hast.'));
 }
 export const versionZeile = () => el('p', { class: 'version' }, `Version ${version}`);

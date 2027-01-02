@@ -26,6 +26,7 @@ import { rituale, werte as familienwerte } from '../daten/familienwerte.js';
 import { typen, eigenschaften } from '../daten/charaktere.js';
 import { momente } from '../daten/herz.js';
 import cfg from '../daten/einstellungen.js';
+import hausgaeste, { regeln as gastRegeln } from '../daten/hausgast.js';
 import { lesbar, wirkungVon, freischaltungen } from '../js/wirkung.js';
 import { BEDARF, KINDBEDARF, VORRAT } from '../js/zustand.js';
 
@@ -81,6 +82,7 @@ export const FEST_SPIELE = [
 export const FEST_PUNKTE = [
   ['beziehung.js', 'partner:einschlafen', 'Auszeit, in der dein Partner das Kind nimmt (+1)'],
   ['freunde.js', 'entspanntheit', 'gelungene Treffen und Schneeaktionen, entspannter Besuch (+1)'],
+  ['hausgast.js', 'haltung', 'am Besuchstag dem Gast zuhören (+1)'],
   ['freunde.js', 'ablenken', 'Telefonieren, während ein Kind da ist (+1)'],
   ['freunde.js', 'logistik', 'Aufräumen (+2, sonst +1)'],
   ['geschwister.js', 'bande:harmonie', 'zusammen spielen, Streit klären, gemeinsame Projekte, große Kinder helfen'],
@@ -156,6 +158,7 @@ const aktionName = (id) => id === 'kita' ? 'dem Bringen in die Kita' : `„${all
 const festAn = new Map([...kapitel.map((k, i) => [k, ALTER[i]]), ...Object.values(festtage).map((f) => [f, f.titel])].flatMap(([k, n]) => k.quests.map((q) => [q.id, { tag: n, ab: q.ab, fest: !!k.fest }])));
 function bedingung(w) { return w.skill ? `nur mit ${skillName(w.skill[0])} ab Level ${w.skill[1]}` : w.eigen ? `nur bei „${eigenschaften[w.eigen].name}“` : w.typ ? `nur als „${typen[w.typ].name}“` : 'nur nach einem früheren Ereignis'; }
 function wann(q) {
+  if (q.gast) { const [, g, a] = q.id.split('_'); return `${hausgaeste.find((x) => x.id === g).name}, ${gastRegeln.zeiten[a] ? `ab ${gastRegeln.zeiten[a]} Uhr` : 'gleich morgens'}`; }
   const t = [], f = festAn.get(q.id), m = meilensteine.find((x) => x.quest === q.id);
   if (f) t.push(`${f.tag}, ab ${f.ab} Uhr`); else if (m) t.push(`jüngeres Kind: ${ALTER[m.stufe - 1]}, ab ${m.ab} Uhr`); else if (q.vorrat) t.push(alter(q.ab, q.bis) + (q.um ? `, ab ${q.um} Uhr` : ''));
   if (q.ausloeser.startsWith('aktion:')) t.push(`nach ${aktionName(q.ausloeser.slice(7))}`); else if (q.ausloeser !== 'zeit' && !(m && q.ausloeser === 'meilenstein')) t.push(AUSLOESER[q.ausloeser]);
@@ -165,6 +168,7 @@ const GRUPPEN = [
   ['Absurde Situationen', `Was kein Mensch erfüllen kann. Pro Spiel kommen zufällig höchstens ${cfg.absurd.max} davon, nie mehr als eine am Tag. Jede hat absurde Wege, auf denen man es wirklich tut, und vernünftige. Was klappt, hängt vom Skill ab. Jeder Ausgang hat später am Tag ein Nachspiel (\`daten/nachspiele.js\`).`, (q) => q.unmoeglich, absurdTabelle],
   ['Feste Quests der Geschichte', 'Kommen in jedem Spiel am angegebenen Tag.', (q) => festAn.has(q.id) && !festAn.get(q.id).fest],
   ['Heiligabend und dritter Geburtstag', 'Kommen in jedem Spiel, der Festtag liegt an wechselnder Stelle.', (q) => festAn.get(q.id)?.fest],
+  ['Auftritte am Tag Besuch', 'Je Gast fünf, es kommt pro Spiel nur einer. Wer das ist, steht unter „Tag Besuch“.', (q) => q.gast],
   ['Meilensteine der Geschwister', 'Ab dem zweiten Kind, sobald das jüngere Kind alt genug ist.', (q) => meilensteine.some((m) => m.quest === q.id)],
   ['Quests mit mehreren Kindern', 'Werden ausgelost, sobald es Geschwister gibt.', (q) => q.vorrat && (q.zweit || q.dritt)],
   ['Zufallsquests', 'Werden ausgelost, jede höchstens einmal pro Spiel. Sortiert nach dem Alter des Kindes.', (q) => q.vorrat],
@@ -177,6 +181,8 @@ function absurdTabelle(l) {
   const wege = (q, absurd) => Object.values(q.szenen).flatMap((s) => s.optionen || []).filter((o) => !!o.absurd === absurd).map((o) => `• ${dreh(o.text)}${o.probe ? `: **${skillName(o.probe[0])} (${o.probe[1]})**` : o.spiel ? `: **${o.skill ? skillName(o.skill) : 'Geschicklichkeit'} (Minispiel „${MINISPIELE[o.spiel.art].name}“)**` : ''}`).join('<br>');
   return tabelle(['Situation', 'Das Kind verlangt', 'Wann', 'Absurde Wege', 'Vernünftige Wege', 'Steigt zusätzlich'], [...l].sort((a, b) => stufeVon(a) - stufeVon(b)).map((q) => [`**${dreh(q.titel)}**`, dreh(q.satz), wann(q), wege(q, true), wege(q, false), steigt(questWert(q))]));
 }
+const hausgastTeil = () => tabelle(['Gast', 'Wer', 'Bringt', 'Kostet', 'Kann helfen', 'Steigt dabei'], hausgaeste.map((g) => [`**${g.name}**`, g.vorstellung.art, g.vorstellung.bringt, g.vorstellung.kostet, `${dreh(g.hilfe.text)}<br>${wirkungen(g.hilfe.effekt)}`, steigt(auswerten([], [g.hilfe.effekt]))]))
+  + '\n**Wenn die Tür zu ist:**\n\n' + tabelle(['Gelungene Auftritte', 'Wirkung', 'Herz'], gastRegeln.ende.map((x) => [`ab ${x.ab}`, wirkungen(x.effekt), `+${x.herz}`]));
 const stufeVon = (q) => q.ab ?? kapitel.findIndex((k) => k.quests.some((x) => x.id === q.id)) + 1;
 const questWert = (q) => auswerten(Object.values(q.szenen));
 function questTeil() {
@@ -271,7 +277,7 @@ const sammelTeil = () => `**Herzmomente (${momente.length}):** ${momente.map((m)
 export const ZAHLEN = { quests: quests.length, tagesquests: tagesquests.length };
 export function erzeuge() {
   const teile = [['Minispiele', Object.keys(MINISPIELE).length, minispielTeil], ['Quests', quests.length, questTeil], ['Tagesquests', tagesquests.length, tagesquestTeil], ['Skills', null, skillTeil], ['Alltagsaufgaben', alltag.length, alltagTeil], ['Schauplätze', schauplaetze.length, schauplatzTeil], ['Spontane Situationen', situationen.length, situationTeil],
-    ['Pausen, Kniffe, Ausflüge', null, zeitTeil], ['Partner', null, paarTeil], ['Freunde und Besuch', null, freundeTeil], ['Arbeit', null, arbeitTeil], ['Schneetag', null, schneeTeil], ['Geschwister', null, geschwisterTeil], ['Spielstart', null, startTeil], ['Kurzfilme', kurzfilme.length, filmTeil], ['Album', null, sammelTeil]];
+    ['Pausen, Kniffe, Ausflüge', null, zeitTeil], ['Partner', null, paarTeil], ['Freunde und Besuch', null, freundeTeil], ['Tag Besuch', hausgaeste.length, hausgastTeil], ['Arbeit', null, arbeitTeil], ['Schneetag', null, schneeTeil], ['Geschwister', null, geschwisterTeil], ['Spielstart', null, startTeil], ['Kurzfilme', kurzfilme.length, filmTeil], ['Album', null, sammelTeil]];
   const p = cfg.probe, pz = (x) => `${Math.round(x * 100)} %`;
   return `# Spielinhalte
 
@@ -305,6 +311,7 @@ const EINLEITUNG = {
   Schauplätze: 'Eigene Karten mit eigener Uhr. Überall hilft „Logistik“, denn du läufst schneller. „Kind: Geduld“ hält dein Kind länger von Verlockungen ab. Wer andere Kinder einfängt, trainiert den genannten Skill bis zu dreimal pro Besuch.',
   'Spontane Situationen': 'Platzen zufällig in den Alltag, höchstens zwei am Tag. Gelingt eine, steigt auch „Entspanntheit“.',
   'Freunde und Besuch': 'Gelungene Treffen trainieren auch „Entspanntheit“. Sie schützt zugleich davor, nach dem Telefonieren am Handy hängen zu bleiben.',
+  'Tag Besuch': `Einmal pro Spiel, am Tag nach dem mit 3, 4 oder 5 Jahren, bleibt ein ausgeloster Gast von morgens bis abends. Solange er da ist, redet er alle ${gastRegeln.redet.join(' bis ')} Minuten dazwischen (Freunde +${gastRegeln.freunde}, Ruhe ${gastRegeln.ruhe}), Wutanfälle sind ${String(gastRegeln.wut).replace('.', ',')}-mal so wahrscheinlich, und die Gefahr für Streit unter Geschwistern steigt um ${Math.round(gastRegeln.streit * 100)} Prozentpunkte. Zuhören bringt Freunde und kostet Ruhe, um Hilfe bitten geht einmal. Je mehr Auftritte gelingen, desto schöner das Ende.`,
   Schneetag: 'Gelungene Aktionen trainieren auch „Entspanntheit“.', Geschwister: 'Erst ab zwei Kindern, bis auf den Wutanfall.',
 };
 

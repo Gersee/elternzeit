@@ -32,7 +32,9 @@ test('Für jede Version liegt ein Spielstand bereit', async () => {
 });
 for (const [v, roh] of Object.entries(staende)) test(`Spielstand aus Version ${v} lädt ohne Verlust und wird gesichert`, () => {
   const { baby, version: _, ...alt } = JSON.parse(roh), s = lade(roh); assert.ok(s, 'lädt nicht');
-  enthaelt(s, alt.kurve ? alt : ohnePunkte(alt), v); assert.equal(s.kurve, 2);
+  // Der Tagesplan darf um später erfundene Festtage wachsen, aber nur in der Zukunft. Alles andere bleibt, wie es war
+  const dazu = s.plan.filter((x) => !alt.plan?.includes(x)); if (alt.plan) { for (const x of dazu) assert.ok(Object.hasOwn(festtage, x) && s.plan.indexOf(x) > s.kap, `${v}: Tag ${x}`); assert.deepEqual(s.plan.filter((x) => !dazu.includes(x)), alt.plan); }
+  enthaelt({ ...s, plan: alt.plan }, alt.kurve ? alt : ohnePunkte(alt), v); assert.equal(s.kurve, 2);
   if (!alt.kurve) { for (const o of ['', 'vorher', 'beginn']) for (const t of TOEPFE) punkteGleich((o ? s[o] : s)[t], (o ? alt[o] : alt)?.[t], `${v} ${o}.${t}`); (alt.babys || []).forEach((b, i) => { punkteGleich(s.babys[i].kxp, b.kxp, `${v} Kind ${i}`); punkteGleich(s.babys[i].vorher, b.vorher, `${v} Kind ${i} vorher`); }); }
   if (baby) { assert.equal(s.babys[0].name, baby.name); enthaelt(s.babys[0].k, baby.k, 'baby'); }
   assert.equal(speicher.get(KEY), roh, 'Laden allein ändert nichts');
@@ -74,7 +76,7 @@ test('Tagesplan: neue und weggefallene Tage lassen das Spiel am selben Tag weite
     let s = lade({ ...d, plan: kapitel.map((_, i) => String(i + 1)), kap: 9 }); gesund(s); assert.equal(s.plan[s.kap], '10'); assert.ok(!s.plan.includes('geburtstag')); for (const f of s.plan.filter((x) => Object.hasOwn(festtage, x))) assert.ok(s.plan.indexOf(f) > s.kap);
     // Ein früherer Festtag fällt weg: gleicher Tag, Kinder gleich alt, Geburt bleibt in der Zukunft
     const plan = ['1', 'ostern', ...d.plan.slice(1)]; s = lade({ ...d, plan, kap: d.kap + 1, babys: [{ ...d.babys[0], seit: 8 }], babyAb: d.kap + 3, babySeit: 9, flags: { date: d.kap + 2 } });
-    gesund(s); assert.equal(s.plan[s.kap], id); assert.equal(s.kap, d.kap); assert.equal(s.babys[0].seit, 7); assert.equal(s.babyAb, d.kap + 2); assert.equal(s.babySeit, 8); assert.equal(s.flags.date, s.kap + 1); assert.equal(s.geld, 333);
+    gesund(s); assert.equal(s.plan[s.kap], id); assert.equal(s.kap, d.kap); assert.equal(s.babys[0].seit, 7); assert.equal(s.plan[s.babyAb], plan[d.kap + 3]); assert.equal(s.babySeit, 8); assert.equal(s.flags.date, s.kap + 1); assert.equal(s.geld, 333);
     // Ein Kapitel kommt früher dazu
     s = lade({ ...d, plan: d.plan.filter((x) => x !== '4'), kap: d.kap - 1 }); gesund(s); assert.equal(s.plan[s.kap], id);
     // Der heutige Tag fällt weg

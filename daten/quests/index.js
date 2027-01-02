@@ -43,4 +43,5 @@ import unmoeglich from './unmoeglich.js';
 import absurdes from './absurdes.js';
 import nacht from './nacht.js';
 import feste from './feste.js';
-export default [...baby, ...kleinkind, ...kita, ...vorschule, ...geschwister, ...vorrat, ...umfeld, ...wahnsinn, ...unmoeglich, ...absurdes, ...elternkraft, ...feste, ...nacht];
+import hausgast from './hausgast.js';
+export default [...baby, ...kleinkind, ...kita, ...vorschule, ...geschwister, ...vorrat, ...umfeld, ...wahnsinn, ...unmoeglich, ...absurdes, ...elternkraft, ...feste, ...hausgast, ...nacht];

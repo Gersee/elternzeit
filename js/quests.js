@@ -1,4 +1,5 @@
 // Spielt Quest-Szenen ab. Wird für Sonderquests und für Ereignisse auf den Schauplätzen benutzt.
+import { nachAuftritt } from './hausgast.js';
 import quests from '../daten/quests/index.js';
 import { G, nachspielLeer, zufall, level, bekannt, skillName, chance, lerne, wirke, fuelle, herz } from './zustand.js';
 import { dialog, blende, melde } from './ui.js';
@@ -75,6 +76,7 @@ async function ablauf(q, id, szene, wer) {
     if (q.unmoeglich && letzteSzene) { S.ausgang[id] = [letzteSzene, wer]; S.nachspiel = { id, um: S.min + zufall(...nachRegeln.nach) }; }
     S.letzteQuest = S.min; S.gesamt.quests++;
     if (e === 'gut') { S.tag.gut++; herz(regeln.questGut); melde('gut', 'Quest erfüllt', q.titel); } else if (e === 'schlecht') melde('schlecht', 'Ging schief', `${q.titel}. Aber du hast was gelernt.`);
+    if (q.gast) await nachAuftritt(id, e);
     return e;
   } finally { G.halt--; }
 }

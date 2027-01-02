@@ -5,7 +5,7 @@ Alle Minispiele, Quests und Fähigkeiten im Überblick: was hilft und was steigt
 Diese Datei wird erzeugt. Nicht von Hand ändern, sondern `npm run uebersicht` ausführen. `npm test` meldet, wenn sie veraltet ist.
 
 - [Minispiele](#minispiele) (33)
-- [Quests](#quests) (169)
+- [Quests](#quests) (219)
 - [Tagesquests](#tagesquests) (12)
 - [Skills](#skills)
 - [Alltagsaufgaben](#alltagsaufgaben) (8)
@@ -14,6 +14,7 @@ Diese Datei wird erzeugt. Nicht von Hand ändern, sondern `npm run uebersicht` a
 - [Pausen, Kniffe, Ausflüge](#pausen-kniffe-ausflüge)
 - [Partner](#partner)
 - [Freunde und Besuch](#freunde-und-besuch)
+- [Tag Besuch](#tag-besuch) (10)
 - [Arbeit](#arbeit)
 - [Schneetag](#schneetag)
 - [Geschwister](#geschwister)
@@ -61,20 +62,20 @@ Links und rechts im Rhythmus drücken, immer die gelbe Seite. Beim dritten Fehle
 
 Vier Symbole leuchten nacheinander auf. Danach die Reihenfolge fehlerfrei nachtippen.
 
-- **Skills, die helfen:** Kochen (6×), Logistik (5×), Basteln (1×)
+- **Skills, die helfen:** Kochen (7×), Logistik (6×), Basteln (1×)
 - **Was ein höheres Level bringt (Level 1 → 10):** Zu merken 5 Schritte → 3 Schritte, Jeder leuchtet 0,41 s → 0,63 s
 - **Skills, die steigen:** der eingesetzte Skill, +2 bis 3 bei Erfolg und +1, wenn es schiefgeht
-- **Kommt vor in:** Alltag: Füttern · Alltag: Essen machen · Alltag: Einkaufen · Quest „Die Kita ruft an“ · Quest „Heute ist Mottotag“ · Quest „Der Kuchen, den alle dürfen“ · Quest „Der große Urlaub“ · Quest „Nur kurz raus“ · Quest „Seepferdchen“ · Quest „Einmal zurückspulen“ · Quest „Heute ist mein Geburtstag“ · Quest „Plätzchen backen, besinnlich“
+- **Kommt vor in:** Alltag: Füttern · Alltag: Essen machen · Alltag: Einkaufen · Quest „Die Kita ruft an“ · Quest „Heute ist Mottotag“ · Quest „Der Kuchen, den alle dürfen“ · Quest „Der große Urlaub“ · Quest „Nur kurz raus“ · Quest „Seepferdchen“ · Quest „Einmal zurückspulen“ · Quest „Heute ist mein Geburtstag“ · Quest „Plätzchen backen, besinnlich“ · Quest „Acht Liter“ · Quest „Feueressen“
 - **Name im Code:** `merken`
 
 ### Schleichen
 
 Gedrückt halten, um voranzukommen. Sobald „Augen auf!“ kommt, loslassen. Zweimal erwischt heißt verloren.
 
-- **Skills, die helfen:** Rausschleichen (6×), Einbruch (3×)
+- **Skills, die helfen:** Rausschleichen (7×), Einbruch (3×)
 - **Was ein höheres Level bringt (Level 1 → 10):** Schleichtempo 18 → 33, Vorwarnung 0,45 s → 0,77 s
 - **Skills, die steigen:** der eingesetzte Skill, +2 bis 3 bei Erfolg und +1, wenn es schiefgeht
-- **Kommt vor in:** Alltag: Schlafen legen · Alltag: alle Kinder zugleich ins Bett · Quest „Kein Hase, keine Nacht“ · Quest „Wer macht den Elternbeirat?“ · Quest „Der Elefant kann fliegen“ · Quest „Der nasse Rucksack“ · Quest „Ich geh heute in die Schule“ · Quest „Abends um acht zur Schule“ · Schauplatz „Abendbegleitung“: Bett, und raus
+- **Kommt vor in:** Alltag: Schlafen legen · Alltag: alle Kinder zugleich ins Bett · Quest „Kein Hase, keine Nacht“ · Quest „Wer macht den Elternbeirat?“ · Quest „Der Elefant kann fliegen“ · Quest „Der nasse Rucksack“ · Quest „Ich geh heute in die Schule“ · Quest „Abends um acht zur Schule“ · Quest „Direkt vor der Tür“ · Schauplatz „Abendbegleitung“: Bett, und raus
 - **Name im Code:** `schleichen`
 
 ### Formular ausfüllen
@@ -131,10 +132,10 @@ Klebestreifen an der gelben Ecke packen und langsam abziehen. Zu schnell, und si
 
 Kram beiseiteziehen, bis das Gesuchte frei liegt, dann antippen. Das Kind wirft Neues dazu.
 
-- **Skills, die helfen:** Spürnase (10×)
+- **Skills, die helfen:** Spürnase (11×)
 - **Was ein höheres Level bringt (Level 1 → 10):** Kram im Weg 31 Teile → 19 Teile, Zeit 21 s → 30 s, Es glitzert nach 13 s → 11 s
 - **Skills, die steigen:** der eingesetzte Skill, +3 bei Erfolg und +1, wenn es schiefgeht
-- **Kommt vor in:** Quest „Einer von neun“ · Quest „Es juckt“ · Quest „Zu gut versteckt“ · Quest „Das kann weg“ · Quest „999 von 1000“ · Quest „Dreh um“ · Quest „Du hast die Rakete weggeworfen“ · Quest „Eigentum verpflichtet“ · Quest „Unser Kaninchen“ · Aufräumen nach Besuch, Streichen und Quatsch
+- **Kommt vor in:** Quest „Einer von neun“ · Quest „Es juckt“ · Quest „Zu gut versteckt“ · Quest „Das kann weg“ · Quest „999 von 1000“ · Quest „Dreh um“ · Quest „Du hast die Rakete weggeworfen“ · Quest „Eigentum verpflichtet“ · Quest „Unser Kaninchen“ · Quest „Seit halb fünf auf“ · Aufräumen nach Besuch, Streichen und Quatsch
 - **Name im Code:** `suchen`
 
 ### Beides gleichzeitig
@@ -151,10 +152,10 @@ In der Videokonferenz Chef und Kind abwechselnd bei Laune halten und die Kamera 
 
 Flecken wegwischen und den vollen Lappen rechtzeitig im Eimer auswaschen. Das Kind macht neue.
 
-- **Skills, die helfen:** Fleckenkunde (4×)
+- **Skills, die helfen:** Fleckenkunde (5×)
 - **Was ein höheres Level bringt (Level 1 → 10):** Lappen hält 23 Züge → 45 Züge, Zeit 26 s → 35 s
 - **Skills, die steigen:** der eingesetzte Skill, +3 bei Erfolg und +1, wenn es schiefgeht
-- **Kommt vor in:** Quest „Bruno kommt übers Wochenende“ · Quest „Das helle Sofa“ · Quest „Einer nach dem anderen“ · Quest „Es ist still“
+- **Kommt vor in:** Quest „Bruno kommt übers Wochenende“ · Quest „Das helle Sofa“ · Quest „Einer nach dem anderen“ · Quest „Es ist still“ · Quest „Falk lädt ein“
 - **Name im Code:** `flecken`
 
 ### Nicht lachen!
@@ -458,6 +459,63 @@ Kommen in jedem Spiel, der Festtag liegt an wechselnder Stelle.
 | **Emil will auch** | Emil ist zu Besuch und hat ein Problem: Alle Pakete heißen [Kind]. Er hält das kleinste fest umklammert. „MEINS.“ [Kind] hält das andere Ende. | Dritter Geburtstag, ab 14:30 Uhr | Verhandeln (4), Improvisation (4), Kind: Geduld (3) | Kind: Geduld +3, Nerven aus Stahl +2 |
 | **Der letzte Satz des Tages** | Konfetti im Flur, Kuchen am Lichtschalter. [Kind] liegt mit neuem Laufradhelm auf dem Teppich und weigert sich, dass der Tag vorbei ist. | Dritter Geburtstag, ab 18:00 Uhr | – | Zu zweit bleiben +2, Partner: Denkt an dich +1 |
 
+### Auftritte am Tag Besuch (50)
+
+Je Gast fünf, es kommt pro Spiel nur einer. Wer das ist, steht unter „Tag Besuch“.
+
+| Quest | Worum es geht | Wann | Skills, die helfen | Steigt zusätzlich |
+| --- | --- | --- | --- | --- |
+| **Da liegt einer** | Draußen ist es noch dunkel. [Kind] steht vor dem Sofa und betrachtet einen fremden Fuß. „Da liegt einer.“ Der Fuß bewegt sich. [Kind] piekt hinein. | Basti, gleich morgens | Charme (4), Kind: Albernheit (3) | – |
+| **Die Brotdose** | Später Vormittag. Basti sitzt in Unterhose am Küchentisch. Vor ihm: die Brotdose mit dem Gurkenstern. Leer. „Ihr esst echt süß hier“, sagt er. | Basti, ab 09:45 Uhr | Heißgetränke (2), Haltung bewahren (4) | – |
+| **Nur noch ein Level** | [Kind] und Basti sitzen vor der Konsole, so dicht, dass man sie für ein Wesen halten könnte. „Nur noch ein Level!“, rufen sie. Im Chor. | Basti, ab 15:15 Uhr | Verhandeln (4), Nerven aus Stahl (5) | – |
+| **Der Vulkan** | Die Stunde, in der man Kinder langsam herunterfährt. Basti hat [Kind] gerade an den Füßen und macht „Vulkan“. [Kind] ist knallrot und quiekt. | Basti, ab 17:00 Uhr | Geschichten erfinden (4), Haltung bewahren (4) | – |
+| **Sie hat geschrieben** | Basti starrt auf sein Handy. „Sie hat geschrieben.“ Ihr haltet alle die Luft an, sogar [Kind]. „‚Komm nach Hause, du Idiot.‘“ Er strahlt. | Basti, ab 18:15 Uhr | – | – |
+| **Seit halb fünf auf** | Samstag. Ausschlafen! Dachtet ihr. Onkel Dieter sitzt angezogen am gedeckten Tisch. „Na, auch schon wach?“ Er hat die Spülmaschine ausgeräumt. | Onkel Dieter, gleich morgens | Deeskalation (3), Spürnase (Minispiel „Wo ist es?“) | – |
+| **Das Regal** | Es bohrt. Am Samstagvormittag. In eurer Wand. Onkel Dieter steht auf der Leiter und hat das Regal abgenommen. Komplett. | Onkel Dieter, ab 09:45 Uhr | Reparieren (4), Verhandeln (5) | Reparieren +2 |
+| **Der Teller** | Kaffee und Kuchen und ein Stück Apfel. [Kind] isst den Kuchen. Der Apfel bleibt liegen und wird braun. | Onkel Dieter, ab 15:15 Uhr | Haltung bewahren (4), Improvisation (3) | Kind: Probieren +2, Eisenmagen +1 |
+| **Ein Held weint nicht** | [Kind] ist über Dieters Werkzeugkoffer gefallen. Knie, Tränen, das volle Programm. Dieter hockt sich ächzend hin und sagt: „Na komm. | Onkel Dieter, ab 17:00 Uhr | Beruhigen (4), Improvisation (4) | Kind: Mut +2 |
+| **Nur noch kurz die Strecke** | „So.“ Dieter klopft auf seine Schenkel. Er geht ins Hotel, damit er „euch nicht zur Last fällt“. Er sagt das nach neunzehn Stunden. | Onkel Dieter, ab 18:15 Uhr | – | – |
+| **Seite eins** | Zum Frühstück liegt neben jedem Teller eine Klarsichthülle. „Verwöhnte Kinder: Wie wir eine Generation verlieren“. Auch [Kind] hat eine bekommen. | Tante Renate, gleich morgens | Charme (4), Gefährliches Halbwissen (4) | – |
+| **Sie hat aufgeräumt** | Es riecht nach Zitrone. Die Wohnung glänzt. Man kann den Boden sehen, er ist aus Holz. Du bist ergriffen. Dann willst du die Schere. | Tante Renate, ab 09:45 Uhr | Logistik (4), Haltung bewahren (4) | Logistik +2 |
+| **Herr Möhrle ist sauber** | „Den hab ich gleich mitgewaschen“, sagt Renate. Herr Möhrle! Der Unwaschbare! Er hängt an einem Ohr von der Leine. Flauschig. Fremd. | Tante Renate, ab 15:15 Uhr | Improvisation (4), Kind: Mut (3) | Kind: Mut +2 |
+| **Kein Nachtisch** | „Erst wenn du Bitte sagst, und zwar im ganzen Satz“, sagt Renate und hält den Pudding hoch. | Tante Renate, ab 17:00 Uhr | Deeskalation (4), Nerven aus Stahl (5) | Kind: Geduld +2 |
+| **Ohne Klarsichthülle** | Der Rollkoffer steht im Flur. Im Kühlschrank stehen sieben beschriftete Dosen. | Tante Renate, ab 18:15 Uhr | – | – |
+| **Abmarsch um 6:30** | Opa Horst steht im Flur. Neben ihm steht [Kind]: angezogen, gekämmt, Scheitel. SCHEITEL. Mütze, Rucksack, beide Schuhe am richtigen Fuß. | Opa Horst, gleich morgens | Verhandeln (4), Haltung bewahren (3) | Zu zweit bleiben +1, Partner: Denkt an dich +1 |
+| **Was macht ihr eigentlich den ganzen Tag?** | Opa Horst sitzt in der Küche und sieht dir beim Arbeiten zu. Spülmaschine, Wäsche, Brotdose, Telefonat mit der Kinderärztin, Wäsche. | Opa Horst, ab 09:45 Uhr | Logistik (4), Haltung bewahren (5) | – |
+| **Gar nicht müde** | „Der schläft noch mittags? In dem Alter?“ Opa Horst steht mit dem Ball im Flur. | Opa Horst, ab 15:15 Uhr | Improvisation (3), Nerven aus Stahl (4) | – |
+| **Gab’s bei uns nicht** | Das Brot ist in Vierecke geschnitten. Falsch. [Kind] liegt unter dem Tisch und schreit. Opa Horst schaut auf die Uhr, dann auf dich. | Opa Horst, ab 17:00 Uhr | Beruhigen (4), Charme (4) | – |
+| **Der Hut** | Opa Horst muss los, er fährt „nicht gern im Dunkeln“. [Kind] hält ihm den Hut hin. Dann setzt es ihn selbst auf, bis zur Nase. | Opa Horst, ab 18:15 Uhr | – | – |
+| **Kekse sind auch Getreide** | Zum Frühstück gibt es Kekse. „Mit Haferflocken!“, sagt Oma Gisela und zwinkert. [Kind] zwinkert zurück, mit beiden Augen. | Oma Gisela, gleich morgens | Verhandeln (4), Haltung bewahren (4) | – |
+| **Acht Liter** | Auf dem Herd stehen alle eure Töpfe. Auch der, den ihr für das Planschbecken benutzt. „Das friert ihr ein“, sagt Oma Gisela. | Oma Gisela, ab 09:45 Uhr | Kochen (3), Logistik (Minispiel „Reihenfolge merken“) | Kochen +3 |
+| **Bei Oma darf ich das** | „Nein“, sagst du. [Kind] wartet kurz, dreht sich um und fragt Oma Gisela. „Aber natürlich, mein Engel“, sagt Oma Gisela. [Kind] sieht dich an. | Oma Gisela, ab 15:15 Uhr | Kind: Geduld (3), Deeskalation (4) | Kind: Geduld +1 |
+| **Nur ein Stückchen** | Kurz vor dem Abendessen. Es knistert. Oma Gisela und [Kind] stehen hinter dem Vorhang. Vier Füße schauen unten raus. | Oma Gisela, ab 17:00 Uhr | Haltung bewahren (4), Logistik (4) | – |
+| **Die zweite Schürzentasche** | Oma Gisela küsst alles, was sich nicht wehrt. [Kind], dich, [Partner], den Kühlschrank. An der Tür dreht sie sich um. | Oma Gisela, ab 18:15 Uhr | – | – |
+| **Tschinng** | Vor Sonnenaufgang. Im Kinderzimmer steht ein Schlagzeug. Kindergröße, Erwachsenenlautstärke. [Kind] sitzt dahinter, in Unterhose, und hebt die Stöcke. | Onkel Jörg, gleich morgens | Improvisation (3), Machtbürokratie (4) | Zu zweit bleiben +1, Partner: Denkt an dich +1 |
+| **Die Nachbarschaft meldet sich** | Es klingelt. Frau Petersen, in Hausschuhen. Hinter ihr Herr Yilmaz. Hinter dem jemand, den du noch nie gesehen hast. | Onkel Jörg, ab 09:45 Uhr | Charme (5), Verhandeln (4) | – |
+| **Das Solo** | Onkel Jörg hat [Kind] erklärt, was ein Solo ist. Das war heute Mittag. Seither spielt [Kind] ein Solo. Der Kaffee in deiner Tasse zieht Kreise. | Onkel Jörg, ab 15:15 Uhr | Ablenken (4), Elternradar (4) | – |
+| **Runterkommen mit Jörg** | Jetzt soll es ruhig werden. „Ich sing was zum Einschlafen“, sagt Onkel Jörg und stimmt an. Er hat einen Bass wie ein Schiffshorn. | Onkel Jörg, ab 17:00 Uhr | Geschichten erfinden (4), Deeskalation (4) | Kind: Geduld +1 |
+| **Zu still** | Onkel Jörg steht in der Tür, den Koffer in der Hand. „Wisst ihr“, sagt er, „ich schenk immer laute Sachen, damit ihr an mich denkt.“ | Onkel Jörg, ab 18:15 Uhr | – | – |
+| **Morgenrunde** | „Guten Morgen, Team!“ Saskia steht vor einem Blatt Papier, das sie an den Schrank geklebt hat. | Cousine Saskia, gleich morgens | Kind: Albernheit (3), Verhandeln (4) | – |
+| **Feedback, ganz wertfrei** | Saskia hat den Vormittag über „nur beobachtet“. Sie dreht das Tablet zu dir. Ein Kreisdiagramm. „Das blaue Stück ist Suchen“, sagt sie. | Cousine Saskia, ab 09:45 Uhr | Haltung bewahren (5), Logistik (4), Ablenken (3) | Logistik +2 |
+| **Zielvereinbarung** | Saskia sitzt auf einem Kinderstuhl, [Kind] gegenüber. „Dein Ziel ist also: Schuhe selbst anziehen, bis Ende des Quartals.“ [Kind] denkt nach. | Cousine Saskia, ab 15:15 Uhr | Kind: Selber machen (3), Nerven aus Stahl (4) | Kind: Selber machen +2 |
+| **Zeitfenster Abendessen** | „Abendessen: 17:30 bis 17:45“, liest Saskia vor. Das ist schon eine Weile her. [Kind] isst eine Nudel. EINE. Von beiden Seiten gleichzeitig. | Cousine Saskia, ab 17:00 Uhr | Kind: Probieren (3), Basteln (3) | Kind: Probieren +2 |
+| **Was nehmen wir mit?** | Das Taxi wartet. Saskia hat es nicht gesagt, das mit dem Taxi. | Cousine Saskia, ab 18:15 Uhr | – | – |
+| **Ohne Schuhe** | „Warum hat DER keine Schuhe an?“, fragt [Kind]. „Weil ich frei bin“, sagt Yannick. Man kann zusehen, wie der Satz in [Kind] ankommt. | Yannick, gleich morgens | Verhandeln (4), Entspanntheit (4) | Kind: Selber machen +2 |
+| **Feueressen** | Yannick kocht. „Aus Dankbarkeit.“ Es dampft, es zischt, es riecht wie ein Markt am anderen Ende der Welt. Deine Augen tränen schon im Flur. | Yannick, ab 09:45 Uhr | Eisenmagen (3), Kochen (Minispiel „Reihenfolge merken“) | Eisenmagen +2, Fleckenkunde +1 |
+| **Kinder brauchen keine Regeln** | „Was würdest du tun, wenn es keine Regeln gäbe?“, fragt Yannick sanft. [Kind] muss nicht überlegen. Das war sein Lebensplan. | Yannick, ab 15:15 Uhr | Haltung bewahren (4), Fangreflex (4) | – |
+| **Zähneputzen ist ein Konzept** | „Yannick putzt auch nicht jeden Tag“, sagt [Kind] mit fest geschlossenem Mund. Yannick hebt beide Hände. „Ich hab nur gesagt, dass es Blätter gibt.“ | Yannick, ab 17:00 Uhr | Kind: Mut (3), Geschichten erfinden (4) | – |
+| **Die Linie 4** | Yannick schultert den Rucksack. Das Universum hat wieder geschrieben, diesmal geht es nach Portugal. | Yannick, ab 18:15 Uhr | – | – |
+| **Die Brotdosenpredigt** | Es ist viel zu früh. Tante Moni steht zwischen dir und dem Kühlschrank. Zwischen dir und der Brotdose. Zwischen dir und der Hose von [Kind]. | Tante Moni, gleich morgens | Multitasking (4), Kind: Geduld (3) | Kind: Selber machen +1 |
+| **Nur schnell den Müll** | Tante Moni wollte „nur schnell den Müll runterbringen“. Das war vor anderthalb Stunden. Im Hof stehen jetzt elf Leute. Jemand hat Stühle geholt. | Tante Moni, ab 09:45 Uhr | Charme (3), Kreative Wahrheit (4) | – |
+| **Darf ich auch mal?** | „… und da sagt die Gerlinde …“ – „Mama/Papa?“ – „… das glaubst du nicht …“ – „Mama/Papa?“ – „… der ganze Kuchen …“ – „MAMA/PAPA!“ | Tante Moni, ab 15:15 Uhr | Haltung bewahren (4), Improvisation (4) | Kind: Mut +2 |
+| **Direkt vor der Tür** | [Kind] hat sich zum Ausruhen in die Kissenhöhle gelegt. Die Augen fallen zu. Es wird ganz still. Nur vor der Höhle, genau davor, flüstert Tante Moni. | Tante Moni, ab 17:00 Uhr | Geschichten erfinden (3), Rausschleichen (Minispiel „Schleichen“) | – |
+| **So, jetzt aber** | „So, jetzt aber“, sagt Tante Moni. Vor einer halben Stunde. Vor einer Viertelstunde. Jetzt steht sie auf der dritten Stufe und redet noch. | Tante Moni, ab 18:15 Uhr | – | – |
+| **Die weiße Hose** | Falk kommt in die Küche. Weißes Hemd, weiße Hose, weiße Schuhe. | Patenonkel Falk, gleich morgens | Fangreflex (4), Charme (3) | – |
+| **Ein kurzer Call** | Falk telefoniert in eurer Küche, mit Bild. „Ja, ich bin hier gerade off-site.“ Hinter ihm hängt eine Strumpfhose vom Lampenschirm. | Patenonkel Falk, ab 09:45 Uhr | Logistik (4), Haltung bewahren (4) | – |
+| **Falk lädt ein** | „Ich lad euch ein. Beste Adresse der Stadt.“ Weiße Tischdecke, drei Gläser pro Person, ein Kellner mit Handschuhen. [Kind] betrachtet das Besteck. | Patenonkel Falk, ab 15:15 Uhr | Improvisation (4), Fleckenkunde (Minispiel „Das muss raus“) | Kind: Mut +2 |
+| **Das Pony** | „Falk kauft mir ein Pony“, sagt [Kind]. Es sagt es ruhig, wie einen Wetterbericht. Du schaust Falk an. Falk schaut auf sein Handy. | Patenonkel Falk, ab 17:00 Uhr | Nerven aus Stahl (4), Basteln (3) | Kind: Geduld +2 |
+| **Vier** | Falk steht am Auto. Auf der Hose: Erdbeere, Bolognese, Badezimmer. Er hat nicht mal versucht, sie zu wechseln. | Patenonkel Falk, ab 18:15 Uhr | – | – |
+
 ### Meilensteine der Geschwister (9)
 
 Ab dem zweiten Kind, sobald das jüngere Kind alt genug ist.
@@ -654,52 +712,52 @@ Die Zahlen sagen, in wie vielen Quests, Tagesquests, spontanen Situationen und s
 | Skill | Beschreibung | Was er bringt (Level 1 → 10) | Quests | Tagesquests | Spontan | Sonst | Steigt auch durch |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | **Wickeln** | Weniger Handgriffe, größere Trefferzone. Ab Level 7 im Halbschlaf. | Grüner Bereich: 16 % → 34 %<br>Zeigertempo: 97 → 70<br>Schaltet frei: Kitzelpause auf dem Wickeltisch (Level 5) | 2 | 1 | 2 | 5 | Ratgeber „Origami der Exkremente: Falttechniken für die Windel“ (+5) |
-| **Kochen** | Nudeln ohne alles sind auch ein Rezept. | Zu merken: 5 Schritte → 3 Schritte<br>Jeder leuchtet: 0,41 s → 0,63 s<br>Schaltet frei: Vorkochen für schlechte Zeiten (Level 4), Alle essen dasselbe. Gemeinsam (Level 7) | 8 | 1 | 3 | 6 | Ratgeber „101 Rezepte, die niemand isst“ (+5) |
-| **Beruhigen** | Wiegen, summen, atmen. Vor allem selbst atmen. | Wiegeschritte: 10 → 5<br>Zeit pro Schritt: 0,77 s → 1,22 s<br>Schaltet frei: Kuschelnest bauen (Level 4) | 10 | 1 | 3 | 19 | Kind beruhigen, das nachts wach wird (+2, sonst +1)<br>Ratgeber „Wippen mit Haltung“ (+5) |
-| **Deeskalation** | Je lauter das Kind, desto leiser du. Wutanfälle legen sich schneller und stecken Geschwister langsamer an. | Der richtige Ton: 15,1 % breit → 25,0 % breit<br>Zeit: 28 s → 37 s<br>Wutanfälle legen sich: nach 55 Minuten → nach 28 Minuten<br>Geschwister halten durch: 0 Minuten länger → 7 Minuten länger<br>Schaltet frei: Zusammen über den Teich brüllen (Level 4) | 1 | – | – | 1 | – |
-| **Rausschleichen** | Die Kunst, einen Raum zu verlassen, ohne dass eine Diele davon erfährt. | Schleichtempo: 18 → 33<br>Vorwarnung: 0,45 s → 0,77 s | 7 | 2 | 1 | 3 | Ratgeber „Jedes Kind kann schlafen, meins halt woanders“ (+4) |
-| **Improvisation** | Aus drei Dingen in der Jackentasche eine Lösung bauen. | Grüner Bereich: 16 % → 34 %<br>Zeigertempo: 97 → 70<br>Schaltet frei: Ein Königreich aus Stöcken (Level 5) | 38 | 5 | 10 | 19 | Anziehen beim Rausgehen (+1) |
-| **Verhandeln** | Mit Gegnern, die nichts zu verlieren haben und keine Schuhe tragen. | Putzkraft: 17 → 30<br>Zeit: 27 s → 36 s | 27 | 4 | 9 | 25 | Zähneputzen am Abend (+2, sonst +1)<br>Ratgeber „Geiselverhandlung leicht gemacht (Edition Sandkasten)“ (+5) |
-| **Kreative Wahrheit** | Der Eiswagen klingelt nur, wenn das Eis alle ist. | bessere Chance bei Proben | 39 | 3 | 12 | 20 | Ratgeber „Wahrheit, Pädagogik und der tote Hamster“ (+5) |
-| **Charme** | Hilft bei Behörden, Nachbarn und in Untersuchungshaft. | Besuch sagt seltener ab und verläuft öfter entspannt<br>Schaltet frei: Plaudern am Stammplatz (Level 4) | 50 | 6 | 8 | 20 | Ratgeber „Lächeln trotz allem“ (+5) |
-| **Machtbürokratie** | Du liest Fußnoten. Die Fußnoten haben Angst. | Zeit pro Frage: 9,8 s → 17,0 s<br>Schaltet frei: Den Antrag auf dem Klo ausfüllen (Level 4) | 27 | 2 | 4 | 2 | Ratgeber „Verwaltungsrecht für Übermüdete“ (+5) |
+| **Kochen** | Nudeln ohne alles sind auch ein Rezept. | Zu merken: 5 Schritte → 3 Schritte<br>Jeder leuchtet: 0,41 s → 0,63 s<br>Schaltet frei: Vorkochen für schlechte Zeiten (Level 4), Alle essen dasselbe. Gemeinsam (Level 7) | 10 | 1 | 3 | 6 | Ratgeber „101 Rezepte, die niemand isst“ (+5) |
+| **Beruhigen** | Wiegen, summen, atmen. Vor allem selbst atmen. | Wiegeschritte: 10 → 5<br>Zeit pro Schritt: 0,77 s → 1,22 s<br>Schaltet frei: Kuschelnest bauen (Level 4) | 12 | 1 | 3 | 19 | Kind beruhigen, das nachts wach wird (+2, sonst +1)<br>Ratgeber „Wippen mit Haltung“ (+5) |
+| **Deeskalation** | Je lauter das Kind, desto leiser du. Wutanfälle legen sich schneller und stecken Geschwister langsamer an. | Der richtige Ton: 15,1 % breit → 25,0 % breit<br>Zeit: 28 s → 37 s<br>Wutanfälle legen sich: nach 55 Minuten → nach 28 Minuten<br>Geschwister halten durch: 0 Minuten länger → 7 Minuten länger<br>Schaltet frei: Zusammen über den Teich brüllen (Level 4) | 5 | – | – | 1 | – |
+| **Rausschleichen** | Die Kunst, einen Raum zu verlassen, ohne dass eine Diele davon erfährt. | Schleichtempo: 18 → 33<br>Vorwarnung: 0,45 s → 0,77 s | 8 | 2 | 1 | 3 | Ratgeber „Jedes Kind kann schlafen, meins halt woanders“ (+4) |
+| **Improvisation** | Aus drei Dingen in der Jackentasche eine Lösung bauen. | Grüner Bereich: 16 % → 34 %<br>Zeigertempo: 97 → 70<br>Schaltet frei: Ein Königreich aus Stöcken (Level 5) | 45 | 5 | 10 | 19 | Anziehen beim Rausgehen (+1) |
+| **Verhandeln** | Mit Gegnern, die nichts zu verlieren haben und keine Schuhe tragen. | Putzkraft: 17 → 30<br>Zeit: 27 s → 36 s | 34 | 4 | 9 | 25 | Zähneputzen am Abend (+2, sonst +1)<br>Ratgeber „Geiselverhandlung leicht gemacht (Edition Sandkasten)“ (+5) |
+| **Kreative Wahrheit** | Der Eiswagen klingelt nur, wenn das Eis alle ist. | bessere Chance bei Proben | 40 | 3 | 12 | 20 | Ratgeber „Wahrheit, Pädagogik und der tote Hamster“ (+5) |
+| **Charme** | Hilft bei Behörden, Nachbarn und in Untersuchungshaft. | Besuch sagt seltener ab und verläuft öfter entspannt<br>Schaltet frei: Plaudern am Stammplatz (Level 4) | 56 | 6 | 8 | 20 | Ratgeber „Lächeln trotz allem“ (+5) |
+| **Machtbürokratie** | Du liest Fußnoten. Die Fußnoten haben Angst. | Zeit pro Frage: 9,8 s → 17,0 s<br>Schaltet frei: Den Antrag auf dem Klo ausfüllen (Level 4) | 28 | 2 | 4 | 2 | Ratgeber „Verwaltungsrecht für Übermüdete“ (+5) |
 | **Hausapotheke** | Fieber messen am bewegten Objekt. | bessere Chance bei Proben | 11 | – | 3 | 3 | Ratgeber „Der Wal hat Husten: Hausmittel von A bis Zwiebel“ (+5) |
-| **Basteln** | Heißkleber ist eine Lebenseinstellung. | Ziehtempo ohne Reißen: 118 → 235<br>Zeit: 28 s → 37 s<br>Schaltet frei: Aus dem Karton wird eine Rakete (Level 4) | 26 | 1 | 3 | 6 | Ratgeber „Heißkleber: Fluch und Segen“ (+5) |
-| **Entspanntheit** | Wer entspannt bleibt, hat mehr vom Tag: Die Uhr läuft mit jedem Level ein klein wenig langsamer. | Die Uhr läuft: noch ganz normal → 18 % langsamer<br>Am Handy hängen bleiben: 50 % → 5 %<br>Birnen an der Kette: 10 → 8<br>Zeit zum Entwirren: 42.5 s → 65 s | 4 | – | 5 | 7 | gelungene Treffen und Schneeaktionen, entspannter Besuch (+1)<br>gelungene spontane Situationen (+1), Pausen zu Ende bringen (+1, ohne Kind +2) |
-| **Logistik** | Jedes Level macht dich ein wenig schneller zu Fuß. | Zu Fuß schneller: 2 % → 20 %<br>Schnee bremst dich: 15 % → 4 %<br>Alles allein aufräumen: 38 Minuten → 15.5 Minuten<br>Spielraum im vollen Bett: 3 Handgriffe → 8 Handgriffe<br>Schaltet frei: Die Wickeltasche neu packen (Level 4) | 16 | 3 | 5 | 13 | Aufräumen (+2, sonst +1)<br>Abends das volle Bett umsortieren (+3, sonst +1) |
-| **Nerven aus Stahl** | Geschrei kostet pro Level weniger Ruhe. | Geschrei kostet: 7 % weniger Ruhe → 70 % weniger Ruhe<br>Luft reicht: 3,7 s → 7,1 s<br>Schaltet frei: Drei Minuten auf dem Wannenrand (Level 4) | 17 | 6 | 6 | 22 | Ratgeber „Atmen. Ein Praxisbuch“ (+5) |
+| **Basteln** | Heißkleber ist eine Lebenseinstellung. | Ziehtempo ohne Reißen: 118 → 235<br>Zeit: 28 s → 37 s<br>Schaltet frei: Aus dem Karton wird eine Rakete (Level 4) | 28 | 1 | 3 | 6 | Ratgeber „Heißkleber: Fluch und Segen“ (+5) |
+| **Entspanntheit** | Wer entspannt bleibt, hat mehr vom Tag: Die Uhr läuft mit jedem Level ein klein wenig langsamer. | Die Uhr läuft: noch ganz normal → 18 % langsamer<br>Am Handy hängen bleiben: 50 % → 5 %<br>Birnen an der Kette: 10 → 8<br>Zeit zum Entwirren: 42.5 s → 65 s | 5 | – | 5 | 7 | gelungene Treffen und Schneeaktionen, entspannter Besuch (+1)<br>gelungene spontane Situationen (+1), Pausen zu Ende bringen (+1, ohne Kind +2) |
+| **Logistik** | Jedes Level macht dich ein wenig schneller zu Fuß. | Zu Fuß schneller: 2 % → 20 %<br>Schnee bremst dich: 15 % → 4 %<br>Alles allein aufräumen: 38 Minuten → 15.5 Minuten<br>Spielraum im vollen Bett: 3 Handgriffe → 8 Handgriffe<br>Schaltet frei: Die Wickeltasche neu packen (Level 4) | 22 | 3 | 5 | 13 | Aufräumen (+2, sonst +1)<br>Abends das volle Bett umsortieren (+3, sonst +1) |
+| **Nerven aus Stahl** | Geschrei kostet pro Level weniger Ruhe. | Geschrei kostet: 7 % weniger Ruhe → 70 % weniger Ruhe<br>Luft reicht: 3,7 s → 7,1 s<br>Schaltet frei: Drei Minuten auf dem Wannenrand (Level 4) | 22 | 6 | 6 | 22 | Ratgeber „Atmen. Ein Praxisbuch“ (+5) |
 | **Glück** | Einfach nichts tun und hoffen. Unterschätzt. | Gestörte Pausen: 1,5 % seltener → 15,0 % seltener | 5 | 3 | 4 | 11 | – |
-| **Ablenken** | „Oh, guck mal da!“ Da ist nichts. Aber es guckt. | Der Blick wandert: 42,00 % pro Sekunde → 24,00 % pro Sekunde<br>Kind stört seltener beim Telefonieren<br>Schaltet frei: Farben suchen an der Kasse (Level 4) | 8 | 6 | 11 | 12 | Telefonieren, während ein Kind da ist (+1) |
-| **Geschichten erfinden** | Es war einmal. Und dann? Und dann? Und DANN? | Rückfragen: 5 → 2<br>Zeit pro Antwort: 6,5 s → 11,0 s<br>Schaltet frei: Eine Geschichte aus dem Hut ziehen (Level 4) | 18 | 4 | 11 | 11 | Gutenachtgeschichte erfinden (+3, sonst +1) |
-| **Gefährliches Halbwissen** | Antworten auf alles. Manche stimmen. | Schaltet frei: Vortrag über Enten (Level 4) | 12 | 1 | 7 | 3 | – |
-| **Haltung bewahren** | Würde ist, wenn man trotzdem bezahlt und freundlich nickt. | Lachdruck steigt um: 29,6 pro Sekunde → 17,0 pro Sekunde<br>Seitenwechsel nach: 1,09 s → 1,45 s | 20 | 7 | 14 | 19 | Familienregeln am Spielteppich festlegen (+1)<br>bei Quatsch ernst bleiben (+2, sonst +1) |
-| **Spürnase** | Findet Schnuller, Schlüssel und die Quelle des Geruchs. | Kram im Weg: 31 Teile → 19 Teile<br>Zeit: 21 s → 30 s<br>Es glitzert nach: 13 s → 11 s<br>Schaltet frei: In die Sofaritze greifen (Level 4) | 13 | 3 | 5 | 4 | – |
-| **Fleckenkunde** | Ist das Schokolade? Bitte lass es Schokolade sein. | Lappen hält: 23 Züge → 45 Züge<br>Zeit: 26 s → 35 s | 4 | 2 | 5 | 1 | – |
-| **Multitasking** | Zwei Dinge gleichzeitig. Zum Beispiel arbeiten und arbeiten. | Geduld von Chef und Kind sinkt um: 30,9 pro Sekunde → 21,0 pro Sekunde<br>Reaktionszeit: 1,6 s → 2,7 s | – | 3 | – | 13 | Videokonferenz oder Kind im Büro (+3, sonst +1) |
-| **Reparieren** | „Mach wieder ganz!“ Der Satz, der dich zum Ingenieur machte. | Grüner Bereich: 16 % → 34 %<br>Zeigertempo: 97 → 70<br>Schaltet frei: Spielzeugsprechstunde (Level 4) | 12 | – | 9 | 1 | – |
+| **Ablenken** | „Oh, guck mal da!“ Da ist nichts. Aber es guckt. | Der Blick wandert: 42,00 % pro Sekunde → 24,00 % pro Sekunde<br>Kind stört seltener beim Telefonieren<br>Schaltet frei: Farben suchen an der Kasse (Level 4) | 10 | 6 | 11 | 12 | Telefonieren, während ein Kind da ist (+1) |
+| **Geschichten erfinden** | Es war einmal. Und dann? Und dann? Und DANN? | Rückfragen: 5 → 2<br>Zeit pro Antwort: 6,5 s → 11,0 s<br>Schaltet frei: Eine Geschichte aus dem Hut ziehen (Level 4) | 22 | 4 | 11 | 11 | Gutenachtgeschichte erfinden (+3, sonst +1) |
+| **Gefährliches Halbwissen** | Antworten auf alles. Manche stimmen. | Schaltet frei: Vortrag über Enten (Level 4) | 13 | 1 | 7 | 3 | – |
+| **Haltung bewahren** | Würde ist, wenn man trotzdem bezahlt und freundlich nickt. | Lachdruck steigt um: 29,6 pro Sekunde → 17,0 pro Sekunde<br>Seitenwechsel nach: 1,09 s → 1,45 s | 32 | 7 | 14 | 19 | am Besuchstag dem Gast zuhören (+1)<br>Familienregeln am Spielteppich festlegen (+1)<br>bei Quatsch ernst bleiben (+2, sonst +1) |
+| **Spürnase** | Findet Schnuller, Schlüssel und die Quelle des Geruchs. | Kram im Weg: 31 Teile → 19 Teile<br>Zeit: 21 s → 30 s<br>Es glitzert nach: 13 s → 11 s<br>Schaltet frei: In die Sofaritze greifen (Level 4) | 14 | 3 | 5 | 4 | – |
+| **Fleckenkunde** | Ist das Schokolade? Bitte lass es Schokolade sein. | Lappen hält: 23 Züge → 45 Züge<br>Zeit: 26 s → 35 s | 5 | 2 | 5 | 1 | – |
+| **Multitasking** | Zwei Dinge gleichzeitig. Zum Beispiel arbeiten und arbeiten. | Geduld von Chef und Kind sinkt um: 30,9 pro Sekunde → 21,0 pro Sekunde<br>Reaktionszeit: 1,6 s → 2,7 s | 1 | 3 | – | 13 | Videokonferenz oder Kind im Büro (+3, sonst +1) |
+| **Reparieren** | „Mach wieder ganz!“ Der Satz, der dich zum Ingenieur machte. | Grüner Bereich: 16 % → 34 %<br>Zeigertempo: 97 → 70<br>Schaltet frei: Spielzeugsprechstunde (Level 4) | 13 | – | 9 | 1 | – |
 | **Zu zweit bleiben** | Ihr wart zuerst da. Mit jedem Level fallen dir neue Ideen für [Partner] ein, und [Partner] kommt öfter auf welche für dich. | Überraschungen für dich: 0,5 % wahrscheinlicher → 5,5 % wahrscheinlicher<br>Gut Gemeintes geht schief: 1,2 % seltener → 12,0 % seltener<br>Schaltet frei: Ein Kuss, sechs Sekunden lang (Level 1), „Wie war dein Tag?“ Und dann zuhören (Level 2), Danke sagen, für etwas ganz Bestimmtes (Level 3), [Kaffee/Tee] bringen, genau richtig (Level 3), Einen Zettel in die Jackentasche stecken (Level 4), Teamsitzung mit Keksen (Level 5), „Heute hast du frei. Ich mache alles“ (Level 5), Küchentanz, ein Lied lang (Level 6), Eine Frage, die nichts mit dem Kind zu tun hat (Level 7), Picknick auf dem Wohnzimmerteppich (Level 8), Einen echten Brief schreiben (Level 9), Ein Blick quer durch den Raum (Level 10) | 1 | – | – | 2 | jeder Moment, der mindestens 4 Partnerschaft bringt (+1 bis +3) |
-| **Heißgetränke** | Wasser, Hitze, Hingabe. Jede Tasse erholt dich mit jedem Level ein wenig mehr. | Jede Tasse erholt: 0 % mehr → 45 % mehr<br>Kleines Kunstwerk: 5 % → 50 %<br>Deckel rettet die Wärme: 0 % → 63 %<br>Schaltet frei: Zwei Tassen zubereiten (Level 3), Deckel drauf (Level 4) | – | – | – | 1 | Kaffee oder Tee (+2, sonst +1) |
+| **Heißgetränke** | Wasser, Hitze, Hingabe. Jede Tasse erholt dich mit jedem Level ein wenig mehr. | Jede Tasse erholt: 0 % mehr → 45 % mehr<br>Kleines Kunstwerk: 5 % → 50 %<br>Deckel rettet die Wärme: 0 % → 63 %<br>Schaltet frei: Zwei Tassen zubereiten (Level 3), Deckel drauf (Level 4) | 1 | – | – | 1 | Kaffee oder Tee (+2, sonst +1) |
 | **Einbruch** | Stand so nicht im Geburtsvorbereitungskurs. | Grüner Bereich: 16 % → 34 %<br>Zeigertempo: 97 → 70 | 13 | – | – | – | Ratgeber „Schlösser verstehen: ein Hobby für ruhige Abende“ (+5) |
 
 ### Elternkräfte
 
 | Skill | Beschreibung | Was er bringt (Level 1 → 10) | Quests | Tagesquests | Spontan | Sonst | Steigt auch durch |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| **Eisenmagen** | Kalt, bitter, angebissen, vom Boden: Hauptsache, es bringt den Magen auf Vordermann. | Kaltes und Bitteres wirkt zu: 41 % → 95 % | 3 | 3 | 3 | 1 | kalten Kaffee oder bitteren Tee trinken (+1 bis +2) |
+| **Eisenmagen** | Kalt, bitter, angebissen, vom Boden: Hauptsache, es bringt den Magen auf Vordermann. | Kaltes und Bitteres wirkt zu: 41 % → 95 % | 4 | 3 | 3 | 1 | kalten Kaffee oder bitteren Tee trinken (+1 bis +2) |
 | **Einhändigkeit** | Auf dem einen Arm das Kind. Der andere regelt den Rest der Welt. | Alltag mit Kind auf dem Arm: 3 % schneller → 30 % schneller<br>Essen schwingt: 117 → 72<br>Teller trifft man bis: 10,6 daneben → 16,0 daneben<br>Turm kippt: 5,32 → 2,80<br>ab Level 4 zwei Kinder auf einmal trösten | 4 | 6 | 3 | 3 | Alltagsaufgaben mit Kind dabei (30 % Chance auf +1) |
-| **Elternradar** | Du hörst eine Bonbontüte durch zwei Wände. Und du hörst, wenn du nichts hörst. | Zwischenfälle kommen: 4 % später → 40 % später<br>Nacken kribbelt ab: 81 % Gefahr → 58 % Gefahr | 1 | 3 | 4 | 1 | – |
+| **Elternradar** | Du hörst eine Bonbontüte durch zwei Wände. Und du hörst, wenn du nichts hörst. | Zwischenfälle kommen: 4 % später → 40 % später<br>Nacken kribbelt ab: 81 % Gefahr → 58 % Gefahr | 2 | 3 | 4 | 1 | – |
 | **Sekundenschlaf** | Du schläfst im Stehen, im Sitzen und mitten im Gespräch. Erholt davon bist du nicht. Aber es zählt. | Du wirst: 2,5 % langsamer müde → 25,0 % langsamer müde<br>Schaltet frei: Dich kurz dazulegen (Level 4) | 2 | 3 | 2 | 1 | ungestört hinlegen (+1) |
-| **Fangreflex** | Glas, Löffel, Kind: Du fängst es, bevor es weiß, dass es fällt. | Schlitten gehorcht: 30 → 84<br>Platz zwischen den Hindernissen: 38 → 51 | 8 | 6 | 4 | 5 | – |
+| **Fangreflex** | Glas, Löffel, Kind: Du fängst es, bevor es weiß, dass es fällt. | Schlitten gehorcht: 30 → 84<br>Platz zwischen den Hindernissen: 38 → 51 | 10 | 6 | 4 | 5 | – |
 
 ### Skills des Kindes
 
 | Skill | Beschreibung | Was er bringt (Level 1 → 10) | Quests | Tagesquests | Spontan | Sonst | Steigt auch durch |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| **Probieren** | Von „Bäh“ zu „Darf ich noch?“. Mahlzeiten machen länger satt. | Wird hungrig: 3 % langsamer → 30 % langsamer<br>neues Essen kommt öfter gut an | – | – | – | 2 | – |
-| **Geduld** | Drei Minuten warten zu können ist ein Skill. Verlockungen wirken langsamer. | Zähneputzen, Brei und Anziehen leichter, Verlockungen auf Schauplätzen wirken langsamer, Autofahrten ruhiger | 7 | – | – | 3 | Zähneputzen am Abend (+1) |
-| **Selber machen** | Dauert erst dreimal so lang und später halb so lang. | mehr Zeit beim Anziehen, Kleidung fliegt seltener weg, Schneeanzug geht schneller | 7 | 1 | – | 3 | großes Kind hilft beim kleinen (+1)<br>Anziehen beim Rausgehen (+1) |
-| **Mut** | Loslassen, rutschen, winken. Trösten hält länger an. | Braucht Nähe: 3 % langsamer → 30 % langsamer | 4 | – | – | 6 | – |
-| **Albernheit** | Unterhosen sind Hüte. Langeweile kommt langsamer, Lachen füllt dein Herz. Nur das Wohnzimmer leidet. | Langweilt sich: 3 % langsamer → 30 % langsamer<br>Zusammen lachen füllt dein Herz um: 7 → 16<br>Preis: Quatsch kommt: ab und zu → 49 % früher | – | – | – | – | zusammen lachen, wenn das Kind Quatsch macht (+2) |
+| **Probieren** | Von „Bäh“ zu „Darf ich noch?“. Mahlzeiten machen länger satt. | Wird hungrig: 3 % langsamer → 30 % langsamer<br>neues Essen kommt öfter gut an | 1 | – | – | 2 | – |
+| **Geduld** | Drei Minuten warten zu können ist ein Skill. Verlockungen wirken langsamer. | Zähneputzen, Brei und Anziehen leichter, Verlockungen auf Schauplätzen wirken langsamer, Autofahrten ruhiger | 9 | – | – | 3 | Zähneputzen am Abend (+1) |
+| **Selber machen** | Dauert erst dreimal so lang und später halb so lang. | mehr Zeit beim Anziehen, Kleidung fliegt seltener weg, Schneeanzug geht schneller | 8 | 1 | – | 3 | großes Kind hilft beim kleinen (+1)<br>Anziehen beim Rausgehen (+1) |
+| **Mut** | Loslassen, rutschen, winken. Trösten hält länger an. | Braucht Nähe: 3 % langsamer → 30 % langsamer | 6 | – | – | 6 | – |
+| **Albernheit** | Unterhosen sind Hüte. Langeweile kommt langsamer, Lachen füllt dein Herz. Nur das Wohnzimmer leidet. | Langweilt sich: 3 % langsamer → 30 % langsamer<br>Zusammen lachen füllt dein Herz um: 7 → 16<br>Preis: Quatsch kommt: ab und zu → 49 % früher | 2 | – | – | – | zusammen lachen, wenn das Kind Quatsch macht (+2) |
 
 ### Skills des Partners
 
@@ -944,6 +1002,31 @@ Gelungene Treffen trainieren auch „Entspanntheit“. Sie schützt zugleich dav
 | **Besuch: Sie gehen nicht** | nach einer Einladung | Charme (4), Kreative Wahrheit (4), Sekundenschlaf (3) | – |
 | **Besuch: Nur ein gut gemeinter Hinweis** | nach einer Einladung | Haltung bewahren (4), Gefährliches Halbwissen (4), Kind: Mut (4) | – |
 | **Aufräumen** | nach Besuch mit Kindern, Streichen oder Quatsch | Verhandeln (4), Improvisation (4), Logistik (Minispiel „Ab in die Kiste“), Spürnase (Minispiel „Wo ist es?“) | Kind: Selber machen +1 |
+
+## Tag Besuch
+
+Einmal pro Spiel, am Tag nach dem mit 3, 4 oder 5 Jahren, bleibt ein ausgeloster Gast von morgens bis abends. Solange er da ist, redet er alle 35 bis 70 Minuten dazwischen (Freunde +2, Ruhe -2), Wutanfälle sind 1,5-mal so wahrscheinlich, und die Gefahr für Streit unter Geschwistern steigt um 12 Prozentpunkte. Zuhören bringt Freunde und kostet Ruhe, um Hilfe bitten geht einmal. Je mehr Auftritte gelingen, desto schöner das Ende.
+
+| Gast | Wer | Bringt | Kostet | Kann helfen | Steigt dabei |
+| --- | --- | --- | --- | --- | --- |
+| **Basti** | Der Jugendfreund | Lacht, tobt, ist ein Vulkan | Dein Sofa, deine Snacks, deine Schulter | Ob er mal mit [Kind] toben kann?<br>Abwechslung +45, Me-Time +14, Ruhe +8 | Kind: Albernheit +2 |
+| **Onkel Dieter** | Der Geschäftsreisende | Repariert alles, was wackelt | Erklärt alles, was nicht wackelt | Ob er vielleicht mal nach dem Küchenschrank schauen könnte?<br>Ruhe +20, Me-Time +8 | Reparieren +2 |
+| **Tante Renate** | Die Belesene | Glanz in jede Ecke | Ihre Meinung, auch in jede Ecke | Ob sie eventuell … die Wäsche?<br>Ruhe +20, Me-Time +10 | – |
+| **Opa Horst** | „Früher ging das auch“ | Dein Kind zur Kita. Bevor die aufhat | Früher, Früher und noch mehr Früher | Ob er [Kind] das Schnitzen zeigt? Mit dem KINDERmesser?<br>Nähe +25, Abwechslung +30, Ruhe +14 | Kind: Geduld +2, Kind: Selber machen +2 |
+| **Oma Gisela** | Die andere Oma | Essen für drei Wochen | Jedes Nein, das du heute sagst | Ob du dich wohl eine halbe Stunde hinlegen kannst?<br>Schlaf +26, Ruhe +12, Nähe +10 | – |
+| **Onkel Jörg** | Der mit der Blockflöte | Ein seliges Kind, stundenlang | Dein Gehör, stundenlang | Ob er mit [Kind] ein LEISES Lied üben könnte?<br>Nähe +20, Ruhe +16, Abwechslung +25 | Kind: Geduld +2 |
+| **Cousine Saskia** | Die Optimiererin | Ordnung im Papierkram | Eine Zielvereinbarung für jeden. Auch fürs Kind | Ob sie sich mal den Papierstapel ansieht?<br>Ruhe +22, Me-Time +12 | Machtbürokratie +2 |
+| **Yannick** | Der Weltreisende | Geschichten und Gelassenheit | Schuhe, Schlafenszeit, Zähneputzen | Ob er mit dir mal dieses Atmen macht?<br>Ruhe +28, Me-Time +12 | Entspanntheit +2 |
+| **Tante Moni** | Die Redselige | Das halbe Haus mag euch plötzlich | Kein einziger Satz, den du beendest | Ob sie kurz bei der Hausverwaltung anruft? Die gehen nie ran<br>Ruhe +20, Freunde +10, Me-Time +10 | – |
+| **Patenonkel Falk** | Der Angeber | Lädt alle ein. Zahlt alles | Verspricht alles. Auch Tiere | Ob er heute mal das Essen übernimmt?<br>Essen +4, Hunger +40, Ruhe +14, Me-Time +12 | – |
+
+**Wenn die Tür zu ist:**
+
+| Gelungene Auftritte | Wirkung | Herz |
+| --- | --- | --- |
+| ab 3 | Partnerschaft +26, Ruhe +24, Me-Time +12 | +25 |
+| ab 2 | Partnerschaft +22, Ruhe +20, Me-Time +8 | +20 |
+| ab 0 | Partnerschaft +18, Ruhe +18 | +16 |
 
 ## Arbeit
 

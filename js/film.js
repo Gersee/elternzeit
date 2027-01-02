@@ -2,7 +2,7 @@
 import filme from '../daten/filme.js';
 import kurzfilme from '../daten/kurzfilme.js';
 import kinder from '../daten/kinder.js';
-import { G, fuelle } from './zustand.js';
+import { G, fuelle, hausgast } from './zustand.js';
 import { figur, kinderwagen } from './figuren.js';
 import { iconCanvas } from './icons.js';
 import { M } from './karte.js';
@@ -46,8 +46,8 @@ export function film(f) {
       BUEHNE[s.buehne](p, B, H, m, x);
       const breite = Math.min(B, 260), l0 = (B - breite) / 2;
       for (const a of s.akteure) {
-        const px = l0 + breite * (a.von + (a.nach - a.von) * k) / 100, geht = a.von !== a.nach && k < 1, r = geht ? (a.nach > a.von ? 3 : 2) : 0, huepf = a.huepft ? Math.abs(Math.sin(t * 8)) * 7 : 0, baby = a.wer === 'baby', look = baby ? S.babys.length && ['geschwister', 'drittes'].includes(f.id) ? S.babys.at(-1) : S.kind : S[a.wer] || { haut: '#f2c49b', frisur: 'kurz', hose: '#3b4a63', ...kinder[a.wer] };
-        const g = baby ? -1 : a.wer === 'kind' ? Math.max(1, G.kapitel.groesse) : a.wer === 'ich' || a.wer === 'partner' ? 0 : 2, bauch = a.bauchFrau && (look.w || (a.wer === 'partner' && !S.ich.w && !S.partner.w));
+        const px = l0 + breite * (a.von + (a.nach - a.von) * k) / 100, geht = a.von !== a.nach && k < 1, r = geht ? (a.nach > a.von ? 3 : 2) : 0, huepf = a.huepft ? Math.abs(Math.sin(t * 8)) * 7 : 0, baby = a.wer === 'baby', look = a.wer === 'gast' ? hausgast().figur : baby ? S.babys.length && ['geschwister', 'drittes'].includes(f.id) ? S.babys.at(-1) : S.kind : S[a.wer] || { haut: '#f2c49b', frisur: 'kurz', hose: '#3b4a63', ...kinder[a.wer] };
+        const g = baby ? -1 : a.wer === 'kind' ? Math.max(1, G.kapitel.groesse) : ['ich', 'partner', 'gast'].includes(a.wer) ? 0 : 2, bauch = a.bauchFrau && (look.w || (a.wer === 'partner' && !S.ich.w && !S.partner.w));
         const bildf = figur(look, r, geht ? [0, 1, 0, 2][Math.floor(t * 8) % 4] : 0, { groesse: g, bauch, trage: a.traegt ? '#6b4226' : null, gesicht: a.gesicht || '', arme: !!a.arme }), y = m + 34 - huepf;
         x.save(); x.translate(Math.round(px), Math.round(y)); if (a.flach) { x.translate(0, -8); x.rotate(baby ? 0 : -Math.PI / 2); } x.drawImage(bildf, -24, a.flach && !baby ? -30 : -60, 48, 64); x.restore();
       }
@@ -59,7 +59,10 @@ export function film(f) {
     requestAnimationFrame(bild);
   });
 }
-export const filmTag = (k) => film(filme.find((f) => k.fest ? f.id === 'fest_' + k.fest : f.tag === k.stufe));
+export const filmTag = (k) => k.fest === 'hausgast' ? gastFilm('ankunft') : film(filme.find((f) => k.fest ? f.id === 'fest_' + k.fest : f.tag === k.stufe));
+// Besuchstag: dieselben Bilder für alle, Figur und Text vom Gast
+const gastFilm = (was) => { const g = hausgast(), f = filme.find((q) => q.id === 'gast_' + was); return film(g && { ...f, szenen: f.szenen.map((s, i) => was === 'ankunft' ? { ...s, text: g.film[i] } : s) }); };
+export const gastWeg = () => gastFilm('ende');
 export const filmId = (id) => film([...filme, ...kurzfilme].find((f) => f.id === id));
 // Der Kurzfilm zu einer absurden Situation, falls es einen gibt
 export const absurdFilm = (id) => kurzfilme.find((f) => f.zu === id);
