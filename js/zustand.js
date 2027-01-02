@@ -27,7 +27,7 @@ export const VORRAT = { windeln: ['Windeln', 'windel'], tuecher: ['Feuchttücher
 
 export const klemme = (v, a = 0, b = 100) => Math.max(a, Math.min(b, v));
 export const wahl = (a) => a[Math.floor(Math.random() * a.length)];
-const zufall = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+export const zufall = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 
 export const opt = { ton: true, musik: true, tempo: 'normal', wackeln: true };
 const lies = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
@@ -65,6 +65,8 @@ function spaeterTag(S, monat) {
 export const herz = (n) => { G.S.herz = klemme(G.S.herz + n); };
 
 // start = { typ: Elterntyp aus charaktere.js, punkte: { wickeln: 1, ... } }
+// Absurde Situationen: absurd = schon erlebte IDs (zählt für die Obergrenze), ausgang = ID → [Endszene, Kind-Nummer], nachspiel = die Folge, die heute noch kommt
+export const nachspielLeer = () => ({ id: '', um: 0 });
 export function neu(ich, partner, kind, start = {}) {
   const typ = Object.hasOwn(typen, start.typ) ? start.typ : wahl(Object.keys(typen)), eigenArt = auslosen();
   const xp = {}, kxp = {}, pxp = {};
@@ -75,7 +77,7 @@ export function neu(ich, partner, kind, start = {}) {
     b: { schlaf: 55, ruhe: 70, ich: 60, paar: 75, freunde: 70 }, k: { hunger: 60, windel: 55, muede: 90, naehe: 80, luft: 100 },
     kindOrt: 'dabei', kindBis: 0, kita: 'zu', imBett: false, inv: { ...cfg.vorratStart }, xp, kxp, pxp,
     bekannt: Object.keys(skills).filter((k) => skills[k].sichtbar), vorher: null, beginn: null, x: 0, y: 0, rad: false, quest: null, fertig: [], quests: [], letzteQuest: 0,
-    flags: {}, sperre: {}, tag: tagLeer(), gesamt: { taten: {}, quests: 0, knast: 0, sterne: 0, schau: 0, schnee: 0, bad: 0, besuch: 0, spiele: 0, streit: 0, frieden: 0, komplott: 0, helfer: 0, gerettet: 0 }, buch: null, buecher: [], partnerBis: 0, paarAbende: 0, babyAb: 0, babySeit: 0, paarNull: 0, tee: 0, teeRekord: 0, tq: tqLeer(), tqAb: zufall(...tqRegeln.erste), arbeit: '', arbeitGefragt: 0, babys: [], siege: {}, nachklang: 0, ueber: {}, auszeit: auszeitLeer(), unordnung: 0, gxp: Object.fromEntries(Object.keys(bande).map((k) => [k, 0])), spiel: spielLeer(), alarm: alarmLeer(), orden: [], team: { wer: [], kraft: 100, um: 0, notruf: 0 }, motto: '' };
+    flags: {}, sperre: {}, tag: tagLeer(), gesamt: { taten: {}, quests: 0, knast: 0, sterne: 0, schau: 0, schnee: 0, bad: 0, besuch: 0, spiele: 0, streit: 0, frieden: 0, komplott: 0, helfer: 0, gerettet: 0 }, buch: null, buecher: [], partnerBis: 0, paarAbende: 0, babyAb: 0, babySeit: 0, paarNull: 0, tee: 0, teeRekord: 0, tq: tqLeer(), tqAb: zufall(...tqRegeln.erste), arbeit: '', arbeitGefragt: 0, babys: [], siege: {}, nachklang: 0, ueber: {}, auszeit: auszeitLeer(), unordnung: 0, gxp: Object.fromEntries(Object.keys(bande).map((k) => [k, 0])), spiel: spielLeer(), alarm: alarmLeer(), orden: [], team: { wer: [], kraft: 100, um: 0, notruf: 0 }, motto: '', absurd: [], ausgang: {}, nachspiel: nachspielLeer() };
   G.S.vorher = abzug(G.S); G.S.beginn = abzug(G.S); G.aufstiege = [];
   return G.S;
 }
@@ -212,6 +214,11 @@ function uebernimm(d) {
   if (!Number.isFinite(d.xp?.deeskalation)) { s.xp.deeskalation = cfg.levelXp[klemme(Math.round(levelAus(s.xp.beruhigen) / 2), 1, 4) - 1]; for (const v of [s.vorher, s.beginn]) v.xp.deeskalation = s.xp.deeskalation; }
   if (!Number.isFinite(d.kxp?.albern)) { s.kxp.albern = cfg.levelXp[1]; for (const v of [s.vorher, s.beginn]) v.kxp.albern = s.kxp.albern; }
   s.unordnung = klemme(Math.round(s.unordnung)); if (!['', 'schnee', 'bad'].includes(s.tag.sonder)) s.tag.sonder = ''; if (!gaeste.some((g) => g.id === s.tag.besuch.id)) s.tag.besuch = besuchLeer();
+  // Absurde Situationen. Ältere Stände kennen die Liste nicht: Was schon geschafft ist oder gerade läuft, zählt mit. Ist die Obergrenze erreicht, wird keine ausgeloste mehr nachgeschoben
+  const absurd = (id) => !!gibts(id)?.unmoeglich; s.absurd = [...new Set([...texte(d.absurd), ...s.fertig, ...(s.quest ? [s.quest.id] : [])])].filter(absurd);
+  if (!Array.isArray(d.absurd) && s.absurd.length >= cfg.absurd.max) s.quests = s.quests.filter((q) => !absurd(q.id) || !gibts(q.id).vorrat);
+  s.ausgang = Object.fromEntries(s.absurd.filter((id) => { const a = d.ausgang && Object.hasOwn(d.ausgang, id) && d.ausgang[id]; return Array.isArray(a) && typeof a[0] === 'string' && Object.hasOwn(gibts(id).szenen, a[0]) && gibts(id).szenen[a[0]].ende && Number.isInteger(a[1]); }).map((id) => [id, [d.ausgang[id][0], klemme(d.ausgang[id][1], 0, 2)]]));
+  if (!Object.hasOwn(s.ausgang, s.nachspiel.id)) s.nachspiel = nachspielLeer();
   for (const k of ['schnee', 'bad', 'besuch', 'spiele', 'streit', 'frieden', 'komplott', 'helfer', 'gerettet']) s.gesamt[k] = klemme(Math.round(s.gesamt[k]), 0, 999);
   s.nachklang = klemme(s.nachklang); s.ueber = Object.fromEntries(ueberraschungen.filter((u) => Number.isInteger(d.ueber?.[u.id]) && d.ueber[u.id] > 0).map((u) => [u.id, Math.min(d.ueber[u.id], 999)]));
   if (s.kindOrt !== 'partner' || !ueberraschungen.some((u) => u.id === s.auszeit.id && u.art === 'auszeit')) s.auszeit = auszeitLeer();

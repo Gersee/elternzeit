@@ -7,7 +7,7 @@ export const regeln = {
   bad: { ab: 10, bis: 12, hoechstens: 2, skills: ['kind:mut', 'logistik', 'entspanntheit'], level: 3, chance: 0.25, proLevel: 0.04, max: 0.7, von: '09:30', letzte: '17:30', vorlauf: 120 },
 };
 // Erzählen von Hitze und Juli: kommen an einem Schneetag nicht
-export const sommerlich = { quests: ['nicht_raus', 'schnee'], situationen: ['jacke_hitze'] };
+export const sommerlich = { quests: ['nicht_raus', 'schnee', 'badeanzug_nass', 'eis_kalt'], situationen: ['jacke_hitze'] };
 
 export const schneemorgen = { titel: 'Es hat geschneit!', knopf: 'RAUS! Also: nach dem Anziehen',
   baby: 'Die Stadt ist weiß und spricht plötzlich leiser. Du hältst {kind} ans Fenster. Zwei sehr große Augen. Eine Flocke landet an der Scheibe, und ihr seht ihr gemeinsam beim Schmelzen zu.',

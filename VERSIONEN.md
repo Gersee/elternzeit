@@ -3,6 +3,17 @@
 Was in welcher Version neu ist, das Neueste zuerst. Aufbau der Nummer: große Umbauten . neue Funktionen . Korrekturen.
 Bis 1.4.0 wurden die Nummern nachträglich aus der Git-Historie vergeben, im Spiel sichtbar sind sie ab 1.5.0.
 
+## 1.15.0 (2027-01-02)
+
+- Neue Kategorie „Absurde Situationen“ mit 48 Forderungen, die kein Mensch erfüllen kann. 26 davon sind neu: der Mond, der euch verfolgt, der Geburtstag, der heute ist, das Loch, das mit nach Hause soll
+- Pro Spiel kommen zufällig höchstens sechs davon, Herr Möhrle mitgezählt. Die Auswahl ist jedes Mal anders
+- Jede hat absurde und vernünftige Wege, und was klappt, hängt von deinen Fähigkeiten ab. Man kann die Sonne wirklich ausschalten. Man kann aber auch warten, bis sie untergeht
+- Alles hat Folgen: Später am Tag kommt „Das Nachspiel“, passend dazu, wie du dich entschieden hast
+- Im Album steht, welche absurden Situationen du erlebt hast, wie sie ausgingen und was danach kam
+- Sonne, Mond, Banane und der Bus im Fernseher haben neue, sehr direkte Lösungen bekommen
+- Alte Spielstände laufen weiter. Was du schon erlebt hast, zählt zu den sechs dazu
+- Behoben: Im Album wurden erhaltene Familienorden nicht richtig angezeigt
+
 ## 1.14.0 (2027-01-02)
 
 - Zwölf neue Minispiele, damit sind es 33. Jeder Schauplatz hat jetzt ein eigenes, das es nur dort gibt

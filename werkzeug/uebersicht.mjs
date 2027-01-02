@@ -161,21 +161,27 @@ function wann(q) {
   if (q.kitaZeit) t.push('während der Kita'); if (q.zweit) t.push('ab zwei Kindern'); if (q.dritt) t.push('ab drei Kindern'); if (q.wenn) t.push(bedingung(q.wenn)); return t.join(', ');
 }
 const GRUPPEN = [
+  ['Absurde Situationen', `Was kein Mensch erfüllen kann. Pro Spiel kommen zufällig höchstens ${cfg.absurd.max} davon, nie mehr als eine am Tag. Jede hat absurde Wege, auf denen man es wirklich tut, und vernünftige. Was klappt, hängt vom Skill ab. Jeder Ausgang hat später am Tag ein Nachspiel (\`daten/nachspiele.js\`).`, (q) => q.unmoeglich, absurdTabelle],
   ['Feste Quests der Geschichte', 'Kommen in jedem Spiel am angegebenen Tag.', (q) => festAn.has(q.id) && !festAn.get(q.id).fest],
   ['Heiligabend und dritter Geburtstag', 'Kommen in jedem Spiel, der Festtag liegt an wechselnder Stelle.', (q) => festAn.get(q.id)?.fest],
   ['Meilensteine der Geschwister', 'Ab dem zweiten Kind, sobald das jüngere Kind alt genug ist.', (q) => meilensteine.some((m) => m.quest === q.id)],
-  ['Unmögliche Forderungen', `Eigener Lostopf, Chance pro Tag: ${Math.round(cfg.unmoeglich * 100)} %.`, (q) => q.unmoeglich],
   ['Quests mit mehreren Kindern', 'Werden ausgelost, sobald es Geschwister gibt.', (q) => q.vorrat && (q.zweit || q.dritt)],
   ['Zufallsquests', 'Werden ausgelost, jede höchstens einmal pro Spiel. Sortiert nach dem Alter des Kindes.', (q) => q.vorrat],
   ['Abend zu zweit', 'Nur nach einer Verabredung mit dem Partner.', (q) => q.ausloeser === 'date'],
   ['Nachts', 'Können in der Nacht kommen.', (q) => q.ausloeser === 'nacht'],
   ['Folgequests', 'Starten nur nach einem bestimmten Ereignis, etwa nach einem Schauplatz oder rund um den Nachwuchs.', () => true],
 ];
+// Absurde Situationen: je Weg ein Spiegelstrich mit dem Skill, getrennt nach absurd und vernünftig
+function absurdTabelle(l) {
+  const wege = (q, absurd) => Object.values(q.szenen).flatMap((s) => s.optionen || []).filter((o) => !!o.absurd === absurd).map((o) => `• ${dreh(o.text)}${o.probe ? `: **${skillName(o.probe[0])} (${o.probe[1]})**` : o.spiel ? `: **${o.skill ? skillName(o.skill) : 'Geschicklichkeit'} (Minispiel „${MINISPIELE[o.spiel.art].name}“)**` : ''}`).join('<br>');
+  return tabelle(['Situation', 'Das Kind verlangt', 'Wann', 'Absurde Wege', 'Vernünftige Wege', 'Steigt zusätzlich'], [...l].sort((a, b) => stufeVon(a) - stufeVon(b)).map((q) => [`**${dreh(q.titel)}**`, dreh(q.satz), wann(q), wege(q, true), wege(q, false), steigt(questWert(q))]));
+}
+const stufeVon = (q) => q.ab ?? kapitel.findIndex((k) => k.quests.some((x) => x.id === q.id)) + 1;
 const questWert = (q) => auswerten(Object.values(q.szenen));
 function questTeil() {
   const rest = new Set(quests);
-  return GRUPPEN.map(([titel, text, passt]) => { const l = [...rest].filter(passt); l.forEach((q) => rest.delete(q)); if (!l.length) return ''; if (l.every((q) => q.vorrat)) l.sort((a, b) => a.ab - b.ab || a.bis - b.bis);
-    return `### ${titel} (${l.length})\n\n${text}\n\n` + tabelle(['Quest', 'Worum es geht', 'Wann', 'Skills, die helfen', 'Steigt zusätzlich'], l.map((q) => { const a = questWert(q); return [`**${dreh(q.titel)}**`, kurz(q.szenen.start.text), wann(q), hilft(a), steigt(a)]; })); }).join('\n');
+  return GRUPPEN.map(([titel, text, passt, eigene]) => { const l = [...rest].filter(passt); l.forEach((q) => rest.delete(q)); if (!l.length) return ''; if (l.every((q) => q.vorrat)) l.sort((a, b) => a.ab - b.ab || a.bis - b.bis);
+    return `### ${titel} (${l.length})\n\n${text}\n\n` + (eigene ? eigene(l) : tabelle(['Quest', 'Worum es geht', 'Wann', 'Skills, die helfen', 'Steigt zusätzlich'], l.map((q) => { const a = questWert(q); return [`**${dreh(q.titel)}**`, kurz(q.szenen.start.text), wann(q), hilft(a), steigt(a)]; }))); }).join('\n');
 }
 function tagesquestTeil() {
   const z = (w) => liste(zeigProben(ausWegen(w).proben));

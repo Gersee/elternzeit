@@ -59,25 +59,29 @@ export default [
     treffer: { text: 'Drin. Geschluckt. Beide überrascht.', effekt: { xp: { medizin: 3 } }, ende: 'gut' },
     wand: { text: 'Die Wand hat jetzt kein Fieber mehr. Sie ist außerdem rosa.', effekt: { ruhe: -10, xp: { medizin: 1 } }, ende: 'schlecht' } } },
 
-  { id: 'nicht_raus', titel: 'Schneeanzug im Juli', ausloeser: 'tuer', vorrat: true, ab: 6, bis: 9, um: '06:30', szenen: {
+  { id: 'nicht_raus', titel: 'Schneeanzug im Juli', satz: '„Nur im Schneeanzug.“ Bei 29 Grad.', icon: 'jacke', ausloeser: 'tuer', vorrat: true, ab: 6, bis: 9, um: '06:30', unmoeglich: true, szenen: {
     start: { text: 'Draußen sind es 29 Grad. {kind} geht nur im Schneeanzug aus dem Haus. Oder gar nicht. Oder nackt. Es ist gesprächsbereit.', optionen: [
       { text: '„Möchtest du die rote oder die blaue Hose?“', probe: ['verhandeln', 4], dann: 'hose', sonst: 'keine' },
-      { text: '„Gut, dann ziehe ich den Schneeanzug an“', probe: ['improvisation', 3], dann: 'selbst', sonst: 'keine' },
+      { text: 'Den Juli absagen. Jemand muss im Rathaus anrufen.', probe: ['buerokratie', 6], absurd: true, dann: 'januar', sonst: 'keine' },
+      { text: '„Gut, dann ziehe ich den Schneeanzug an“', probe: ['improvisation', 3], absurd: true, dann: 'selbst', sonst: 'keine' },
       { text: 'Schneeanzug. Du suchst dir deine Schlachten aus.', dann: 'anzug' } ] },
     hose: { text: 'Die Illusion der freien Wahl. Seit Jahrtausenden bewährt in Politik und Kinderzimmer.', effekt: { ruhe: 10, xp: { verhandeln: 2 } }, ende: 'gut' },
     selbst: { text: 'Er reicht dir bis zum Knie. {kind} lacht so sehr, dass es vergisst, was es wollte. Der Nachbar fotografiert.', effekt: { naehe: 25, ruhe: 8 }, ende: 'gut' },
     keine: { text: '„KEINE HOSE!“ Ihr sitzt eine halbe Stunde im Flur. Dann will {kind} raus. Und zwar sofort. Wo bleibst du denn?', effekt: { ruhe: -14, zeit: 30, xp: { nerven: 2 } }, ende: 'schlecht' },
+    januar: { text: '„Für Ihre Straße können wir Januar anbieten“, sagt Frau Lohmann. „Aber nur bis zur Ecke.“ Es ist ein schmaler Streifen Winter, mit Flocken, 80 Meter lang. {kind} stapft hindurch, perfekt gekleidet. An der Ecke zieht es den Anzug freiwillig aus. Es ist ja Juli.', effekt: { naehe: 55, luft: 35, ich: 18, zeit: 20 }, ende: 'gut' },
     anzug: { text: 'Ihr geht spazieren wie ein Mensch und ein Astronaut. „Ist dem nicht zu warm?“, fragen elf Personen. Nach 200 Metern trägst du den Anzug.', effekt: { ruhe: -3, luft: 10 }, ende: 'egal' } } },
 
-  { id: 'banane', titel: 'Die zerbrochene Banane', ausloeser: 'aktion:kochen', vorrat: true, ab: 6, bis: 9, um: '15:00', szenen: {
-    start: { text: 'Die Banane ist durchgebrochen. {kind} wollte sie ganz. Es hält dir beide Hälften hin: „Mach wieder heile.“ Die Unterlippe bebt.', effekt: { naehe: -30 }, optionen: [
-      { text: 'Mit Zahnstocher und ruhiger Hand operieren', spiel: { art: 'zeitpunkt', schritte: ['Ansetzen', 'Ausrichten', 'Fixieren'] }, skill: 'basteln', dann: 'op', sonst: 'nochmehr' },
+  { id: 'banane', titel: 'Die zerbrochene Banane', satz: '„Die ist kaputt. Mach die wieder zusammen!“', icon: 'banane', ausloeser: 'aktion:kochen', vorrat: true, ab: 6, bis: 9, um: '15:00', unmoeglich: true, szenen: {
+    start: { text: 'Die Banane ist durchgebrochen. {kind} wollte sie ganz. Es hält dir beide Hälften hin: „Die ist kaputt. Mach die wieder zusammen!“ Die Unterlippe bebt.', effekt: { naehe: -30 }, optionen: [
+      { text: 'Mit Zahnstocher und ruhiger Hand operieren', spiel: { art: 'zeitpunkt', schritte: ['Ansetzen', 'Ausrichten', 'Fixieren'] }, skill: 'basteln', absurd: true, dann: 'op', sonst: 'nochmehr' },
+      { text: 'Notaufnahme. Es ist ein glatter Bruch.', probe: ['medizin', 5], absurd: true, dann: 'gips', sonst: 'nochmehr' },
       { text: '„Das ist eine Zwillingsbanane. Sehr selten.“', probe: ['ausreden', 4], dann: 'zwilling', sonst: 'expertise' },
       { text: 'Neue Banane holen', dann: 'neu' } ] },
     op: { text: 'Die Naht hält. Du überreichst eine reparierte Banane. {kind}: „Will Apfel.“', effekt: { naehe: 40, xp: { basteln: 2 } }, ende: 'gut' },
     zwilling: { text: 'Ehrfurcht. {kind} erzählt noch wochenlang davon. In der Kita wollen jetzt alle eine Zwillingsbanane. Der Elternchat hat Fragen.', effekt: { naehe: 45, ruhe: 8 }, ende: 'gut' },
     expertise: { text: '„NEIN. IST PUTT.“ Du hast es mit einer Fachkraft zu tun.', effekt: { ruhe: -10 }, optionen: [{ text: 'Neue Banane holen', dann: 'neu' }] },
     nochmehr: { text: 'Jetzt sind es vier Teile. Du hast es schlimmer gemacht, Frankenstein.', effekt: { ruhe: -10 }, optionen: [{ text: 'Neue Banane holen', dann: 'neu' }] },
+    gips: { text: 'Mit Puls, Mundschutz und einer Mullbinde aus der Hausapotheke. {kind} hält der Banane die Hand. „Sechs Wochen nicht belasten“, sagst du. Sie liegt jetzt in der Obstschale auf der Intensivstation. Der Apfel daneben hat Besuchsrecht.', effekt: { naehe: 55, ich: 14, ruhe: 6, zeit: 20 }, ende: 'gut' },
     neu: { text: 'Falsch. Es muss DIESE Banane sein. Ihr sitzt auf dem Küchenboden und trauert. Dann isst {kind} beide Hälften. Einfach so.', effekt: { naehe: 25, hunger: 15, ruhe: -5, zeit: 20, xp: { nerven: 2 } }, ende: 'egal' } } },
 
   { id: 'planungstag', titel: 'Pädagogischer Planungstag', ausloeser: 'zeit', vorrat: true, ab: 8, bis: 8, um: '07:00', szenen: {
@@ -100,14 +104,16 @@ export default [
     geschafft: { text: 'Geschafft. Von innen klingt es wie ein Gebirgsbach. Applaus aus dem Gastraum.', effekt: { windel: 95, ruhe: 10, ich: 5 }, ende: 'gut' },
     nass: { text: 'Zu spät. Deine Jacke ist nun ein Rock. {kind} findet ihn „schick“ und behält ihn.', effekt: { windel: 70, ruhe: -8, xp: { nerven: 2 } }, ende: 'schlecht' } } },
 
-  { id: 'mond', titel: 'Der Mond, bitte', ausloeser: 'zeit', vorrat: true, ab: 7, bis: 10, um: '18:00', szenen: {
-    start: { text: '{kind} steht am Fenster. „Will den Mond haben.“ „Der Mond ist sehr weit weg.“ „Dann hol die Leiter.“ Der Tonfall lässt keinen Spielraum.', effekt: { naehe: -25 }, optionen: [
+  { id: 'mond', titel: 'Der Mond, bitte', satz: '„Ich will den Mond mal halten!“', icon: 'mond', ausloeser: 'zeit', vorrat: true, ab: 7, bis: 10, um: '18:00', unmoeglich: true, szenen: {
+    start: { text: '{kind} steht am Fenster. „Ich will den Mond mal halten!“ „Der Mond ist sehr weit weg.“ „Dann hol die Leiter.“ Der Tonfall lässt keinen Spielraum.', effekt: { naehe: -25 }, optionen: [
       { text: 'Den Mond im Waschbecken fangen', probe: ['improvisation', 5], dann: 'becken', sonst: 'nochmond' },
+      { text: 'Ihn holen. Leiter, Wäscheleine, Aufzugsdach vom Rathaus.', probe: ['logistik', 7], absurd: true, dann: 'geholt', sonst: 'nochmond' },
       { text: 'Einen Mond basteln. Aus Pappe, Alufolie, Ehrgeiz.', probe: ['basteln', 4], dann: 'pappe', sonst: 'kaese' },
-      { text: 'Bei der Raumfahrtbehörde anrufen. Auf Lautsprecher.', probe: ['charme', 5], dann: 'esa', sonst: 'nochmond' } ] },
+      { text: 'Bei der Raumfahrtbehörde anrufen. Auf Lautsprecher.', probe: ['charme', 5], absurd: true, dann: 'esa', sonst: 'nochmond' } ] },
     becken: { text: 'Fenster auf, Wasser rein, Licht aus. Da schwimmt er. {kind} streichelt ihn, bis er Wellen schlägt. Du merkst dir diesen Abend.', effekt: { naehe: 60, ruhe: 20, ich: 8 }, ende: 'gut' },
     pappe: { text: 'Er glänzt. Er hat Krater vom Nudelsieb. Er hängt ab jetzt über dem Bett und kippt nachts um 3 auf jemanden.', effekt: { naehe: 50, zeit: 30, xp: { basteln: 2 } }, ende: 'gut' },
     kaese: { text: 'Es sieht aus wie ein Käse. {kind} beißt hinein. Es ist Pappe. Das Vertrauen ist erschüttert.', effekt: { ruhe: -8, zeit: 30, xp: { basteln: 2 } }, ende: 'schlecht' },
     esa: { text: 'Eine Nachtschicht mit Herz: „Der Mond ist gerade verliehen. Ab morgen steht er wieder am Himmel.“ Offizieller geht es nicht.', effekt: { naehe: 55, ruhe: 14 }, ende: 'gut' },
+    geholt: { text: 'Er ist leichter, als man denkt, und kalt wie ein Kissen auf der anderen Seite. {kind} hält ihn mit beiden Armen, das Kinn darauf. Die Wohnung ist voller Silber. „Jetzt muss er wieder hoch“, sagt es irgendwann. „Sonst findet keiner nach Hause.“ Ihr hängt ihn zurück. Etwas schief.', effekt: { naehe: 90, ich: 24, ruhe: 14, zeit: 40, merke: 'mond' }, ende: 'gut' },
     nochmond: { text: '„Dann will ich einen ANDEREN Mond.“ Du erklärst die Astronomie. Es hilft nicht. Es hat noch nie geholfen.', effekt: { ruhe: -12, zeit: 20 }, ende: 'schlecht' } } },
 ];

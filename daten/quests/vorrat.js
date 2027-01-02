@@ -51,12 +51,14 @@ export default [
     platsch: { text: 'Du liegst drin. {kind} steht trocken daneben: „{w:Mama|Papa}, da ist es doch nass.“', effekt: { ruhe: -8, naehe: 20 }, ende: 'schlecht' },
     zuerst: { text: 'Mit beiden Füßen. Bis zu den Knien. {kind} hat dich noch nie so respektiert. Und du hast vergessen, wie gut das ist.', effekt: { ich: 20, naehe: 40, luft: 20, zeit: 15 }, ende: 'gut' } } },
 
-  { id: 'muellmann', titel: 'Berufswunsch', ausloeser: 'zeit', vorrat: true, ab: 8, bis: 12, um: '16:00', szenen: {
+  { id: 'muellmann', titel: 'Berufswunsch', satz: '„Ich heirate die Müllabfuhr.“ Die ganze.', icon: 'herz', ausloeser: 'zeit', vorrat: true, ab: 8, bis: 12, um: '16:00', unmoeglich: true, szenen: {
     start: { text: '{kind} will die Müllabfuhr heiraten. Nicht jemanden von dort. Die ganze Müllabfuhr. Gleich kommt sie. Es braucht einen Ring.', optionen: [
-      { text: 'Die Hochzeit würdevoll ausrichten', probe: ['charme', 4], dann: 'hochzeit', sonst: 'verschoben' },
-      { text: 'Ehevertrag aufsetzen', probe: ['buerokratie', 5], dann: 'vertrag', sonst: 'verschoben' } ] },
+      { text: 'Die Hochzeit würdevoll ausrichten', probe: ['charme', 4], absurd: true, dann: 'hochzeit', sonst: 'verschoben' },
+      { text: 'Ehevertrag aufsetzen', probe: ['buerokratie', 5], absurd: true, dann: 'vertrag', sonst: 'verschoben' },
+      { text: 'Fragen, was genau so schön an ihnen ist', probe: ['beruhigen', 3], dann: 'schoen', sonst: 'verschoben' } ] },
     hochzeit: { text: 'Drei Männer in Orange nehmen die Mützen ab. Der Ring ist ein Kronkorken. Die gelbe Tonne weint. Alle weinen.', effekt: { naehe: 40, ruhe: 14, ich: 8, zeit: 20 }, ende: 'gut' },
     vertrag: { text: 'Gütertrennung: Papier, Glas, Restmüll. Rechtlich einwandfrei.', effekt: { ich: 14, xp: { buerokratie: 2 } }, ende: 'gut' },
+    schoen: { text: '„Die kommen immer wieder“, sagt {kind}. Mehr ist es nicht. Mehr braucht es auch nicht. Ihr steht am Fenster und winkt, und der Fahrer blinkt zurück, zweimal, wie jeden Dienstag.', effekt: { naehe: 60, ruhe: 14, ich: 6 }, ende: 'gut' },
     verschoben: { text: 'Feiertagsbedingt kommt die Braut erst am Samstag. {kind} wartet im Kommunionskleid auf dem Bordstein.', effekt: { ruhe: -6, luft: 20 }, ende: 'egal' } } },
 
   { id: 'date_fieber', titel: 'Abendessen zu zweit', ausloeser: 'date', ohneKind: true, szenen: {

@@ -8,7 +8,7 @@ export default [
     selten: { text: '{kind} hält ein Referat über Mimikry. Die Erzieherin fragt vorsichtig nach dem Beruf der Eltern.', effekt: { ruhe: 12, xp: { ausreden: 2 } }, ende: 'gut' },
     sack: { text: 'Müllsack mit Warnweste. „Bin ich ein Seepferdchen?“ „Du bist ein Seepferdchen bei der Autobahnmeisterei.“ Erstaunlicherweise zieht das.', effekt: { ruhe: -4, naehe: 10, xp: { basteln: 2 } }, ende: 'egal' } } },
 
-  { id: 'kuscheltier', titel: 'Kein Hase, keine Nacht', ausloeser: 'zeit', szenen: {
+  { id: 'kuscheltier', titel: 'Kein Hase, keine Nacht', satz: '„Wo ist Herr Möhrle?“ In der Kita. Die ist zu.', icon: 'hase', ausloeser: 'zeit', unmoeglich: true, szenen: {
     start: { text: 'Zähne geputzt, Schlafanzug an. Dann Stille. „Wo ist Herr Möhrle?“ Du siehst ihn vor dir: in der Kita, auf der Garderobenbank. Die Kita ist zu. Bis morgen früh.', effekt: { naehe: -40, merke: 'ohne_moehrle' }, optionen: [
       { text: '„Herr Möhrle macht heute Übernachtungsparty“', probe: ['ausreden', 6], dann: 'party', sonst: 'nein' },
       { text: 'Einen Ersatzhasen aus Socken nähen', probe: ['basteln', 6], dann: 'socke', sonst: 'nein' },
@@ -19,11 +19,11 @@ export default [
     weg: { gehe: 'kita', hinweis: 'Zur Kita. Unauffällig.', effekt: { kind: 'partner' }, dann: 'tor' },
     tor: { text: 'In der Kita brennt kein Licht mehr. Hinter der Scheibe, auf der Bank: ein einzelnes Schlappohr. Er hat dich gesehen.', optionen: [
       { text: 'Die Leiterin anrufen. Es ist ihr Feierabend.', probe: ['charme', 6], dann: 'leiterin', sonst: 'mailbox' },
-      { text: 'Das Schloss an der Seitentür', spiel: { art: 'zeitpunkt', schritte: ['Haarnadel', 'Erster Stift', 'Zweiter Stift', 'Klick'], schwer: 3 }, skill: 'einbruch', dann: 'drin', sonst: 'alarm' },
-      { text: 'Durch die Katzenklappe des Kita-Kaninchens', probe: ['einbruch', 4], dann: 'drin', sonst: 'steckt' } ] },
+      { text: 'Das Schloss an der Seitentür', spiel: { art: 'zeitpunkt', schritte: ['Haarnadel', 'Erster Stift', 'Zweiter Stift', 'Klick'], schwer: 3 }, skill: 'einbruch', absurd: true, dann: 'drin', sonst: 'alarm' },
+      { text: 'Durch die Katzenklappe des Kita-Kaninchens', probe: ['einbruch', 4], absurd: true, dann: 'drin', sonst: 'steckt' } ] },
     leiterin: { text: 'Frau Yıldız kommt im Bademantel. „Der Hase? Sagen Sie das doch gleich.“ Sie salutiert. Es ist nicht ihr erstes Mal.', effekt: { ruhe: 14, xp: { charme: 3 } }, optionen: [{ text: 'Heim, mit Hase', dann: 'heim' }] },
     mailbox: { text: '„Sie rufen außerhalb der Bringzeit an.“ Das Schlappohr scheint zu zucken.', optionen: [
-      { text: 'Na gut. Das Schloss.', spiel: { art: 'zeitpunkt', schritte: ['Haarnadel', 'Erster Stift', 'Zweiter Stift', 'Klick'], schwer: 3 }, skill: 'einbruch', dann: 'drin', sonst: 'alarm' } ] },
+      { text: 'Na gut. Das Schloss.', spiel: { art: 'zeitpunkt', schritte: ['Haarnadel', 'Erster Stift', 'Zweiter Stift', 'Klick'], schwer: 3 }, skill: 'einbruch', absurd: true, dann: 'drin', sonst: 'alarm' } ] },
     drin: { text: 'Du bist drin. Es riecht nach Knete und Mittagessen. Zwischen dir und dem Hasen: der Flur mit 40 Paar Gummistiefeln und einem Bewegungsmelder.', effekt: { xp: { einbruch: 4 } }, optionen: [
       { text: 'Schleichen wie aus dem Kinderzimmer', spiel: { art: 'schleichen', schwer: 1 }, skill: 'einschlafen', dann: 'beute', sonst: 'alarm' } ] },
     beute: { text: 'Herr Möhrle liegt in deinem Arm. Du legst einen Zettel hin: „War kurz da. Die Seitentür klemmt. Bitte ölen.“', effekt: { ich: 20, merke: 'meisterdieb', film: 'beute' }, optionen: [{ text: 'Heim, mit Hase', dann: 'heim' }] },

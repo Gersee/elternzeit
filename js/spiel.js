@@ -16,7 +16,7 @@ import { $, el, warte, melde, dialog, blende, hudStart, hudNeu, tempoFaktor } fr
 import { stadt } from './karte.js';
 import { eingabe } from './eingabe.js';
 import { iconEl } from './icons.js';
-import { alleQuests, spieleSzenen, starteQuest, questZiel, ankunft, setzeSchauplatz, situationSzenen } from './quests.js';
+import { alleQuests, spieleSzenen, starteQuest, questZiel, ankunft, setzeSchauplatz, situationSzenen, nachspiel } from './quests.js';
 import * as schau from './schauplatz.js';
 import { minispiel } from './minispiele.js';
 import { film, filmTag, filmId } from './film.js';
@@ -92,12 +92,19 @@ export function tagesplan() {
   const S = G.S, K = G.kapitel, st = K.stufe, fest = K.quests.map((q) => q.id);
   const pool = [...alleQuests.values()].filter((q) => q.vorrat && q.ab <= st && q.bis >= st && !S.fertig.includes(q.id) && !fest.includes(q.id) && (!q.zweit || S.babys.length) && (!q.dritt || S.babys.length > 1) && (!q.kitaZeit || K.kita) && erfuellt(q.wenn) && Sonder.passtZumWetter('quests', q.id))
     .map((q) => [q, gewichtFuer('quests', q.id) * orteIn(q).reduce((g, o) => g * gewichtFuer('schau', o), 1) * (q.wenn ? 2.5 : 1) * (q.bis === st ? 1.4 : 1)]);
-  // Ein Platz gehört den unmöglichen Forderungen, der Rest wird aus dem normalen Topf gezogen. Wenig Auswahl = kleinere Chance, sonst käme immer dieselbe
-  const extra = K.extra ?? 3, verrueckt = pool.filter(([q]) => q.unmoeglich), absurd = extra > 0 && Math.random() < cfg.unmoeglich * Math.min(1, verrueckt.length / 4) ? ziehe(verrueckt, 1) : [], normal = ziehe(pool.filter(([q]) => !q.unmoeglich), extra - (extra > 1 ? absurd.length : 0));
-  S.quests = [...K.quests.map((q) => ({ id: q.id, ab: minuten(q.ab) })), ...[...normal, ...absurd].map((q) => ({ id: q.id, ab: minuten(q.um) + Math.floor(Math.random() * 90) }))];
+  // Ein Platz kann an eine absurde Situation gehen, der Rest wird aus dem normalen Topf gezogen
+  const extra = K.extra ?? 3, absurd = absurdesHeute(pool), normal = ziehe(pool.filter(([q]) => !q.unmoeglich), extra - (extra > 1 && !absurd[0]?.[1] ? absurd.length : 0));
+  S.quests = [...K.quests.map((q) => ({ id: q.id, ab: minuten(q.ab) })), ...[...normal.map((q) => [q, 0]), ...absurd].map(([q, wer]) => ({ id: q.id, ab: minuten(q.um) + Math.floor(Math.random() * 90), ...(wer ? { wer } : {}) }))];
   for (const q of [...meilensteineHeute(), ...kinderQuests()]) if (!S.quests.some((x) => x.id === q.id)) S.quests.push(q);
   const moeglich = [['supermarkt', st >= 5, 0.3], ['spielplatz', st >= 5, 0.34], ['garderobe', !!K.kita, 0.3], ['abend', st >= 4 && !K.fest && st < 13 && !S.quests.some((q) => alleQuests.get(q.id).ausloeser === 'abend'), 0.3 + eigen().reduce((s, e) => s + (e.abendWach || 0), 0)]];
   S.tag.schau = moeglich.filter(([id, geht, p]) => geht && Math.random() < klemme(p * (S.gewicht[id] ?? 1) * gewichtFuer('schau', id), 0, 0.95)).map(([id]) => id);
+}
+// Absurde Situationen: höchstens cfg.absurd.max pro Spiel und eine am Tag. Was die Geschichte fest vorsieht, ist schon abgezogen. Liefert [] oder [[Quest, Nummer des Kindes]]
+function absurdesHeute(pool) {
+  const S = G.S, tage = S.plan.slice(S.kap).map((_, i) => tagDaten({ ...S, kap: S.kap + i })), fest = (K) => K.quests.filter((q) => alleQuests.get(q.id).unmoeglich && !S.absurd.includes(q.id)).length, platz = cfg.absurd.max - S.absurd.length - tage.reduce((s, K) => s + fest(K), 0);
+  const geht = (K) => (K.extra ?? 3) > 0 && K.stufe > 1 && !K.quests.some((q) => alleQuests.get(q.id).unmoeglich); if (platz <= 0 || !geht(tage[0])) return [];
+  const topf = [...pool.filter(([q]) => q.unmoeglich && !S.absurd.includes(q.id)).map(([q, g]) => [[q, 0], g]), ...(G.kapitel.fest ? [] : S.babys.flatMap((_, i) => geschwisterTopf(i).filter((q) => q.unmoeglich && !S.absurd.includes(q.id) && !pool.some(([x]) => x.id === q.id)).map((q) => [[q, i + 1], 1])))];
+  return Math.random() < Math.min(cfg.absurd.chance, platz / tage.filter(geht).length) * Math.min(1, topf.length / 4) ? ziehe(topf, 1) : []; // wenig Auswahl = kleinere Chance, sonst käme immer dieselbe
 }
 // Große Momente der jüngeren Kinder nach ihrem eigenen Alter: alles Wichtige, dazu das Neueste. Was längst vorbei ist, gilt als erlebt
 function meilensteineHeute() {
@@ -109,9 +116,12 @@ function meilensteineHeute() {
   }); return aus;
 }
 // Was früher nur dem ersten Kind passierte, kann jetzt jedem passieren, das im passenden Alter ist
+function geschwisterTopf(i) {
+  const S = G.S, st = kindNr(i + 1).stufe; return st < 5 ? [] : [...alleQuests.values()].filter((x) => x.vorrat && x.ausloeser === 'zeit' && x.ab <= st && x.bis >= st && !x.zweit && !x.dritt && !x.kitaZeit && !x.ohneKind && !x.wenn && !S.fertig.includes(x.id) && !S.quests.some((y) => y.id === x.id) && Sonder.passtZumWetter('quests', x.id));
+}
 function kinderQuests() {
   const S = G.S, K = G.kapitel; if (K.fest) return []; return S.babys.flatMap((_, i) => {
-    const q = kindNr(i + 1), st = q.stufe; if (st < 5 || Math.random() > cfg.zweites.quest) return []; const pool = [...alleQuests.values()].filter((x) => x.vorrat && x.ausloeser === 'zeit' && x.ab <= st && x.bis >= st && !x.zweit && !x.dritt && !x.kitaZeit && !x.ohneKind && !x.wenn && !S.fertig.includes(x.id) && !S.quests.some((y) => y.id === x.id) && Sonder.passtZumWetter('quests', x.id));
+    if (Math.random() > cfg.zweites.quest) return []; const pool = geschwisterTopf(i).filter((x) => !x.unmoeglich);
     return ziehe(pool.map((x) => [x, 1]), 1).map((x) => ({ id: x.id, ab: minuten(x.um) + Math.floor(Math.random() * 90), wer: i + 1 }));
   });
 }
@@ -340,6 +350,7 @@ function ereignisse() {
   if (alleImBett() && S.min > S.tag.bettUm + 25 && S.tag.schau.includes('abend')) { S.tag.schau = S.tag.schau.filter((x) => x !== 'abend'); return tu(async () => { await dialog({ titel: 'Tapp, tapp, tapp', text: 'Du sitzt. {partner} sitzt. Eine Hand liegt auf einer anderen Hand. Da geht die Tür auf. „Ich kann nicht schlafen. Und ich hab Durst. Und warum ist der Mond?“', icon: 'mond', optionen: [{ text: 'Auf in die Abendbegleitung' }] }); await schau.starte('abend'); }); }
   if (S.tag.besuch.id && S.min >= S.tag.besuch.um) { if (R.drin) return tu(async () => { R.weg = null; await Freunde.empfangen(); streue('reden', R.p, 4); }); if (S.min > S.tag.besuch.um + besuchRegeln.warten) return tu(Freunde.verpasst); }
   if (S.quest) return S.min >= 25 * 60 ? tagesende(true) : undefined; // um eins fallen die Augen auch mitten in einer Quest zu
+  if (S.nachspiel.id && S.min >= S.nachspiel.um && !schreit()) return tu(nachspiel);
   if (badMoeglich() && R.drin && !S.sperre.badfrage && S.min - S.letzteQuest >= 30 && !schreit() && !arbeitOffen() && !S.tag.besuch.id) return tu(badFragen);
   if (S.min - S.letzteQuest >= cfg.questAbstand) for (const e of [...S.quests].sort((a, b) => a.ab - b.ab)) {
     const q = alleQuests.get(e.id); if (!q || e.ab > S.min || zuSpaet(q)) continue;
@@ -725,6 +736,7 @@ async function querImBett(wer) {
 function tagesende(erzwungen) {
   return tu(async () => {
     const S = G.S, K = G.kapitel; R.pause = null; $('balken').hidden = true; if (S.quest) { S.quest = null; melde('schlecht', 'Quest vertagt', 'Morgen ist auch noch ein Tag. Leider.'); }
+    if (S.nachspiel.id) await nachspiel();
     const quer = querWer();
     if (S.alarm.art === 'nacht') { wirkeStill('schlaf', -8 * S.alarm.wer.length); melde('schlecht', 'Besetztes Bett', `${namen(S.alarm.wer.map(kindNr))} ${S.alarm.wer.length > 1 ? 'liegen' : 'liegt'} jetzt bei euch. Quer.`, 6000); } S.alarm = alarmLeer(); S.spiel = spielLeer(); if (quer.length) await querImBett(quer);
     const l = sterne(), n = l.filter(([ok]) => ok).length; S.gesamt.sterne += n; S.gesamt.herz = (S.gesamt.herz || 0) + (S.tag.herz || 0);
@@ -748,7 +760,7 @@ async function finale(mehr = []) {
   await film({ id: 'ende', szenen: [{ dauer: 5, buehne: 'strasse', text: '„Bis zum Mond?“ „Und dann links.“', akteure: [{ wer: 'ich', von: 10, nach: 56 }, { wer: 'kind', von: 18, nach: 64, huepft: true }, { wer: 'partner', von: 26, nach: 72 }], dinge: [{ icon: 'herz', x: 40, y: 55, fliegt: true }, { icon: 'herz', x: 62, y: 65, fliegt: true }] }] });
   await rueckblick('Von der Geburt bis zur Schule', true);
   const z = (a, b) => el('tr', {}, el('td', {}, a), el('td', {}, String(b)));
-  const zeugnis = () => dialog({ titel: 'Zeugnis für {ich}', text: urteil, icon: 'schere', inhalt: el('table', { class: 'zeugnis' }, el('tbody', {}, z('Gewickelt', t.wickeln || 0), z('Gekocht', (t.kochen || 0) + (t.fuettern || 0)), z('Getröstet', t.troesten || 0), t.querbett ? z('Das eigene Bett zurückerobert', t.querbett) : null, z('Quests', S.gesamt.quests), z('Spontane Ausnahmezustände', S.fertig.filter((q) => q.startsWith('s_')).length), z('Ausflüge ins Chaos', S.gesamt.schau), z('Nächte im Knast', S.gesamt.knast), z('Sterne', `${S.gesamt.sterne} von ${S.plan.length * 5}`), z('Herzmomente', S.album.length), S.gesamt.schnee ? z('Schneetage', S.gesamt.schnee) : null, S.gesamt.besuch ? z('Besuch überstanden', S.gesamt.besuch) : null, ...tagesquests.filter((q) => S.fertig.includes('tg_' + q.id)).map((q) => z('Titel', q.sieg.titel)), Object.keys(S.ueber).length ? z(`Überraschungen von ${S.partner.name}`, Object.values(S.ueber).reduce((a, b) => a + b, 0)) : null, S.teeRekord ? z('Am längsten gezogener Tee', `${S.teeRekord} Minuten`) : null, S.orden.length ? z('Familienorden', S.orden.length) : null, S.gesamt.spiele ? z('Zusammen gespielt', S.gesamt.spiele) : null, S.gesamt.frieden ? z('Streits geschlichtet', `${S.gesamt.frieden} von ${S.gesamt.streit}`) : null, S.gesamt.komplott ? z('Streiche überlebt', S.gesamt.komplott) : null, z('Kinder', `${kinder().length} (${alleNamen})`), z('Wert', 'unbezahlbar'))), optionen: [{ text: 'Zurück' }] });
+  const zeugnis = () => dialog({ titel: 'Zeugnis für {ich}', text: urteil, icon: 'schere', inhalt: el('table', { class: 'zeugnis' }, el('tbody', {}, z('Gewickelt', t.wickeln || 0), z('Gekocht', (t.kochen || 0) + (t.fuettern || 0)), z('Getröstet', t.troesten || 0), t.querbett ? z('Das eigene Bett zurückerobert', t.querbett) : null, z('Quests', S.gesamt.quests), S.absurd.length ? z('Absurde Situationen', S.absurd.length) : null, z('Spontane Ausnahmezustände', S.fertig.filter((q) => q.startsWith('s_')).length), z('Ausflüge ins Chaos', S.gesamt.schau), z('Nächte im Knast', S.gesamt.knast), z('Sterne', `${S.gesamt.sterne} von ${S.plan.length * 5}`), z('Herzmomente', S.album.length), S.gesamt.schnee ? z('Schneetage', S.gesamt.schnee) : null, S.gesamt.besuch ? z('Besuch überstanden', S.gesamt.besuch) : null, ...tagesquests.filter((q) => S.fertig.includes('tg_' + q.id)).map((q) => z('Titel', q.sieg.titel)), Object.keys(S.ueber).length ? z(`Überraschungen von ${S.partner.name}`, Object.values(S.ueber).reduce((a, b) => a + b, 0)) : null, S.teeRekord ? z('Am längsten gezogener Tee', `${S.teeRekord} Minuten`) : null, S.orden.length ? z('Familienorden', S.orden.length) : null, S.gesamt.spiele ? z('Zusammen gespielt', S.gesamt.spiele) : null, S.gesamt.frieden ? z('Streits geschlichtet', `${S.gesamt.frieden} von ${S.gesamt.streit}`) : null, S.gesamt.komplott ? z('Streiche überlebt', S.gesamt.komplott) : null, z('Kinder', `${kinder().length} (${alleNamen})`), z('Wert', 'unbezahlbar'))), optionen: [{ text: 'Zurück' }] });
   const dasAlbum = () => dialog({ titel: 'Dein Album', text: S.album.length || tqGeschafft().length ? 'Das bleibt. Nicht die Wäsche, nicht die Formulare. Das hier.' : 'Dein Herz war nie leer. Kein einziges Mal. Wie hast du das gemacht?', icon: 'herz', inhalt: album(), optionen: [{ text: 'Zurück' }] });
   ton('aufstieg');
   for (;;) {

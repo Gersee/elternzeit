@@ -25,6 +25,9 @@ if (s.gxp) { // ab 1.10.0: Geschwister mit eigenem Leben, Familienwerte, Raumdec
   const b = Z.geschwisterkind(figur('Theo', false), 7); Object.assign(b, { k: { hunger: 44, windel: 55, muede: 61, naehe: 66, luft: 72 }, ort: 'kita', kita: 'dort', fertig: ['g_brei', 'g_krabbeln'] }); Object.keys(b.kxp).forEach((k, i) => { b.kxp[k] = 3 + i; b.vorher[k] = Math.min(b.vorher[k], b.kxp[k]); }); const c = Z.geschwisterkind(figur('Mila', true), 9); c.ort = 'schlaeft'; c.bis = 905;
   Object.assign(s, { babys: [b, c], gxp: { harmonie: 17, unfug: 12, team: 8 }, motto: 'unfug', orden: ['lachen', 'grosses'], team: { wer: [], kraft: 47, um: 0, notruf: 11 } }); Object.assign(s.gesamt, { spiele: 9, streit: 5, frieden: 3, komplott: 2, helfer: 4, gerettet: 1 }); Object.assign(s.flags, { familienwerte: true, phase_a: true, wandel_a: true }); s.sperre.motto = 9999; s.quests[0].wer = 1;
 }
+if (s.absurd) { // ab 1.15.0: absurde Situationen mit Ausgang und Nachspiel
+  const l = quests.filter((q) => q.unmoeglich && s.fertig.includes(q.id)), ende = (q) => Object.keys(q.szenen).find((k) => q.szenen[k].ende); s.absurd = l.map((q) => q.id); l.slice(0, 2).forEach((q, i) => { s.ausgang[q.id] = [ende(q), i]; }); s.nachspiel = { id: l[1].id, um: 940 };
+}
 Z.speichern();
 const ordner = new URL('../test/spielstaende/', import.meta.url); await mkdir(ordner, { recursive: true });
 await writeFile(new URL(`${version}.json`, ordner), text + '\n', { flag: 'wx' }).then(() => console.log(`test/spielstaende/${version}.json angelegt`), (e) => { if (e.code !== 'EEXIST') throw e; console.error(`${version}.json gibt es schon und bleibt unverändert.`); process.exitCode = 1; });

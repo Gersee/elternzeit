@@ -38,7 +38,9 @@ export default {
     quest: 0.5,               // Chance pro Tag und Geschwisterkind auf eine eigene Zufallsquest
     last: [1, 0.97, 0.8] }, // Faktor auf die Bedürfnisse JEDES Kindes bei einem, zwei, drei Kindern: Das zweite verdoppelt den Aufwand fast (1,9), das dritte legt weniger drauf (2,4). Sinkt mit dem Alter, siehe wandel in daten/geschwister.js
 
-  unmoeglich: 0.85,           // Chance pro Tag auf eine unmögliche Forderung (daten/quests/unmoeglich.js). Sie ersetzt eine Zufallsquest
+  // Absurde Situationen (unmoeglich: true in daten/quests/): höchstens max pro Spiel, feste Quests der Geschichte mitgezählt.
+  // Höchstens eine am Tag, sie ersetzt eine Zufallsquest. Die Chance verteilt den Rest auf die verbleibenden Tage und ist nie höher als chance
+  absurd: { max: 6, chance: 0.9 },
   questAbstand: 50,           // Mindestabstand zwischen zwei Sonderquests in Spielminuten
   gehtempo: 78,               // Pixel pro Sekunde bei Tempo-Faktor 1
   radtempo: 138,

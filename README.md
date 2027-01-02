@@ -22,8 +22,9 @@ npm test         # prüft alle Inhalte und den Server
 - **Schauplätze:** 15 eigene Karten mit eigener Uhr: Supermarkt, Spielplatz, Garderobe, Puppentheater, Schnitzeljagd, Freundeabend, Krabbelgruppe, Abendbegleitung, Autofahrt, Zoo, Strand, Buffet, Heiligabend, Rodelhügel, Schwimmbad.
 - **Besondere Tage:** Mal liegt Schnee, und ab 4 Jahren ist mit den passenden Fähigkeiten mal Schwimmbadtag.
 - **Freunde:** Anrufen, Besuch einladen, kleine Treffen in der Stadt. Alles hat einen Haken, und fast jeder Haken hängt an einer Fähigkeit.
-- **143 Quests** und 24 Herzmomente im Vorrat, pro Spiel siehst du nur einen Teil. 16 davon sind unmögliche Forderungen („Dreh um“, nach neun Stunden Fahrt) mit mehreren Lösungswegen.
-- **54 spontane Situationen** platzen zufällig in den Alltag: Wutausbrüche, Forderungen, Fragen in voller Bahn.
+- **169 Quests** und 24 Herzmomente im Vorrat, pro Spiel siehst du nur einen Teil.
+- **Absurde Situationen:** 48 der Quests sind Forderungen, die kein Mensch erfüllen kann („Mach die Sonne aus, die blendet!“). Pro Spiel kommen zufällig höchstens sechs. Jede hat absurde Wege, auf denen du es wirklich tust, und vernünftige, beides abhängig von deinen Fähigkeiten. Und jede hat später am Tag ein Nachspiel.
+- **52 spontane Situationen** platzen zufällig in den Alltag: Wutausbrüche, Forderungen, Fragen in voller Bahn.
 - **Tagesquests:** Alle drei bis fünf Tage kündigt sich morgens ein großes kleines Vorhaben an („Heute wird geduscht“), passend zu deinen Fähigkeiten, in Etappen und mit dicker Belohnung.
 - **Elternkräfte:** Eisenmagen, Einhändigkeit, Elternradar, Sekundenschlaf, Fangreflex. Sie werden im Alltag entdeckt und stehen im Menü in einem eigenen Abschnitt.
 - **Kaffee oder Tee:** Wird beim Charakter gewählt und verändert die Küche. Tee muss fünf Minuten ziehen. Meistens werden es mehr.
@@ -41,10 +42,11 @@ Alles, was erzählt oder ausbalanciert wird, liegt in `daten/`. Jede Datei erkl�
 
 | Datei | Inhalt |
 | --- | --- |
-| `einstellungen.js` | Balance: Tempo, Verluste, Geld, Nachwuchs, Häufigkeit unmöglicher Forderungen |
+| `einstellungen.js` | Balance: Tempo, Verluste, Geld, Nachwuchs, Obergrenze für absurde Situationen |
 | `kapitel.js` | Tage, Alter, feste Quests, Weihnachten und Geburtstag |
 | `alltag.js`, `pausen.js` | Wickeln, Kochen, Trösten … (auch, was sie ab wann erschwert) und Zeit für dich |
-| `quests/*.js` | Alle Quests, Format in `quests/index.js`, unmögliche Forderungen in `quests/unmoeglich.js`, Elternkräfte in `quests/elternkraft.js` |
+| `quests/*.js` | Alle Quests, Format in `quests/index.js`, absurde Situationen in `quests/unmoeglich.js` und `quests/absurdes.js`, Elternkräfte in `quests/elternkraft.js` |
+| `nachspiele.js` | Das Nachspiel zu jeder absurden Situation, je nach Ausgang |
 | `situationen.js` | Spontane Situationen im Alltag |
 | `arbeit.js`, `nachwuchs.js` | Arbeitsfrage und Zwischenfälle, Ankündigung und Geburt |
 | `tagesquests.js` | Große kleine Vorhaben: Ankündigung, Etappen, Albumseite, Belohnung |

@@ -17,6 +17,7 @@ import { bande, phasen, wandelSatz, orden, ordenLeer } from '../daten/geschwiste
 import { werte, rituale, motto as rat, band } from '../daten/familienwerte.js';
 import { IDS, rang, rangName, summe, entlastung } from './familienwerte.js';
 import { figurEditor } from './figureditor.js';
+import { alleQuests, folgeVon } from './quests.js';
 
 // Das Album: oben die geschafften Tagesquests, darunter die Herzmomente
 function heldentat(q) {
@@ -24,11 +25,17 @@ function heldentat(q) {
     v ? el('p', { class: 'damals' }, fuelle(`{kind}: ${kapitel[v.stufe - 1].alter}. ${v.pannen ? `Unterwegs ${v.pannen === 1 ? 'einmal' : `${v.pannen}-mal`} unterbrochen. Trotzdem geschafft.` : 'Beim ersten Anlauf. Das glaubt dir niemand.'}`)) : null);
   return el('details', { class: 'tat', ontoggle: (e) => { seite.querySelector('.konfetti')?.remove(); if (e.target.open) { ton('level'); seite.append(konfetti(30)); } } }, el('summary', {}, iconEl(q.icon, 40), el('b', {}, fuelle(q.album.titel))), seite);
 }
+// Eine erlebte absurde Situation: was verlangt wurde, wie es ausging und was es nach sich zog
+function absurdes(id) {
+  const S = G.S, q = alleQuests.get(id), [szene, wer] = S.ausgang[id] || [], alt = G.fokus; G.fokus = kinder()[wer] ? wer : 0;
+  try { return el('details', {}, el('summary', {}, iconEl(q.icon, 40), el('b', {}, fuelle(q.titel))), el('p', {}, el('i', {}, fuelle(q.satz))), szene ? el('p', {}, fuelle(q.szenen[szene].text)) : null, szene ? el('p', {}, el('b', {}, 'Das Nachspiel: '), S.nachspiel.id === id ? 'Kommt noch.' : fuelle(folgeVon(id, szene)[0])) : null); } finally { G.fokus = alt; }
+}
 export function album() {
   const S = G.S, l = S.album.map((id) => momente.find((m) => m.id === id)).filter(Boolean), t = tqGeschafft();
   return el('div', { class: 'album' },
     el('h3', {}, 'Geschafft!'), t.length ? t.map(heldentat) : el('p', {}, 'Noch leer. Hier wird jede geschaffte Tagesquest gefeiert. Auch Duschen. Gerade Duschen.'),
-    S.babys.length || S.orden.length ? [el('h3', {}, `Familienorden (${S.orden.length} von ${orden.length})`), S.orden.length ? orden.filter((o) => S.orden.includes(o.id)).map((o) => el('details', {}, el('summary', {}, iconEl(o.icon, 40), el('b', {}, fuelle(o.titel))), el('p', {}, fuelle(o.text)))) : el('p', {}, ordenLeer)] : null,
+    S.babys.length || S.orden.length ? [el('h3', {}, `Familienorden (${S.orden.length} von ${orden.length})`), ...(S.orden.length ? orden.filter((o) => S.orden.includes(o.id)).map((o) => el('details', {}, el('summary', {}, iconEl(o.icon, 40), el('b', {}, fuelle(o.titel))), el('p', {}, fuelle(o.text)))) : [el('p', {}, ordenLeer)])] : null,
+    el('h3', {}, `Absurde Situationen (${S.absurd.length}${S.absurd.length > cfg.absurd.max ? '' : ` von höchstens ${cfg.absurd.max}`})`), S.absurd.length ? S.absurd.map(absurdes) : el('p', {}, 'Noch keine. Das ist die Ruhe, in der man noch glaubt, man könne Nein sagen.'),
     el('h3', {}, 'Herzmomente'), l.length ? l.map((m) => el('details', {}, el('summary', {}, iconEl(m.bild, 40), el('b', {}, fuelle(m.titel))), el('p', {}, fuelle(m.text)))) : el('p', {}, 'Noch leer. Sie kommen, wenn du sie am nötigsten hast.'));
 }
 export const versionZeile = () => el('p', { class: 'version' }, `Version ${version}`);

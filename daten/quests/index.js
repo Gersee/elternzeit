@@ -14,13 +14,15 @@
 //   wenn           Bedingung: { skill: ['einbruch', 4] } | { eigen: 'autoschlaefer' } | { typ: 'planer' } | { merke: 'name' }
 //   kitaZeit       true = nur, während das Kind in der Kita ist
 //   zweit / dritt  true = nur, wenn es ein zweites / drittes Kind gibt
-//   unmoeglich     true = eigener Lostopf für absurde Forderungen, siehe unmoeglich.js
+//   unmoeglich     true = gehört zu den absurden Situationen: eigener Lostopf, höchstens cfg.absurd.max pro Spiel, eigener Teil im Album.
+//                  Braucht satz (was das Kind verlangt), icon, absurde und vernünftige Wege und ein Nachspiel in daten/nachspiele.js
 //   ohneKind       true = darf auch kommen, wenn das Kind schläft oder in der Kita ist
 //   szenen         start ist immer die erste. Jede Szene hat text und eines davon:
 //   Spiele: zeitpunkt (schritte), merken (4 symbole), takt, schleichen, formular (satz), zaehne, loeffel, anziehen, tesafilm, suchen (ziel: Icon), flecken. Alle: schwer 0-3
 //     optionen     [{ text, dann, sonst, effekt }] und wahlweise
 //                  probe: ['skill', schwierigkeit 1-10]   auch 'kind:essen', 'partner:kochen' (siehe familie.js) oder 'bande:harmonie'
 //                  spiel: { art, ... }   Minispiel        schauplatz: 'id'   eigene Karte
+//                  absurd: true = der unmögliche Weg (nur für die Übersicht und den Test)
 //     gehe         Ort aus js/welt.js, dazu hinweis und dann
 //     ende         'gut' | 'schlecht' | 'egal'
 //   effekt         schlaf ruhe ich paar freunde | hunger windel muede naehe luft | geld windeln tuecher essen
@@ -38,6 +40,7 @@ import wahnsinn from './wahnsinn.js';
 import geschwister from './geschwister.js';
 import elternkraft from './elternkraft.js';
 import unmoeglich from './unmoeglich.js';
+import absurdes from './absurdes.js';
 import nacht from './nacht.js';
 import feste from './feste.js';
-export default [...baby, ...kleinkind, ...kita, ...vorschule, ...geschwister, ...vorrat, ...umfeld, ...wahnsinn, ...unmoeglich, ...elternkraft, ...feste, ...nacht];
+export default [...baby, ...kleinkind, ...kita, ...vorschule, ...geschwister, ...vorrat, ...umfeld, ...wahnsinn, ...unmoeglich, ...absurdes, ...elternkraft, ...feste, ...nacht];

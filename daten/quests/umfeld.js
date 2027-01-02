@@ -172,11 +172,13 @@ export default [
     verrat: { text: 'Ein Schrei, der Glas und Vertrauen zerspringen lässt. Nach vier Minuten ist alles vergessen. Bei {kind}.', effekt: { naehe: -20, ruhe: -10, xp: { medizin: 2 } }, ende: 'schlecht' },
     kipp: { text: 'Du wachst auf der Kinderliege auf. {kind} hält deine Hand. Die Ärztin hat dir auch gleich die Tetanus aufgefrischt.', effekt: { schlaf: 6, naehe: 15, zeit: 25, xp: { medizin: 2 } }, ende: 'egal' } } },
 
-  { id: 'imaginaer', titel: 'Der unsichtbare Freund', ausloeser: 'aktion:kochen', vorrat: true, ab: 9, bis: 12, um: '07:00', szenen: {
+  { id: 'imaginaer', titel: 'Der unsichtbare Freund', satz: '„Für Knut auch.“ Knut ist unsichtbar.', icon: 'frage', ausloeser: 'aktion:kochen', vorrat: true, ab: 9, bis: 12, um: '07:00', unmoeglich: true, szenen: {
     start: { text: '„Für Knut auch.“ Knut ist unsichtbar, 43 Jahre alt, Steuerberater und mag keine Paprika. {kind} besteht auf einem vierten Teller.', optionen: [
-      { text: 'Knut nach der Steuererklärung fragen', probe: ['buerokratie', 4], dann: 'steuer', sonst: 'gekraenkt' }, { text: 'Knut höflich den Stuhl zurechtrücken', dann: 'stuhl' } ] },
+      { text: 'Knut nach der Steuererklärung fragen', probe: ['buerokratie', 4], absurd: true, dann: 'steuer', sonst: 'gekraenkt' }, { text: 'Knut höflich den Stuhl zurechtrücken', dann: 'stuhl' },
+      { text: 'Fragen, wie es Knut in letzter Zeit so geht', probe: ['beruhigen', 3], dann: 'gefuehl', sonst: 'gekraenkt' } ] },
     steuer: { text: '{kind} lauscht, nickt und übersetzt: „Kinderbetreuungskosten kann man absetzen.“ Das stimmt. Du bekommst 60 Euro wieder. Danke, Knut.', effekt: { geld: 60, ich: 8 }, ende: 'gut' },
     stuhl: { text: 'Knut isst manierlich. Er ist der Einzige am Tisch, der nicht kleckert.', effekt: { naehe: 35, ruhe: 6 }, ende: 'gut' },
+    gefuehl: { text: '„Knut hat manchmal Angst im Dunkeln“, sagt {kind} und malt mit dem Finger Kreise auf den Tisch. „Aber nur Knut.“ Am Abend stellst du ein Nachtlicht auf. Für Knut. {kind} bedankt sich in seinem Namen.', effekt: { naehe: 70, ruhe: 10, kxp: { mut: 3 } }, ende: 'gut' },
     gekraenkt: { text: '„Du hast dich auf Knut GESETZT!“ Gedenkminute. Danach will er Nachtisch.', effekt: { naehe: -15, ruhe: -5 }, ende: 'schlecht' } } },
 
   { id: 'friseur', titel: 'Selbst geschnitten', ausloeser: 'zeit', vorrat: true, ab: 8, bis: 12, um: '16:30', szenen: {
