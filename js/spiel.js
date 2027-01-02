@@ -11,7 +11,7 @@ import ausfluege from '../daten/ausfluege.js';
 import { raumdeckung, speisekarte, partnerTexte, partner as partnerSkills } from '../daten/familie.js';
 import { eigenschaften, typen } from '../daten/charaktere.js';
 import { regeln, momente, freuden } from '../daten/herz.js';
-import { G, geschwisterkind, spielLeer, alarmLeer, platzFuerKind, paarMoment, paarLernen, geburtKap, BEDARF, KINDBEDARF, klemme, wahl, eigen, faktor, verlustFaktor, tqLeer, tqAktiv, tqGeschafft, skillName, skillStand, level, lerne, bekannt, chance, wirke, vergeht, uhr, minuten, speichern, tagLeer, auszeitLeer, ziehe, tagDaten, herz, fuelle } from './zustand.js';
+import { G, geschwisterkind, spielLeer, alarmLeer, platzFuerKind, paarMoment, paarLernen, geburtKap, BEDARF, KINDBEDARF, klemme, wahl, eigen, faktor, verlustFaktor, tqLeer, tqAktiv, tqGeschafft, skillName, skillStand, level, lerne, bekannt, ausflugFrei, chance, wirke, vergeht, uhr, minuten, speichern, tagLeer, auszeitLeer, ziehe, tagDaten, herz, fuelle } from './zustand.js';
 import { $, el, warte, melde, dialog, blende, hudStart, hudNeu, tempoFaktor } from './ui.js';
 import { stadt } from './karte.js';
 import { eingabe } from './eingabe.js';
@@ -577,7 +577,7 @@ const abholen = (art) => tu(async () => {
   melde(spaet ? 'schlecht' : 'gut', spaet ? 'Zu spät' : 'Abgeholt', geschwister && Math.random() < 0.6 ? wahl(wiedersehen) : wahl(spaet ? sprueche.kitaZuSpaet : sprueche.kitaGeholt).replaceAll('{kind}', l[0].name)); G.paar = null;
 });
 const ausflug = () => tu(async () => {
-  const S = G.S, st = G.kapitel.stufe, l = ausfluege.filter((a) => a.ab <= st && (!a.sonder || badMoeglich()) && !(a.sommer && Sonder.schneit())), o = l.map((a) => { const [s, n] = a.braucht, kann = level(s) >= n && bekannt(s) || n <= 1; return { text: a.name, zusatz: kann ? `${a.kosten ? a.kosten + ' €' : 'Kostenlos'}${S.sperre['a_' + a.name.length] ? ', heute schon gemacht' : ''}` : `Braucht ${bekannt(s) ? '' : '??? '}${fuelle(skillText(s))} Level ${n}`, aus: !kann || S.sperre['a_' + a.name.length] }; });
+  const S = G.S, st = G.kapitel.stufe, l = ausfluege.filter((a) => a.ab <= st && ausflugFrei(a) && (!a.sonder || badMoeglich()) && !(a.sommer && Sonder.schneit())), o = l.map((a) => { const schon = S.sperre['a_' + a.name.length]; return { text: a.name, zusatz: `${a.kosten ? a.kosten + ' €' : 'Kostenlos'}${schon ? ', heute schon gemacht' : ''}`, aus: schon }; });
   const i = await dialog({ titel: 'Das Familienauto', text: 'Unter den Sitzen lagern genug Brezelreste für eine Kleinfamilie. Wohin?', icon: 'auto', optionen: [...o, { text: 'Doch zu Hause bleiben' }] }); if (i >= l.length) return; await fahreZu(l[i]);
 });
 async function fahreZu(a) {
@@ -585,7 +585,6 @@ async function fahreZu(a) {
   if (a.anfahrt && (await schau.starte(a.anfahrt)) !== 'gut') melde('info', 'Trotzdem angekommen', 'Alle leben. Einer riecht nach Reiswaffel.');
   const e = await schau.starte(a.schauplatz); if (a.schlaf && e === 'gut') { for (const q of dabei()) { q.ort = 'schlaeft'; q.bis = S.min + 70 + Math.random() * 25; } melde('gut', mehrere() ? 'Sie schlafen!' : 'Es schläft!', 'Du trägst es hoch wie ein rohes Ei mit Meinung.'); G.teleport('haustuer'); R.p.y -= 48; R.drin = true; } else { for (const q of dabei()) { q.k.luft = 100; q.k.naehe = klemme(q.k.naehe + 30); } herz(8); }
 }
-const skillText = (s) => bekannt(s) ? ({ nerven: 'Nerven aus Stahl', charme: 'Charme', logistik: 'Logistik' })[s] : 'Unbekannter Skill';
 
 // ---- Was der gelbe Knopf gerade kann
 function angebote() {

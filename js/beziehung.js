@@ -74,10 +74,10 @@ async function ausgehen(u, schief) {
 }
 
 // ---- Deine Gesten
-// Alles, was du schon kannst, dazu die nächste Idee als Vorgeschmack
+// Alles, was du schon kannst. Was noch ein höheres Level braucht, taucht erst dann auf
 export function gestenListe(S = G.S) {
   const l = level('beziehung'), kann = gesten.filter((g) => g.level <= l).map((g) => { const zu = g.ohneKind && familienOrt() === 'dabei' ? 'Erst, wenn {kind} schläft oder versorgt ist' : (S.sperre['g_' + g.id] || 0) > S.min ? 'Heute schon gemacht. Wirkt noch' : g.effekt.essen < 0 && S.inv.essen < -g.effekt.essen ? 'Dafür ist der Kühlschrank zu leer' : ''; return { g, text: g.name, zusatz: zu || g.zusatz, aus: !!zu }; });
-  const bald = gesten.find((g) => g.level > l); return [...kann.filter((x) => !x.aus).reverse(), ...kann.filter((x) => x.aus), ...(bald ? [{ text: bald.name, zusatz: `Ab Level ${bald.level} in „Zu zweit bleiben“`, aus: true }] : [])];
+  return [...kann.filter((x) => !x.aus).reverse(), ...kann.filter((x) => x.aus)];
 }
 export async function gestenMenue() {
   const l = gestenListe(), i = await dialog({ titel: 'Für euch zwei', text: 'Kleine Dinge, oft. Die großen kommen dann von allein.', icon: 'paar', optionen: [...l, { text: 'Später' }] });

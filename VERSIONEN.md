@@ -11,10 +11,15 @@ Bis 1.4.0 wurden die Nummern nachträglich aus der Git-Historie vergeben, im Spi
 - Jedes Bett geht auf. „Logistik“ gibt dir mehr Spielraum, und wenn du lange grübelst, blinkt ein Tipp. Oder du nimmst gleich das Sofa
 - Kommt nachts ein schreiendes Kind zu euch, liegt es danach wirklich quer
 
+## 1.10.1 (2027-01-02)
+
+- Was noch ein höheres Level braucht, steht nicht mehr ausgegraut herum, sondern erscheint, sobald du so weit bist: Ausflüge am Familienauto, Ideen für euch zwei und die Rituale der Familienwerte
+- Die Nachfrage zu Namen und Aussehen in alten Spielständen hat eine neue Überschrift
+
 ## 1.10.0 (2027-01-01)
 
 - Ab dem zweiten Kind wird es ein anderes Spiel. Getreu dem Motto: Es wird nie besser, nur anders
-- Alle Kinder sind jetzt gleich wichtig: Jedes hat eigene Bedürfnisse, eigene Fähigkeiten, einen eigenen Aufenthaltsort und geht einzeln ins Bett. Während das eine in der Kita ist, wickelst du das andere
+- Jedes Kind hat eigene Bedürfnisse, eigene Fähigkeiten, einen eigenen Aufenthaltsort und geht einzeln ins Bett. Während das eine in der Kita ist, wickelst du das andere
 - Name, Aussehen und Mädchen oder Junge bestimmst du bei jedem Kind selbst, später auch im Menü unter „Name und Aussehen ändern“. In alten Spielständen fragt das Spiel einmal nach
 - Jedes Kind hat eigene Meilensteine im passenden Alter, vom ersten Brei über Kita bis zur Schule. Nach der Einschulung des ersten Kindes kannst du weiterspielen, bis auch die anderen so weit sind
 - Geschwister spielen miteinander, je nach Alter ganz verschieden: erst wird nur geguckt, dann gekämpft, dann verschworen. Du hast Zeit für dich, und danach manchmal einen Riesenstreit oder ein gemeinsames Komplott

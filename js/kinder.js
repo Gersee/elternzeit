@@ -1,4 +1,4 @@
-// Alle Kinder der Familie, gleichberechtigt: jedes mit eigenem Alter, Ort, Bedürfnissen, Bett, Kita und Schule.
+// Alle Kinder der Familie: jedes mit eigenem Alter, Ort, Bedürfnissen, Bett, Kita und Schule.
 // Das erste Kind steht im Spielstand aus historischen Gründen direkt in S (S.kind, S.k, S.kindOrt ...), die anderen in S.babys.
 // Kind ist die gemeinsame Sicht auf beide. Wer mit "einem Kind" arbeitet, nimmt diese Klasse und nicht S direkt.
 import cfg from '../daten/einstellungen.js';

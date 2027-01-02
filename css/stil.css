@@ -225,7 +225,7 @@ p.zwei { display: flex; gap: 10px; align-items: center; background: #ffe1e4; pad
 .band { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; align-items: center; background: #ffe9a8; box-shadow: var(--rand); padding: 12px; margin: 3px; } .band .bonus { grid-column: 1 / -1; font-weight: 700; }
 .familie .wert { display: grid; gap: 8px; border-left: 8px solid #e5707b; padding-left: 12px; margin-top: 8px; } .familie .wert.unfug { border-color: #9277c9; } .familie .wert.team { border-color: var(--blau); }
 .wertkopf { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; } .familie ul { margin: 0; padding-left: 20px; display: grid; gap: 3px; }
-.ritual { background: #fff; padding: 8px 10px; display: grid; gap: 2px; } .ritual.zu { background: none; outline: 2px dashed #b9a97a; outline-offset: -2px; } .ritual p { font-size: 15px; } .ritual .plus::before { content: "+ "; font-weight: 900; color: #2f6b1c; } .ritual .preis::before { content: "− "; font-weight: 900; color: #a32a2f; }
+.ritual { background: #fff; padding: 8px 10px; display: grid; gap: 2px; } .ritual p { font-size: 15px; } .ritual .plus::before { content: "+ "; font-weight: 900; color: #2f6b1c; } .ritual .preis::before { content: "− "; font-weight: 900; color: #a32a2f; }
 @media (max-height: 480px) { #links.viele #kindleiste { grid-auto-flow: column; } #links.viele section { grid-auto-flow: row; } }
 @media (max-height: 640px) and (min-height: 481px) { #links.viele .ring, #links.viele .ort { width: 23px; height: 23px; } #links.viele .ring > .icon { width: 16px !important; height: 16px !important; } #links.viele { gap: 5px; } #links.viele #kindleiste { gap: 4px; } }
 .band > div > * { display: block; margin: 0; }
