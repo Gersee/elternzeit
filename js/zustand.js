@@ -14,6 +14,7 @@ import buecher from '../daten/buecher.js';
 import { gaeste } from '../daten/freunde.js';
 import version from '../daten/version.js';
 import { kinder, kindNr, fokusKind, fokusKinder, paar, dabei, insBett, alterVon, stufeBei, bedarfVon, monatAn, schulkind } from './kinder.js';
+import { erste } from '../daten/kurzfilme.js';
 import { bande, spiele, orden, spaeter } from '../daten/geschwister.js';
 
 // halt: Zähler, solange Dialoge oder Szenen laufen. pausiert: Pause-Knopf, hält wirklich alles an (js/pause.js)
@@ -77,7 +78,7 @@ export function neu(ich, partner, kind, start = {}) {
     b: { schlaf: 55, ruhe: 70, ich: 60, paar: 75, freunde: 70 }, k: { hunger: 60, windel: 55, muede: 90, naehe: 80, luft: 100 },
     kindOrt: 'dabei', kindBis: 0, kita: 'zu', imBett: false, inv: { ...cfg.vorratStart }, xp, kxp, pxp,
     bekannt: Object.keys(skills).filter((k) => skills[k].sichtbar), vorher: null, beginn: null, x: 0, y: 0, rad: false, quest: null, fertig: [], quests: [], letzteQuest: 0,
-    flags: {}, sperre: {}, tag: tagLeer(), gesamt: { taten: {}, quests: 0, knast: 0, sterne: 0, schau: 0, schnee: 0, bad: 0, besuch: 0, spiele: 0, streit: 0, frieden: 0, komplott: 0, helfer: 0, gerettet: 0 }, buch: null, buecher: [], partnerBis: 0, paarAbende: 0, babyAb: 0, babySeit: 0, paarNull: 0, tee: 0, teeRekord: 0, tq: tqLeer(), tqAb: zufall(...tqRegeln.erste), arbeit: '', arbeitGefragt: 0, babys: [], siege: {}, nachklang: 0, ueber: {}, auszeit: auszeitLeer(), unordnung: 0, gxp: Object.fromEntries(Object.keys(bande).map((k) => [k, 0])), spiel: spielLeer(), alarm: alarmLeer(), orden: [], team: { wer: [], kraft: 100, um: 0, notruf: 0 }, motto: '', absurd: [], ausgang: {}, nachspiel: nachspielLeer() };
+    flags: {}, sperre: {}, tag: tagLeer(), gesamt: { taten: {}, quests: 0, knast: 0, sterne: 0, schau: 0, schnee: 0, bad: 0, besuch: 0, spiele: 0, streit: 0, frieden: 0, komplott: 0, helfer: 0, gerettet: 0 }, buch: null, buecher: [], partnerBis: 0, paarAbende: 0, babyAb: 0, babySeit: 0, paarNull: 0, tee: 0, teeRekord: 0, tq: tqLeer(), tqAb: zufall(...tqRegeln.erste), arbeit: '', arbeitGefragt: 0, babys: [], filme: [], siege: {}, nachklang: 0, ueber: {}, auszeit: auszeitLeer(), unordnung: 0, gxp: Object.fromEntries(Object.keys(bande).map((k) => [k, 0])), spiel: spielLeer(), alarm: alarmLeer(), orden: [], team: { wer: [], kraft: 100, um: 0, notruf: 0 }, motto: '', absurd: [], ausgang: {}, nachspiel: nachspielLeer() };
   G.S.vorher = abzug(G.S); G.S.beginn = abzug(G.S); G.aufstiege = [];
   return G.S;
 }
@@ -99,7 +100,8 @@ export const auszeitLeer = () => ({ id: '', anruf: 0 });
 // Eingeladener Besuch: id aus daten/freunde.js, um = Uhrzeit. id leer = niemand
 export const besuchLeer = () => ({ id: '', um: 0 });
 // sonder: '' | 'schnee' | 'bad' (daten/besonders.js) | paarXp: Punkte, die {partner} heute durch Paarmomente gelernt hat | ueber: Überraschungen heute, frueh: 1 = {partner} ist heute früher zu Hause | wach, wut: nächtliches Aufwachen und Wutanfälle heute | quatsch, geschichte: „Nicht lachen!“ und „Und dann?“ heute | helfer, regeln: 1 = heute am Spielteppich so entschieden
-export const tagLeer = () => ({ schrei: 0, taten: 0, gut: 0, kollaps: 0, bettUm: 0, stoer: 0, spontan: 0, arbeit: 0, anruf: 0, tq: '', ueber: 0, frueh: 0, paarXp: 0, wach: 0, wut: 0, quatsch: 0, geschichte: 0, helfer: 0, regeln: 0, schau: [], sonder: '', besuch: besuchLeer() });
+// film: 1 = heute lief schon ein Kurzfilm (daten/kurzfilme.js)
+export const tagLeer = () => ({ schrei: 0, taten: 0, gut: 0, kollaps: 0, bettUm: 0, stoer: 0, spontan: 0, arbeit: 0, anruf: 0, tq: '', ueber: 0, frueh: 0, paarXp: 0, wach: 0, wut: 0, quatsch: 0, geschichte: 0, helfer: 0, regeln: 0, film: 0, schau: [], sonder: '', besuch: besuchLeer() });
 
 // ---- Speichern, ohne fremde oder alte Stände zu verlieren
 // Bevor ein Stand überschrieben wird, den diese Version nicht selbst geschrieben hat (ältere oder neuere Version, unlesbar),
@@ -151,6 +153,10 @@ function planAnpassen(alt, kap) {
 function deute(roh) {
   const alt = G.S, auf = G.aufstiege;
   try { return uebernimm(json(roh)); } catch { return null; } finally { G.S = alt; G.aufstiege = auf; }
+}
+function schonErlebt(id, s) {
+  const st = tagDaten(s).stufe, fertig = (t) => s.fertig.some((f) => f.startsWith(t));
+  return { tagesquest: fertig('t_') || fertig('tg_') || !!s.tq.id, kita: st > 5 || st === 5 && s.kita !== 'zu', spielplatz: st > 5 || (s.gesamt.taten.spielplatz || 0) > 0, wut: st > 6 || s.tag.wut > 0, date: fertig('date_') }[id];
 }
 function uebernimm(d) {
   if (!d || d.v !== 1 || !Number.isInteger(d.kap) || d.kap < 0 || d.kap > 40 || !d.ich || !d.partner || !d.kind) return null;
@@ -214,6 +220,8 @@ function uebernimm(d) {
   if (!Number.isFinite(d.xp?.deeskalation)) { s.xp.deeskalation = cfg.levelXp[klemme(Math.round(levelAus(s.xp.beruhigen) / 2), 1, 4) - 1]; for (const v of [s.vorher, s.beginn]) v.xp.deeskalation = s.xp.deeskalation; }
   if (!Number.isFinite(d.kxp?.albern)) { s.kxp.albern = cfg.levelXp[1]; for (const v of [s.vorher, s.beginn]) v.kxp.albern = s.kxp.albern; }
   s.unordnung = klemme(Math.round(s.unordnung)); if (!['', 'schnee', 'bad'].includes(s.tag.sonder)) s.tag.sonder = ''; if (!gaeste.some((g) => g.id === s.tag.besuch.id)) s.tag.besuch = besuchLeer();
+  // Kurzfilme zu ersten Malen (daten/kurzfilme.js). Vor 1.17.0 gab es sie nicht: Was schon hinter euch liegt, wird nicht nachgeholt
+  s.filme = Array.isArray(d.filme) ? texte(d.filme).filter((x, i, a) => Object.hasOwn(erste, x) && a.indexOf(x) === i) : Object.keys(erste).filter((x) => schonErlebt(x, s));
   // Absurde Situationen. Ältere Stände kennen die Liste nicht: Was schon geschafft ist oder gerade läuft, zählt mit. Ist die Obergrenze erreicht, wird keine ausgeloste mehr nachgeschoben
   const absurd = (id) => !!gibts(id)?.unmoeglich; s.absurd = [...new Set([...texte(d.absurd), ...s.fertig, ...(s.quest ? [s.quest.id] : [])])].filter(absurd);
   if (!Array.isArray(d.absurd) && s.absurd.length >= cfg.absurd.max) s.quests = s.quests.filter((q) => !absurd(q.id) || !gibts(q.id).vorrat);

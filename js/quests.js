@@ -3,7 +3,7 @@ import quests from '../daten/quests/index.js';
 import { G, nachspielLeer, zufall, level, bekannt, skillName, chance, lerne, wirke, fuelle, herz } from './zustand.js';
 import { dialog, blende, melde } from './ui.js';
 import { regeln } from '../daten/herz.js';
-import { filmId } from './film.js';
+import { filmId, film, absurdFilm } from './film.js';
 import { minispiel } from './minispiele.js';
 import { ton } from './ton.js';
 import { mitFokus, kinder } from './kinder.js';
@@ -64,7 +64,10 @@ async function ablauf(q, id, szene, wer) {
   try {
     if (szene === 'start') { ton('quest'); S.letzteQuest = S.min; S.quests = S.quests.filter((x) => x.id !== id); }
     if (q.unmoeglich && !S.absurd.includes(id)) S.absurd.push(id);
-    if (q.unmoeglich && szene === 'start') await blende('Absurde Situation', ['Für andere absurd, für Eltern normal', q.satz], 3800, 'absurd');
+    if (q.unmoeglich && szene === 'start') {
+      const f = absurdFilm(id); if (!f) await blende('Absurde Situation', ['Für andere absurd, für Eltern normal', q.satz], 3800, 'absurd');
+      else { S.tag.film = 1; if (!await film(f)) { ton('tusch'); await blende('Absurde Situation', 'Für andere absurd, für Eltern normal', 2000, 'absurd knall'); } }
+    }
     S.quest = null;
     const e = await spieleSzenen(q, szene, q.icon);
     if (e === 'offen') { if (wer) S.quest.wer = wer; const sz = q.szenen[S.quest.szene]; melde('quest', 'Neues Ziel', sz.hinweis); return e; }
