@@ -3,11 +3,21 @@
 Was in welcher Version neu ist, das Neueste zuerst. Aufbau der Nummer: große Umbauten . neue Funktionen . Korrekturen.
 Bis 1.4.0 wurden die Nummern nachträglich aus der Git-Historie vergeben, im Spiel sichtbar sind sie ab 1.5.0.
 
-## 1.17.0 (2027-01-02)
+## 1.18.0 (2027-01-02)
 
 - Level steigen jetzt in einem besseren Rhythmus: Die ersten gehen noch schneller als bisher, danach kostet jedes Level ein bisschen mehr als das davor. Level 10 ist etwas für die Fähigkeiten, die du wirklich ständig brauchst
 - Der erste Tag bringt dadurch die meisten Aufstiege, spätere Tage weniger, aber nie nichts: Mindestens drei Aufstiege pro Tag sind sicher, solange du genug verschiedene Fähigkeiten geübt hast. Fehlen abends welche, sackt es über Nacht
 - Alte Spielstände laufen weiter. Jedes Level und jeder Balken bleibt, wo er war
+
+## 1.17.0 (2027-01-02)
+
+- Kleine Filme zwischendurch, mit euren eigenen Figuren: Bananen brechen ab, Kinder frieren ein, Eltern fallen in Löcher, und die Tränen spritzen
+- Zwölf absurde Situationen zeigen jetzt, wie es dazu kam, darunter die Banane, der Keks, das Loch, der Käse und Herr Möhrle. Dann erst knallt der Titel drauf
+- Fünf erste Male haben einen Film, jeder läuft einmal pro Spiel: erste Tagesquest, erstes Mal Kita, erster Spielplatz, erster Wutanfall und der erste Abend zu zweit
+- Ist das Herz fast leer, siehst du es jetzt. Und nach dem Herzmoment bringt dein Kind ein kleines Herz vorbei, und deins füllt sich wieder
+- Nichts davon kommt zu oft, und ein Tipp überspringt den ganzen Film
+- In den Filmen vor den Kapiteln haben alle jetzt richtige Gesichter: Sie freuen sich, staunen, heulen oder schlafen im Stehen
+- Alte Spielstände laufen weiter. Erste Male, die schon hinter euch liegen, werden nicht nachgeholt
 
 ## 1.16.1 (2027-01-02)
 

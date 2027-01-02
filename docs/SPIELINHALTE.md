@@ -18,6 +18,7 @@ Diese Datei wird erzeugt. Nicht von Hand ändern, sondern `npm run uebersicht` a
 - [Schneetag](#schneetag)
 - [Geschwister](#geschwister)
 - [Spielstart](#spielstart)
+- [Kurzfilme](#kurzfilme) (19)
 - [Album](#album)
 
 ## So liest du die Liste
@@ -1062,6 +1063,32 @@ Erst ab zwei Kindern, bis auf den Wutanfall.
 | **Tornado** | Geduld 1, Selber machen 3, Albernheit 4 | zappelig, schwerer | „Wo ist die Fernbedienung?“ öfter, „Liegestreik“ öfter |
 | **Wasserratte** | – | ruhig, leichter | „Nur eine Pfütze“ öfter, Schauplatz „Am Strand“ öfter |
 | **Gemütlich** | Geduld 4, Selber machen 1 | – | „Die Steinsammlung“ öfter, „Der Bagger“ öfter |
+
+## Kurzfilme
+
+Kleine Animationen ohne Einfluss auf Skills. Erste Male laufen einmal pro Spiel und höchstens eines am Tag, absurde Situationen mit Film haben Vorrang. Ein Tipp überspringt.
+
+| Film | Wann |
+|---|---|
+| **Knack** | Vor der absurden Situation „Die zerbrochene Banane“ |
+| **Der Täter** | Vor der absurden Situation „Der Abbiss“ |
+| **Die Leiter** | Vor der absurden Situation „Der Mond, bitte“ |
+| **Vorsicht, Loch** | Vor der absurden Situation „Das Loch kommt mit“ |
+| **Durchblick** | Vor der absurden Situation „Käse, aber ohne die Löcher“ |
+| **Schockgefrostet** | Vor der absurden Situation „Das Eis ist zu kalt“ |
+| **Mach’s gut, Günther** | Vor der absurden Situation „Hol ihn zurück“ |
+| **Rein, raus** | Vor der absurden Situation „Der Stuhl“ |
+| **Zur selben Zeit** | Vor der absurden Situation „Kein Hase, keine Nacht“ |
+| **Ein kurzer Abschied** | Vor der absurden Situation „Abschied von einem Häufchen“ |
+| **Nass** | Vor der absurden Situation „Trocken baden“ |
+| **Der Verfolger** | Vor der absurden Situation „Der Verfolger“ |
+| **Das Herz ist fast leer** | Vor jedem Herzmoment |
+| **Das Herz ist wieder voll** | Nach jedem Herzmoment |
+| **Nur eine Kleinigkeit** | Die erste Tagesquest |
+| **Eine Person weint** | Das erste Mal Kita |
+| **Das beste Spielgerät** | Der erste Besuch auf dem Spielplatz, sobald das Kind läuft |
+| **Vier Sekunden** | Der erste Wutanfall |
+| **Drei Sekunden zu zweit** | Der erste Abend zu zweit |
 
 ## Album
 

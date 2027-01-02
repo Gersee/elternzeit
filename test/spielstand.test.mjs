@@ -10,7 +10,7 @@ const ordner = new URL('spielstaende/', import.meta.url), dateien = (await readd
 const leer = () => { speicher.clear(); voll = () => false; Z.G.S = null; }, lade = (o) => { leer(); speicher.set(KEY, typeof o === 'string' ? o : JSON.stringify(o)); return Z.laden(); };
 const liste = () => JSON.parse(speicher.get(SICH) || '[]');
 // Jeder Wert aus alt muss unverändert in neu stehen. Neues darf dazukommen
-// Ausnahme: Punkte aus der Zeit vor 1.17.0 werden auf die neue Levelkurve umgerechnet. ohnePunkte nimmt sie heraus, punkteGleich prüft sie gegen die alte Kurve, die hier fest steht
+// Ausnahme: Punkte aus der Zeit vor 1.18.0 werden auf die neue Levelkurve umgerechnet. ohnePunkte nimmt sie heraus, punkteGleich prüft sie gegen die alte Kurve, die hier fest steht
 const FRUEHER = [0, 2, 5, 9, 14, 20, 27, 35, 44, 54], stufe = (xp, k) => k.findLastIndex((x) => xp >= x) + 1, weit = (xp, k) => { const l = stufe(xp, k); return l > 9 ? 1 : (xp - k[l - 1]) / (k[l] - k[l - 1]); };
 const TOEPFE = ['xp', 'kxp', 'pxp', 'gxp'], ohne = (o, l) => o && Object.fromEntries(Object.entries(o).filter(([k]) => !l.includes(k)));
 const ohnePunkte = (d) => { const a = ohne(d, TOEPFE); for (const v of ['vorher', 'beginn']) if (a[v]) a[v] = ohne(a[v], TOEPFE); if (a.babys) a.babys = a.babys.map((b) => ohne(b, ['kxp', 'vorher'])); return a; };

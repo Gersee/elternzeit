@@ -32,7 +32,7 @@ export default {
   // Gemessen an ganzen Spielen: Tag 1 bringt die meisten Aufstiege, die letzten Tage noch etwa 6 bis 10.
   // Wer die Zahlen ändert, muss vorhandene Spielstände umrechnen: alte Liste nach levelXpFrueher, KURVE in js/zustand.js erhöhen
   levelXp: [0, 1, 3, 7, 14, 24, 37, 53, 73, 97],
-  levelXpFrueher: { 1: [0, 2, 5, 9, 14, 20, 27, 35, 44, 54] }, // Kurve 1 galt bis 1.16.1
+  levelXpFrueher: { 1: [0, 2, 5, 9, 14, 20, 27, 35, 44, 54] }, // Kurve 1 galt bis 1.17.0
   levelProTag: 3,             // so viele Aufstiege gibt es mindestens am Tag. Fehlen welche, steigt über Nacht, was heute geübt wurde und am nächsten dran ist
 
   // Weitere Kinder. Zwei Wege führen dahin, jeder mit einer Portion Zufall:

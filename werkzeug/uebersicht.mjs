@@ -15,6 +15,7 @@ import situationen, { immer } from '../daten/situationen.js';
 import kniffe from '../daten/kniffe.js';
 import pausen from '../daten/pausen.js';
 import ausfluege from '../daten/ausfluege.js';
+import kurzfilme, { erste } from '../daten/kurzfilme.js';
 import buecher from '../daten/buecher.js';
 import jobs, { frage as jobFrage, betreuung, anruf as kitaAnruf } from '../daten/arbeit.js';
 import { treffen, haken, unordnung } from '../daten/freunde.js';
@@ -270,7 +271,7 @@ const sammelTeil = () => `**Herzmomente (${momente.length}):** ${momente.map((m)
 export const ZAHLEN = { quests: quests.length, tagesquests: tagesquests.length };
 export function erzeuge() {
   const teile = [['Minispiele', Object.keys(MINISPIELE).length, minispielTeil], ['Quests', quests.length, questTeil], ['Tagesquests', tagesquests.length, tagesquestTeil], ['Skills', null, skillTeil], ['Alltagsaufgaben', alltag.length, alltagTeil], ['Schauplätze', schauplaetze.length, schauplatzTeil], ['Spontane Situationen', situationen.length, situationTeil],
-    ['Pausen, Kniffe, Ausflüge', null, zeitTeil], ['Partner', null, paarTeil], ['Freunde und Besuch', null, freundeTeil], ['Arbeit', null, arbeitTeil], ['Schneetag', null, schneeTeil], ['Geschwister', null, geschwisterTeil], ['Spielstart', null, startTeil], ['Album', null, sammelTeil]];
+    ['Pausen, Kniffe, Ausflüge', null, zeitTeil], ['Partner', null, paarTeil], ['Freunde und Besuch', null, freundeTeil], ['Arbeit', null, arbeitTeil], ['Schneetag', null, schneeTeil], ['Geschwister', null, geschwisterTeil], ['Spielstart', null, startTeil], ['Kurzfilme', kurzfilme.length, filmTeil], ['Album', null, sammelTeil]];
   const p = cfg.probe, pz = (x) => `${Math.round(x * 100)} %`;
   return `# Spielinhalte
 
@@ -294,7 +295,9 @@ ${teile.map(([t, n]) => `- [${t}](#${t.toLowerCase().replaceAll(',', '').replace
 
 ${teile.map(([t, , f]) => `## ${t}\n\n${EINLEITUNG[t] ? EINLEITUNG[t] + '\n\n' : ''}${f()}`).join('\n')}`.replace(/\n{3,}/g, '\n\n').trimEnd() + '\n';
 }
+const filmTeil = () => `| Film | Wann |\n|---|---|\n${kurzfilme.map((f) => `| **${f.titel}** | ${f.zu ? `Vor der absurden Situation „${quests.find((q) => q.id === f.zu).titel}“` : f.id.startsWith('erst_') ? erste[f.id.slice(5)] : f.id === 'herz_leer' ? 'Vor jedem Herzmoment' : 'Nach jedem Herzmoment'} |`).join('\n')}\n`;
 const EINLEITUNG = {
+  Kurzfilme: 'Kleine Animationen ohne Einfluss auf Skills. Erste Male laufen einmal pro Spiel und höchstens eines am Tag, absurde Situationen mit Film haben Vorrang. Ein Tipp überspringt.',
   Minispiele: 'Die Zahl hinter einem Skill sagt, an wie vielen Stellen er dieses Minispiel leichter macht.',
   Tagesquests: `Alle ${tqRegeln.abstand.join(' bis ')} Tage kündigt sich morgens eine an. Jede Etappe lässt sich mit einem der genannten Skills lösen. Schläft das Kind, ist es 1 leichter als mit wachem Kind, ist es gar nicht da, 2 leichter. Jede Unterbrechung macht den nächsten Versuch um ${tqRegeln.leichter} leichter, höchstens um ${tqRegeln.hoechstens}.`,
   Skills: 'Die Zahlen sagen, in wie vielen Quests, Tagesquests, spontanen Situationen und sonstigen Stellen ein Skill gefragt ist. So siehst du, was oft und was kaum gebraucht wird.',
