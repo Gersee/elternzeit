@@ -27,7 +27,7 @@ const BOTS = { // Zahl = Reaktionszeit in Sekunden
   lachen: (v = 0.35) => () => { const seh = spaet(v); return (s, z) => { const q = seh(s.seite); z.unten = !!q; z.x = q < 0 ? 40 : 130; }; },
   kiste: (v = 0.85) => () => { let n = 0; return (s, z, t) => { if (t > n) { n = t + v; z.druck = ['ArrowLeft', 'ArrowRight', 'ArrowDown'][s.teil.sorte]; } }; },
   leiser: (v = 0.3) => () => { const seh = spaet(v); return (s, z) => { const q = seh(s.ziel); z.unten = true; if (q !== undefined) geh(z, 85, 116 - q * 92, 120); }; },
-  guckmal: (v = 0.55) => () => { let n = 0; return (s, z, t) => { z.unten = false; if (t < n) return; const d = s.da.filter((q) => q.id !== s.zuletzt && q.t > 0.4)[0]; if (d && s.blick > 0.25) { n = t + v; [z.x, z.y] = [[22, 26], [56, 20], [90, 27], [34, 60], [74, 58]][d.ort]; z.unten = true; } }; },
+  guckmal: (v = 0.55) => () => { let n = 0; return (s, z, t) => { z.unten = false; if (t < n) return; const d = s.da.filter((q) => !s.alt.includes(q.id) && q.t > 0.4)[0]; if (d && s.blick > 0.25) { n = t + v; [z.x, z.y] = [[22, 26], [56, 20], [90, 27], [34, 60], [74, 58]][d.ort]; z.unten = true; } }; },
   burg: (graben = true) => () => { let hin = 1; return (s, z) => {
     if (s.kommt) { z.unten = false; return; }
     if (graben && s.graben < 0.95 && (s.t < 5 || s.turm.every((n) => n > 2))) { if (!z.grab) { z.unten = false; z.grab = geh(z, 85, 45); return; } z.unten = true; if (geh(z, hin > 0 ? 130 : 40, 45, 220)) hin = -hin; return; } z.grab = false;

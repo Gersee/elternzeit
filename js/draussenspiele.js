@@ -9,7 +9,7 @@ import { ton, vibriere } from './ton.js';
 
 const DUNKEL = '#2b2634', zwischen = (a, b) => a + Math.random() * (b - a);
 // Laune bei der Schneeballschlacht, pro Sekunde. vorn = Punkte, die das Kind voraus ist. Am schönsten ist: knapp verlieren
-export const launeProSekunde = (vorn) => vorn < -1 ? -11 : vorn < 0 ? -4 : vorn <= 2 ? 3 : vorn <= 3 ? -1 : -7;
+export const launeProSekunde = (vorn) => vorn < -1 ? -11 : vorn < 0 ? -4 : vorn <= 2 ? 2 : vorn <= 3 ? -4 : -10;
 // Was eine Welle mitnimmt, in Sandschichten. graben 0-1, halt = Anteil, den die Türme aushalten
 export const WELLEN = [3.2, 5.6, 8.4], BRAUCHT = 4;
 export const schaden = (welle, graben, halt) => WELLEN[welle] * (1 - 0.66 * graben) * (1 - halt);
@@ -50,18 +50,18 @@ export const DRAUSSEN = {
   schneeball(o, lvl, schwer) {
     const { warnung, zeit } = werte.schneeball(lvl, schwer);
     return { hinweis: 'Ball nach hinten ziehen und loslassen. Duck dich! Und lass {kind} knapp gewinnen.', zeit: zeit + 1, greifen: true, aufbau: (p, x, sag) => {
-      const s = { du: 0, kind: 0, laune: 55, lauf: 0, kx: 85, kv: 26, wurf: 2.4, aus: 0, kommt: 0, zieht: null, ziel: 85, ball: null, lade: 0, duck: 0, treffer: 0, kTreffer: 0 }, KNOPF = [126, 110];
+      const s = { du: 0, kind: 0, laune: 55, lauf: 0, kx: 85, kv: 38, wurf: 2.4, aus: 0, kommt: 0, zieht: null, ziel: 85, ball: null, lade: 0, duck: 0, treffer: 0, kTreffer: 0 }, KNOPF = [126, 110];
       const ducke = () => { if (s.duck <= 0) { s.duck = 0.75; s.zieht = null; ton('klick'); } }, wirf = () => { if (s.lade > 0 || s.duck > 0 || s.ball) return; s.ball = { x: klemme(s.ziel, 0, B), t: 0 }; s.lade = 0.9; ton('klick'); };
       const tick = (dt, z) => {
         s.lauf += dt; s.lade -= dt; s.duck -= dt; s.treffer -= dt; s.kTreffer -= dt;
-        s.kx += s.kv * dt; if (s.kx > 138) s.kv = -Math.abs(s.kv); if (s.kx < 32) s.kv = Math.abs(s.kv); if (Math.random() < dt * 0.45) s.kv = -s.kv;
+        s.kx += s.kv * dt; if (s.kx > 138) s.kv = -Math.abs(s.kv); if (s.kx < 32) s.kv = Math.abs(s.kv); if (Math.random() < dt * 0.9) s.kv = -s.kv;
         // Eingabe
         if (z.tasten.has('ArrowLeft')) s.ziel = klemme(s.ziel - 90 * dt, 8, 162); if (z.tasten.has('ArrowRight')) s.ziel = klemme(s.ziel + 90 * dt, 8, 162); if (z.druck === 'ArrowDown') ducke(); if (z.druck === 'Space') wirf();
         if (z.tipp) { if (z.tipp.x > KNOPF[0] && z.tipp.y > KNOPF[1]) ducke(); else if (s.duck <= 0) s.zieht = { x: z.tipp.x, y: z.tipp.y }; }
         if (s.zieht && !z.taste) { const dx = z.x - s.zieht.x, dy = z.y - s.zieht.y; if (z.unten) { s.ziel = klemme(85 - dx * 1.9, 8, 162); s.zug = Math.hypot(dx, dy); } else { if (s.zug > 7) wirf(); s.zieht = null; s.zug = 0; } }
-        if (s.ball) { s.ball.t += dt / 0.42; if (s.ball.t >= 1) { if (Math.abs(s.ball.x - s.kx) < 15) { s.du++; s.kTreffer = 0.5; ton('treffer'); vibriere(10); sag(wahl(['Volltreffer. Die Mütze sitzt schief.', 'Pfumpf!', 'Erwischt!'])); } s.ball = null; } }
+        if (s.ball) { s.ball.t += dt / 0.42; if (s.ball.t >= 1) { if (Math.abs(s.ball.x - s.kx) < 11) { s.du++; s.kTreffer = 0.5; ton('treffer'); vibriere(10); sag(wahl(['Volltreffer. Die Mütze sitzt schief.', 'Pfumpf!', 'Erwischt!'])); } s.ball = null; } }
         // Das Kind holt aus, dann fliegt es
-        if (s.aus > 0) { s.aus -= dt; if (s.aus <= 0) s.kommt = 0.3; } else if (s.kommt > 0) { s.kommt -= dt; if (s.kommt <= 0) { s.wurf = zwischen(1.5, 2.5); if (s.duck > 0) sag('Drüber! Der Baum hat ihn.'); else { s.kind++; s.treffer = 0.6; ton('daneben'); vibriere(40); sag(fuelle(wahl(['„HAB DICH!“ {kind} hüpft.', 'Schnee im Kragen. Langsam abwärts.', '„Noch einen!“']))); } } } else if ((s.wurf -= dt) <= 0) { s.aus = warnung; ton('hinweis'); }
+        if (s.aus > 0) { s.aus -= dt; if (s.aus <= 0) s.kommt = 0.3; } else if (s.kommt > 0) { s.kommt -= dt; if (s.kommt <= 0) { s.wurf = zwischen(0.7, 1.5); if (s.duck > 0) sag('Drüber! Der Baum hat ihn.'); else { s.kind++; s.treffer = 0.6; ton('daneben'); vibriere(40); sag(fuelle(wahl(['„HAB DICH!“ {kind} hüpft.', 'Schnee im Kragen. Langsam abwärts.', '„Noch einen!“']))); } } } else if ((s.wurf -= dt) <= 0) { s.aus = warnung; ton('hinweis'); }
         const vorn = s.kind - s.du; s.laune = klemme(s.laune + launeProSekunde(vorn) * dt);
         // Malen
         p(0, 0, B, H, '#bcd7e8'); p(0, 34, B, H, '#f4f9fc'); for (const a of [14, 46, 128, 156]) { p(a - 2, 24, 4, 12, '#6b4226'); p(a - 9, 12, 18, 7, '#3b7a3a'); p(a - 6, 5, 12, 8, '#3b7a3a'); p(a - 6, 4, 12, 2, '#fff'); p(a - 9, 11, 18, 2, '#fff'); }
@@ -77,7 +77,7 @@ export const DRAUSSEN = {
         p(0, 0, B, 13, DUNKEL); schrift(x, fuelle(`Du ${s.du} : ${s.kind} {kind}`), 6, 10, '#fff6dc', 9); balken(p, 104, 4, 60, 5, s.laune / 100, s.laune < 35 ? '#d63f45' : '#6bb04a'); schrift(x, 'Laune', 105, 8.2, DUNKEL, 6);
         p(...KNOPF, 42, 20, DUNKEL); p(KNOPF[0] + 1, KNOPF[1] + 1, 40, 18, s.aus > 0 && s.lauf % 0.2 < 0.1 ? '#ffffff' : '#ffc93c'); schrift(x, 'Ducken', KNOPF[0] + 21, KNOPF[1] + 13, DUNKEL, 8, true);
         if (s.laune <= 0) { z.schluss = vorn < 0 ? `${s.du} : ${s.kind}. „Du bist GEMEIN!“` : 'Das macht so keinen Spaß.'; return false; }
-        if (s.lauf >= zeit) { const ok = s.laune >= 60; z.schluss = ok ? `${s.du} : ${s.kind}. ${vorn > 0 ? 'Knapp verloren. Perfekt.' : 'Das nehmen alle als Sieg.'}` : `${s.du} : ${s.kind}. Hm.`; return ok; }
+        if (s.lauf >= zeit) { const ok = s.laune >= 65; z.schluss = ok ? `${s.du} : ${s.kind}. ${vorn > 0 ? 'Knapp verloren. Perfekt.' : 'Das nehmen alle als Sieg.'}` : `${s.du} : ${s.kind}. Hm.`; return ok; }
       }; tick.s = s; return tick;
     } };
   },

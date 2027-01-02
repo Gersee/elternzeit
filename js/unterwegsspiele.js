@@ -15,6 +15,9 @@ const DUNKEL = '#2b2634', zwischen = (a, b) => a + Math.random() * (b - a), misc
 export const FARBEN = { rot: '#e5484d', blau: '#3f83c9', gelb: '#ffc93c', grün: '#58a13f', weiß: '#ffffff', lila: '#9277c9' };
 export const kuerzel = (f) => f[0].toUpperCase() + (f[0] === 'g' ? f[1] : '');
 
+export const DINGE = { ballon: ['er', 'Ballon'], haus: ['es', 'Haus'], baum: ['er', 'Baum'], laster: ['er', 'Laster'], auto: ['es', 'Auto'] };
+export const gesucht = ({ farbe, ding }) => ding ? `ein ${farbe === 'lila' ? farbe : farbe + DINGE[ding][0]} ${DINGE[ding][1]}` : farbe;
+
 export const UNTERWEGS = {
   // ---- Nur ein Auge: halten heißt reden, loslassen heißt hinschauen. Wer nur redet, hört es plumpsen
   auge(o, lvl, schwer) {
@@ -66,15 +69,15 @@ export const UNTERWEGS = {
 
   // ---- Ich sehe was, was du nicht siehst: das Richtige antippen, bevor es vorbei ist. Manchmal ändert das Kind seine Meinung
   sehen(o, lvl, schwer) {
-    const { tempo, zeit } = werte.sehen(lvl, schwer), geduld = level('kind:geduld'), SOLL = 8;
-    return { hinweis: 'Tipp an, was {kind} meint, bevor es vorbei ist!', zeit, aufbau: (p, x, sag) => {
-      const NAMEN = Object.keys(FARBEN), BAHN = [40, 66, 94], s = { l: [], farbe: wahl(NAMEN), n: 0, fehler: 0, neu: 0, lauf: 0, sucht: 0, wo: null, letzte: [] }, spruch = () => sag(fuelle(wahl(['„Ich sehe was, was du nicht siehst, und das ist FARBE!“', '„Und das ist … FARBE!“', '{kind} kneift ein Auge zu. „FARBE!“'])).replace('FARBE', s.farbe)); spruch(); s.bald = 0;
-      const frag = () => { s.farbe = wahl(NAMEN.filter((f) => f !== s.farbe)); s.sucht = 0; s.bald = 1; };
-      const tippe = (q) => { if (!q || q.weg) return; q.weg = 0.4; if (q.farbe === s.farbe) { s.n++; q.gut = true; ton('treffer'); vibriere(10); frag(); spruch(); } else { s.fehler++; ton('daneben'); vibriere(40); sag(`„Neeein! Das ist ${q.farbe}! Ich mein was in ${s.farbe}!“`); } };
+    const { tempo, zeit } = werte.sehen(lvl, schwer), geduld = level('kind:geduld'), SOLL = 10;
+    return { hinweis: 'Tipp an, was {kind} meint, bevor es vorbei ist! Farbe UND Ding müssen stimmen.', zeit, aufbau: (p, x, sag) => {
+      const NAMEN = Object.keys(FARBEN), BAHN = [40, 66, 94], s = { l: [], farbe: wahl(NAMEN), ding: null, n: 0, fehler: 0, neu: 0, lauf: 0, sucht: 0, wo: null, letzte: [] }, spruch = () => sag(fuelle(wahl(['„Ich sehe was, was du nicht siehst, und das ist FARBE!“', '„Und das ist … FARBE!“', '{kind} kneift ein Auge zu. „FARBE!“'])).replace('FARBE', gesucht(s))), passt = (q) => q.farbe === s.farbe && (!s.ding || q.art === s.ding); spruch();
+      const frag = () => { s.farbe = wahl(NAMEN.filter((f) => f !== s.farbe)); s.ding = s.n >= 2 ? wahl(Object.keys(DINGE)) : null; s.sucht = 0; };
+      const tippe = (q) => { if (!q || q.weg) return; q.weg = 0.4; if (passt(q)) { s.n++; q.gut = true; ton('treffer'); vibriere(10); frag(); spruch(); } else { s.fehler++; ton('daneben'); vibriere(40); sag(`„Neeein! Das ist ${gesucht({ farbe: q.farbe, ding: q.art })}! Ich mein ${s.ding ? '' : 'was in '}${gesucht(s)}!“`); } };
       const tick = (dt, z) => {
-        s.lauf += dt; s.sucht += dt; s.neu -= dt; if (s.neu <= 0) { s.neu = zwischen(0.55, 0.85) * 46 / tempo; const bahn = [0, 1, 2].filter((i) => !s.l.some((q) => q.bahn === i && q.x > 142)); if (bahn.length) { const muss = !s.l.some((q) => !q.weg && q.farbe === s.farbe && q.x > 60) && Math.random() < 0.55; const b = wahl(bahn); s.l.push({ bahn: b, x: 186, art: wahl([['ballon', 'haus'], ['haus', 'baum', 'laster'], ['auto', 'laster', 'auto']][b]), farbe: muss ? s.farbe : wahl(NAMEN) }); } }
+        s.lauf += dt; s.sucht += dt; s.neu -= dt; if (s.neu <= 0) { s.neu = zwischen(0.55, 0.85) * 46 / tempo; const bahn = [0, 1, 2].filter((i) => !s.l.some((q) => q.bahn === i && q.x > 142)); if (bahn.length) { const ARTEN = [['ballon', 'haus'], ['haus', 'baum', 'laster'], ['auto', 'laster', 'auto']], kann = bahn.filter((i) => !s.ding || ARTEN[i].includes(s.ding)), muss = kann.length && !s.l.some((q) => !q.weg && passt(q) && q.x > 60) && Math.random() < 0.6, b = wahl(muss ? kann : bahn), fast = s.ding && Math.random() < 0.45; s.l.push({ bahn: b, x: 186, art: muss && s.ding || wahl(ARTEN[b]), farbe: muss || fast ? s.farbe : wahl(NAMEN) }); } }
         for (const q of s.l) { q.x -= tempo * [0.85, 1, 1.15][q.bahn] * dt; if (q.weg) q.weg -= dt; } s.l = s.l.filter((q) => q.x > -20 && !(q.weg <= 0));
-        if (s.sucht > 7 + geduld * 0.4) { const alt = s.farbe; frag(); ton('hinweis'); sag(fuelle(`„Nee. Nicht ${alt}. Doch was in ${s.farbe.toUpperCase().replace('ß', 'ẞ')}!“`)); }
+        if (s.sucht > 7 + geduld * 0.4) { const alt = gesucht(s); frag(); ton('hinweis'); sag(`„Nee. Nicht ${alt}. Doch ${s.ding ? '' : 'was in '}${gesucht(s)}!“`); }
         if (z.tipp) { const q = s.l.filter((r) => !r.weg).map((r) => [Math.hypot(r.x - z.tipp.x, BAHN[r.bahn] - 4 - z.tipp.y), r]).sort((a, b) => a[0] - b[0])[0]; if (q && q[0] < 19) tippe(q[1]); }
         const l = s.l.filter((q) => !q.weg && q.x < 166).sort((a, b) => a.x - b.x || a.bahn - b.bahn); if (s.wo && !l.includes(s.wo)) s.wo = null; if (z.druck === 'Space') tippe(s.wo); else if (z.druck && l.length) s.wo = l[(Math.max(0, l.indexOf(s.wo)) + (s.wo ? (['ArrowLeft', 'ArrowUp'].includes(z.druck) ? -1 : 1) : 0) + l.length) % l.length];
         p(0, 0, B, H, '#bfe0f2'); p(0, 48, B, 30, '#9fd07b'); for (let i = -1; i < 5; i++) { const a = i * 48 - (s.lauf * tempo * 0.4) % 48; p(a + 8, 40, 30, 8, '#8fc76a'); p(a + 14, 35, 18, 5, '#8fc76a'); } p(0, 76, B, 30, '#7d878c'); for (let i = -1; i < 7; i++) p(i * 30 - (s.lauf * tempo * 1.15) % 30, 78, 16, 2, '#dfe6e8');
@@ -82,26 +85,34 @@ export const UNTERWEGS = {
           if (q.art === 'haus') { p(a - 12, b - 6, 24, 16, DUNKEL); p(a - 11, b - 5, 22, 14, f); p(a - 14, b - 11, 28, 6, '#6b4226'); p(a - 9, b - 15, 18, 5, '#6b4226'); p(a - 8, b + 2, 5, 7, '#6b4226'); bx = a + 4; by = b + 6; } else if (q.art === 'baum') { p(a - 2, b, 5, 11, '#6b4226'); p(a - 10, b - 16, 21, 18, DUNKEL); p(a - 9, b - 15, 19, 16, f); by = b - 4; } else if (q.art === 'ballon') { p(a - 9, b - 22, 19, 20, DUNKEL); p(a - 8, b - 21, 17, 18, f); p(a - 4, b + 1, 9, 6, '#a86b3c'); p(a - 4, b - 2, 1, 4, DUNKEL); p(a + 4, b - 2, 1, 4, DUNKEL); by = b - 9; } else { const w = q.art === 'laster' ? 16 : 12, h = q.art === 'laster' ? 15 : 8; p(a - w - 1, b - h + 5, w * 2 + 2, h + 2, DUNKEL); p(a - w, b - h + 6, w * 2, h, f); if (q.art === 'auto') { p(a - 7, b - 8, 14, 7, DUNKEL); p(a - 6, b - 7, 12, 5, '#cfe3e6'); } else p(a - w, b - h + 6, 7, 6, '#cfe3e6'); p(a - w + 3, b + 5, 6, 6, DUNKEL); p(a + w - 9, b + 5, 6, 6, DUNKEL); by = b + 5; }
           schrift(x, kuerzel(q.farbe), bx, by, ['weiß', 'gelb'].includes(q.farbe) ? '#2b2634' : '#ffffff', 7, true); if (q.weg && !q.gut) schrift(x, 'nein', a, b, '#ffffff', 9, true); }
         // Fensterrahmen und Kindersitz
-        p(0, 0, B, 15, '#2f3c4a'); p(0, 106, B, 26, '#2f3c4a'); p(0, 104, B, 3, '#1f2833'); p(0, 0, 5, H, '#2f3c4a'); p(165, 0, 5, H, '#2f3c4a'); kind(x, 22, 138, 1.3, 1); p(44, 111, 82, 17, DUNKEL); p(45, 112, 80, 15, '#fff6dc'); p(49, 115, 9, 9, DUNKEL); p(50, 116, 7, 7, FARBEN[s.farbe]); schrift(x, `${s.farbe} (${kuerzel(s.farbe)})`, 62, 123, DUNKEL, 10); schrift(x, `${s.n} von ${SOLL}`, 8, 11, '#fff6dc', 9); leben(x, 3 - s.fehler, 3, 128, 8);
+        p(0, 0, B, 15, '#2f3c4a'); p(0, 106, B, 26, '#2f3c4a'); p(0, 104, B, 3, '#1f2833'); p(0, 0, 5, H, '#2f3c4a'); p(165, 0, 5, H, '#2f3c4a'); kind(x, 22, 138, 1.3, 1); p(44, 111, 118, 17, DUNKEL); p(45, 112, 116, 15, '#fff6dc'); p(49, 115, 9, 9, DUNKEL); p(50, 116, 7, 7, FARBEN[s.farbe]); schrift(x, `${s.ding ? gesucht(s).replace(/^eine? /, '') : s.farbe} (${kuerzel(s.farbe)})`, 62, 123, DUNKEL, 9); schrift(x, `${s.n} von ${SOLL}`, 8, 11, '#fff6dc', 9); leben(x, 3 - s.fehler, 3, 128, 8);
         if (s.fehler >= 3) { z.schluss = '„Du kannst das Spiel nicht.“'; return false; } if (s.n >= SOLL) { z.schluss = '„Jetzt du!“'; return true; }
       }; tick.s = s; return tick;
     } };
   },
 
-  // ---- Das ist ein … äh: halb verdecktes Schild, schnelle und glaubwürdige Antwort
+  // ---- Das ist ein … äh: verdrecktes Schild. Die fehlenden Buchstaben tippen, das Kind gibt den einzigen Hinweis
   zootier(o, lvl, schwer) {
-    const { koepfe, zeit, fragen } = werte.zootier(lvl, schwer);
-    return { hinweis: '„Was ist DAS?“ Lies, was vom Schild zu sehen ist, und antworte mit fester Stimme.', zeit: (zeit + 1.5) * fragen + 2, aufbau: (p, x, sag) => {
-      const KNOPF = [66, 88, 110], s = { l: mische(tiere).slice(0, fragen), i: 0, rest: zeit, fehler: 0, lauf: 0, zeigt: 0, wo: 0, gab: -1 };
-      const stelle = () => { const q = s.l[s.i]; s.antworten = mische([q.name, ...q.falsch]); s.richtig = s.antworten.indexOf(q.name); s.rest = zeit; s.gab = -1; s.koepfe = Array.from({ length: koepfe }, (_, i) => ({ wer: Math.floor(Math.random() * 7), x: 34 + (i + zwischen(0.2, 0.8)) * 102 / koepfe, w: zwischen(0, 6), v: zwischen(0.7, 1.2) })); }; stelle();
-      const antworte = (i) => { if (s.zeigt > 0) return; s.gab = i; s.zeigt = 1.5; const q = s.l[s.i]; if (i === s.richtig) { ton('treffer'); vibriere(10); sag(`„${q.satz}“`); } else { s.fehler++; ton('daneben'); vibriere(50); sag(i < 0 ? '„Äh“, sagst du. Das merkt man sich.' : `Leopold dreht sich um. „Das ist ${q.name === 'Meerkatze' ? 'eine' : 'ein'} ${q.name}.“`); } };
+    const { verdeckt, zeit, fragen } = werte.zootier(lvl, schwer), l = mische(tiere).slice(0, fragen).map((q) => { const wort = [...q.name.toUpperCase()], n = Math.max(3, Math.round(wort.length * verdeckt)); return { ...q, wort, zu: new Set([0, ...mische(wort.map((_, i) => i).slice(1)).slice(0, n - 1)]), zeit: zeit + n * 0.8 }; });
+    return { hinweis: 'Das Schild ist voller Matsch. Tipp die fehlenden Buchstaben!', zeit: l.reduce((n, q) => n + q.zeit + 1.9, 3), aufbau: (p, x, sag) => {
+      const REIHEN = ['QWERTZUIOPÜ', 'ASDFGHJKLÖÄ', 'YXCVBNM⌫'], TB = 15.3, TAST = REIHEN.flatMap((r, j) => [...r].map((b, i) => ({ b, x: 1 + (j === 2 ? 1.2 : 0) * TB + i * TB, y: 78 + j * 18, w: b === '⌫' ? TB * 2 : TB }))), GLEICH = { Ä: 'A', Ö: 'O', Ü: 'U' };
+      const s = { l, i: 0, rest: 0, fehler: 0, lauf: 0, zeigt: 0, rot: 0, fest: new Set(), ein: [], druck: {} }, offen = () => { const q = l[s.i]; return q.wort.map((_, i) => i).filter((i) => q.zu.has(i) && !s.ein[i]); };
+      const stelle = () => { const q = l[s.i]; s.ein = []; s.fest = new Set(); s.rest = q.zeit; s.rot = 0; sag(`„${q.tipp} Was IST das?“`); }; s.neu = true;
+      const fertig = (ok) => { const q = l[s.i]; s.zeigt = 1.8; s.ok = ok; if (ok) { ton('gut'); vibriere(15); sag(`„${q.satz}“`); } else { s.fehler++; ton('schlecht'); vibriere(50); sag(`Leopold dreht sich um. „Das ist ${['Meerkatze', 'Giraffe', 'Schildkröte'].includes(q.name) ? 'eine' : 'ein'} ${q.name}.“`); } };
+      const pruef = () => { const q = l[s.i], wort = q.wort.map((b, i) => s.ein[i] || b).join(''); if (wort === q.wort.join('')) return fertig(true);
+        // Ein anderes Tier passt auch auf das Schild, aber nicht zu dem, was das Kind sieht
+        const auch = tiere.find((r) => r.name.toUpperCase() === wort); s.rest -= 1.5; s.rot = 0.5; ton('daneben'); vibriere(30); sag(auch ? `„${auch.name}? NEIN! Guck doch hin! ${q.tipp}“` : `„Das hast du dir ausgedacht.“ – „${q.tipp}“`); q.wort.forEach((b, i) => { if (s.ein[i] === b) s.fest.add(i); else s.ein[i] = ''; }); };
+      const schreib = (b) => { if (s.zeigt > 0) return; const q = l[s.i]; s.druck[b] = 0.12; if (b === '⌫') { const i = q.wort.map((_, k) => k).filter((k) => s.ein[k] && !s.fest.has(k)).pop(); if (i !== undefined) s.ein[i] = ''; ton('klick'); return; } const i = offen()[0]; if (i === undefined) return; s.ein[i] = GLEICH[q.wort[i]] === b ? q.wort[i] : b; ton('klick'); if (!offen().length) pruef(); };
       const tick = (dt, z) => {
-        s.lauf += dt; if (s.zeigt > 0) { s.zeigt -= dt; if (s.zeigt <= 0) { if (s.fehler >= 2) { z.schluss = '„Ich frag Leopold.“'; return false; } if (++s.i >= fragen) { z.schluss = '„Du weißt ALLES.“'; return true; } stelle(); } } else if ((s.rest -= dt) <= 0) antworte(-1);
-        if (z.tipp) { const i = KNOPF.findIndex((y) => z.tipp.y >= y - 1 && z.tipp.y < y + 20); if (i >= 0) antworte(i); } if (z.druck === 'Space') antworte(s.wo); else if (z.druck) { s.taste = true; s.wo = (s.wo + (['ArrowUp', 'ArrowLeft'].includes(z.druck) ? 2 : 1)) % 3; }
-        const q = s.l[Math.min(s.i, fragen - 1)]; p(0, 0, B, H, '#9fd07b'); p(0, 0, B, 20, '#bfe0f2'); for (let i = 0; i < 15; i++) p(i * 12, 8, 2, 20, '#8a5a34'); p(0, 13, B, 2, '#8a5a34'); p(24, 18, 122, 26, DUNKEL); p(25, 19, 120, 24, '#fff6dc'); p(44, 44, 5, 20, '#8a5a34'); p(121, 44, 5, 20, '#8a5a34'); schrift(x, q.name, 85, 35, DUNKEL, 13, true);
-        for (const k of s.koepfe) { const a = s.zeigt > 0 ? -60 : k.x + Math.sin(s.lauf * k.v + k.w) * 10; if (a < 0) continue; gast(x, k.wer, a, 57, 1.6, 1); }
-        for (let i = 0; i < 3; i++) { const y = KNOPF[i], f = s.zeigt > 0 ? (i === s.richtig ? '#9be07f' : i === s.gab ? '#f0a6a0' : '#fff6dc') : s.taste && s.wo === i ? '#ffe7a0' : '#ffffff'; p(30, y, 136, 19, DUNKEL); p(31, y + 1, 134, 17, f); schrift(x, s.antworten[i], 98, y + 13, DUNKEL, 10, true); } kind(x, 15, 130, 1.2, 0); schrift(x, '?', 15, 88, '#ffffff', 14, true);
-        p(0, 0, B, 7, DUNKEL); p(1, 1, 168 * klemme(s.rest / zeit, 0, 1), 5, s.rest < 2 ? '#d63f45' : '#ffc93c'); for (let i = 0; i < fragen; i++) p(4 + i * 7, 48, 5, 5, i < s.i || (i === s.i && s.zeigt > 0) ? '#58a13f' : '#ffffff88'); leben(x, 2 - s.fehler, 2, 148, 52);
+        z.schreibt = true; if (s.neu) { s.neu = false; stelle(); } s.lauf += dt; s.rot -= dt; for (const b in s.druck) s.druck[b] -= dt;
+        if (s.zeigt > 0) { s.zeigt -= dt; if (z.brief) z.brief.length = 0; if (s.zeigt <= 0) { if (s.fehler >= 2) { z.schluss = '„Ich frag Leopold.“'; return false; } if (++s.i >= fragen) { z.schluss = '„Du weißt ALLES.“'; return true; } stelle(); } } else { s.rest -= dt; for (const b of (z.brief || []).splice(0)) schreib(b); if (z.tipp) { const t = TAST.find((q) => z.tipp.x >= q.x && z.tipp.x < q.x + q.w && z.tipp.y >= q.y && z.tipp.y < q.y + 18); if (t) schreib(t.b); } if (s.rest <= 0 && s.zeigt <= 0) fertig(false); }
+        const q = l[Math.min(s.i, fragen - 1)], n = q.wort.length, w = Math.min(13, 158 / n), x0 = 85 - w * n / 2, wo = offen()[0];
+        p(0, 0, B, H, '#9fd07b'); p(0, 0, B, 20, '#bfe0f2'); for (let i = 0; i < 15; i++) p(i * 12, 8, 2, 20, '#8a5a34'); p(0, 13, B, 2, '#8a5a34'); p(44, 42, 5, 22, '#8a5a34'); p(121, 42, 5, 22, '#8a5a34'); p(2, 16, 166, 28, DUNKEL); p(3, 17, 164, 26, '#fff6dc');
+        q.wort.forEach((b, i) => { const a = x0 + i * w; if (!q.zu.has(i)) return schrift(x, b, a + w / 2, 34, DUNKEL, 11, true); if (s.zeigt > 0) { p(a + 0.5, 21, w - 1, 18, s.ok ? '#bfe8a8' : '#f0b6b0'); return schrift(x, b, a + w / 2, 34, DUNKEL, 11, true); }
+          const f = s.fest.has(i) ? '#58a13f' : s.rot > 0 ? '#b5434f' : '#7a5433'; p(a + 0.5, 21 + (i * 7) % 3, w - 1, 17, f); p(a + 1.5, 20 + (i * 5) % 3, w - 3, 3, f); p(a + 2, 36 + (i * 3) % 3, w - 5, 4, f); if (s.ein[i]) schrift(x, s.ein[i], a + w / 2, 34, '#ffffff', 11, true); else if (i === wo && s.lauf % 0.7 < 0.45) p(a + 2, 33, w - 4, 2, '#ffc93c'); });
+        kind(x, 85, 76, 1.15, 0); gast(x, 0, 148, 76, 1.15, s.zeigt > 0 && !s.ok ? 0 : 1); x.drawImage(figur(G.S.ich, 1, 0, {}), 52, 46, 24, 32); schrift(x, '?', 100, 60, '#ffffff', 12, true);
+        p(0, 76, B, 56, '#3a4650'); for (const t of TAST) { p(t.x + 0.5, t.y + 0.5, t.w - 1, 17, DUNKEL); p(t.x + 1, t.y + 1, t.w - 2, 15, s.druck[t.b] > 0 ? '#ffc93c' : '#fff6dc'); if (t.b === '⌫') { for (let k = 0; k < 5; k++) p(t.x + 7 + k, t.y + 8 - k, 1, 2 + k * 2, DUNKEL); p(t.x + 12, t.y + 7, 11, 4, DUNKEL); } else schrift(x, t.b, t.x + t.w / 2, t.y + 12, DUNKEL, 9, true); }
+        p(0, 0, B, 7, DUNKEL); p(1, 1, 168 * klemme(s.rest / q.zeit, 0, 1), 5, s.rest < 4 ? '#d63f45' : '#ffc93c'); for (let i = 0; i < fragen; i++) p(4 + i * 7, 48, 5, 5, i < s.i || (i === s.i && s.zeigt > 0) ? '#58a13f' : '#ffffff88'); leben(x, 2 - s.fehler, 2, 8, 62);
       }; tick.s = s; return tick;
     } };
   },
