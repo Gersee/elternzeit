@@ -100,9 +100,10 @@ export function dialog({ titel, text, chips = [], optionen = [{ text: 'Weiter' }
 }
 
 // ---- Große Einblendungen
+// text: ein Absatz oder eine Liste von Absätzen
 export async function blende(titel, text, ms = 1900, art = '') {
   const b = $('blende'); G.halt++; eingabeStopp();
-  b.className = art; b.firstElementChild.replaceChildren(el('h1', {}, fuelle(titel)), text ? el('p', {}, fuelle(text)) : ''); b.hidden = false;
+  b.className = art; b.firstElementChild.replaceChildren(el('h1', {}, fuelle(titel)), ...[text || []].flat().map((t) => el('p', {}, fuelle(t)))); b.hidden = false;
   await new Promise((r) => { warte(ms).then(r); b.onclick = r; });
   b.hidden = true; b.onclick = null; G.halt--;
 }

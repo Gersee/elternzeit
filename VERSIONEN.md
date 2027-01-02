@@ -3,6 +3,10 @@
 Was in welcher Version neu ist, das Neueste zuerst. Aufbau der Nummer: große Umbauten . neue Funktionen . Korrekturen.
 Bis 1.4.0 wurden die Nummern nachträglich aus der Git-Historie vergeben, im Spiel sichtbar sind sie ab 1.5.0.
 
+## 1.16.1 (2027-01-02)
+
+- Der lila Bildschirm „Absurde Situation“ hat einen Untertitel: „Für andere absurd, für Eltern normal“. Er bleibt dafür etwas länger stehen
+
 ## 1.16.0 (2027-01-02)
 
 - Neue Kategorie „Absurde Situationen“ mit 48 Forderungen, die kein Mensch erfüllen kann. 26 davon sind neu: der Mond, der euch verfolgt, der Geburtstag, der heute ist, das Loch, das mit nach Hause soll

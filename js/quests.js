@@ -64,7 +64,7 @@ async function ablauf(q, id, szene, wer) {
   try {
     if (szene === 'start') { ton('quest'); S.letzteQuest = S.min; S.quests = S.quests.filter((x) => x.id !== id); }
     if (q.unmoeglich && !S.absurd.includes(id)) S.absurd.push(id);
-    if (q.unmoeglich && szene === 'start') await blende('Absurde Situation', q.satz, 2600, 'absurd');
+    if (q.unmoeglich && szene === 'start') await blende('Absurde Situation', ['Für andere absurd, für Eltern normal', q.satz], 3800, 'absurd');
     S.quest = null;
     const e = await spieleSzenen(q, szene, q.icon);
     if (e === 'offen') { if (wer) S.quest.wer = wer; const sz = q.szenen[S.quest.szene]; melde('quest', 'Neues Ziel', sz.hinweis); return e; }
