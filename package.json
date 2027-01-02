@@ -6,5 +6,5 @@
   "type": "module",
   "description": "Ein Browser-Rollenspiel über das Elternleben",
   "engines": { "node": ">=20" },
-  "scripts": { "start": "node server.mjs", "test": "node --test" }
+  "scripts": { "start": "node server.mjs", "test": "node --test", "uebersicht": "node werkzeug/uebersicht.mjs" }
 }
