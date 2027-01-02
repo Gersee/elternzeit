@@ -31,6 +31,7 @@ export const werte = {
   suchen: (l, s = 0) => ({ kram: Math.round(32.5 - l * 1.4) + s * 4, zeit: 20 + l, blitz: 0.33 + l * 0.03, finger: 2.3 + l * 0.2, wurf: 4.4 + l * 0.35 - s * 0.5 }), // blitz: ab so viel Restzeit glitzert es; wurf: Sekunden, bis das Kind etwas dazuwirft
   jonglieren: (l, s = 0) => ({ fall: 32 - l * 1.1 + s * 2, reaktion: 1.5 + l * 0.12 - s * 0.15, zeit: 15 }),
   flecken: (l, s = 0) => ({ fassung: 210 + l * 24 - s * 20, zeit: 25 + l, neu: 4 + l * 0.3 - s * 0.5 }),
+  querbett: (l, s = 0) => ({ luft: Math.max(2, 3 + Math.floor(l / 2) - s), tipp: 80 - l * 5 + s * 10 }), // luft: so viele Handgriffe mehr als nötig, tipp: Sekunden, bis die Lösung blinkt
 };
 const zahl = (v, n = 1) => v.toFixed(n).replace('.', ',');
 // Lesbar: [Bezeichnung, Wert]
@@ -47,6 +48,7 @@ const LESBAR = {
   suchen: (w) => [['Kram im Weg', `${w.kram} Teile`], ['Zeit', `${w.zeit} s`], ['Es glitzert nach', `${Math.round(w.zeit * (1 - w.blitz))} s`]],
   jonglieren: (w) => [['Geduld von Chef und Kind sinkt um', `${zahl(w.fall)} pro Sekunde`], ['Reaktionszeit', `${zahl(w.reaktion)} s`]],
   flecken: (w) => [['Lappen hält', `${Math.round(w.fassung / 10)} Züge`], ['Zeit', `${w.zeit} s`]],
+  querbett: (w) => [['Handgriffe Spielraum', `${w.luft}`], ['Tipp nach', `${w.tipp} s`]],
 };
 export const lesbar = (art, l, s) => LESBAR[art](werte[art](l, s));
 // Welches Minispiel einen Skill am besten zeigt
@@ -58,7 +60,7 @@ export const thermoChance = (l) => l < tasse.thermo ? 0 : (l - tasse.thermo + 1)
 // Was ein Skill auf welchem Level freischaltet: [[Level, Name], ...]
 export const freischaltungen = (id) => [...(id === 'beziehung' ? gesten.map((g) => [g.level, g.name]) : []), ...kniffe.filter((k) => k.skill === id).map((k) => [k.level, k.name]), ...rituale.filter((q) => 'bande:' + q.von === id).map((q) => [q.ab, `Ritual „${q.name}“`]), ...(id === 'zubereiten' ? [[tasse.thermo, 'Deckel drauf']] : [])].sort((a, b) => a[0] - b[0]);
 const EIGEN = {
-  logistik: (l) => [['Zu Fuß schneller', `${l * 2} %`], ['Schnee bremst dich', `${Math.round((1 - schneeTempo(l)) * 100)} %`], ['Alles allein aufräumen', `${aufraeumZeit(l)} Minuten`]],
+  logistik: (l) => [['Zu Fuß schneller', `${l * 2} %`], ['Schnee bremst dich', `${Math.round((1 - schneeTempo(l)) * 100)} %`], ['Alles allein aufräumen', `${aufraeumZeit(l)} Minuten`], ['Spielraum im vollen Bett', `${werte.querbett(l).luft} Handgriffe`]],
   entspanntheit: (l) => [['Die Uhr läuft', l > 1 ? `${Math.round((1 - uhrFaktor(l)) * 100)} % langsamer` : 'noch ganz normal'], ['Am Handy hängen bleiben', `${Math.round(Math.max(verdaddeln.min, verdaddeln.basis - (l - 1) * verdaddeln.proLevel) * 100)} %`]],
   nerven: (l) => [['Geschrei kostet', `${l * 7} % weniger Ruhe`]],
   glueck: (l) => [['Gestörte Pausen', `${zahl(l * 1.5)} % seltener`]],

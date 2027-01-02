@@ -55,6 +55,7 @@ Alles, was erzählt oder ausbalanciert wird, liegt in `daten/`. Jede Datei erkl�
 | `freunde.js` | Treffen, Anrufe, Besuch, Hängenbleiben am Handy, Aufräumen |
 | `schauplaetze.js`, `kinder.js` | Karten, Ziele, Verlockungen, andere Kinder |
 | `geschwister.js`, `familienwerte.js` | Zusammenspiel der Kinder, Streit, Komplotte, Orden; Werte, Rituale, Mottos |
+| `querbett.js` | „Quer im Bett“: wann es kommt, Schlafposen, Kuscheltiere, Texte (Minispiel in `js/querbett.js`, Regeln in `js/bettplan.js`) |
 | `herz.js` | Herzmomente und kleine Freuden |
 | `beduerfnisse.js` | Erklärungen beim Antippen der Bedürfnisse |
 | `charaktere.js`, `familie.js`, `skills.js` | Elterntypen, Eigenschaften, Skills |

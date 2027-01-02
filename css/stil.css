@@ -88,6 +88,7 @@ dialog[open] { animation: rein .18s ease-out; }
 .zwei { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; } .zwei .drueck { min-height: 120px; background: #e9ddb8; box-shadow: var(--rand); } .zwei .drueck.jetzt { background: var(--gelb); }
 .symbole { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; } .symbole button { min-height: 84px; border: 0; background: #fff; box-shadow: var(--rand); display: grid; place-items: center; touch-action: none; } .symbole .an { background: var(--gelb); translate: 0 -5px; } .symbole .falsch { background: #f7a79c; }
 .auge { height: 92px; display: grid; place-items: center; background: #31546a; color: #fff; font: 700 30px/1 var(--pixel); } .auge.wach { background: var(--rot); } .auge.gleich { background: #c98a1b; }
+.querbett { width: 100%; aspect-ratio: 176/182; max-height: 43dvh; object-fit: contain; touch-action: none; display: block; image-rendering: pixelated; margin: auto; cursor: grab; } .querbett.neben { aspect-ratio: 232/104; } .spiel:has(.querbett) .info { min-height: 2.9em; display: grid; place-content: center; } .schlaftiefe { display: grid; gap: 4px; font-size: 14px; font-weight: 700; } .schlaftiefe .uhrband b { background: var(--blau); }
 .uhrband { height: 10px; border: 2px solid var(--tinte); } .uhrband b { display: block; height: 100%; background: var(--rot); }
 .formular { background: #fff; border: 2px solid #93a4ab; padding: 16px; text-align: left; font-weight: 700; font-size: 17px; min-height: 96px; }
 
@@ -156,6 +157,7 @@ dialog[open] { animation: rein .18s ease-out; }
 @media (max-height: 480px) {
   .spiel:has(canvas) { gap: 6px; padding-block: 8px; } .spiel:has(canvas) .spielkopf { display: flex; gap: 10px; justify-content: center; align-items: center; } .spiel:has(canvas) h2 { font-size: 18px; } .spiel:has(canvas) .info { min-height: 0; margin: 0; }
   .spiel canvas { height: calc(100dvh - 150px); width: auto; max-width: 100%; margin-inline: auto; }
+  .spiel canvas.querbett { height: calc(100dvh - 230px); max-height: none; } .spiel:has(.querbett) .info { min-height: 1.4em; } .spiel:has(.querbett) .knopf { min-height: 40px; padding-block: 4px; } .spiel:has(.querbett) .schlaftiefe { grid-template-columns: auto 1fr; align-items: center; gap: 10px; }
   .dlg.bedarf { gap: 7px; padding-block: 10px; font-size: 15px; } .bedarf header .icon, .bedarf header canvas { width: 48px; height: 48px; } .bedarf header strong { font-size: 24px; } .mess.gross { height: 18px; }
 }
 
@@ -223,7 +225,7 @@ p.zwei { display: flex; gap: 10px; align-items: center; background: #ffe1e4; pad
 .band { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; align-items: center; background: #ffe9a8; box-shadow: var(--rand); padding: 12px; margin: 3px; } .band .bonus { grid-column: 1 / -1; font-weight: 700; }
 .familie .wert { display: grid; gap: 8px; border-left: 8px solid #e5707b; padding-left: 12px; margin-top: 8px; } .familie .wert.unfug { border-color: #9277c9; } .familie .wert.team { border-color: var(--blau); }
 .wertkopf { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; } .familie ul { margin: 0; padding-left: 20px; display: grid; gap: 3px; }
-.ritual { background: #fff; padding: 8px 10px; display: grid; gap: 2px; } .ritual.zu { background: none; outline: 2px dashed #b9a97a; outline-offset: -2px; } .ritual p { font-size: 15px; } .ritual .plus::before { content: "+ "; font-weight: 900; color: #2f6b1c; } .ritual .preis::before { content: "− "; font-weight: 900; color: #a32a2f; }
+.ritual { background: #fff; padding: 8px 10px; display: grid; gap: 2px; } .ritual p { font-size: 15px; } .ritual .plus::before { content: "+ "; font-weight: 900; color: #2f6b1c; } .ritual .preis::before { content: "− "; font-weight: 900; color: #a32a2f; }
 @media (max-height: 480px) { #links.viele #kindleiste { grid-auto-flow: column; } #links.viele section { grid-auto-flow: row; } }
 @media (max-height: 640px) and (min-height: 481px) { #links.viele .ring, #links.viele .ort { width: 23px; height: 23px; } #links.viele .ring > .icon { width: 16px !important; height: 16px !important; } #links.viele { gap: 5px; } #links.viele #kindleiste { gap: 4px; } }
 .band > div > * { display: block; margin: 0; }
