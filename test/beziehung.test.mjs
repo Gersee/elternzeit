@@ -34,7 +34,7 @@ test('Überraschungen: vollständig, auch Pannen sind lieb gemeint', () => {
 test('Chancen: beide Skills, das Paarbedürfnis und Nachklang helfen, Pannen werden seltener', () => {
   const s = neu(), c = () => P.ideenChance(); setz(s, 1, 1); s.b.paar = 40; s.nachklang = 0; const a = c();
   setz(s, 5, 1); const b = c(); assert.ok(b > a); setz(s, 1, 5); assert.ok(c() > a); s.b.paar = 90; const d = c(); assert.ok(d > b); s.nachklang = 50; assert.ok(c() > d); setz(s, 10, 10); s.b.paar = 100; s.nachklang = 100; assert.ok(c() <= D.regeln.chance.max);
-  for (const k in s.pxp) s.pxp[k] = 0; setz(s, 1, 1); const p = P.pannenChance(); assert.ok(p <= D.regeln.panne.max); for (const k in s.pxp) s.pxp[k] = 54; setz(s, 10, 10); assert.ok(P.pannenChance() < p); assert.ok(P.pannenChance() >= D.regeln.panne.min, 'ganz sicher ist es mit Kind nie');
+  for (const k in s.pxp) s.pxp[k] = 0; setz(s, 1, 1); const p = P.pannenChance(); assert.ok(p <= D.regeln.panne.max); for (const k in s.pxp) s.pxp[k] = cfg.levelXp[9]; setz(s, 10, 10); assert.ok(P.pannenChance() < p); assert.ok(P.pannenChance() >= D.regeln.panne.min, 'ganz sicher ist es mit Kind nie');
   s.b.paar = 0; s.nachklang = 0; setz(s, 1, 1); const tief = P.stimmungText(); setz(s, 10, 10); s.b.paar = 100; assert.notEqual(P.stimmungText(), tief);
 });
 test('Mögliche Überraschungen passen zu Ort, Zeit, Kind und Stufe', () => {
@@ -52,7 +52,7 @@ test('Kniffe: gültig, Meisterstücke erst über dem nötigen Level', () => {
   id(kniffe); for (const k of kniffe) { effekt(k.effekt, k.id); assert.ok(k.skill in skills && orte[k.ort] && k.texte.length >= 2 && k.minuten > 0 && k.level >= 2 && k.level <= 10 && k.ab <= k.bis, k.id); if (k.braucht) assert.ok(k.kind === 'dabei' && k.effekt[k.braucht] > 0, k.id); assert.ok(W.freischaltungen(k.skill).some(([l, n]) => l === k.level && n === k.name), k.id); }
   for (const o of new Set(kniffe.map((k) => k.ort))) assert.ok(kniffe.filter((k) => k.ort === o).length <= 2, `${o}: zu viel Auswahl`);
   const s = neu(), k = kniffe.find((x) => x.id === 'atmen'); s.xp.nerven = cfg.levelXp[k.level - 1]; assert.equal(P.meisterChance(k), 0); const alt = Math.random; Math.random = () => 0;
-  try { s.b.ruhe = 20; const min = s.min; assert.equal(P.kniffAnwenden(k).kunst, false); assert.ok(s.b.ruhe > 30 && s.b.ruhe <= 33); assert.equal(s.min, min + k.minuten); s.xp.nerven = 54; s.b.ruhe = 20; assert.equal(P.kniffAnwenden(k).kunst, true); assert.ok(s.b.ruhe > 36); assert.ok(s.sperre.k_atmen > s.min); } finally { Math.random = alt; }
+  try { s.b.ruhe = 20; const min = s.min; assert.equal(P.kniffAnwenden(k).kunst, false); assert.ok(s.b.ruhe > 30 && s.b.ruhe <= 33); assert.equal(s.min, min + k.minuten); s.xp.nerven = cfg.levelXp[9]; s.b.ruhe = 20; assert.equal(P.kniffAnwenden(k).kunst, true); assert.ok(s.b.ruhe > 36); assert.ok(s.sperre.k_atmen > s.min); } finally { Math.random = alt; }
 });
 test('Heißgetränke: jede Tasse erholt mit jedem Level mehr', () => { for (let l = 1; l < 10; l++) { assert.ok(W.trankFaktor(l + 1) > W.trankFaktor(l)); assert.ok(W.thermoChance(l + 1) >= W.thermoChance(l)); } assert.equal(W.trankFaktor(1), 1); assert.ok(W.thermoChance(10) < 1); assert.equal(zubereitung.kunstwerke[0].level, 1); });
 test('Platzhalter: Lieblingsgetränk von dir und vom anderen', () => { neu(); assert.equal(Z.fuelle('{trank} {ptrank}'), 'Kaffee Tee'); });
@@ -73,9 +73,9 @@ test('Update: Version lesen, vergleichen, eigene Dateien auffrischen', async () 
 test('Kreislauf: Jeder Paarmoment füllt das Bedürfnis, trainiert beide und bringt mehr Überraschungen', async () => {
   const s = neu(), m = D.regeln.moment, reset = () => { setz(s, 1, 1); s.nachklang = 0; s.b.paar = 40; s.tag = Z.tagLeer(); G.aufstiege = []; };
   reset(); const vor = P.ideenChance(), chips = Z.wirke({ paar: 9 }); assert.equal(s.b.paar, 49); assert.equal(s.xp.beziehung, 1); assert.equal(s.pxp.aufmerksam, 1); assert.ok(s.nachklang > 0); assert.equal(chips.length, 3); assert.ok(P.ideenChance() > vor);
-  reset(); Z.wirke({ paar: 30 }); assert.equal(s.xp.beziehung, 3); assert.equal(s.pxp.aufmerksam, 2, 'große Momente zählen mehr');
+  reset(); setz(s, 3, 3); Z.wirke({ paar: 30 }); assert.equal(s.xp.beziehung, cfg.levelXp[2] + 3); assert.equal(s.pxp.aufmerksam, cfg.levelXp[2] + 2, 'große Momente zählen mehr');
   for (const v of [-9, 0, m.ab - 1]) { reset(); Z.wirke({ paar: v }); assert.equal(s.xp.beziehung + s.pxp.aufmerksam, 0); }
-  reset(); for (let i = 0; i < 20; i++) Z.wirke({ paar: 30 }); assert.equal(s.pxp.aufmerksam, m.erProTag, 'Schritt für Schritt'); let tage = 1; while (Z.level('partner:aufmerksam') < 10) { s.tag = Z.tagLeer(); tage++; for (let i = 0; i < 5; i++) Z.wirke({ paar: 9 }); } assert.ok(tage > 8 && tage <= 15, `Level 10 nach ${tage} Tagen`);
+  reset(); for (let i = 0; i < 20; i++) Z.wirke({ paar: 30 }); assert.equal(s.pxp.aufmerksam, m.erProTag, 'Schritt für Schritt'); let tage = 1; while (Z.level('partner:aufmerksam') < 10) { s.tag = Z.tagLeer(); tage++; for (let i = 0; i < 5; i++) Z.wirke({ paar: 30 }); } assert.ok(tage > 8 && tage <= 15, `Level 10 nach ${tage} Tagen`);
   for (const e of [...D.gesten, ...D.ueberraschungen, ...D.ueberraschungen.filter((u) => u.panne).map((u) => u.panne), ...kniffe.filter((k) => k.partner)].map((x) => x.effekt)) assert.ok(e.paar >= m.ab, JSON.stringify(e));
 });
 

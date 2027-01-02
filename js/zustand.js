@@ -73,7 +73,7 @@ export function neu(ich, partner, kind, start = {}) {
   for (const [id, s] of Object.entries(skills)) xp[id] = cfg.levelXp[klemme((typen[typ].skills[id] ?? zufall(...s.start)) + (start.punkte?.[id] || 0), 1, 6) - 1];
   for (const id in kindSkills) { const fest = eigenArt.map((e) => eigenschaften[e].kind?.[id]).filter(Boolean); kxp[id] = cfg.levelXp[(fest.length ? Math.round(fest.reduce((a, b) => a + b) / fest.length) : zufall(1, 3)) - 1]; }
   for (const id in partnerSkills) pxp[id] = cfg.levelXp[zufall(1, 2) - 1];
-  G.S = { v: 1, version, ich, partner, kind, typ, eigen: eigenArt, eigenBekannt: 1, gewicht: { supermarkt: 0.4 + Math.random() * 1.2, spielplatz: 0.4 + Math.random() * 1.2, garderobe: 0.4 + Math.random() * 1.2 }, plan: planen(), kap: 0, herz: regeln.start, album: [], min: cfg.tagBeginn, geld: cfg.startgeld,
+  G.S = { v: 1, version, kurve: KURVE, ich, partner, kind, typ, eigen: eigenArt, eigenBekannt: 1, gewicht: { supermarkt: 0.4 + Math.random() * 1.2, spielplatz: 0.4 + Math.random() * 1.2, garderobe: 0.4 + Math.random() * 1.2 }, plan: planen(), kap: 0, herz: regeln.start, album: [], min: cfg.tagBeginn, geld: cfg.startgeld,
     b: { schlaf: 55, ruhe: 70, ich: 60, paar: 75, freunde: 70 }, k: { hunger: 60, windel: 55, muede: 90, naehe: 80, luft: 100 },
     kindOrt: 'dabei', kindBis: 0, kita: 'zu', imBett: false, inv: { ...cfg.vorratStart }, xp, kxp, pxp,
     bekannt: Object.keys(skills).filter((k) => skills[k].sichtbar), vorher: null, beginn: null, x: 0, y: 0, rad: false, quest: null, fertig: [], quests: [], letzteQuest: 0,
@@ -152,9 +152,21 @@ function deute(roh) {
   const alt = G.S, auf = G.aufstiege;
   try { return uebernimm(json(roh)); } catch { return null; } finally { G.S = alt; G.aufstiege = auf; }
 }
+// Stände von vor 1.17.0 (ohne kurve) haben Punkte nach der alten Levelkurve. Umgerechnet bleiben Level und Fortschritt im Level gleich, niemand fällt zurück
+const KURVE = 2;
+export function punkteUmrechnen(xp, alt, neu = cfg.levelXp) {
+  if (!Number.isFinite(xp) || xp <= 0) return xp; if (xp >= alt[9]) return neu[9] + xp - alt[9];
+  const l = alt.findLastIndex((x) => xp >= x); return neu[l] + Math.round((xp - alt[l]) / (alt[l + 1] - alt[l]) * (neu[l + 1] - neu[l]));
+}
+function kurveAnpassen(d) {
+  const alt = cfg.levelXpFrueher[Number.isInteger(d.kurve) ? d.kurve : 1]; if (!alt) return d; const ist = (o) => o && typeof o === 'object' && !Array.isArray(o);
+  const topf = (o) => ist(o) ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, punkteUmrechnen(v, alt)])) : o;
+  const alle = (o) => ist(o) ? { ...o, ...Object.fromEntries(['xp', 'kxp', 'pxp', 'gxp'].filter((t) => Object.hasOwn(o, t)).map((t) => [t, topf(o[t])])) } : o;
+  return { ...alle(d), ...(d.vorher && { vorher: alle(d.vorher) }), ...(d.beginn && { beginn: alle(d.beginn) }), ...(Array.isArray(d.babys) && { babys: d.babys.map((b) => ist(b) ? { ...b, ...(b.kxp && { kxp: topf(b.kxp) }), ...(b.vorher && { vorher: topf(b.vorher) }) } : b) }) };
+}
 function uebernimm(d) {
   if (!d || d.v !== 1 || !Number.isInteger(d.kap) || d.kap < 0 || d.kap > 40 || !d.ich || !d.partner || !d.kind) return null;
-  const s = neu(saubereFigur(d.ich), saubereFigur(d.partner), saubereFigur(d.kind));
+  d = kurveAnpassen(d); const s = neu(saubereFigur(d.ich), saubereFigur(d.partner), saubereFigur(d.kind));
   const misch = (z, q) => {
     for (const k of Object.keys(z)) {
       if (!q || !Object.hasOwn(q, k) || k === 'ich' && z === s) continue;
@@ -165,7 +177,7 @@ function uebernimm(d) {
   };
   const { ich, partner, kind } = s;
   misch(s, d);
-  Object.assign(s, { ich, partner, kind, version });
+  Object.assign(s, { ich, partner, kind, version, kurve: KURVE });
   const texte = (a) => Array.isArray(a) ? a.filter((x) => typeof x === 'string').slice(0, 2000) : [];
   const TOEPFE = ['xp', 'kxp', 'pxp', 'gxp'];
   for (const t of TOEPFE) for (const k in s[t]) s[t][k] = klemme(Math.round(s[t][k]), 0, 9999);

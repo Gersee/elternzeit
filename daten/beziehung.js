@@ -12,7 +12,7 @@ export const regeln = {
   panne: { basis: 0.5, proPartner: 0.035, proDu: 0.012, min: 0.15, max: 0.5 },
   // Paarmoment = alles, was die Partnerschaft auf einen Schlag um mindestens "ab" füllt, egal ob Geste, Lob, Überraschung oder Quest.
   // Er trainiert euch beide: du und er = [[ab so viel Partnerschaft, Punkte], ...], das Größte zuerst. {partner} lernt höchstens erProTag Punkte am Tag, also Schritt für Schritt.
-  moment: { ab: 4, du: [[25, 3], [12, 2], [0, 1]], er: [[20, 2], [0, 1]], erProTag: 4, nachklang: 0.5 },
+  moment: { ab: 4, du: [[25, 3], [12, 2], [0, 1]], er: [[20, 2], [0, 1]], erProTag: 7, nachklang: 0.5 },
   nachklangUeberNacht: 0.6, // so viel von deinen Gesten wirkt am nächsten Tag noch nach
   geschafft: { paar: 8, luft: 30 },
 };

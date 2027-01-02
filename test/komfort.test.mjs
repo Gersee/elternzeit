@@ -20,7 +20,7 @@ test('Tempo: verständliche Namen, Normal ist ruhiger als früher, gespeicherte 
 test('Entspanntheit: Die Uhr läuft pro Level ein wenig langsamer, nie zu langsam, und nicht in Pausen', () => {
   assert.equal(W.uhrFaktor(1), 1); for (let l = 1; l < 10; l++) { const d = W.uhrFaktor(l) - W.uhrFaktor(l + 1); assert.ok(d > 0 && d <= 0.03, `Level ${l}`); } assert.ok(W.uhrFaktor(10) >= 0.8);
   const s = Z.neu(f, f, f, { typ: 'planer' }); s.xp.entspanntheit = 0; const a = Spiel.minutenIn(1), p = Spiel.minutenIn(1, true); assert.ok(Math.abs(a - 60 / cfg.sekundenProStunde) < 1e-9);
-  s.xp.entspanntheit = 54; assert.ok(Spiel.minutenIn(1) < a); assert.equal(Spiel.minutenIn(1, true), p);
+  s.xp.entspanntheit = cfg.levelXp[9]; assert.ok(Spiel.minutenIn(1) < a); assert.equal(Spiel.minutenIn(1, true), p);
 });
 test('Alte Spielstände: Startlevel für Entspanntheit ist fest, nicht zufällig, und wird nicht als Fortschritt gemeldet', async () => {
   const ordner = new URL('spielstaende/', import.meta.url);

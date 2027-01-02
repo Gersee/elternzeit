@@ -5,29 +5,38 @@ let roh = null; globalThis.localStorage = { getItem: () => roh, setItem() {}, re
 globalThis.document = { createElement: () => ({ getContext: () => new Proxy({}, { get: () => () => {}, set: () => true }) }), getElementById: () => null, hidden: false, addEventListener() {} };
 globalThis.addEventListener = () => {}; const si = globalThis.setInterval; globalThis.setInterval = (...a) => { const t = si(...a); t.unref(); return t; };
 const Z = await import('../js/zustand.js'), W = await import('../js/wirkung.js'), A = await import('../js/anzeigen.js'), { default: cfg } = await import('../daten/einstellungen.js'), { default: skills } = await import('../daten/skills.js'), { kind, partner } = await import('../daten/familie.js'), { default: alltag } = await import('../daten/alltag.js'), B = await import('../daten/beduerfnisse.js'), { default: quests } = await import('../daten/quests/index.js');
-const { G } = Z, f = { name: 'A', w: true, haut: '#ffffff', haar: '#000000', oben: '#111111', hose: '#222222' }, neu = () => { const s = Z.neu(f, f, f); G.kapitel = Z.tagDaten(s); return s; };
+const lv = (l) => cfg.levelXp[l - 1], { G } = Z, f = { name: 'A', w: true, haut: '#ffffff', haar: '#000000', oben: '#111111', hose: '#222222' }, neu = () => { const s = Z.neu(f, f, f); G.kapitel = Z.tagDaten(s); return s; };
 const ALLE = [...Object.keys(skills), ...Object.keys(kind).map((k) => 'kind:' + k), ...Object.keys(partner).map((k) => 'partner:' + k)];
 
 test('Jeder Skill steigt lückenlos: nach 3 kommt 4, egal wie groß der Gewinn ist', () => {
   for (const n of [1, 2, 3, 5, 50]) for (const id of ALLE) {
     neu(); let l = Z.level(id);
-    for (let i = 0; i < 80; i++) { Z.lerne(id, n); const m = Z.level(id); assert.ok(m === l || m === l + 1, `${id} +${n}: ${l} → ${m}`); l = m; }
+    for (let i = 0; i < 120; i++) { Z.lerne(id, n); const m = Z.level(id); assert.ok(m === l || m === l + 1, `${id} +${n}: ${l} → ${m}`); l = m; }
     assert.equal(l, 10, `${id} erreicht Level 10 mit +${n}`);
   }
 });
 test('Jeder Aufstieg wird genau gemeldet, Entdeckungen auch', () => {
-  neu(); G.S.xp.wickeln = 9; Z.lerne('wickeln', 1); assert.deepEqual(G.aufstiege, []); assert.equal(Z.level('wickeln'), 4);
-  Z.lerne('wickeln', 4); assert.deepEqual(G.aufstiege, [{ id: 'wickeln', von: 4, nach: 5, neu: false }]);
-  Z.lerne('wickeln', 6); assert.deepEqual(G.aufstiege, [{ id: 'wickeln', von: 4, nach: 6, neu: false }], 'zwei Aufstiege vor der Anzeige werden zusammengefasst');
-  G.aufstiege = []; G.S.xp.charme = 5; assert.ok(!Z.bekannt('charme')); Z.lerne('charme', 1); assert.ok(Z.bekannt('charme')); assert.equal(G.aufstiege[0].neu, true); assert.equal(G.aufstiege[0].nach, 3);
-  G.aufstiege = []; Z.lerne('charme', 0); Z.lerne('charme', -5); assert.equal(Z.xpVon('charme'), 6);
+  neu(); G.S.xp.wickeln = lv(4); Z.lerne('wickeln', 1); assert.deepEqual(G.aufstiege, []); assert.equal(Z.level('wickeln'), 4);
+  Z.lerne('wickeln', lv(5) - lv(4) - 1); assert.deepEqual(G.aufstiege, [{ id: 'wickeln', von: 4, nach: 5, neu: false }]);
+  Z.lerne('wickeln', lv(6) - lv(5)); assert.deepEqual(G.aufstiege, [{ id: 'wickeln', von: 4, nach: 6, neu: false }], 'zwei Aufstiege vor der Anzeige werden zusammengefasst');
+  G.aufstiege = []; G.S.xp.charme = lv(3); assert.ok(!Z.bekannt('charme')); Z.lerne('charme', 1); assert.ok(Z.bekannt('charme')); assert.equal(G.aufstiege[0].neu, true); assert.equal(G.aufstiege[0].nach, 3);
+  G.aufstiege = []; Z.lerne('charme', 0); Z.lerne('charme', -5); assert.equal(Z.xpVon('charme'), lv(3) + 1);
 });
 test('Punktestand innerhalb des Levels', () => {
-  assert.deepEqual(Z.stand(0), { l: 1, hat: 0, braucht: 2, anteil: 0 }); assert.deepEqual(Z.stand(7), { l: 3, hat: 2, braucht: 4, anteil: 0.5 }); assert.equal(Z.stand(54).l, 10); assert.equal(Z.stand(999).anteil, 1);
+  assert.deepEqual(Z.stand(0), { l: 1, hat: 0, braucht: 1, anteil: 0 }); assert.deepEqual(Z.stand(5), { l: 3, hat: 2, braucht: 4, anteil: 0.5 }); assert.equal(Z.stand(lv(10)).l, 10); assert.equal(Z.stand(999).anteil, 1);
   cfg.levelXp.forEach((x, i) => { assert.equal(Z.levelAus(x), i + 1); if (i) assert.equal(Z.levelAus(x - 1), i); });
 });
+test('Jeder Schritt kostet mehr als der davor', () => { const d = cfg.levelXp.slice(1).map((x, i) => x - cfg.levelXp[i]); assert.equal(cfg.levelXp.length, 10); assert.equal(d[0], 1, 'die erste Übung ist gleich ein Erfolg'); d.forEach((x, i) => i && assert.ok(x > d[i - 1], `Level ${i + 2}`)); });
+test('Mindestens drei Aufstiege am Tag: nur Geübtes, das Nächste zuerst, nie doppelt', () => {
+  const s = neu(), hoch = () => A.entwicklung().filter((e) => e.nach.l > e.vor.l).map((e) => e.id).sort(); for (const t of ['xp', 'kxp', 'pxp']) for (const k in s[t]) s[t][k] = lv(5); s.bekannt = Object.keys(skills); s.vorher = Z.abzug(s);
+  assert.equal(A.ueberNacht(), 0, 'ohne Übung kein Geschenk'); assert.deepEqual(hoch(), []);
+  for (const [id, n] of [['kochen', 1], ['wickeln', 4], ['beruhigen', 3], ['kind:geduld', 2], ['partner:sehen', 5]]) Z.lerne(id, n);
+  assert.equal(A.ueberNacht(), 3); assert.deepEqual(hoch(), ['beruhigen', 'partner:sehen', 'wickeln']); assert.equal(Z.xpVon('wickeln'), lv(6)); assert.equal(A.ueberNacht(), 0);
+  neu(); for (const id of ['wickeln', 'kochen', 'beruhigen']) Z.lerne(id, 1); const x = { ...G.S.xp }; assert.equal(A.ueberNacht(), 0, 'genug selbst geschafft'); assert.deepEqual(G.S.xp, x);
+  neu(); G.S.xp.wickeln = lv(10); G.S.vorher = Z.abzug(G.S); Z.lerne('wickeln', 3); assert.equal(A.ueberNacht(), 0, 'Legenden bleiben Legenden');
+});
 test('Rückblick zeigt vorher und nachher', () => {
-  const s = neu(); s.xp.wickeln = 7; s.vorher = Z.abzug(s); Z.lerne('wickeln', 1); Z.lerne('kind:geduld', 1); Z.lerne('glueck', 1);
+  const s = neu(); s.xp.wickeln = 5; s.vorher = Z.abzug(s); Z.lerne('wickeln', 1); Z.lerne('kind:geduld', 1); Z.lerne('glueck', 1);
   let e = Object.fromEntries(A.entwicklung().map((q) => [q.id, q])); assert.equal(e.wickeln.plus, 1); assert.equal(e.wickeln.vor.anteil, 0.5); assert.equal(e.wickeln.nach.anteil, 0.75); assert.equal(e.glueck.neu, true); assert.equal(e.kochen.plus, 0); assert.ok(!e.einbruch, 'unbekannte Skills bleiben geheim');
   Z.lerne('wickeln', 1); e = A.entwicklung().find((q) => q.id === 'wickeln'); assert.equal(e.vor.l, 3); assert.equal(e.nach.l, 4);
 });

@@ -5,11 +5,22 @@ import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 const KEY = 'elternzeit-spielstand', SICH = 'elternzeit-sicherung', speicher = new Map(); let voll = () => false;
 globalThis.localStorage = { getItem: (k) => speicher.get(k) ?? null, setItem(k, v) { if (voll(k)) throw new Error('voll'); speicher.set(k, String(v)); }, removeItem: (k) => speicher.delete(k) };
-const Z = await import('../js/zustand.js'), { default: version } = await import('../daten/version.js'), { default: kapitel, festtage } = await import('../daten/kapitel.js');
+const Z = await import('../js/zustand.js'), { default: version } = await import('../daten/version.js'), { default: cfg } = await import('../daten/einstellungen.js'), { default: kapitel, festtage } = await import('../daten/kapitel.js');
 const ordner = new URL('spielstaende/', import.meta.url), dateien = (await readdir(ordner)).filter((d) => d.endsWith('.json')), staende = Object.fromEntries(await Promise.all(dateien.map(async (d) => [d.slice(0, -5), (await readFile(new URL(d, ordner), 'utf8')).trim()])));
 const leer = () => { speicher.clear(); voll = () => false; Z.G.S = null; }, lade = (o) => { leer(); speicher.set(KEY, typeof o === 'string' ? o : JSON.stringify(o)); return Z.laden(); };
 const liste = () => JSON.parse(speicher.get(SICH) || '[]');
 // Jeder Wert aus alt muss unverändert in neu stehen. Neues darf dazukommen
+// Ausnahme: Punkte aus der Zeit vor 1.17.0 werden auf die neue Levelkurve umgerechnet. ohnePunkte nimmt sie heraus, punkteGleich prüft sie gegen die alte Kurve, die hier fest steht
+const FRUEHER = [0, 2, 5, 9, 14, 20, 27, 35, 44, 54], stufe = (xp, k) => k.findLastIndex((x) => xp >= x) + 1, weit = (xp, k) => { const l = stufe(xp, k); return l > 9 ? 1 : (xp - k[l - 1]) / (k[l] - k[l - 1]); };
+const TOEPFE = ['xp', 'kxp', 'pxp', 'gxp'], ohne = (o, l) => o && Object.fromEntries(Object.entries(o).filter(([k]) => !l.includes(k)));
+const ohnePunkte = (d) => { const a = ohne(d, TOEPFE); for (const v of ['vorher', 'beginn']) if (a[v]) a[v] = ohne(a[v], TOEPFE); if (a.babys) a.babys = a.babys.map((b) => ohne(b, ['kxp', 'vorher'])); return a; };
+function punkteGleich(neu, alt, wo) {
+  for (const k in alt) {
+    const a = alt[k], n = neu[k], la = stufe(a, FRUEHER), ln = stufe(n, cfg.levelXp); assert.equal(Z.levelAus(n), ln);
+    // Ein halber Weg zu Level 2 reicht jetzt ganz. Sonst bleibt das Level genau gleich und der Balken, so genau ganze Punkte es erlauben
+    if (a === 1) { assert.equal(ln, 2, `${wo}.${k}`); continue; } assert.equal(ln, la, `${wo}.${k}: Level`); if (la < 10) assert.ok(Math.abs(weit(a, FRUEHER) - weit(n, cfg.levelXp)) <= 0.5 / (cfg.levelXp[la] - cfg.levelXp[la - 1]) + 1e-9, `${wo}.${k}: Fortschritt`);
+  }
+}
 function enthaelt(neu, alt, wo) {
   if (Array.isArray(alt) && alt.every((x) => x === null || typeof x !== 'object')) return assert.deepEqual(neu, alt, wo);
   if (alt && typeof alt === 'object') { for (const k in alt) { assert.ok(neu && Object.hasOwn(neu, k), `${wo}.${k} fehlt`); enthaelt(neu[k], alt[k], `${wo}.${k}`); } if (Array.isArray(alt)) assert.equal(neu.length, alt.length, wo); return; }
@@ -21,11 +32,19 @@ test('Für jede Version liegt ein Spielstand bereit', async () => {
 });
 for (const [v, roh] of Object.entries(staende)) test(`Spielstand aus Version ${v} lädt ohne Verlust und wird gesichert`, () => {
   const { baby, version: _, ...alt } = JSON.parse(roh), s = lade(roh); assert.ok(s, 'lädt nicht');
-  enthaelt(s, alt, v); if (baby) { assert.equal(s.babys[0].name, baby.name); enthaelt(s.babys[0].k, baby.k, 'baby'); }
+  enthaelt(s, alt.kurve ? alt : ohnePunkte(alt), v); assert.equal(s.kurve, 2);
+  if (!alt.kurve) { for (const o of ['', 'vorher', 'beginn']) for (const t of TOEPFE) punkteGleich((o ? s[o] : s)[t], (o ? alt[o] : alt)?.[t], `${v} ${o}.${t}`); (alt.babys || []).forEach((b, i) => { punkteGleich(s.babys[i].kxp, b.kxp, `${v} Kind ${i}`); punkteGleich(s.babys[i].vorher, b.vorher, `${v} Kind ${i} vorher`); }); }
+  if (baby) { assert.equal(s.babys[0].name, baby.name); enthaelt(s.babys[0].k, baby.k, 'baby'); }
   assert.equal(speicher.get(KEY), roh, 'Laden allein ändert nichts');
   Z.G.S = s; assert.ok(Z.speichern()); assert.deepEqual(liste().map((x) => x.stand), v === version ? [] : [roh]);
   const nochmal = Z.laden(); assert.deepEqual(nochmal, s); assert.equal(nochmal.version, version);
   s.geld++; assert.ok(Z.speichern()); assert.equal(liste().length, v === version ? 0 : 1, 'nur einmal sichern');
+});
+test('Levelkurve: Umrechnen verliert nie ein Level, passiert nur einmal und ordnet nichts um', () => {
+  const um = Array.from({ length: 200 }, (_, x) => Z.punkteUmrechnen(x, FRUEHER)); um.forEach((n, x) => { assert.ok(Number.isInteger(n)); assert.ok(Z.levelAus(n) >= stufe(x, FRUEHER), `${x} Punkte`); if (x) assert.ok(n >= um[x - 1]); });
+  const s = lade(staende['1.16.1']), wieder = lade(s); assert.deepEqual(wieder.xp, s.xp); assert.deepEqual(wieder.babys, s.babys); assert.deepEqual(wieder.vorher, s.vorher);
+  for (const kurve of ['x', null, -3, 99, '__proto__']) assert.ok(lade({ ...JSON.parse(staende['1.16.1']), kurve }), String(kurve));
+  const rein = JSON.stringify(JSON.parse(staende['1.16.1'])), d = JSON.parse(rein); lade(d); assert.equal(JSON.stringify(d), rein);
 });
 test('Unlesbare und neuere Stände werden vor dem Überschreiben aufgehoben', () => {
   const gut = staende['1.5.0'];

@@ -27,7 +27,8 @@ Diese Datei wird erzeugt. Nicht von Hand ändern, sondern `npm run uebersicht` a
 - **Zahl in Klammern** hinter einem Skill: Schwierigkeit von 1 bis 10. Bei gleichem Level klappt es zu 55 %, jedes Level Unterschied macht 12 % aus, mindestens 8 %, höchstens 95 %.
 - **Minispiel in Klammern:** Der Skill macht dieses Minispiel leichter.
 - **Partnermomente:** Alles ab 4 Partnerschaft trainiert „Zu zweit bleiben“ und „Partner: Denkt an dich“.
-- **Punkte für ein Level:** Level 2 bis 10 brauchen insgesamt 2, 5, 9, 14, 20, 27, 35, 44, 54 Punkte.
+- **Punkte für ein Level:** Level 2 bis 10 brauchen insgesamt 1, 3, 7, 14, 24, 37, 53, 73, 97 Punkte. Jeder Schritt kostet mehr als der davor.
+- **Mindestens 3 Aufstiege am Tag:** Fehlen abends welche, steigt über Nacht, was heute geübt wurde und am wenigsten Punkte braucht.
 - **Mit „Kind:“, „Partner:“ und „Familie:“** beginnen Skills, die nicht dir allein gehören.
 - **Platzhalter** wie [Kind] oder [Partner] stehen für die Namen im Spiel.
 
@@ -707,7 +708,7 @@ Die Zahlen sagen, in wie vielen Quests, Tagesquests, spontanen Situationen und s
 | **Kochen** | Kennt die Regel: Das Grüne darf das Weiße nicht berühren. | Übernimmt allein: 64 Minuten, wenn alles so sitzt → 190 Minuten, wenn alles so sitzt | – | – | – | – | „Etwas zeigen, ohne ‚Nein, so!‘ zu sagen“ (+3) |
 | **Ins Bett bringen** | Schläft dabei nicht mehr jedes Mal selbst ein. | Übernimmt allein: 64 Minuten, wenn alles so sitzt → 190 Minuten, wenn alles so sitzt | 1 | – | – | 2 | Auszeit, in der dein Partner das Kind nimmt (+1)<br>„Etwas zeigen, ohne ‚Nein, so!‘ zu sagen“ (+3)<br>Partner bringt ein Kind ins Bett (+1) |
 | **Sieht, was zu tun ist** | Der legendäre Skill. Erledigt Dinge ungefragt. | Hilft ungefragt: 13 % Chance → 76 % Chance | 1 | – | – | 1 | Partner beruhigt ungefragt ein Kind (+1)<br>Loben (+2), Partner hilft ungefragt (+1)<br>„Etwas zeigen, ohne ‚Nein, so!‘ zu sagen“ (+3) |
-| **Denkt an dich** | Merkt sich, was dir guttut, und macht es manchmal einfach. Wächst mit jedem Paarmoment und führt zu neuen. | Überrascht dich: 0,5 % wahrscheinlicher → 5,5 % wahrscheinlicher | – | – | – | 2 | „Etwas zeigen, ohne ‚Nein, so!‘ zu sagen“ (+3)<br>derselbe Moment (+1 bis +2, höchstens 4 am Tag) |
+| **Denkt an dich** | Merkt sich, was dir guttut, und macht es manchmal einfach. Wächst mit jedem Paarmoment und führt zu neuen. | Überrascht dich: 0,5 % wahrscheinlicher → 5,5 % wahrscheinlicher | – | – | – | 2 | „Etwas zeigen, ohne ‚Nein, so!‘ zu sagen“ (+3)<br>derselbe Moment (+1 bis +2, höchstens 7 am Tag) |
 
 ### Familienwerte, ab zwei Kindern
 

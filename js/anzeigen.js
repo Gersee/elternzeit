@@ -7,7 +7,7 @@ import { regeln } from '../daten/herz.js';
 import { eigene as sprEigene, kind as sprKind, partner as sprPartner } from '../daten/aufstiege.js';
 import { bandeSprueche, bande } from '../daten/geschwister.js';
 import { kinder, kindNr } from './kinder.js';
-import { G, BEDARF, KINDBEDARF, fuelle, verlustFaktor, skillName, skillDaten, skillStand, stand, xpVon, bekannt, abzug, wahl } from './zustand.js';
+import { G, BEDARF, KINDBEDARF, fuelle, verlustFaktor, skillName, skillDaten, skillStand, stand, xpVon, bekannt, abzug, lerne, wahl } from './zustand.js';
 import { el, oeffne, schliesse, dialog, xpBalken } from './ui.js';
 import { iconEl } from './icons.js';
 import { wirkungVon, freischaltungen } from './wirkung.js';
@@ -74,13 +74,18 @@ export function entwicklung(S = G.S, alt = S.vorher) {
   const ids = [...Object.keys(skills).filter(bekannt), ...Object.keys(kindSkills).filter((k) => G.kapitel.stufe >= kindSkills[k].ab).map((k) => 'kind:' + k), ...kinder().slice(1).flatMap((q) => Object.keys(kindSkills).filter((k) => q.stufe >= kindSkills[k].ab).map((k) => `kind${q.nr}:${k}`)), ...Object.keys(partnerSkills).map((k) => 'partner:' + k), ...(S.babys.length ? Object.keys(bande).map((k) => 'bande:' + k) : [])];
   return ids.map((id) => { const xv = xpVon(id, alt), xn = xpVon(id, S); return { id, neu: !id.includes(':') && !alt.bekannt.includes(id), plus: xn - xv, vor: stand(xv), nach: stand(xn) }; });
 }
+// Jeder Tag bringt mindestens cfg.levelProTag Aufstiege, solange genug geübt wurde: Was heute dran war und am wenigsten braucht, steigt über Nacht. Liefert, wie viele das waren
+export function ueberNacht() {
+  const l = entwicklung().filter((e) => !e.neu), fehlt = cfg.levelProTag - l.reduce((n, e) => n + e.nach.l - e.vor.l, 0), rest = (e) => e.nach.braucht - e.nach.hat;
+  const reif = l.filter((e) => e.plus > 0 && e.nach.l === e.vor.l && e.nach.l < 10).sort((a, b) => rest(a) - rest(b)).slice(0, Math.max(0, fehlt)); for (const e of reif) lerne(e.id, rest(e)); return reif.length;
+}
 // gesamt: true = Vergleich mit dem Tag der Geburt, für das Finale
 export async function rueckblick(titel, gesamt) {
-  const alle = entwicklung(G.S, gesamt ? G.S.beginn : G.S.vorher), bewegt = alle.filter((e) => e.plus > 0 || e.neu).sort((a, b) => (b.nach.l - b.vor.l) - (a.nach.l - a.vor.l) || b.plus - a.plus), rest = alle.filter((e) => !bewegt.includes(e)), auf = bewegt.filter((e) => !e.neu).reduce((n, e) => n + e.nach.l - e.vor.l, 0);
+  const nachts = ueberNacht(), alle = entwicklung(G.S, gesamt ? G.S.beginn : G.S.vorher), bewegt = alle.filter((e) => e.plus > 0 || e.neu).sort((a, b) => (b.nach.l - b.vor.l) - (a.nach.l - a.vor.l) || b.plus - a.plus), rest = alle.filter((e) => !bewegt.includes(e)), auf = bewegt.filter((e) => !e.neu).reduce((n, e) => n + e.nach.l - e.vor.l, 0);
   const zeile = (e) => { const hoch = e.nach.l > e.vor.l; return el('div', { class: 'skillzeile' + (hoch || e.neu ? ' hoch' : '') }, el('b', {}, skillName(e.id)), el('span', { class: 'marke' }, e.neu ? `Neu: Level ${e.nach.l}` : hoch ? `Level ${e.vor.l} → ${e.nach.l}` : `Level ${e.nach.l}`),
     xpBalken(e.nach, e.neu || hoch ? 0 : e.vor.anteil), el('small', {}, e.nach.l >= 10 ? 'Legende' : `${e.neu ? '' : `+${e.plus} ${e.plus === 1 ? 'Punkt' : 'Punkte'}, `}${Math.round(e.nach.anteil * 100)} % bis Level ${e.nach.l + 1}`), hoch && !e.neu ? el('p', {}, fuelle(spruch(e.id, e.nach.l))) : null); };
   G.aufstiege = []; // steht alles hier drin
-  await dialog({ titel: gesamt ? 'Das kannst du jetzt alles' : 'Das hast du gelernt', icon: 'buch', text: `${titel}: ${auf ? `${auf} ${auf === 1 ? 'Aufstieg' : 'Aufstiege'}.` : 'kein Aufstieg, aber Übung zählt.'} ${gesamt ? 'Und angefangen hast du mit einer Windel verkehrt herum.' : 'Gelb ist neu dazugekommen.'}`, optionen: [{ text: 'Weiter' }],
+  await dialog({ titel: gesamt ? 'Das kannst du jetzt alles' : 'Das hast du gelernt', icon: 'buch', text: `${titel}: ${auf ? `${auf} ${auf === 1 ? 'Aufstieg' : 'Aufstiege'}.` : 'kein Aufstieg, aber Übung zählt.'} ${gesamt ? 'Und angefangen hast du mit einer Windel verkehrt herum.' : `${nachts ? `${nachts === 1 ? 'Einer' : nachts} davon im Schlaf: Manches sitzt erst, wenn man liegt. ` : ''}Gelb ist neu dazugekommen.`}`, optionen: [{ text: 'Weiter' }],
     inhalt: el('div', { class: 'rueckblick' }, bewegt.length ? bewegt.map(zeile) : el('p', {}, 'Es wurde vor allem überlebt. Dafür gibt es keinen Balken.'), rest.length ? el('details', {}, el('summary', {}, `Unverändert (${rest.length})`), rest.map((e) => el('p', {}, el('span', {}, skillName(e.id)), el('b', {}, `Level ${e.nach.l}`)))) : null) });
   G.S.vorher = abzug(G.S); for (const b of G.S.babys) b.vorher = { ...b.kxp };
 }

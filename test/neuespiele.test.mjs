@@ -77,11 +77,11 @@ test('Deeskalation: Wut legt sich schneller und steckt später an', () => {
 test('Alte Spielstände: neue Skills bekommen einen festen Startwert, nichts springt, nichts geht verloren', async () => {
   const ordner = new URL('./spielstaende/', import.meta.url); let alt = 0;
   for (const d of (await readdir(ordner)).filter((d) => d.endsWith('.json'))) {
-    roh = await readFile(new URL(d, ordner), 'utf8'); const j = JSON.parse(roh), a = Z.laden(), b = Z.laden(); assert.ok(a, d); if (Number.isFinite(j.kxp.albern)) { assert.equal(a.kxp.albern, j.kxp.albern); continue; } alt++;
+    roh = await readFile(new URL(d, ordner), 'utf8'); const j = JSON.parse(roh), a = Z.laden(), b = Z.laden(); assert.ok(a, d); if (Number.isFinite(j.kxp.albern)) { if (j.kurve) assert.equal(a.kxp.albern, j.kxp.albern); continue; } alt++;
     assert.equal(a.kxp.albern, lv(2), d); assert.equal(a.xp.deeskalation, b.xp.deeskalation, d); assert.ok(a.xp.deeskalation <= lv(4));
     for (const v of ['vorher', 'beginn']) { assert.equal(a[v].kxp.albern, a.kxp.albern, `${d} ${v}`); assert.equal(a[v].xp.deeskalation, a.xp.deeskalation, `${d} ${v}`); }
     for (const k of a.babys) { assert.ok(Number.isFinite(k.kxp.albern)); assert.equal(k.vorher.albern, k.kxp.albern); }
-    for (const k in j.xp) assert.equal(a.xp[k], j.xp[k], `${d} ${k}`); for (const k in j.kxp) assert.equal(a.kxp[k], j.kxp[k], `${d} ${k}`);
+    for (const t of ['xp', 'kxp']) for (const k in j[t]) assert.equal(a[t][k], j.kurve ? j[t][k] : Z.punkteUmrechnen(j[t][k], cfg.levelXpFrueher[1]), `${d} ${k}`);
   }
   assert.ok(alt >= 5); roh = null;
 });

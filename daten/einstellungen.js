@@ -28,7 +28,12 @@ export default {
   // Proben: 55 % bei gleichem Level, 12 % pro Level Unterschied
   probe: { basis: 0.55, proLevel: 0.12, min: 0.08, max: 0.95 },
   // Gesamt-XP, die für Level 1, 2, 3 ... nötig sind
-  levelXp: [0, 2, 5, 9, 14, 20, 27, 35, 44, 54],
+  // Jeder Abstand ist größer als der davor (1, 2, 4, 7, 10, 13, 16, 20, 24): Am Anfang geht es schnell, Level 10 bekommt nur, was du wirklich oft machst.
+  // Gemessen an ganzen Spielen: Tag 1 bringt die meisten Aufstiege, die letzten Tage noch etwa 6 bis 10.
+  // Wer die Zahlen ändert, muss vorhandene Spielstände umrechnen: alte Liste nach levelXpFrueher, KURVE in js/zustand.js erhöhen
+  levelXp: [0, 1, 3, 7, 14, 24, 37, 53, 73, 97],
+  levelXpFrueher: { 1: [0, 2, 5, 9, 14, 20, 27, 35, 44, 54] }, // Kurve 1 galt bis 1.16.1
+  levelProTag: 3,             // so viele Aufstiege gibt es mindestens am Tag. Fehlen welche, steigt über Nacht, was heute geübt wurde und am nächsten dran ist
 
   // Weitere Kinder. Zwei Wege führen dahin, jeder mit einer Portion Zufall:
   //   lange gut:    Partnerschaft an so vielen Abenden in Folge mindestens so hoch -> Chance jeden Morgen

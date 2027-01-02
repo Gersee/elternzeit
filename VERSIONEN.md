@@ -3,6 +3,12 @@
 Was in welcher Version neu ist, das Neueste zuerst. Aufbau der Nummer: große Umbauten . neue Funktionen . Korrekturen.
 Bis 1.4.0 wurden die Nummern nachträglich aus der Git-Historie vergeben, im Spiel sichtbar sind sie ab 1.5.0.
 
+## 1.17.0 (2027-01-02)
+
+- Level steigen jetzt in einem besseren Rhythmus: Die ersten gehen noch schneller als bisher, danach kostet jedes Level ein bisschen mehr als das davor. Level 10 ist etwas für die Fähigkeiten, die du wirklich ständig brauchst
+- Der erste Tag bringt dadurch die meisten Aufstiege, spätere Tage weniger, aber nie nichts: Mindestens drei Aufstiege pro Tag sind sicher, solange du genug verschiedene Fähigkeiten geübt hast. Fehlen abends welche, sackt es über Nacht
+- Alte Spielstände laufen weiter. Jedes Level und jeder Balken bleibt, wo er war
+
 ## 1.16.1 (2027-01-02)
 
 - Der lila Bildschirm „Absurde Situation“ hat einen Untertitel: „Für andere absurd, für Eltern normal“. Er bleibt dafür etwas länger stehen

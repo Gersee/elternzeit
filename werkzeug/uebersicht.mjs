@@ -108,7 +108,7 @@ export const FEST_PUNKTE = [
   ['team.js', 'bande:team', 'Kinder aufteilen, doppelte Bettzeit, Partner eine Pause geben (je +2), Notruf (+1)'],
   ['team.js', 'partner:einschlafen', 'Partner bringt ein Kind ins Bett (+1)'],
   ['zustand.js', 'beziehung', 'jeder Moment, der mindestens 4 Partnerschaft bringt (+1 bis +3)'],
-  ['zustand.js', 'partner:aufmerksam', 'derselbe Moment (+1 bis +2, höchstens 4 am Tag)'],
+  ['zustand.js', 'partner:aufmerksam', 'derselbe Moment (+1 bis +2, höchstens 7 am Tag)'],
 ];
 // Wirkungen, die nur im Code stehen und die wirkungVon() nicht nennt
 const NEBENBEI = {
@@ -287,7 +287,8 @@ ${teile.map(([t, n]) => `- [${t}](#${t.toLowerCase().replaceAll(',', '').replace
 - **Zahl in Klammern** hinter einem Skill: Schwierigkeit von 1 bis 10. Bei gleichem Level klappt es zu ${pz(p.basis)}, jedes Level Unterschied macht ${pz(p.proLevel)} aus, mindestens ${pz(p.min)}, höchstens ${pz(p.max)}.
 - **Minispiel in Klammern:** Der Skill macht dieses Minispiel leichter.
 - **Partnermomente:** Alles ab ${paarRegeln.moment.ab} Partnerschaft trainiert „Zu zweit bleiben“ und „Partner: Denkt an dich“.
-- **Punkte für ein Level:** Level 2 bis 10 brauchen insgesamt ${cfg.levelXp.slice(1).join(', ')} Punkte.
+- **Punkte für ein Level:** Level 2 bis 10 brauchen insgesamt ${cfg.levelXp.slice(1).join(', ')} Punkte. Jeder Schritt kostet mehr als der davor.
+- **Mindestens ${cfg.levelProTag} Aufstiege am Tag:** Fehlen abends welche, steigt über Nacht, was heute geübt wurde und am wenigsten Punkte braucht.
 - **Mit „Kind:“, „Partner:“ und „Familie:“** beginnen Skills, die nicht dir allein gehören.
 - **Platzhalter** wie [Kind] oder [Partner] stehen für die Namen im Spiel.
 

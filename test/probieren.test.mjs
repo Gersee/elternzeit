@@ -19,5 +19,5 @@ test('Jedes Level macht 3 % langsamer hungrig, jedes Kind für sich', () => {
 });
 test('Gilt sofort in allen alten Spielständen, der gelernte Wert bleibt', async () => {
   const ordner = new URL('./spielstaende/', import.meta.url);
-  for (const d of (await readdir(ordner)).filter((d) => d.endsWith('.json'))) { roh = await readFile(new URL(d, ordner), 'utf8'); const s = Z.laden(); assert.ok(s, d); Z.G.S = s; assert.equal(s.kxp.essen, JSON.parse(roh).kxp.essen, d); for (const q of K.kinder()) { const x = brauchtFaktor(q, 'hunger'); assert.ok(x >= 0.7 - 1e-9 && x < 1, `${d}: ${x}`); } }
+  for (const d of (await readdir(ordner)).filter((d) => d.endsWith('.json'))) { roh = await readFile(new URL(d, ordner), 'utf8'); const s = Z.laden(); assert.ok(s, d); Z.G.S = s; const j = JSON.parse(roh); assert.equal(s.kxp.essen, j.kurve ? j.kxp.essen : Z.punkteUmrechnen(j.kxp.essen, cfg.levelXpFrueher[1]), d); for (const q of K.kinder()) { const x = brauchtFaktor(q, 'hunger'); assert.ok(x >= 0.7 - 1e-9 && x < 1, `${d}: ${x}`); } }
 });
