@@ -1,4 +1,4 @@
-// Ausflüge, die du selbst auslöst (am Familienauto vor dem Haus). Jeder braucht einen Skill auf einem Mindestlevel.
+// Ausflüge, die du selbst auslöst (am Familienauto vor dem Haus). Jeder braucht einen Skill auf einem Mindestlevel, vorher steht er nicht zur Wahl.
 // sonder: nur an diesem besonderen Tag (daten/besonders.js) | sommer: true = nicht bei Schnee
 // Gegen Langeweile unschlagbar. Gegen Stress nicht.
 export default [

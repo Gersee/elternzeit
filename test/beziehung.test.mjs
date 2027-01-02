@@ -16,7 +16,7 @@ const id = (l) => { assert.equal(new Set(l.map((x) => x.id)).size, l.length); fo
 test('Gesten: auf jedem Level kommt etwas dazu, alle tun der Partnerschaft gut', () => {
   id(D.gesten); for (let l = 1; l <= 10; l++) assert.ok(D.gesten.some((g) => g.level === l), `Level ${l}`);
   for (const g of D.gesten) { effekt(g.effekt, g.id); assert.ok(g.effekt.paar > 0 && g.hall > 0 && g.gut.length >= 2 && g.zusatz && g.sperre >= 60, g.id); assert.equal(!!g.stoer, !!g.stoert, g.id); }
-  const s = neu(); setz(s, 1, 1); assert.equal(P.gestenListe().filter((x) => !x.aus).length, 1); assert.equal(P.gestenListe().at(-1).text, D.gesten.find((g) => g.level === 2).name);
+  const s = neu(); setz(s, 1, 1); assert.equal(P.gestenListe().filter((x) => !x.aus).length, 1); assert.ok(P.gestenListe().every((x) => x.g.level <= 1), 'zu hohe Level bleiben unsichtbar');
   setz(s, 10, 1); s.kindOrt = 'schlaeft'; assert.equal(P.gestenListe().filter((x) => !x.aus).length, D.gesten.length); s.kindOrt = 'dabei'; assert.ok(P.gestenListe().filter((x) => x.aus).every((x) => x.g.ohneKind));
   s.sperre.g_kuss = s.min + 5; assert.ok(P.gestenListe().find((x) => x.g?.id === 'kuss').aus);
 });
@@ -77,4 +77,10 @@ test('Kreislauf: Jeder Paarmoment füllt das Bedürfnis, trainiert beide und bri
   for (const v of [-9, 0, m.ab - 1]) { reset(); Z.wirke({ paar: v }); assert.equal(s.xp.beziehung + s.pxp.aufmerksam, 0); }
   reset(); for (let i = 0; i < 20; i++) Z.wirke({ paar: 30 }); assert.equal(s.pxp.aufmerksam, m.erProTag, 'Schritt für Schritt'); let tage = 1; while (Z.level('partner:aufmerksam') < 10) { s.tag = Z.tagLeer(); tage++; for (let i = 0; i < 5; i++) Z.wirke({ paar: 9 }); } assert.ok(tage > 8 && tage <= 15, `Level 10 nach ${tage} Tagen`);
   for (const e of [...D.gesten, ...D.ueberraschungen, ...D.ueberraschungen.filter((u) => u.panne).map((u) => u.panne), ...kniffe.filter((k) => k.partner)].map((x) => x.effekt)) assert.ok(e.paar >= m.ab, JSON.stringify(e));
+});
+
+test('Ausflüge erscheinen erst, wenn der Skill entdeckt und hoch genug ist', async () => {
+  const { default: ausfluege } = await import('../daten/ausfluege.js');
+  for (const a of ausfluege) { const s = neu(), [k, n] = a.braucht; s.bekannt = [k]; s.xp[k] = cfg.levelXp[n - 1]; assert.ok(Z.ausflugFrei(a), a.name); if (n < 2) continue;
+    s.xp[k] = cfg.levelXp[n - 2]; assert.ok(!Z.ausflugFrei(a), `${a.name}: Level zu niedrig`); s.xp[k] = cfg.levelXp[n - 1]; s.bekannt = []; assert.ok(!Z.ausflugFrei(a), `${a.name}: Skill unbekannt`); }
 });

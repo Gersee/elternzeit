@@ -16,7 +16,7 @@ export const geburt = { titel: 'Willkommen!', gross: '{baby} ist da.', sprueche:
   editor: { titel: 'Und das ist Nummer zwei', text: 'Name und Aussehen: eure Sache. Alles andere entscheidet das Kind.' }, editorDrittes: { titel: 'Und das ist Nummer drei', text: 'Die Namen werden knapp. Die Hände auch.' },
   rolle: { titel: '{kind} ist jetzt …', text: '{kind} beugt sich über das Bettchen, atmet sehr laut und sagt: „Das ist MEINS.“ Ab heute ist {kind} …', optionen: ['… eine große Schwester', '… ein großer Bruder'] },
   hinweisTitel: 'Ab jetzt wird gezählt', hinweise: ['Jedes Kind hat eigene Bedürfnisse, ein eigenes Bett und einen eigenen Kopf. Oben links siehst du alle.', 'Sprich {partner} an, um euch aufzuteilen. Am Spielteppich förderst du, wie gut sich die Kinder verstehen.'],
-  nachtrag: { titel: 'Alle Kinder sind jetzt gleich wichtig', text: 'Neu: Jedes Kind hat eigene Bedürfnisse, geht selbst in die Kita und lässt sich endlich ins Bett bringen. Und du darfst Namen und Aussehen selbst bestimmen. Jetzt gleich?', ja: 'Ja, zeig mir alle', nein: 'So lassen' } };
+  nachtrag: { titel: 'Darf ich vorstellen?', text: 'Neu: Jedes Kind hat eigene Bedürfnisse, geht selbst in die Kita und lässt sich endlich ins Bett bringen. Und du darfst Namen und Aussehen selbst bestimmen. Jetzt gleich?', ja: 'Ja, zeig mir alle', nein: 'So lassen' } };
 // Morgens, solange das Kind unterwegs ist
 export const unterwegs = [
   'Der Bauch wächst. {kind} redet mit ihm und wartet auf Antwort.',

@@ -256,6 +256,8 @@ export function stand(xp) {
 export const xpVon = (id, s = G.S) => { const [t, k] = topf(id, s); return t[k] || 0; };
 export const skillStand = (id) => stand(xpVon(id));
 export const bekannt = (id) => id.includes(':') || G.S.bekannt.includes(id);
+// Ausflüge aus daten/ausfluege.js: erst wählbar, wenn der verlangte Skill entdeckt und hoch genug ist
+export const ausflugFrei = ({ braucht: [s, n] }) => n <= 1 || bekannt(s) && level(s) >= n;
 export const skillDaten = (id) => topf(id)[2][topf(id)[1]];
 // Punkte gutschreiben. Ein Gewinn hebt höchstens um ein Level: Nach 3 kommt immer 4.
 // Jeder Aufstieg landet in G.aufstiege und wird gezeigt, sobald kein Dialog mehr offen ist.
