@@ -3,8 +3,7 @@ export default {
   tagBeginn: 6 * 60,          // 06:00
   bettzeitAb: 18.5 * 60,      // ab dann zählt "Ins Bett bringen" als Nachtruhe
   tagEnde: 23 * 60,           // 23:00, dann fallen die Augen zu
-  startgeld: 120,
-  kindergeld: 34,             // gibt es jeden neuen Tag
+  startgeld: 120,             // Geld ruht seit 1.19.0: Der Wert bleibt im Spielstand, wird aber weder gezeigt noch verändert
 
   // Wie schnell das ganze Spiel läuft: Uhr, Figuren, Autos und Schauplätze zugleich. Minispiele haben ihre eigene Zeit.
   // Die Schlüssel (gemuetlich, normal, schnell) stehen in gespeicherten Einstellungen, nur Name und Faktor ändern.
@@ -23,7 +22,6 @@ export default {
   // Vorräte zu Beginn und nach einem Einkauf
   vorratStart: { windeln: 5, tuecher: 4, essen: 4 },
   vorratEinkauf: { windeln: 8, tuecher: 8, essen: 7 },
-  einkaufKosten: 28,
 
   // Proben: 55 % bei gleichem Level, 12 % pro Level Unterschied
   probe: { basis: 0.55, proLevel: 0.12, min: 0.08, max: 0.95 },

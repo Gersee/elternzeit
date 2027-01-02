@@ -78,7 +78,7 @@ export default [
   { id: 'g_verkauf', titel: '{gross} möchte {klein} verkaufen', ausloeser: 'zeit', vorrat: true, ab: 9, bis: 13, um: '15:45', zweit: true, szenen: {
     start: { text: 'Am Gartenzaun steht ein Schild: „{klein}. 2 Euro. Fast neu.“ {gross} sitzt daneben mit einer Kasse. Frau Petersen hat schon das Portemonnaie in der Hand.', optionen: [
       { text: 'Selbst mitbieten', probe: ['verhandeln', 5], dann: 'gekauft', sonst: 'auktion' }, { text: 'Die Garantiebedingungen vorlesen', probe: ['buerokratie', 4], dann: 'garantie', sonst: 'auktion' } ] },
-    gekauft: { text: 'Für 2 Euro 50 und ein Eis geht {klein} an dich. {gross} zählt das Geld und schluckt. „Kann man auch zurückkaufen?“ Kann man.', effekt: { geld: -3, naehe: 30, ruhe: 10 }, ende: 'gut' },
+    gekauft: { text: 'Für 2 Euro 50 und ein Eis geht {klein} an dich. {gross} zählt das Geld und schluckt. „Kann man auch zurückkaufen?“ Kann man.', effekt: { naehe: 30, ruhe: 10 }, ende: 'gut' },
     garantie: { text: '„Keine Rücknahme, auch nicht an Geburtstagen.“ {gross} klappt langsam das Schild zu. {klein} bleibt im Sortiment.', effekt: { naehe: 15, ruhe: 12 }, ende: 'gut' },
     auktion: { text: 'Herr Yilmaz bietet drei Euro. Frau Petersen vier. {klein} bietet auch, mit einem Blatt. Du brauchst eine Weile, um das wieder einzufangen.', effekt: { ruhe: -8, freunde: 10, zeit: 25 }, ende: 'schlecht' } } },
 

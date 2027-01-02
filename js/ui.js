@@ -51,7 +51,7 @@ function familienschild() {
 }
 export function hudNeu(ziel) {
   const S = G.S; if (!S) return;
-  $('uhr').textContent = uhr(S.min); $('tag').textContent = G.kapitel.fest ? G.kapitel.titel : G.kapitel.alter; $('geld').textContent = `${Math.round(S.geld)} €`;
+  $('uhr').textContent = uhr(S.min); $('tag').textContent = G.kapitel.fest ? G.kapitel.titel : G.kapitel.alter;
   for (const k in messer) { const v = S.b[k], [m, b] = messer[k]; b.style.width = v + '%'; m.className = 'mess' + (v < 25 ? ' tief' : v < 50 ? ' mittel' : ''); m.setAttribute('aria-valuenow', Math.round(v)); }
   const box = $('kindleiste'); box.hidden = !!G.schau; $('plan').hidden = !!G.schau; $('herz').hidden = !!G.schau; $('herz').style.setProperty('--v', S.herz + '%'); $('herz').classList.toggle('not', S.herz < 25); $('herz').title = `Herz ${Math.round(S.herz)}`;
   const alle = kinder(), bau = alle.map((q) => q.name + q.stufe).join() + G.kapitel.titel;

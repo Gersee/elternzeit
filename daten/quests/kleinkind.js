@@ -47,7 +47,7 @@ export default [
     sauber: { text: 'Die Ärztin sieht das glänzende Wartezimmer und schreibt dir ein Rezept: für dich, eine Tafel Nussschokolade, einzunehmen sofort.', effekt: { ruhe: 12, tuecher: -2, zeit: 30, xp: { medizin: 3 } }, ende: 'gut' },
     vorne: { text: '„Das ist ein Infekt.“ „Kann man was machen?“ „Warten.“ Neun Semester Medizin, und sie hat recht.', effekt: { ruhe: 4, zeit: 25, xp: { medizin: 2 } }, ende: 'gut' },
     drei: { text: 'Ihr kommt mit null Diagnosen und drei neuen Infekten nach Hause. Einer davon hat einen Namen, den die Ärztin googeln musste.', effekt: { ruhe: -12, schlaf: -8, zeit: 60, xp: { medizin: 2 } }, ende: 'schlecht' },
-    daheim: { text: 'Auf dem Sofa, unter der Decke, heißer kleiner Kopf auf deiner Brust. Die Arbeit kann warten. Sie wird es dir nie verzeihen.', effekt: { naehe: 50, ruhe: 6, geld: -10, zeit: 30 }, ende: 'gut' } } },
+    daheim: { text: 'Auf dem Sofa, unter der Decke, heißer kleiner Kopf auf deiner Brust. Die Arbeit kann warten. Sie wird es dir nie verzeihen.', effekt: { naehe: 50, ruhe: 6, zeit: 30 }, ende: 'gut' } } },
 
   { id: 'medizin_geben', titel: 'Drei Milliliter', ausloeser: 'zeit', vorrat: true, ab: 5, bis: 9, um: '17:00', szenen: {
     start: { text: 'Drei Milliliter Saft, Geschmack „Erdbeere“. {kind} presst die Lippen zusammen. Du hast zwei Hände. Es hat gefühlt neun.', optionen: [
@@ -88,9 +88,9 @@ export default [
     start: { text: 'Zettel an der Kitatür, Foto im Chat, seit sechs Wochen bekannt: HEUTE GESCHLOSSEN. Du hast in 30 Minuten eine Videokonferenz.', optionen: [
       { text: 'Kind als „neue Praktikumskraft“ vorstellen', probe: ['charme', 4], dann: 'praktikum', sonst: 'bagger' },
       { text: '„Kamera ist kaputt, Mikro auch, ich höre nur zu“', probe: ['ausreden', 3], dann: 'stumm', sonst: 'bagger' } ] },
-    praktikum: { text: '{kind} sagt zum Quartalsbericht: „Das ist langweilig.“ Der Vorstand nickt. Das Projekt wird gestrichen. Alle sind dankbar.', effekt: { geld: 60, ich: 12, zeit: 40 }, ende: 'gut' },
-    stumm: { text: 'Du kochst, wischst und nickst. Am Ende bekommst du ein Lob für deine konzentrierte Zurückhaltung.', effekt: { geld: 35, hunger: 20, zeit: 40 }, ende: 'gut' },
-    bagger: { text: 'Mikro war an. 14 Kolleginnen und Kollegen kennen jetzt die Umstände auf eurer Toilette. In Echtzeit.', effekt: { geld: 15, ruhe: -14, zeit: 40 }, ende: 'schlecht' } } },
+    praktikum: { text: '{kind} sagt zum Quartalsbericht: „Das ist langweilig.“ Der Vorstand nickt. Das Projekt wird gestrichen. Alle sind dankbar.', effekt: { ich: 12, zeit: 40 }, ende: 'gut' },
+    stumm: { text: 'Du kochst, wischst und nickst. Am Ende bekommst du ein Lob für deine konzentrierte Zurückhaltung.', effekt: { ich: 8, hunger: 20, zeit: 40 }, ende: 'gut' },
+    bagger: { text: 'Mikro war an. 14 Kolleginnen und Kollegen kennen jetzt die Umstände auf eurer Toilette. In Echtzeit.', effekt: { ruhe: -14, zeit: 40 }, ende: 'schlecht' } } },
 
   { id: 'jetzt_sofort', titel: 'Muss mal', ausloeser: 'aktion:spielplatz', vorrat: true, ab: 8, bis: 10, um: '10:00', szenen: {
     start: { text: '„Muss mal.“ Ihr seid auf dem Spielplatz. Vor zwei Minuten musste es noch nicht. Verbleibende Zeit: etwa vierzig Sekunden.', effekt: { windel: -80 }, optionen: [
@@ -99,7 +99,7 @@ export default [
     busch: { text: 'Niemand hat etwas gesehen. Außer einem Dackel. Der Dackel nickt anerkennend.', effekt: { windel: 95, xp: { improvisation: 2 } }, ende: 'gut' },
     lauf: { gehe: 'cafe', hinweis: 'SCHNELL! Zur Toilette im Café', dann: 'schluessel' },
     schluessel: { text: '„Toilette nur für Gäste. Der Schlüssel hängt an der Kuhglocke.“ Dein Kind tanzt. Es ist kein Freudentanz.', optionen: [
-      { text: '„Einen Espresso. Und alles, was Sie wollen.“', dann: 'geschafft', effekt: { geld: -4 } },
+      { text: '„Einen Espresso. Und alles, was Sie wollen.“', dann: 'geschafft', effekt: { ruhe: -3 } },
       { text: 'Das Kind sprechen lassen', probe: ['charme', 3], dann: 'geschafft', sonst: 'nass' } ] },
     geschafft: { text: 'Geschafft. Von innen klingt es wie ein Gebirgsbach. Applaus aus dem Gastraum.', effekt: { windel: 95, ruhe: 10, ich: 5 }, ende: 'gut' },
     nass: { text: 'Zu spät. Deine Jacke ist nun ein Rock. {kind} findet ihn „schick“ und behält ihn.', effekt: { windel: 70, ruhe: -8, xp: { nerven: 2 } }, ende: 'schlecht' } } },

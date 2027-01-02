@@ -615,9 +615,9 @@ Alle 3 bis 5 Tage kündigt sich morgens eine an. Jede Etappe lässt sich mit ein
 | **Einmal warm essen** | Heute isst du, solange es dampft. Im Sitzen. Mit Besteck. Mit deinem EIGENEN Besteck. | 1 Jahr bis fast 6 Jahre, bis 20:30 Uhr | 1. Kochen (4), Multitasking (4), Einhändigkeit (4)<br>2. Eisenmagen (4), Fangreflex (4), Kind: Selber machen (4) | je ein Level: Kochen und Einhändigkeit<br>Me-Time +30, Ruhe +25, Schlaf +10 |
 | **Heute wird geschlafen** | Zwanzig Minuten Mittagsschlaf. Auf dem Sofa. Mit Decke. Alle Ratgeber empfehlen es. | 14 Tage bis 2½ Jahre, bis 18:00 Uhr | 1. Rausschleichen (4), Geschichten erfinden (4), Improvisation (3)<br>2. Sekundenschlaf (4), Nerven aus Stahl (5), Glück (4) | je ein Level: Sekundenschlaf und Elternradar<br>Schlaf +50, Ruhe +20 |
 | **Ein ganzes Kapitel** | Heute liest du. Ein Buch. Ohne Klappen, ohne Knopf, der muht. | 10 Monate bis fast 6 Jahre, bis 22:00 Uhr | 1. Geschichten erfinden (5), Ablenken (4), Kreative Wahrheit (4)<br>2. Sekundenschlaf (4), Haltung bewahren (4), Nerven aus Stahl (4) | je ein Level: Nerven aus Stahl und Gefährliches Halbwissen<br>Me-Time +45, Ruhe +15, Partnerschaft +8<br>Zu zweit bleiben +1, Partner: Denkt an dich +1 |
-| **Das Paket muss weg** | Letzter Tag für die Rücksendung. Die Schuhe passen nicht. Sie passten auch vor 29 Tagen schon nicht. | 6 Monate bis fast 6 Jahre, bis 18:00 Uhr | 1. Verhandeln (4), Basteln (4), Geschichten erfinden (4)<br>2. Machtbürokratie (5), Charme (4), Spürnase (4) | je ein Level: Machtbürokratie und Improvisation<br>Geld +40 €, Ruhe +25, Me-Time +15 |
+| **Das Paket muss weg** | Letzter Tag für die Rücksendung. Die Schuhe passen nicht. Sie passten auch vor 29 Tagen schon nicht. | 6 Monate bis fast 6 Jahre, bis 18:00 Uhr | 1. Verhandeln (4), Basteln (4), Geschichten erfinden (4)<br>2. Machtbürokratie (5), Charme (4), Spürnase (4) | je ein Level: Machtbürokratie und Improvisation<br>Ruhe +25, Me-Time +15 |
 | **Ab heute wieder Sport** | Eine Runde um den Teich. Joggen! Du hast die Schuhe gefunden. Es wohnte nur eine Spinne darin. | 10 Monate bis fast 6 Jahre, bis 20:30 Uhr | 1. Einhändigkeit (4), Ablenken (4), Haltung bewahren (4)<br>2. Fangreflex (4), Charme (4), Nerven aus Stahl (5) | je ein Level: Fangreflex und Nerven aus Stahl<br>Me-Time +35, Ruhe +25, Abwechslung +50 |
-| **Ein Anruf in Ruhe** | Du musst die Versicherung anrufen. Ein Anruf, vier Minuten. Steht seit März auf dem Zettel. Auf welchem März, steht nicht dabei. | 10 Monate bis fast 6 Jahre, bis 17:00 Uhr | 1. Elternradar (4), Multitasking (4), Improvisation (4)<br>2. Machtbürokratie (5), Haltung bewahren (4), Charme (4) | je ein Level: Machtbürokratie und Elternradar<br>Ruhe +30, Geld +30 €, Me-Time +20 |
+| **Ein Anruf in Ruhe** | Du musst die Versicherung anrufen. Ein Anruf, vier Minuten. Steht seit März auf dem Zettel. Auf welchem März, steht nicht dabei. | 10 Monate bis fast 6 Jahre, bis 17:00 Uhr | 1. Elternradar (4), Multitasking (4), Improvisation (4)<br>2. Machtbürokratie (5), Haltung bewahren (4), Charme (4) | je ein Level: Machtbürokratie und Elternradar<br>Ruhe +30, Me-Time +20 |
 | **Sauber bis zum Abend** | Du trägst heute das gute Oberteil. Das WEISSE. [Partner] kommt um fünf. Bis dahin bleibt es weiß. | 1 Jahr bis fast 6 Jahre, bis 21:30 Uhr | 1. Fangreflex (4), Eisenmagen (3), Improvisation (4)<br>2. Fangreflex (5), Fleckenkunde (4), Haltung bewahren (4)<br>3. Einhändigkeit (5), Glück (4), Ablenken (4) | je ein Level: Fleckenkunde und Fangreflex<br>Partnerschaft +35, Me-Time +25, Ruhe +15<br>Zu zweit bleiben +3, Partner: Denkt an dich +2 |
 
 **Welche kommt?** Je höher deine Level in diesen Skills, desto eher wird die Tagesquest ausgelost:
@@ -835,8 +835,8 @@ Zwei dieser Auswege werden jeweils ausgelost, dazu kommt ein allgemeiner. Allgem
 | Hinlegen | 45 Minuten | Schlaf +24, Ruhe +6 | ja |
 | Baden | 45 Minuten | Me-Time +30, Ruhe +10 | ja |
 | Allein um den Teich | 30 Minuten | Me-Time +16, Ruhe +18 | ja |
-| Freunde treffen | 45 Minuten | Freunde +34, Me-Time +10, Geld −12 € | ja |
-| Arbeiten | 60 Minuten | Geld +38 €, Ruhe −3 | ja |
+| Freunde treffen | 45 Minuten | Freunde +34, Me-Time +10 | ja |
+| Arbeiten | 60 Minuten | Me-Time +14, Ruhe −3 | ja |
 | Zeit zu zweit | 45 Minuten | Partnerschaft +30, Ruhe +6 | ja |
 
 **Alltagskniffe** erscheinen erst ab dem nötigen Level. Jedes weitere Level erhöht die Chance auf ein Meisterstück mit anderthalbfacher Wirkung. Der Skill selbst steigt um 1:
@@ -844,19 +844,19 @@ Zwei dieser Auswege werden jeweils ausgelost, dazu kommt ein allgemeiner. Allgem
 | Kniff | Nötig | Alter | Wirkung | Steigt zusätzlich |
 | --- | --- | --- | --- | --- |
 | Zwei Tassen zubereiten | Heißgetränke ab Level 3 | immer | Partnerschaft +11, Ruhe +6, Schlaf +4 | Zu zweit bleiben +1, Partner: Denkt an dich +1 |
-| Vorkochen für schlechte Zeiten | Kochen ab Level 4 | immer | Essen +4, Geld −8 €, Ruhe +5 | – |
+| Vorkochen für schlechte Zeiten | Kochen ab Level 4 | immer | Essen +4, Ruhe +5 | – |
 | Alle essen dasselbe. Gemeinsam | Kochen ab Level 7 | ab 1 Jahr | Hunger +60, Nähe +20, Partnerschaft +12, Essen −1 | Kind: Probieren +2, Zu zweit bleiben +2, Partner: Denkt an dich +1 |
 | Zusammen über den Teich brüllen | Deeskalation ab Level 4 | ab 1½ Jahre | Nähe +26, Ruhe +10 | Kind: Geduld +1 |
 | Kuschelnest bauen | Beruhigen ab Level 4 | immer | Nähe +45, Ruhe +8, Schlaf +4 | – |
-| In die Sofaritze greifen | Spürnase ab Level 4 | immer | Geld +6 €, Feuchttücher +1, Me-Time +4 | – |
+| In die Sofaritze greifen | Spürnase ab Level 4 | immer | Feuchttücher +1, Me-Time +8 | – |
 | Aus dem Karton wird eine Rakete | Basteln ab Level 4 | ab 1 Jahr | Abwechslung +45, Nähe +15, Me-Time +5 | Kind: Geduld +1 |
 | Spielzeugsprechstunde | Reparieren ab Level 4 | ab 1 Jahr | Abwechslung +28, Nähe +15, Me-Time +8 | Kind: Selber machen +2 |
 | Drei Minuten auf dem Wannenrand | Nerven aus Stahl ab Level 4 | immer | Ruhe +13 | – |
-| Den Antrag auf dem Klo ausfüllen | Machtbürokratie ab Level 4 | ab 3 Monate | Geld +28 €, Ruhe −2, Me-Time +4 | – |
+| Den Antrag auf dem Klo ausfüllen | Machtbürokratie ab Level 4 | ab 3 Monate | Ruhe +6, Me-Time +8 | – |
 | Eine Geschichte aus dem Hut ziehen | Geschichten erfinden ab Level 4 | ab 10 Monate | Nähe +30, Abwechslung +18, Ruhe +5 | Kind: Geduld +1 |
 | Dich kurz dazulegen | Sekundenschlaf ab Level 4 | immer | Schlaf +13, Nähe +15 | – |
 | Kitzelpause auf dem Wickeltisch | Wickeln ab Level 5 | 14 Tage bis 1½ Jahre | Nähe +32, Ruhe +6 | – |
-| Plaudern am Stammplatz | Charme ab Level 4 | immer | Freunde +15, Me-Time +5, Geld −4 € | – |
+| Plaudern am Stammplatz | Charme ab Level 4 | immer | Freunde +15, Me-Time +5 | – |
 | Die Wickeltasche neu packen | Logistik ab Level 4 | immer | Ruhe +9, Windeln +1, Feuchttücher +2 | – |
 | Vortrag über Enten | Gefährliches Halbwissen ab Level 4 | ab 10 Monate | Abwechslung +35, Nähe +12, Me-Time +5 | – |
 | Farben suchen an der Kasse | Ablenken ab Level 4 | ab 10 Monate | Abwechslung +22, Nähe +10, Ruhe +4 | Kind: Geduld +1 |
@@ -864,15 +864,15 @@ Zwei dieser Auswege werden jeweils ausgelost, dazu kommt ein allgemeiner. Allgem
 
 **Ausflüge** mit dem Familienauto:
 
-| Ausflug | Nötig | Alter | Kosten | Schauplatz |
-| --- | --- | --- | --- | --- |
-| Eine Runde um den Block, bis es schläft | – | ab 3 Monate | 6 € | Autofahrt |
-| Großer Abenteuerspielplatz | Nerven aus Stahl ab Level 2 | ab 1 Jahr | kostenlos | Spielplatz |
-| Puppentheater | Charme ab Level 3 | ab 1 Jahr | 12 € | Puppentheater |
-| Zoo, mit Autofahrt | Logistik ab Level 3 | ab 1 Jahr | 32 € | Autofahrt, Zoo |
-| Baggersee („Strand“) | Logistik ab Level 5 | ab 1½ Jahre | 10 € | Autofahrt, Am Strand |
-| Jonas und Kim überraschen | Charme ab Level 4 | ab 1½ Jahre | 8 € | Bei Jonas und Kim |
-| Schwimmbad, nur am Schwimmbadtag | – | ab 4 Jahre | 14 € | Schwimmbad |
+| Ausflug | Nötig | Alter | Schauplatz |
+| --- | --- | --- | --- |
+| Eine Runde um den Block, bis es schläft | – | ab 3 Monate | Autofahrt |
+| Großer Abenteuerspielplatz | Nerven aus Stahl ab Level 2 | ab 1 Jahr | Spielplatz |
+| Puppentheater | Charme ab Level 3 | ab 1 Jahr | Puppentheater |
+| Zoo, mit Autofahrt | Logistik ab Level 3 | ab 1 Jahr | Autofahrt, Zoo |
+| Baggersee („Strand“) | Logistik ab Level 5 | ab 1½ Jahre | Autofahrt, Am Strand |
+| Jonas und Kim überraschen | Charme ab Level 4 | ab 1½ Jahre | Bei Jonas und Kim |
+| Schwimmbad, nur am Schwimmbadtag | – | ab 4 Jahre | Schwimmbad |
 
 ## Partner
 
@@ -911,7 +911,7 @@ Zwei dieser Auswege werden jeweils ausgelost, dazu kommt ein allgemeiner. Allgem
 | Ein Bad, nur für dich | 4 | Me-Time +18, Ruhe +14, Schlaf +4, Partnerschaft +9 | Zu zweit bleiben +1, Partner: Denkt an dich +1 |
 | „Hab ich schon erledigt“ | 5 | Ruhe +20, Partnerschaft +14 | Zu zweit bleiben +2, Partner: Denkt an dich +1 |
 | „[Kind] und ich machen heute einen Ausflug“ | 5 | Partnerschaft +9, Ruhe +8, Me-Time +6 | Zu zweit bleiben +1, Partner: Denkt an dich +1 |
-| „Ich habe einen Babysitter besorgt“ | 4 | Partnerschaft +36, Me-Time +12, Ruhe +14, Geld −35 € | Zu zweit bleiben +3, Partner: Denkt an dich +2 |
+| „Ich habe einen Babysitter besorgt“ | 4 | Partnerschaft +36, Me-Time +12, Ruhe +14 | Zu zweit bleiben +3, Partner: Denkt an dich +2 |
 | Ein Paket, und drauf steht dein Name | 6 | Partnerschaft +24, Me-Time +10, Ruhe +8 | Zu zweit bleiben +2, Partner: Denkt an dich +2 |
 | Eine Nackenmassage. Einfach so | 6 | Ruhe +24, Schlaf +6, Me-Time +8, Partnerschaft +18 | Zu zweit bleiben +2, Partner: Denkt an dich +1 |
 | Ein Gutschein ohne Kleingedrucktes | 7 | Me-Time +16, Ruhe +10, Partnerschaft +12 | Zu zweit bleiben +2, Partner: Denkt an dich +1 |

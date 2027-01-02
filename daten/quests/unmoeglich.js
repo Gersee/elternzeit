@@ -22,11 +22,11 @@ export default [
       { text: 'Den Deckel aufmachen. Mit bloßen Händen.', probe: ['einbruch', 5], absurd: true, dann: 'deckel', sonst: 'klemmt' },
       { text: '„Der wohnt jetzt bei den Enten“', probe: ['erzaehlen', 5], dann: 'enten', sonst: 'tiefer' } ] },
     geangelt: { text: 'Er hängt! Er HÄNGT! Sechs Passanten jubeln. Du kochst ihn zu Hause elf Minuten aus und dann zur Sicherheit noch mal dich.', effekt: { naehe: 55, ich: 14, freunde: 8, zeit: 20 }, ende: 'gut' },
-    deckel: { text: 'Du steigst hinab. Du steigst hinauf, mit Schnuller, zwei Tennisbällen und einem Ehering. Den Ring bekommt sein Besitzer zurück. Er hatte ihn neun Jahre lang gesucht, und seine Ausrede war schlechter.', effekt: { naehe: 50, geld: 50, freunde: 12, zeit: 35, merke: 'kanal' }, ende: 'gut' },
+    deckel: { text: 'Du steigst hinab. Du steigst hinauf, mit Schnuller, zwei Tennisbällen und einem Ehering. Den Ring bekommt sein Besitzer zurück. Er hatte ihn neun Jahre lang gesucht, und seine Ausrede war schlechter.', effekt: { naehe: 50, freunde: 12, zeit: 35, merke: 'kanal' }, ende: 'gut' },
     enten: { text: 'Die Entenmutter hat sieben Küken und hatte bisher keinen Schnuller. {kind} überlegt lange. Dann winkt es in den Gully. Ihr winkt jetzt jeden Tag.', effekt: { naehe: 40, ruhe: 14, kxp: { mut: 2 } }, ende: 'gut' },
     klemmt: { text: 'Der Deckel bewegt sich nicht. Dein Finger auch nicht mehr. Du liegst auf der Straße und bist jetzt selbst ein Notfall.', optionen: [
       { text: 'Die Feuerwehr rufen', dann: 'feuerwehr' }, { text: 'Seife aus der Wickeltasche', probe: ['improvisation', 4], dann: 'seife', sonst: 'feuerwehr' } ] },
-    feuerwehr: { text: 'Ein Löschzug, acht Leute, ein Finger. {kind} darf die Sirene anmachen. Der Schnuller ist vergessen. Alles ist vergessen. Der schönste Tag in {kind}s Leben bisher.', effekt: { naehe: 50, luft: 50, ich: -4, geld: -25, zeit: 45 }, ende: 'gut' },
+    feuerwehr: { text: 'Ein Löschzug, acht Leute, ein Finger. {kind} darf die Sirene anmachen. Der Schnuller ist vergessen. Alles ist vergessen. Der schönste Tag in {kind}s Leben bisher.', effekt: { naehe: 50, luft: 50, ich: -4, zeit: 45 }, ende: 'gut' },
     seife: { text: 'Flutsch. Der Finger ist frei, die Seife ist weg. Sie liegt neben dem Schnuller. Dort unten entsteht langsam ein Haushalt.', effekt: { ruhe: -4, zeit: 20, naehe: 15 }, ende: 'egal' },
     tiefer: { text: 'Ein leises „Blupp“. Ihr schaut dem Schnuller nach. {kind} hält deinen Finger fest. Ersatzweise. Eine Viertelstunde lang.', effekt: { ruhe: -8, naehe: 20, zeit: 15 }, ende: 'schlecht' } } },
 
@@ -87,7 +87,7 @@ export default [
       { text: 'Klettern. Du warst mal sechzehn.', probe: ['glueck', 5], dann: 'held', sonst: 'fest' },
       { text: 'Eine Ente bestechen', probe: ['charme', 7], absurd: true, dann: 'ente', sonst: 'fest' } ] },
     held: { text: 'Du hast ihn! Du sitzt auf zwei Metern Höhe, einen Ballon im Arm, und siehst über die ganze Stadt. Kurz bist du wirklich wieder sechzehn. Dann kommt die Frage, wie man runterkommt.', effekt: { naehe: 60, ich: 20, luft: 40, zeit: 25 }, ende: 'gut' },
-    ente: { text: 'Niemand wird dir je glauben, was dann geschah. Die Ente flog auf. Die Ente kam zurück. Du hast jetzt Schulden bei einer Ente.', effekt: { naehe: 60, ruhe: 10, luft: 40, geld: -3 }, ende: 'gut' },
+    ente: { text: 'Niemand wird dir je glauben, was dann geschah. Die Ente flog auf. Die Ente kam zurück. Du hast jetzt Schulden bei einer Ente.', effekt: { naehe: 60, ruhe: 10, luft: 40 }, ende: 'gut' },
     fest: { text: 'PENG. Stille. Du sitzt im Baum, mit einem roten Fetzen. {kind}, ganz ruhig: „Jetzt ist er klein genug für die Hosentasche.“ Und steckt Günther ein.', effekt: { naehe: 35, ruhe: -6, luft: 40, zeit: 25 }, ende: 'egal' } } },
 
   { id: 'umkehren', titel: 'Dreh um', satz: '„Wo ist Herr Möhrle? DREH UM.“', icon: 'hase', ausloeser: 'zeit', vorrat: true, unmoeglich: true, ab: 7, bis: 11, um: '09:00', spaet: '16:00', szenen: {
@@ -100,12 +100,12 @@ export default [
       { text: 'Frau Schröder von nebenan telefonisch beim Einbruch anleiten', probe: ['einbruch', 4], absurd: true, dann: 'schroeder', sonst: 'vase' },
       { text: 'Herr Möhrle hat einen Auftrag: Haus bewachen', probe: ['erzaehlen', 6], dann: 'wache', sonst: 'nacht' },
       { text: 'Im Strandladen einen „Doppelgänger“ kaufen', probe: ['ausreden', 7], dann: 'kevin', sonst: 'nacht' } ] },
-    zurueck: { text: 'Eine Stunde zurück. Der Hase bekommt einen eigenen Gurt. Dann wieder eine Stunde hin.', effekt: { zeit: 120, geld: -60, schlaf: -14 }, optionen: [{ text: 'Und los. Noch mal.', schauplatz: 'autofahrt', dann: 'irre', sonst: 'irre' }] },
+    zurueck: { text: 'Eine Stunde zurück. Der Hase bekommt einen eigenen Gurt. Dann wieder eine Stunde hin.', effekt: { zeit: 120, ruhe: -6, schlaf: -14 }, optionen: [{ text: 'Und los. Noch mal.', schauplatz: 'autofahrt', dann: 'irre', sonst: 'irre' }] },
     irre: { text: 'Ihr habt vom Meer genau 40 Minuten gesehen. {kind} saß darin, mit Hase, bis zum Bauch im Glück. Im Auto sagt es: „Das war der schönste Urlaub.“ Du glaubst es ihm. Du würdest es wieder tun. Du bist nicht ganz gesund.', effekt: { zeit: 40, naehe: 100, ruhe: 10, paar: 16, ich: 10, merke: 'umgedreht' }, ende: 'gut' },
-    schroeder: { text: '„Und jetzt die Haarnadel nach LINKS, Frau Schröder.“ Klick. Sie ist 78 und kichert wie ein Teenager. Herr Möhrle kommt per Express. Frau Schröder hat seitdem ein neues Hobby.', effekt: { naehe: 75, geld: -19, ruhe: 14, xp: { einbruch: 4 }, merke: 'schroeder' }, ende: 'gut' },
-    vase: { text: 'Falsches Fenster. Falsches Haus. Frau Schröder sitzt auf der Wache und bestellt Grüße. Du telefonierst eine geschlagene Stunde. {kind} schläft derweil in {partner}s Pullover ein. Es riecht nach Zuhause, sagt es.', effekt: { zeit: 60, ruhe: -14, geld: -30, naehe: 40, xp: { einbruch: 2 } }, ende: 'schlecht' },
+    schroeder: { text: '„Und jetzt die Haarnadel nach LINKS, Frau Schröder.“ Klick. Sie ist 78 und kichert wie ein Teenager. Herr Möhrle kommt per Express. Frau Schröder hat seitdem ein neues Hobby.', effekt: { naehe: 75, ruhe: 14, xp: { einbruch: 4 }, merke: 'schroeder' }, ende: 'gut' },
+    vase: { text: 'Falsches Fenster. Falsches Haus. Frau Schröder sitzt auf der Wache und bestellt Grüße. Du telefonierst eine geschlagene Stunde. {kind} schläft derweil in {partner}s Pullover ein. Es riecht nach Zuhause, sagt es.', effekt: { zeit: 60, ruhe: -14, naehe: 40, xp: { einbruch: 2 } }, ende: 'schlecht' },
     wache: { text: 'Ihr ruft zu Hause an. Du gehst um die Ecke und bist Herr Möhrle: tiefe Stimme, knapper Lagebericht. „Keine Diebe. Ein Brokkoli. Erledigt.“ {kind} nickt zufrieden. Du machst das jetzt bei jedem Ausflug.', effekt: { naehe: 65, ruhe: 14, ich: 10, paar: 8 }, ende: 'gut' },
-    kevin: { text: '„Das ist Kevin. Der Cousin.“ {kind} prüft Kevin. Riecht an Kevin. Kevin darf bleiben. Zu Hause sitzen seitdem zwei Hasen auf dem Küchentisch. Du darfst jetzt ZWEI nicht vergessen.', effekt: { naehe: 60, geld: -24, ruhe: 10, merke: 'kevin' }, ende: 'gut' },
+    kevin: { text: '„Das ist Kevin. Der Cousin.“ {kind} prüft Kevin. Riecht an Kevin. Kevin darf bleiben. Zu Hause sitzen seitdem zwei Hasen auf dem Küchentisch. Du darfst jetzt ZWEI nicht vergessen.', effekt: { naehe: 60, ruhe: 10, merke: 'kevin' }, ende: 'gut' },
     nacht: { text: '„Das GLAUB ich dir nicht.“ Nach einer Stunde schläft {kind} endlich ein, quer über euch beiden. Das Meer rauscht. Ihr habt es noch nicht gesehen. Aber ihr hört es. Immerhin.', effekt: { zeit: 60, schlaf: -16, naehe: 50, paar: 6 }, ende: 'egal' } } },
 
   { id: 'schnee', titel: 'Schlittenfahren. Im Juli.', satz: '„Dann hol Schnee.“ Es ist Juli.', icon: 'schlitten', ausloeser: 'zeit', vorrat: true, unmoeglich: true, ab: 7, bis: 11, um: '11:00', szenen: {
@@ -113,14 +113,14 @@ export default [
       { text: 'Der Supermarkt hat Eis. Viel Eis.', absurd: true, dann: 'weg' },
       { text: 'Alle Kopfkissen aufschneiden', probe: ['haltung', 5], absurd: true, dann: 'federn', sonst: 'reifen' },
       { text: 'Den Schlitten mit Schmierseife auf die Wiese stellen', probe: ['improvisation', 5], absurd: true, dann: 'seife', sonst: 'reifen' } ] },
-    federn: { text: 'Es schneit im Wohnzimmer. {kind} macht einen Schneeengel. {partner} kommt heim, stellt die Tasche ab, sagt nichts und legt sich daneben. Ihr findet noch zur Einschulung Federn. Jede ist es wert.', effekt: { naehe: 60, paar: 16, ich: 10, geld: -20, zeit: 30 }, ende: 'gut' },
+    federn: { text: 'Es schneit im Wohnzimmer. {kind} macht einen Schneeengel. {partner} kommt heim, stellt die Tasche ab, sagt nichts und legt sich daneben. Ihr findet noch zur Einschulung Federn. Jede ist es wert.', effekt: { naehe: 60, paar: 16, ich: 10, zeit: 30 }, ende: 'gut' },
     seife: { text: 'Schlitten, Seife, Hang. Physik macht den Rest. Kurz darauf stehen 14 Nachbarskinder Schlange, dazu drei Väter in Badehose.', effekt: { luft: 70, naehe: 40, freunde: 18, zeit: 50 }, ende: 'gut' },
     weg: { gehe: 'supermarkt', hinweis: 'Zur Fischtheke. Wegen Schnee.', dann: 'fisch' },
     fisch: { text: 'Der Mann an der Fischtheke schaut dich an. Den Schlitten. {kind} im Skianzug. Den Lachs. „Wie viel Schnee darf es denn sein?“', optionen: [
       { text: '„Einen Hang, bitte.“', probe: ['charme', 5], dann: 'hang', sonst: 'eiswuerfel' },
       { text: 'Um die Tageszeit handeln: Nach Ladenschluss ist es eh Abfall', probe: ['verhandeln', 5], dann: 'hang', sonst: 'eiswuerfel' } ] },
     hang: { text: '80 Kilo Fischeis auf dem Parkplatz. Ein Hang von 1,20 Metern. {kind} fährt elfmal. Es riecht nach Kabeljau und nach Freiheit.', effekt: { luft: 70, naehe: 55, freunde: 12, ich: 12, zeit: 40, windel: -20 }, ende: 'gut' },
-    eiswuerfel: { text: 'Ein Beutel Eiswürfel. {kind} setzt sich drauf, im Skianzug, sehr würdevoll. „Langsam“, sagt es. Aber es fährt. Irgendwie fährt es.', effekt: { naehe: 30, luft: 25, geld: -3, ruhe: -3, zeit: 30 }, ende: 'egal' },
+    eiswuerfel: { text: 'Ein Beutel Eiswürfel. {kind} setzt sich drauf, im Skianzug, sehr würdevoll. „Langsam“, sagt es. Aber es fährt. Irgendwie fährt es.', effekt: { naehe: 30, luft: 25, ruhe: -3, zeit: 30 }, ende: 'egal' },
     reifen: { text: 'Der Schlitten steht. Im Hochsommer. {kind} sitzt drauf und wartet auf den Winter. Nach einer halben Stunde bringst du etwas zu essen raus.', effekt: { ruhe: -9, naehe: 10, luft: 20, zeit: 30 }, ende: 'schlecht' } } },
 
   { id: 'rathausdach', titel: 'Der Elefant kann fliegen', satz: '„Hol ihn runter.“ Vom Rathausdach.', icon: 'elefant', ausloeser: 'aktion:spielplatz', vorrat: true, unmoeglich: true, ab: 8, bis: 11, um: '10:00', szenen: {
@@ -182,7 +182,7 @@ export default [
     zurueck: { text: 'Über den Zaun, an den Erdmännchen vorbei (sie haben alles gesehen), ins Becken. Platsch. 23 Pinguine schauen dich an. Ingo nickt. Du nickst zurück. Man kennt sich jetzt.', effekt: { ich: 24, ruhe: 6, schlaf: -8, naehe: 30, xp: { einbruch: 3 }, merke: 'ingo' }, ende: 'gut' },
     ertappt: { text: 'Die Wärterin leuchtet dir ins Gesicht. Dann dem Pinguin. Dann wieder dir. „Andere Leute klauen hier. Sie bringen welche.“ Sie trägt dich als „Lieferung“ ein.', effekt: { ruhe: -6, schlaf: -8, freunde: 8, naehe: 20 }, ende: 'egal' },
     heimweh: { text: '{kind} setzt sich neben die Wanne und denkt nach. „Dann muss er zu seiner Mama.“ Es packt ihm einen Keks ein. Für den Weg. Ihr bringt ihn zusammen hin, und auf dem Rückweg hält {kind} deine Hand sehr fest.', effekt: { naehe: 70, ruhe: 14, kxp: { mut: 3 }, zeit: 30, merke: 'ingo' }, ende: 'gut' },
-    pate: { text: 'Paragraf 14, Absatz 3: Wer einen Pinguin „in gutem Glauben beherbergt“, wird Pate. Mit Urkunde, Besuchsrecht und einem Hering pro Monat.', effekt: { ich: 14, naehe: 50, geld: -10, ruhe: 8, merke: 'ingo' }, ende: 'gut' },
+    pate: { text: 'Paragraf 14, Absatz 3: Wer einen Pinguin „in gutem Glauben beherbergt“, wird Pate. Mit Urkunde, Besuchsrecht und einem Hering pro Monat.', effekt: { ich: 14, naehe: 50, ruhe: 8, merke: 'ingo' }, ende: 'gut' },
     bleibt: { text: 'Ingo bleibt noch ein Stündchen. Er döst in der Badewanne, du davor, {kind} auf dir. Dann steht der Zoo vor der Tür. Ingo hat einen Abschiedsbrief hinterlassen. Er ist nass.', effekt: { zeit: 60, schlaf: -12, naehe: 50, essen: -1 }, ende: 'egal' } } },
 
   { id: 'sternchennudeln', titel: 'Die Sternchennudeln gibt es nicht mehr', satz: '„Ruf da an. Die sollen das wieder machen.“', icon: 'stern', ausloeser: 'aktion:kochen', vorrat: true, unmoeglich: true, ab: 7, bis: 11, um: '11:00', szenen: {
@@ -196,8 +196,8 @@ export default [
     regal: { text: 'Ganz hinten, ganz unten: EINE Packung. Eine andere Hand greift zu. Gleichzeitig. Ein Vater. Derselbe Blick. Dieselbe Breischulter.', optionen: [
       { text: 'Teilen', probe: ['charme', 3], dann: 'teilen', sonst: 'halb' },
       { text: '„Schauen Sie mal, da hinten ist Kaffee im Angebot“', probe: ['ablenken', 6], dann: 'beute', sonst: 'halb' } ] },
-    teilen: { text: 'Ihr zählt die Sterne auf dem Kassenband ab. 84 für dich, 84 für ihn. Ihr habt jetzt eine Gruppe: „Sternenhändler“. 61 Mitglieder. Es gibt einen Schwarzmarkt.', effekt: { freunde: 20, hunger: 45, essen: 2, geld: -4, zeit: 15 }, ende: 'gut' },
-    beute: { text: 'Die Packung gehört dir. Du fühlst dich großartig. Und mies. Zu Hause findest du auf deinem Gepäckträger eine Packung Monde mit Zettel: „Respekt.“', effekt: { hunger: 50, essen: 4, geld: -2, ich: 10, freunde: -6, zeit: 15 }, ende: 'gut' },
+    teilen: { text: 'Ihr zählt die Sterne auf dem Kassenband ab. 84 für dich, 84 für ihn. Ihr habt jetzt eine Gruppe: „Sternenhändler“. 61 Mitglieder. Es gibt einen Schwarzmarkt.', effekt: { freunde: 20, hunger: 45, essen: 2, zeit: 15 }, ende: 'gut' },
+    beute: { text: 'Die Packung gehört dir. Du fühlst dich großartig. Und mies. Zu Hause findest du auf deinem Gepäckträger eine Packung Monde mit Zettel: „Respekt.“', effekt: { hunger: 50, essen: 4, ich: 10, freunde: -6, zeit: 15 }, ende: 'gut' },
     halb: { text: '{kind} isst Brot. Ohne Rand. Ohne Belag. Ohne Brot, eigentlich. Dann probiert es heimlich einen Mond. „Schmeckt wie Stern.“ Ach.', effekt: { ruhe: -10, hunger: 25, kxp: { essen: 3 } }, ende: 'egal' } } },
 
   { id: 'weiterflug', titel: 'Der Löwe fliegt allein weiter', satz: '„Dann fliegen wir hinterher.“ Nach Singapur.', icon: 'loewe', ausloeser: 'zeit', vorrat: true, unmoeglich: true, ab: 8, bis: 12, um: '12:00', szenen: {
@@ -205,9 +205,9 @@ export default [
       { text: 'Die Fluggesellschaft anrufen und NICHT auflegen', probe: ['nerven', 6], dann: 'crew', sonst: 'schleife' },
       { text: 'Nachforschungsantrag: „1 Löwe, mutig“', spiel: { art: 'formular', satz: 'sonderantrag' }, skill: 'buerokratie', dann: 'crew', sonst: 'schleife' },
       { text: 'Hinterherfliegen. Andere Väter und Mütter haben das auch gemacht.', effekt: { ruhe: -2 }, absurd: true, dann: 'koffer' } ] },
-    crew: { text: 'Die Crew hat ihn. Der Löwe bekommt eine Uniform, darf ins Cockpit und schickt Fotos: Löwe mit Kapitän. Löwe mit Nudelsuppe. Löwe am Pool. Er hat einen schöneren Urlaub als du in den letzten fünf Jahren.', effekt: { naehe: 70, ruhe: 14, ich: 4, geld: -15, merke: 'loewe' }, ende: 'gut' },
+    crew: { text: 'Die Crew hat ihn. Der Löwe bekommt eine Uniform, darf ins Cockpit und schickt Fotos: Löwe mit Kapitän. Löwe mit Nudelsuppe. Löwe am Pool. Er hat einen schöneren Urlaub als du in den letzten fünf Jahren.', effekt: { naehe: 70, ruhe: 14, ich: 4, merke: 'loewe' }, ende: 'gut' },
     koffer: { text: 'Du stehst mit gepacktem Rucksack im Flur. {partner} schaut dich an. „Für einen LÖWEN.“ Du schaust auf {kind}. {partner} seufzt und schmiert dir ein Brot für den Flug.', optionen: [
-      { text: 'Wirklich fliegen', effekt: { geld: -90 }, probe: ['glueck', 5], absurd: true, dann: 'singapur', sonst: 'rotterdam' },
+      { text: 'Wirklich fliegen', probe: ['glueck', 5], absurd: true, dann: 'singapur', sonst: 'rotterdam' },
       { text: 'Doch erst mal anrufen', probe: ['charme', 4], dann: 'crew', sonst: 'schleife' } ] },
     singapur: { text: 'Du holst ihn beim Zwischenstopp ein. Eine Stunde Flug. ALLEIN. Ein halber Film, niemand kleckert. Du umarmst den Löwen und verschläfst den ganzen Rückflug. Zu Hause sagst du, es sei sehr anstrengend gewesen.', effekt: { schlaf: 45, ich: 35, ruhe: 30, naehe: 60, paar: -12, zeit: 150, kind: 'partner', merke: 'loewe' }, ende: 'gut' },
     rotterdam: { text: 'Du sitzt im falschen Flugzeug. Rotterdam ist auch schön. Der Löwe liegt, als du heimkommst, im Fundbüro eures Flughafens. Er war nie weg. Du schon.', effekt: { ruhe: -8, naehe: 50, ich: 6, zeit: 60, kind: 'partner' }, ende: 'egal' },
@@ -248,13 +248,13 @@ export default [
       { text: 'Der Zahnfee einen Brief schreiben. Amtlich.', probe: ['buerokratie', 4], absurd: true, dann: 'brief', sonst: 'zweifel' },
       { text: 'Einen Ersatzzahn aus Salzteig backen', probe: ['basteln', 5], dann: 'salzteig', sonst: 'zweifel' },
       { text: 'Zur Kinderärztin: Zahn bescheinigen lassen', absurd: true, dann: 'weg' } ] },
-    brief: { text: '„Hiermit bestätigen wir den Verlust von Zahn 71 auf dem Dienstweg.“ Zwei Zeugen, ein Abdruck vom Daumen. Die Fee antwortet noch am selben Tag, in Glitzer: „Akte geschlossen. Mein Beileid an das Brot.“', effekt: { naehe: 65, ruhe: 10, geld: -2, xp: { buerokratie: 2 } }, ende: 'gut' },
-    salzteig: { text: 'Er ist so groß wie ein Brötchen. {kind} legt ihn unters Kissen und macht probehalber die Augen zu, sehr schräg. Die Fee hinterlässt eine Münze und eine Notiz: „WOW.“', effekt: { naehe: 60, ich: 10, geld: -2, zeit: 30 }, ende: 'gut' },
+    brief: { text: '„Hiermit bestätigen wir den Verlust von Zahn 71 auf dem Dienstweg.“ Zwei Zeugen, ein Abdruck vom Daumen. Die Fee antwortet noch am selben Tag, in Glitzer: „Akte geschlossen. Mein Beileid an das Brot.“', effekt: { naehe: 65, ruhe: 10, xp: { buerokratie: 2 } }, ende: 'gut' },
+    salzteig: { text: 'Er ist so groß wie ein Brötchen. {kind} legt ihn unters Kissen und macht probehalber die Augen zu, sehr schräg. Die Fee hinterlässt eine Münze und eine Notiz: „WOW.“', effekt: { naehe: 60, ich: 10, zeit: 30 }, ende: 'gut' },
     weg: { gehe: 'kinderarzt', hinweis: 'Zur Kinderärztin. Wegen eines Zahns im Bauch', dann: 'praxis' },
     praxis: { text: 'Die Ärztin setzt das Stethoskop an {kind}s Bauch. Sie lauscht. Sie hebt die Augenbrauen. „Ich höre ihn. Er putzt sich gerade.“', optionen: [
       { text: 'Um ein Attest für die Zahnfee bitten', probe: ['charme', 3], dann: 'attest', sonst: 'zweifel' },
       { text: 'Fragen, ob man ihn röntgen kann. Für das Album', probe: ['medizin', 6], dann: 'bild', sonst: 'zweifel' } ] },
-    attest: { text: '„Zahn vorhanden, derzeit unterwegs.“ Mit Stempel. {kind} trägt das Attest wie eine Urkunde nach Hause. Das mit dem Warten hat sich erledigt. Zum Glück. Zum großen, großen Glück.', effekt: { naehe: 60, ruhe: 16, geld: -2, zeit: 20 }, ende: 'gut' },
+    attest: { text: '„Zahn vorhanden, derzeit unterwegs.“ Mit Stempel. {kind} trägt das Attest wie eine Urkunde nach Hause. Das mit dem Warten hat sich erledigt. Zum Glück. Zum großen, großen Glück.', effekt: { naehe: 60, ruhe: 16, zeit: 20 }, ende: 'gut' },
     bild: { text: 'Sie schüttelt den Kopf und malt stattdessen ein Bild: {kind} von innen, mit Brot, Zahn und einem sehr überraschten Magen. Es hängt jetzt gerahmt im Flur. Besuch bleibt davor stehen.', effekt: { naehe: 60, ich: 12, ruhe: 8, zeit: 20, xp: { medizin: 2 } }, ende: 'gut' },
-    zweifel: { text: '„Und wenn sie nicht kommt?“ Ihr legt vorsorglich einen Zettel unters Kissen. Kaum schaut {kind} weg, schleichst du mit einer Münze los, trittst auf einen Baustein und schreist sehr, sehr leise. Dann strahlt {kind}. Mit Lücke. Es ist das schönste Lächeln der Welt.', effekt: { naehe: 60, schlaf: -8, geld: -2, ruhe: 4 }, ende: 'gut' } } },
+    zweifel: { text: '„Und wenn sie nicht kommt?“ Ihr legt vorsorglich einen Zettel unters Kissen. Kaum schaut {kind} weg, schleichst du mit einer Münze los, trittst auf einen Baustein und schreist sehr, sehr leise. Dann strahlt {kind}. Mit Lücke. Es ist das schönste Lächeln der Welt.', effekt: { naehe: 60, schlaf: -8, ruhe: 4 }, ende: 'gut' } } },
 ];

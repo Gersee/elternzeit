@@ -88,7 +88,7 @@ export default [
       { text: 'Den Wäscheberg durchsuchen', spiel: { art: 'suchen', ziel: 'muetze' }, skill: 'spuernase', dann: 'waesche', sonst: 'aufgabe' },
       { text: 'Laut sagen: „Dann esse ich das Eis eben allein.“', probe: ['ausreden', 3], dann: 'eis', sonst: 'aufgabe' } ] },
     waesche: { text: 'Eine Mütze. Darunter ein Kind. Zusammengerollt zwischen warmen Handtüchern, tief schlafend. Du setzt dich daneben und suchst noch ein bisschen weiter, ganz leise.', effekt: { ruhe: 20, naehe: 30, muede: 30, ich: 8 }, ende: 'gut' },
-    eis: { text: 'Der Küchenschrank öffnet sich von innen. „Welche Sorte?“ Ihr habt kein Eis. Ihr habt jetzt ein neues Problem.', effekt: { ruhe: 4, naehe: 15, geld: -4 }, ende: 'gut' },
+    eis: { text: 'Der Küchenschrank öffnet sich von innen. „Welche Sorte?“ Ihr habt kein Eis. Ihr habt jetzt ein neues Problem.', effekt: { ruhe: 4, naehe: 15 }, ende: 'gut' },
     aufgabe: { text: '„Ich geb auf!“ Hinter dir kichert es. {kind} ist dir die ganze Zeit hinterhergelaufen. Das war die beste Idee, die je ein Mensch hatte.', effekt: { ruhe: -5, naehe: 30 }, ende: 'egal' } } },
 
   { id: 'restaurant', titel: 'Einmal nett essen gehen', ausloeser: 'zeit', vorrat: true, ab: 5, bis: 11, um: '16:40', szenen: {
@@ -96,10 +96,10 @@ export default [
       { text: 'Aus Bierdeckeln, Salz und Hoffnung ein Programm machen', probe: ['ablenken', 5], dann: 'show', sonst: 'salz' },
       { text: 'Runde um Runde durchs Lokal gehen und alle grüßen', probe: ['charme', 4], dann: 'runde', sonst: 'salz' },
       { text: 'Vom Küchengruß eine Geschichte erzählen', probe: ['erzaehlen', 4], dann: 'gruss', sonst: 'salz' } ] },
-    show: { text: 'Die Bierdeckelburg steht. Nebentisch klatscht. Das Essen kommt, und ihr esst es WARM. Nacheinander, aber warm.', effekt: { paar: 14, ich: 10, geld: -38, hunger: 60, ruhe: 8, zeit: 45 }, ende: 'gut' },
-    runde: { text: 'Nach der dritten Runde kennt {kind} alle beim Vornamen. Tisch sieben bezahlt euch den Nachtisch. Tisch vier möchte adoptiert werden.', effekt: { freunde: 16, paar: 8, geld: -24, hunger: 60, zeit: 45 }, ende: 'gut' },
-    gruss: { text: 'Die Olive heißt Olaf und ist weit gereist. {kind} lauscht. Dann isst es Olaf. Ohne mit der Wimper zu zucken.', effekt: { paar: 10, ruhe: 8, geld: -38, hunger: 60, zeit: 45, kxp: { essen: 2 } }, ende: 'gut' },
-    salz: { text: 'Salzstreuer: leer. Tischnachbar: gewürzt. Ihr lasst euch alles einpacken und esst im Auto. Es ist eigentlich ganz gemütlich.', effekt: { ruhe: -10, geld: -40, hunger: 55, paar: 4, zeit: 30 }, ende: 'schlecht' } } },
+    show: { text: 'Die Bierdeckelburg steht. Nebentisch klatscht. Das Essen kommt, und ihr esst es WARM. Nacheinander, aber warm.', effekt: { paar: 14, ich: 10, hunger: 60, ruhe: 8, zeit: 45 }, ende: 'gut' },
+    runde: { text: 'Nach der dritten Runde kennt {kind} alle beim Vornamen. Tisch sieben bezahlt euch den Nachtisch. Tisch vier möchte adoptiert werden.', effekt: { freunde: 16, paar: 8, hunger: 60, zeit: 45 }, ende: 'gut' },
+    gruss: { text: 'Die Olive heißt Olaf und ist weit gereist. {kind} lauscht. Dann isst es Olaf. Ohne mit der Wimper zu zucken.', effekt: { paar: 10, ruhe: 8, hunger: 60, zeit: 45, kxp: { essen: 2 } }, ende: 'gut' },
+    salz: { text: 'Salzstreuer: leer. Tischnachbar: gewürzt. Ihr lasst euch alles einpacken und esst im Auto. Es ist eigentlich ganz gemütlich.', effekt: { ruhe: -10, hunger: 55, paar: 4, zeit: 30 }, ende: 'schlecht' } } },
 
   { id: 'ruheabteil', titel: 'Ruhebereich', ausloeser: 'zeit', vorrat: true, ab: 6, bis: 12, um: '09:00', szenen: {
     start: { text: 'Die Bahn hat eure Plätze geändert. In den Ruhebereich. {kind} liest das Schild nicht, es ist ja noch klein, aber es SPÜRT die Stille. Und holt Luft.', optionen: [
@@ -108,7 +108,7 @@ export default [
       { text: 'Allen vorab Gummibärchen und Ohrstöpsel reichen', probe: ['charme', 5], dann: 'buffet', sonst: 'laut' } ] },
     still: { text: '{kind} schweigt vier Stationen lang, mit dicken Backen. Ein Herr im Anzug macht mit. Er verliert.', effekt: { ruhe: 20, ich: 8, zeit: 40, kxp: { geduld: 2 } }, ende: 'gut' },
     kuehe: { text: 'Der halbe Wagen schaut nach Kühen. Sie werden gezählt. 61. Es ist die schönste Fahrt, die der Ruhebereich je hatte.', effekt: { ruhe: 12, freunde: 8, zeit: 40 }, ende: 'gut' },
-    buffet: { text: 'Die Ohrstöpsel benutzt niemand. Die Gummibärchen sind in Minuten weg. Jemand packt ein Kartenspiel aus.', effekt: { freunde: 16, geld: -5, ruhe: 8, zeit: 40 }, ende: 'gut' },
+    buffet: { text: 'Die Ohrstöpsel benutzt niemand. Die Gummibärchen sind in Minuten weg. Jemand packt ein Kartenspiel aus.', effekt: { freunde: 16, ruhe: 8, zeit: 40 }, ende: 'gut' },
     laut: { text: '„WARUM SIND HIER ALLE SO LEISE? SIND DIE TRAURIG?“ Kurze Pause. Eine Stimme von hinten: „Ja.“', effekt: { ruhe: -12, ich: -4, zeit: 40, xp: { haltung: 2 } }, ende: 'schlecht' } } },
 
   { id: 'baby_bauch', titel: 'Wie kommt das Baby in den Bauch?', ausloeser: 'zeit', vorrat: true, ab: 8, bis: 12, um: '17:00', szenen: {
@@ -175,7 +175,7 @@ export default [
     sauber: { text: 'Die Wohnung riecht nach Zitrone und Tapferkeit. Dann sagt {partner}: „Mein Bauch ist auch komisch.“', effekt: { ruhe: 2, paar: 6, zeit: 30, xp: { medizin: 2 } }, optionen: [
       { text: 'Zwieback, Decke, Schoß. Für alle.', dann: 'schoss' } ] },
     schoss: { text: 'Drei unter einer Decke, ein Hörspiel, Salzstangen. Alles ist furchtbar und niemand möchte woanders sein.', effekt: { naehe: 30, paar: 12, ruhe: 10, hunger: 25 }, ende: 'gut' },
-    teppich: { text: 'Der Teppich war sowieso ein Sonderangebot. Das Sofa auch. Der Flur war Altbau.', effekt: { ruhe: -14, geld: -20, naehe: 25, zeit: 40, xp: { medizin: 2, nerven: 2 } }, ende: 'schlecht' } } },
+    teppich: { text: 'Der Teppich war sowieso ein Sonderangebot. Das Sofa auch. Der Flur war Altbau.', effekt: { ruhe: -14, naehe: 25, zeit: 40, xp: { medizin: 2, nerven: 2 } }, ende: 'schlecht' } } },
 
   { id: 'ohne_schlaf', titel: '„Ich bin zu groß zum Schlafen“', ausloeser: 'zeit', vorrat: true, ab: 7, bis: 10, um: '17:15', spaet: '19:00', szenen: {
     start: { text: '{kind} hat heute den Mittagsschlaf abgeschafft. Per Ansage. Jetzt sinkt der Kopf Richtung Suppe, und wenn es JETZT einschläft, ist es um zehn wieder wach. Bis drei.', effekt: { muede: -20 }, optionen: [
@@ -203,9 +203,9 @@ export default [
       { text: 'Knallhart verhandeln', probe: ['verhandeln', 6], dann: 'rabatt', sonst: 'voll' },
       { text: 'Die Finanzierung lesen. Auch das Kleine.', spiel: { art: 'formular', satz: 'sonderantrag' }, skill: 'buerokratie', dann: 'rabatt', sonst: 'voll' },
       { text: 'Die Seifenmethode perfektionieren', probe: ['improvisation', 7], dann: 'seife', sonst: 'voll' } ] },
-    rabatt: { text: 'Fußmatten gratis! Auf der Heimfahrt öffnet {partner} per Knopfdruck die Schiebetür. Noch mal. Noch mal. Ihr seid verloren, und ihr seid glücklich.', effekt: { paar: 18, ich: 6, geld: -30, zeit: 30 }, ende: 'gut' },
+    rabatt: { text: 'Fußmatten gratis! Auf der Heimfahrt öffnet {partner} per Knopfdruck die Schiebetür. Noch mal. Noch mal. Ihr seid verloren, und ihr seid glücklich.', effekt: { paar: 18, ich: 6, zeit: 30 }, ende: 'gut' },
     seife: { text: 'Sie passen! Alle drei! Sie passen nur nie wieder heraus. Der Wagen ist jetzt ein Zimmer.', effekt: { ruhe: 10, ich: 12, zeit: 30 }, ende: 'gut' },
-    voll: { text: 'Du hast das Modell „Familienglück Plus“ unterschrieben. Mit Dachzelt. Wofür ist das Dachzelt?', effekt: { geld: -60, paar: 5, zeit: 30 }, ende: 'egal' } } },
+    voll: { text: 'Du hast das Modell „Familienglück Plus“ unterschrieben. Mit Dachzelt. Wofür ist das Dachzelt?', effekt: { ruhe: -8, paar: 5, zeit: 30 }, ende: 'egal' } } },
 
   // ---- Folgen von Zweisamkeit
   { id: 'funke', titel: 'Ein einziger Abend', ausloeser: 'folge', ohneKind: true, szenen: {

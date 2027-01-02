@@ -9,7 +9,7 @@ const Z = await import('../js/zustand.js'), P = await import('../js/beziehung.js
 const { kind, partner } = await import('../daten/familie.js'), { iconNamen } = await import('../js/icons.js'), { stadt } = await import('../js/karte.js'), { zubereitung } = await import('../daten/getraenke.js');
 const { G } = Z, f = (name) => Z.saubereFigur({ name, trinkt: 'tee' }), neu = () => { const s = Z.neu({ ...f('A'), trinkt: 'kaffee' }, f('B'), f('Kim')); s.kap = s.plan.indexOf('7'); G.kapitel = Z.tagDaten(s); return s; }, orte = stadt().orte;
 const setz = (s, du, er) => { s.xp.beziehung = cfg.levelXp[du - 1]; s.pxp.aufmerksam = cfg.levelXp[er - 1]; };
-const skillOk = (s) => s.startsWith('partner:') ? s.slice(8) in partner : s in skills, FELDER = new Set([...Object.keys(Z.BEDARF), ...Object.keys(Z.KINDBEDARF), ...Object.keys(Z.VORRAT), 'geld', 'zeit', 'xp', 'kxp', 'pxp']);
+const skillOk = (s) => s.startsWith('partner:') ? s.slice(8) in partner : s in skills, FELDER = new Set([...Object.keys(Z.BEDARF), ...Object.keys(Z.KINDBEDARF), ...Object.keys(Z.VORRAT), 'zeit', 'xp', 'kxp', 'pxp']);
 const effekt = (e, w) => { for (const [k, v] of Object.entries(e)) { assert.ok(FELDER.has(k), `${w}: ${k}`); for (const [t, l] of [['xp', skills], ['kxp', kind], ['pxp', partner]]) if (k === t) for (const s in v) assert.ok(s in l, `${w}: ${s}`); } };
 const id = (l) => { assert.equal(new Set(l.map((x) => x.id)).size, l.length); for (const x of l) assert.match(x.id, /^[a-z]{1,28}$/, x.id); };
 

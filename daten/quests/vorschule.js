@@ -9,8 +9,8 @@ export default [
       { text: 'Einen gekauften Kuchen so verformen, dass er selbst gemacht aussieht', probe: ['ausreden', 5], dann: 'gekauft', sonst: 'preisschild' } ] },
     rex: { text: 'Er steht! Er hat Zähne aus Reiswaffeln! {kind} flüstert: „Der ist zu schön zum Essen.“ Perfekt. Er schmeckt nämlich nach Sofa.', effekt: { ich: 20, naehe: 30, zeit: 40, xp: { kochen: 3 } }, ende: 'gut' },
     fladen: { text: '„Ist das ein Dino?“ „Nach dem Meteoriten.“ {kind} ist begeistert von so viel Realismus.', effekt: { naehe: 20, zeit: 40, xp: { kochen: 2 } }, ende: 'egal' },
-    gekauft: { text: 'Mit dem Daumen hineingedrückte Unvollkommenheit. Drei Eltern bitten später um das Rezept.', effekt: { geld: -15, ruhe: 14, xp: { ausreden: 2 } }, ende: 'gut' },
-    preisschild: { text: 'Das Preisschild klebt noch dran. 7,99. Leopolds Mutter hat es gesehen. Sie sagt nichts. Sie atmet nur anders.', effekt: { geld: -15, ruhe: -8 }, ende: 'schlecht' } } },
+    gekauft: { text: 'Mit dem Daumen hineingedrückte Unvollkommenheit. Drei Eltern bitten später um das Rezept.', effekt: { ruhe: 14, xp: { ausreden: 2 } }, ende: 'gut' },
+    preisschild: { text: 'Das Preisschild klebt noch dran. 7,99. Leopolds Mutter hat es gesehen. Sie sagt nichts. Sie atmet nur anders.', effekt: { ruhe: -12 }, ende: 'schlecht' } } },
 
   { id: 'kindergeburtstag', titel: 'Neun Kinder, ein Wohnzimmer', ausloeser: 'zeit', szenen: {
     start: { text: 'Sie sind da. Neun Kinder, eine Stunde vor der Zeit. Die Eltern sind im Rückwärtsgang verschwunden. Ein Kind sitzt schon auf dem Kühlschrank.', effekt: { naehe: 40 }, optionen: [
@@ -34,7 +34,7 @@ export default [
       { text: 'Gut. Dann eben abziehen.', spiel: { art: 'tesafilm', schwer: 1 }, skill: 'basteln', dann: 'frei', sonst: 'reste' } ] },
     frei: { text: 'Alles ab, und die Tapete ist noch dran! {partner} wacht auf und fragt, ob was war. Am Kühlschrank lässt du einen Streifen kleben. Er hält ein Bild: du, mit Umhang aus Tesafilm.', effekt: { ruhe: 12, ich: 8, naehe: 30, paar: 6, zeit: 25, xp: { nerven: 2 } }, ende: 'gut' },
     reste: { text: 'Die Hälfte ist ab. Die andere Hälfte gehört jetzt zur Statik. {partner} hat eine Augenbraue weniger und trägt es mit Fassung. {kind}: „Ich kann dich wieder reparieren.“', effekt: { ruhe: -8, naehe: 20, zeit: 40, xp: { nerven: 2 } }, ende: 'egal' },
-    krepp: { text: 'Kreppband. Löst sich rückstandsfrei, klingt wichtig, kostet 3,49. {kind} markiert damit eine Baustelle im Flur. Du zahlst Maut in Küssen.', effekt: { geld: -4, ruhe: 14, naehe: 30, zeit: 15 }, ende: 'gut' },
+    krepp: { text: 'Kreppband. Löst sich rückstandsfrei, klingt wichtig, kostet 3,49. {kind} markiert damit eine Baustelle im Flur. Du zahlst Maut in Küssen.', effekt: { ruhe: 14, naehe: 30, zeit: 15 }, ende: 'gut' },
     kunst: { text: 'Oma ist ergriffen. Leopolds Mutter fragt nach der Galerie. Ihr wohnt jetzt in einer Ausstellung, und {kind} sitzt daneben und signiert. Mit Tesafilm.', effekt: { ruhe: 10, ich: 12, naehe: 20 }, ende: 'gut' } } },
 
   { id: 'schimpfwort', titel: 'Das Wort', ausloeser: 'zeit', vorrat: true, ab: 8, bis: 12, um: '17:30', szenen: {

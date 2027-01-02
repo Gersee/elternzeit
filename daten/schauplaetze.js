@@ -39,7 +39,7 @@ export default [
       { zeichen: '1', name: 'Windeln', bild: 'windel', tun: 'Einpacken' }, { zeichen: '2', name: 'Feuchttücher', bild: 'tuch', tun: 'Einpacken' },
       { zeichen: '3', name: 'Möhren', bild: 'moehre', tun: 'Einpacken' }, { zeichen: '4', name: 'Nudeln', bild: 'nudel', tun: 'Einpacken' }, { zeichen: '5', name: 'Kaffee', bild: 'kaffee', tun: 'Einpacken' } ],
     ausgang: 'Kasse',
-    amAusgang: { ab: 5, name: 'Guck mal da!', spiel: { art: 'guckmal' }, skill: 'ablenken', punkte: [3, 1], gut: 'Bezahlt, eingepackt, draußen. {kind} hat die Schokolade nicht gesehen. Du hast ihr im Vorbeigehen zugezwinkert.', schlecht: 'Der Blick ist angekommen. Jetzt liegt auf dem Band eine Tüte mit Glitzer. Niemand weiß, was drin ist. Sie kostet 4 Euro.', effektSchlecht: { geld: -4, ruhe: -5 } },
+    amAusgang: { ab: 5, name: 'Guck mal da!', spiel: { art: 'guckmal' }, skill: 'ablenken', punkte: [3, 1], gut: 'Bezahlt, eingepackt, draußen. {kind} hat die Schokolade nicht gesehen. Du hast ihr im Vorbeigehen zugezwinkert.', schlecht: 'Der Blick ist angekommen. Jetzt liegt auf dem Band eine Tüte mit Glitzer. Niemand weiß, was drin ist. Sie kostet 4 Euro.', effektSchlecht: { ruhe: -8 } },
     verlockungen: [
       { zeichen: 's', name: 'Süßigkeitenwand', bild: 'bonbon', ruf: 'DAS DA!', chaos: 10, szene: 'suess' },
       { zeichen: 't', name: 'Tomatenturm', bild: 'tomaten', ruf: 'Ich schieb den Wagen!', chaos: 25, szene: 'turm' },
@@ -48,7 +48,7 @@ export default [
     szenen: {
       suess: { text: '{kind} hat beide Arme voll Schokoriegel und den Blick eines Drachen auf seinem Hort.', optionen: [
         { text: '„Einen. Für nach dem Essen.“', probe: ['verhandeln', 4], dann: 'einer', sonst: 'wut' }, { text: '„Die sind nur Deko“', probe: ['ausreden', 4], dann: 'deko', sonst: 'wut' }, { text: '„Kannst du sie nach Größe sortieren?“', probe: ['kind:geduld', 3], dann: 'sortiert', sonst: 'wut' } ] },
-      einer: { text: 'Handschlag. Der Riegel wird mit beiden Händen getragen wie eine Kronjuwele.', effekt: { chaos: -15, geld: -1, kxp: { geduld: 2 } }, ende: 'weiter' },
+      einer: { text: 'Handschlag. Der Riegel wird mit beiden Händen getragen wie eine Kronjuwele.', effekt: { chaos: -15, kxp: { geduld: 2 } }, ende: 'weiter' },
       deko: { text: '„Ach so.“ Es legt alles zurück. Du kannst selbst kaum fassen, dass das ging.', effekt: { chaos: -15 }, ende: 'weiter' },
       sortiert: { text: 'Vier Minuten Hochkonzentration. Das Regal war noch nie so ordentlich.', effekt: { chaos: -25, kxp: { geduld: 2 } }, ende: 'weiter' },
       wut: { text: 'Wutanfall, Kategorie 4. Im Kühlregal beschlagen die Scheiben. Ein Joghurt fällt um, aus Solidarität.', effekt: { chaos: 22, ruhe: -6, xp: { nerven: 1 } }, ende: 'weiter' },
@@ -66,10 +66,10 @@ export default [
         { text: 'Danebenlegen', probe: ['nerven', 4], dann: 'liegen', sonst: 'wut' }, { text: '„Wer legt die Sachen aufs Band? Ich brauche einen Profi“', probe: ['verhandeln', 4], dann: 'profi', sonst: 'wut' }, { text: 'Kaufen. Frieden hat seinen Preis.', dann: 'kaufen' } ] },
       liegen: { text: '{kind} hält inne und sieht sich peinlich berührt um. „{w:Mama|Papa}, steh auf. Die Leute!“ Die Schlange klatscht.', effekt: { chaos: -30, ich: 10, kxp: { mut: 1 } }, ende: 'weiter' },
       profi: { text: 'Mit heiligem Ernst sortiert {kind} das Band nach Farben. Die Kassiererin bietet einen Ausbildungsplatz an.', effekt: { chaos: -30, kxp: { selbst: 3 } }, ende: 'weiter' },
-      kaufen: { text: 'Frieden für 4,80 Euro. Weltgeschichtlich gesehen ein Schnäppchen.', effekt: { chaos: -20, geld: -5 }, ende: 'weiter' } },
+      kaufen: { text: 'Frieden für 4,80 Euro. Weltgeschichtlich gesehen ein Schnäppchen.', effekt: { chaos: -20, sek: -6 }, ende: 'weiter' } },
     ergebnis: {
       gut: { text: 'Alles auf der Liste, Kind an der Hand, Würde an der Kasse vergessen. Ein voller Erfolg.', effekt: { ruhe: 12, xp: { logistik: 3 } }, einkauf: true },
-      schlecht: { text: 'Durchsage: „Die Familie mit den Tomaten bitte zum Ausgang.“ Du hast genau die Hälfte. Es ist die falsche Hälfte.', effekt: { ruhe: -12, windeln: 3, tuecher: 2, essen: 3, geld: -12, xp: { nerven: 2 } } },
+      schlecht: { text: 'Durchsage: „Die Familie mit den Tomaten bitte zum Ausgang.“ Du hast genau die Hälfte. Es ist die falsche Hälfte.', effekt: { ruhe: -12, windeln: 3, tuecher: 2, essen: 3, xp: { nerven: 2 } } },
       flucht: { text: 'Draußen. Frei! Eine Hand legt sich auf deine Schulter.', effekt: { ruhe: -6 }, folge: 'detektiv' } } },
 
   { id: 'spielplatz', titel: 'Spielplatz', auftrag: '{kind} will alles einmal machen. Du willst einmal mit einem Erwachsenen reden. Beides gleichzeitig.', sekunden: 60, minuten: 60, boden: 'wiese', gewinn: 'ziele',
@@ -230,7 +230,7 @@ export default [
       ferien: { text: 'Alle winken dem Schuh. Er bekommt später eine Postkarte.', effekt: { chaos: -15 }, ende: 'weiter' },
       nass: { text: 'Du stehst bis zur Hüfte im Teich. Es ist März. Die Kinder feuern dich an.', effekt: { chaos: 10, sek: -8, ruhe: -6 }, ende: 'weiter' },
       eis: { text: 'Der Eiswagen. Mit Melodie. Sieben Kinder erstarren und drehen gleichzeitig die Köpfe, wie Erdmännchen.', optionen: [
-        { text: 'Eis für alle', dann: 'fueralle', effekt: { geld: -14 } }, { text: '„Wenn die Musik spielt, ist das Eis alle“', probe: ['ausreden', 6], dann: 'alle', sonst: 'meuterei' }, { text: 'Den Eismann als Station 3½ anwerben', probe: ['charme', 5], dann: 'station', sonst: 'meuterei' } ] },
+        { text: 'Eis für alle', dann: 'fueralle', effekt: { sek: -8 } }, { text: '„Wenn die Musik spielt, ist das Eis alle“', probe: ['ausreden', 6], dann: 'alle', sonst: 'meuterei' }, { text: 'Den Eismann als Station 3½ anwerben', probe: ['charme', 5], dann: 'station', sonst: 'meuterei' } ] },
       fueralle: { text: 'Stille. Klebrige, glückliche Stille. Lotte wollte Vanille, aber in Rosa.', effekt: { chaos: -35 }, ende: 'weiter' },
       alle: { text: 'Der Klassiker. Leopold runzelt die Stirn. „Statistisch gesehen …“ Weiter, schnell weiter!', effekt: { chaos: -15 }, ende: 'weiter' },
       station: { text: '„Das Losungswort?“, fragt er mit Piratenstimme. Dieser Mann bekommt einen Platz in deinem Testament.', effekt: { chaos: -30, ich: 8 }, ende: 'weiter' },
@@ -286,12 +286,12 @@ export default [
         { text: 'Feuchttuch. Jetzt.', probe: ['wickeln', 4], dann: 'retter', sonst: 'fleck' }, { text: 'Ein Kissen drauflegen und nie wieder darüber sprechen', probe: ['glueck', 4], dann: 'kissen', sonst: 'fleck' }, { text: '„Das ist jetzt Kunst“', probe: ['charme', 5], dann: 'kunst', sonst: 'fleck' } ] },
       retter: { text: 'Weg. Rückstandslos. Mit den Reflexen von tausend Windeln. Jonas will wissen, was in diesen Tüchern ist. Niemand weiß das.', effekt: { chaos: -25, tuecher: -1 }, ende: 'weiter' },
       kissen: { text: 'Das Kissen liegt perfekt. In zwei Jahren werden sie umziehen und einen Verdacht haben.', effekt: { chaos: -20 }, ende: 'weiter' },
-      kunst: { text: 'Kim tritt zurück, kneift die Augen zusammen. „Es bricht die Strenge.“ Jonas fragt nach dem Preis.', effekt: { chaos: -25, geld: 20 }, ende: 'weiter' },
+      kunst: { text: 'Kim tritt zurück, kneift die Augen zusammen. „Es bricht die Strenge.“ Jonas fragt nach dem Preis.', effekt: { chaos: -25, ich: 6 }, ende: 'weiter' },
       fleck: { text: 'Du reibst. Der Fleck wächst. Er hat jetzt die Form von Portugal.', effekt: { chaos: 20, freunde: -5 }, ende: 'weiter' },
       vase: { text: '{kind} hält die Vase. Mundgeblasen, Murano, drei Monatsmieten. Es sagt: „Fang!“', optionen: [
         { text: 'FANGEN', spiel: { art: 'zeitpunkt', schritte: ['Nicht atmen', 'Fangen!'], schwer: 1 }, skill: 'nerven', dann: 'gefangen', sonst: 'scherben' }, { text: '„Tauschst du gegen den Autoschlüssel?“', probe: ['verhandeln', 4], dann: 'gefangen', sonst: 'scherben' } ] },
       gefangen: { text: 'Die Vase lebt. Jonas auch, aber er muss sich kurz setzen.', effekt: { chaos: -25, freunde: 8 }, ende: 'weiter' },
-      scherben: { text: 'Klirr. „Ist nicht schlimm“, sagt Kim, mit der Stimme eines Menschen, für den es sehr schlimm ist.', effekt: { chaos: 25, geld: -40, freunde: -8 }, ende: 'weiter' } },
+      scherben: { text: 'Klirr. „Ist nicht schlimm“, sagt Kim, mit der Stimme eines Menschen, für den es sehr schlimm ist.', effekt: { chaos: 25, freunde: -8 }, ende: 'weiter' } },
     ergebnis: {
       gut: { text: 'Beim Gehen sagt Jonas: „Kommt bald wieder!“ Dann, leise zu Kim: „Wir behalten die Pflanzen, oder?“ Kim nickt sehr schnell.', effekt: { freunde: 25, ich: 12, naehe: 15, xp: { charme: 2 } } },
       schlecht: { text: 'Ihr geht als Erste. „Früher seid ihr bis vier geblieben“, sagt Jonas. Du bist seit fünf wach. Morgens.', effekt: { freunde: 6, ruhe: -10, xp: { nerven: 2 } } } } },
@@ -493,7 +493,7 @@ export default [
       fach: { text: 'Der Tierpfleger hört zu. Er macht sich Notizen.', effekt: { ich: 10, xp: { wickeln: 1 } }, ende: 'weiter' },
       rot: { text: 'Du untersuchst sehr lange die Infotafel zum Erdferkel.', effekt: { ruhe: -5, chaos: 8 }, ende: 'weiter' },
       laden: { text: 'Man verlässt den Zoo nur durch den Souvenirladen. Das ist kein Zufall. {kind} umarmt einen Plüschwal im Maßstab eins zu eins.', optionen: [
-        { text: '„Wir machen ein Foto für die Wunschliste“', probe: ['verhandeln', 5], dann: 'foto', sonst: 'wal' }, { text: 'Kaufen', dann: 'walkauf', effekt: { geld: -35 } } ] },
+        { text: '„Wir machen ein Foto für die Wunschliste“', probe: ['verhandeln', 5], dann: 'foto', sonst: 'wal' }, { text: 'Kaufen', dann: 'walkauf', effekt: { sek: -8 } } ] },
       foto: { text: 'Der alte Trick mit der Wunschliste. Sie hat inzwischen 340 Einträge, darunter „der Mond“.', effekt: { chaos: -18, kxp: { geduld: 2 } }, ende: 'weiter' },
       walkauf: { text: 'Er heißt Walter. Er bekommt den Beifahrersitz. {partner} fährt mit dem Bus.', effekt: { chaos: -30, naehe: 15 }, ende: 'weiter' },
       wal: { text: 'Der Wal und das Kind bilden eine Einheit. Drei Angestellte ziehen am Wal. Du ziehst am Kind.', effekt: { chaos: 20, ruhe: -7 }, ende: 'weiter' } },
@@ -601,7 +601,7 @@ export default [
     kinder: ['mats', 'frida'],
     ziele: [
       { zeichen: '1', name: 'Handschuhe (zum 3. Mal)', bild: 'handschuh', tun: 'Anziehen', kinder: 1, eigenes: true, szene: 'handschuh' }, { zeichen: '2', name: 'Schlitten hochziehen', bild: 'schlitten', tun: 'Ziehen', dauer: 4, skill: 'logistik' },
-      { zeichen: '3', name: 'Abfahrt zu zweit', bild: 'stern', tun: 'Festhalten!', kinder: 1, eigenes: true, spiel: { art: 'rodeln' }, skill: 'reflexe', punkte: [2, 1], dann: 'flug', sonst: 'busch' }, { zeichen: '4', name: 'Kakao am Stand', bild: 'kaffee', tun: 'Anstehen', dauer: 4, skill: 'charme', effekt: { ich: 10, freunde: 8, geld: -5 } } ],
+      { zeichen: '3', name: 'Abfahrt zu zweit', bild: 'stern', tun: 'Festhalten!', kinder: 1, eigenes: true, spiel: { art: 'rodeln' }, skill: 'reflexe', punkte: [2, 1], dann: 'flug', sonst: 'busch' }, { zeichen: '4', name: 'Kakao am Stand', bild: 'kaffee', tun: 'Anstehen', dauer: 4, skill: 'charme', effekt: { ich: 10, freunde: 8 } } ],
     ausgang: null,
     verlockungen: [
       { zeichen: 'g', name: 'Gelber Schnee', bild: 'banane', ruf: 'Zitroneneis!', chaos: 20, szene: 'gelb' }, { zeichen: 'e', name: 'Eiszapfen', bild: 'eiszapfen', ruf: 'Ein SCHWERT!', chaos: 18 },
@@ -665,7 +665,7 @@ export default [
       sause: { text: 'Man hört euch im ganzen Bad. Euch beide. Der Bademeister lächelt. Er hat seit 1998 nicht gelächelt.', effekt: { chaos: -20, ich: 10, naehe: 12 }, ende: 'weiter' },
       wasserfall: { text: 'Du kommst rückwärts an. Deine Hose kommt später. {kind} erzählt es allen. „Und dann war sie WEG!“', effekt: { chaos: 12, ruhe: -4, luft: 10 }, ende: 'weiter' },
       pommes: { text: 'Nach sieben Minuten im Wasser ist {kind} „fast verhungert“. Vor der Bude stehen elf tropfende Kinder. Man riecht Glück und Frittierfett.', optionen: [
-        { text: 'Kaufen. Es gehört dazu', effekt: { geld: -5 }, dann: 'fett' }, { text: '„Nach der Rutsche. Ehrenwort“', probe: ['verhandeln', 5], dann: 'spaeter', sonst: 'hunger' } ] },
+        { text: 'Kaufen. Es gehört dazu', dann: 'fett' }, { text: '„Nach der Rutsche. Ehrenwort“', probe: ['verhandeln', 5], dann: 'spaeter', sonst: 'hunger' } ] },
       fett: { text: 'Eine Portion, zwei Gabeln, blaue Lippen. Kein Essen der Welt schmeckt so. Du hast nur neun probiert.', effekt: { chaos: -20, hunger: 30, ruhe: 4, sek: -5 }, ende: 'weiter' },
       spaeter: { text: 'Handschlag mit schrumpeligen Fingern. Der Vertrag ist nass, aber gültig.', effekt: { chaos: -18, kxp: { geduld: 2 } }, ende: 'weiter' },
       hunger: { text: '„ICH VERHUNGERE!“ Es hallt. „VERHUNGERE … hungere … ungere.“ Das ganze Bad sieht dich an.', effekt: { chaos: 15, ruhe: -6 }, ende: 'weiter' },

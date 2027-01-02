@@ -5,7 +5,7 @@ export default [
     start: { text: 'Der Paketbote strahlt: „Sie sind ja IMMER da!“ In deinem Flur liegen 14 Pakete. Keines ist für dich. {kind} hat eines adoptiert.', optionen: [
       { text: 'Lagergebühr in Kuchen erheben', probe: ['verhandeln', 3], dann: 'kuchen', sonst: 'lager' },
       { text: 'Aus den Kartons eine Burg bauen', probe: ['basteln', 3], dann: 'burg', sonst: 'lager' } ] },
-    kuchen: { text: 'Es klingelt dreimal, und schon stehen drei Kuchen und eine Flasche Wein auf der Kommode. Du bist jetzt ein Knotenpunkt.', effekt: { essen: 3, ich: 10, geld: 10 }, ende: 'gut' },
+    kuchen: { text: 'Es klingelt dreimal, und schon stehen drei Kuchen und eine Flasche Wein auf der Kommode. Du bist jetzt ein Knotenpunkt.', effekt: { essen: 3, ich: 10 }, ende: 'gut' },
     burg: { text: 'Zwei Türme, ein Burggraben. Der Nachbar bekommt seinen Toaster erst nach Nennung der Parole.', effekt: { naehe: 45, ruhe: 8, zeit: 25, xp: { basteln: 2 } }, ende: 'gut' },
     lager: { text: 'Der Flur ist zu. Ihr verlasst die Wohnung ab jetzt seitlich.', effekt: { ruhe: -6 }, ende: 'egal' } } },
 
@@ -25,7 +25,7 @@ export default [
       { text: 'Klaus suchen gehen', probe: ['nerven', 3], dann: 'gefunden', sonst: 'nichtklaus' } ] },
     klaus: { text: '„Klaus! Du bist aber gewachsen.“ Du atmest aus.', effekt: { ruhe: 10, naehe: 15 }, ende: 'gut' },
     gefunden: { text: 'Zwischen elftausend Kieseln liegt er: grau, rund, unverwechselbar. Du hättest ihn überall erkannt. Das macht dir Sorgen.', effekt: { naehe: 30, luft: 20, zeit: 25 }, ende: 'gut' },
-    nichtklaus: { text: '„Das ist nicht Klaus. Das ist Bernd.“ Wie konntest du nur. Später findet {partner} Klaus. In der Waschmaschine. Die Waschmaschine ist hin.', effekt: { ruhe: -10, geld: -25 }, ende: 'schlecht' } } },
+    nichtklaus: { text: '„Das ist nicht Klaus. Das ist Bernd.“ Wie konntest du nur. Später findet {partner} Klaus. In der Waschmaschine. Die Waschmaschine ist hin.', effekt: { ruhe: -15 }, ende: 'schlecht' } } },
 
   { id: 'bobbycar', titel: 'Falschparker', ausloeser: 'zeit', vorrat: true, ab: 6, bis: 9, um: '16:00', szenen: {
     start: { text: 'Am Bobbycar vor dem Haus klemmt ein Knöllchen. „Parken ohne Parkscheibe.“ Der Herr vom Ordnungsamt steht noch da und meint es ernst.', optionen: [
@@ -33,7 +33,7 @@ export default [
       { text: '{kind} soll das regeln', probe: ['charme', 4], dann: 'kind', sonst: 'zahlen' } ] },
     einspruch: { text: 'Ein Bobbycar ist nach §24 kein Fahrzeug, sondern ein „besonderes Fortbewegungsmittel“. Er zieht den Hut. Den Hut behält {kind}.', effekt: { ich: 14, ruhe: 8, xp: { buerokratie: 2 } }, ende: 'gut' },
     kind: { text: '„Tatütata, du bist verhaftet“, sagt {kind}. Er lässt sich abführen. Er brauchte wohl auch mal eine Pause.', effekt: { ruhe: 12, naehe: 20 }, ende: 'gut' },
-    zahlen: { text: '15 Euro. {kind} klebt das Knöllchen stolz ins Freundebuch.', effekt: { geld: -15, ruhe: -5 }, ende: 'schlecht' } } },
+    zahlen: { text: '15 Euro. {kind} klebt das Knöllchen stolz ins Freundebuch.', effekt: { ruhe: -10 }, ende: 'schlecht' } } },
 
   { id: 'laterne', titel: 'Ich geh mit meiner Laterne', ausloeser: 'zeit', vorrat: true, ab: 5, bis: 11, um: '16:30', szenen: {
     start: { text: 'Laternenumzug. Drei Wochen lang gebastelt, jetzt regnet es quer. Der Igel aus Transparentpapier löst sich auf. {kind} schaut zu.', optionen: [
@@ -73,7 +73,7 @@ export default [
     start: { text: 'Diesmal mit Profi: Babysitterin Finja, 16, Erste-Hilfe-Kurs. Zwei Minuten vor der Zeit schreibt sie: „hey sry kann doch nicht bin verliebt“.', optionen: [
       { text: 'Tante Renate anrufen', probe: ['charme', 5], dann: 'renate', sonst: 'couch' },
       { text: 'Dann eben Picknick auf dem Balkon', probe: ['improvisation', 5], dann: 'balkon', sonst: 'couch' } ] },
-    renate: { text: 'Renate ist in vier Minuten da. Sie hatte im Auto gewartet. Seit Kapitel 1. Ihr geht aus! Nach einer Stunde wollt ihr beide heim, schlafen. Perfekt.', effekt: { paar: 38, ich: 14, geld: -30, zeit: 75 }, ende: 'gut' },
+    renate: { text: 'Renate ist in vier Minuten da. Sie hatte im Auto gewartet. Seit Kapitel 1. Ihr geht aus! Nach einer Stunde wollt ihr beide heim, schlafen. Perfekt.', effekt: { paar: 38, ich: 14, zeit: 75 }, ende: 'gut' },
     balkon: { text: 'Wolldecke, Käsewürfel, Sternenhimmel. {partner} lehnt sich an. „Weißt du noch, wie wir früher ausgegangen sind?“ „Nein.“ „Ich auch nicht.“', effekt: { paar: 34, ruhe: 14, zeit: 60 }, ende: 'gut' },
     couch: { text: 'Ihr startet einen Film. Das Intro ist sehr gut. Mehr hat keiner von euch gesehen.', effekt: { paar: 10, schlaf: 12, zeit: 60 }, ende: 'egal' } } },
 

@@ -38,7 +38,7 @@ async function ablauf(id) {
   const e = await new Promise((r) => { s.fertig = (x) => { if (s.laeuft) { s.laeuft = false; r(x); } }; });
   G.halt = vorher + 1; ton(e === 'gut' ? 'level' : 'schlecht'); G.schau = null; $('ziel').hidden = true; $('ziel')._t = '';
   const erg = d.ergebnis[e], chips = wirke(erg.effekt || {});
-  if (erg.einkauf) { S.geld -= cfg.einkaufKosten; for (const k in cfg.vorratEinkauf) S.inv[k] = Math.min(20, S.inv[k] + cfg.vorratEinkauf[k]); chips.unshift(['Vorräte aufgefüllt', true]); }
+  if (erg.einkauf) { for (const k in cfg.vorratEinkauf) S.inv[k] = Math.min(20, S.inv[k] + cfg.vorratEinkauf[k]); chips.unshift(['Vorräte aufgefüllt', true]); }
   if (e === 'gut') { S.tag.gut++; herz(regeln.questGut); } S.gesamt.schau++; vergeht(d.minuten);
   if (erg.folge) G.folge = erg.folge;
   musik('tag'); await dialog({ titel: e === 'gut' ? 'Quest erfüllt' : e === 'flucht' ? 'Entkommen?' : 'Quest … nun ja', text: erg.text, chips, icon: e === 'gut' ? 'stern' : 'ausruf' });

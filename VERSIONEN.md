@@ -3,6 +3,13 @@
 Was in welcher Version neu ist, das Neueste zuerst. Aufbau der Nummer: große Umbauten . neue Funktionen . Korrekturen.
 Bis 1.4.0 wurden die Nummern nachträglich aus der Git-Historie vergeben, im Spiel sichtbar sind sie ab 1.5.0.
 
+## 1.19.0 (2027-01-02)
+
+- Das Geld ist erst mal raus: kein Kontostand mehr neben der Uhr, keine Preise bei Ausflügen und beim Einkaufen. Es hatte nie eine Wirkung. Später soll es mit einem richtigen Sinn zurückkommen
+- Was vorher vor allem Geld brachte oder kostete, wirkt jetzt auf Ruhe oder Zeit für dich. „Arbeiten“ in der Pause gibt Zeit für dich, und der Fünfziger der Zahnfee kostet Nerven
+- Mal eben etwas kaufen ist nicht mehr umsonst: Das Eis für alle und der Wal im Zoo kosten dich ein paar Sekunden
+- Alte Spielstände laufen weiter. Dein Geldstand bleibt darin gespeichert, du siehst ihn nur nicht
+
 ## 1.18.0 (2027-01-02)
 
 - Level steigen jetzt in einem besseren Rhythmus: Die ersten gehen noch schneller als bisher, danach kostet jedes Level ein bisschen mehr als das davor. Level 10 ist etwas für die Fähigkeiten, die du wirklich ständig brauchst

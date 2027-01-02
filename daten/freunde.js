@@ -23,7 +23,7 @@ export const treffen = [
       ['„Ich bringe Servietten mit!“', 'verhandeln', 4, 'Servietten! Der beste Posten von allen! Die Gruppe verbeugt sich vor einem Profi.', '„Die Servietten sind weg. Wir hätten noch: Hüpfburg.“ Du bist jetzt Hüpfburg.'],
       ['Auf einen Vogel zeigen', 'ablenken', 4, '„Ist das ein Eichelhäher?“ Alle sehen hoch. Das Klemmbrett wandert weiter. Du hast elf Minuten über Serien geredet.', 'Es ist eine Taube. Alle kennen Tauben. Du backst vier Bleche. Ohne Nüsse, ohne Ei, ohne Mehl.'],
       ['Einfach mal Nein sagen', 'haltung', 5, '„Nein, diesmal nicht.“ Stille. Dann sagt eine: „Das geht?“ Zwei weitere streichen sich durch. Du bist eine Bewegung.', '„Nein …türlich gern.“ Es ist einfach so aus dir herausgekommen.'] ],
-    gut: { freunde: 15, ich: 4 }, schlecht: { freunde: 11, ruhe: -7, geld: -9, zeit: 20 } },
+    gut: { freunde: 15, ich: 4 }, schlecht: { freunde: 11, ruhe: -7, zeit: 20 } },
   { id: 'kinderwagen', icon: 'ente', ort: 'teich', ab: 1, bis: 5, von: '09:00', um: '18:00', name: 'Mit Jule um den Teich schieben', haken: 'Tut doppelt gut, kostet aber Beine', kind: 'dabei', sperre: 400, minuten: 45,
     text: 'Jule hat auch so eins. Ihr schiebt nebeneinander, Runde um Runde, und redet in halben Sätzen. Dann weint eins. Dann weinen beide. Aus Solidarität.', wege: [
       ['Weiterlaufen, schneller wippen', 'beruhigen', 3, 'Runde vier. Beide schlafen. Ihr auch fast. Jule sagt: „Morgen wieder?“ Es ist der schönste Satz des Tages.', 'Ihr wippt im Takt. Dem falschen. Jetzt weint auch Jule. Ihr lacht, aber erst später.'],

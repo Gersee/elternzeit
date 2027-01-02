@@ -311,7 +311,6 @@ export function wirke(e = {}) {
     if (BEDARF[k]) { S.b[k] = klemme(S.b[k] + v); zeig(BEDARF[k][0], v); }
     else if (KINDBEDARF[k]) { for (const q of fokusKinder()) q.k[k] = klemme(q.k[k] + v); }
     else if (VORRAT[k]) { const a = S.inv[k]; S.inv[k] = klemme(a + v, 0, 20); zeig(VORRAT[k][0], S.inv[k] - a); }
-    else if (k === 'geld') { S.geld += v; zeig('Geld', v, ' €'); }
     else if (k === 'zeit') { if (!G.schau) { vergeht(v); aus.push([`${v} Minuten`, false]); } }
     else if (k === 'xp') for (const [i, n] of Object.entries(v)) lerne(i, n);
     else if (k === 'kxp') for (const [i, n] of Object.entries(v)) for (const q of fokusKinder()) { lerne(q.nr ? `kind${q.nr}:${i}` : 'kind0:' + i, n); aus.push([`${q.name}: ${kindSkills[i].name} +${n}`, true]); }

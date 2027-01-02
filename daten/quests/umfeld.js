@@ -32,7 +32,7 @@ export default [
       { text: 'Schnell selbst erledigen', dann: 'selbst' },
       { text: 'Die ganze Liste im Kopf einmal aufschreiben. Für beide.', probe: ['buerokratie', 4], dann: 'liste', sonst: 'streit' },
       { text: '„Nein. Kümmerst du dich?“ Und dann wirklich loslassen.', probe: ['entspanntheit', 5], dann: 'los', sonst: 'selbst' } ] },
-    selbst: { text: 'Erledigt, eingepackt, Karte unterschrieben, von „euch allen“. Aufgabe 215: Wut verstauen.', effekt: { ruhe: -12, paar: -8, geld: -15 }, ende: 'schlecht' },
+    selbst: { text: 'Erledigt, eingepackt, Karte unterschrieben, von „euch allen“. Aufgabe 215: Wut verstauen.', effekt: { ruhe: -12, paar: -8 }, ende: 'schlecht' },
     liste: { text: 'Vier Seiten. {partner} liest. Lange. „Das machst du ALLES?“ Jetzt hängt sie zweigeteilt am Kühlschrank.', effekt: { paar: 20, ruhe: 14, pxp: { sehen: 8 } }, ende: 'gut' },
     streit: { text: 'Die Liste kommt als Vorwurf an. Sie war auch einer. Ihr klärt das. Später. Aufgabe 216.', effekt: { paar: -10, pxp: { sehen: 3 } }, ende: 'egal' },
     los: { text: '{partner} besorgt einen lebensgroßen Plüschhai. Unpassend, riesig, ein Volltreffer. Du hast nichts getan. NICHTS. Es war berauschend.', effekt: { paar: 12, ich: 14, pxp: { sehen: 6 } }, ende: 'gut' } } },
@@ -44,8 +44,8 @@ export default [
       { text: 'Hausordnung verlangen, Absatz Gemüse', probe: ['buerokratie', 4], dann: 'absatz', sonst: 'strafe' } ] },
     milde: { text: 'Er seufzt. „Zwillinge“, sagt er und zeigt auf seine Augenringe. Die Akte Tomate wird geschlossen.', effekt: { ruhe: 12 }, ende: 'gut' },
     aussage: { text: '{kind} berichtet lückenlos, mit Geräuschen, von allem, was bei euch zu Hause so passiert. Nach vier Minuten hält er euch die Tür auf.', effekt: { ruhe: 8, kxp: { mut: 3 } }, ende: 'gut' },
-    absatz: { text: 'Türme über 1,20 Meter sind unzulässig. Der Turm maß 1,43. Du bekommst einen Einkaufsgutschein und eine förmliche Entschuldigung.', effekt: { geld: 25, ich: 12, xp: { buerokratie: 2 } }, ende: 'gut' },
-    strafe: { text: 'Du stapelst 214 Tomaten. Nach Größe. {kind} sitzt auf dem Schoß des Detektivs, isst Eis und gibt Anweisungen.', effekt: { zeit: 45, ruhe: -10, geld: -12 }, ende: 'schlecht' } } },
+    absatz: { text: 'Türme über 1,20 Meter sind unzulässig. Der Turm maß 1,43. Du bekommst einen Einkaufsgutschein und eine förmliche Entschuldigung.', effekt: { ich: 12, xp: { buerokratie: 2 } }, ende: 'gut' },
+    strafe: { text: 'Du stapelst 214 Tomaten. Nach Größe. {kind} sitzt auf dem Schoß des Detektivs, isst Eis und gibt Anweisungen.', effekt: { zeit: 45, ruhe: -10 }, ende: 'schlecht' } } },
 
   { id: 'renate_ratschlag', titel: 'Tante Renate hat gelesen', ausloeser: 'zeit', vorrat: true, ab: 3, bis: 10, um: '13:00', ohneKind: true, szenen: {
     start: { text: 'Tante Renate ruft an. Sie hat einen Artikel gelesen. Es geht um „verwöhnte Kinder heutzutage“. Sie möchte keine Namen nennen. Sie nennt deinen.', optionen: [
@@ -145,22 +145,22 @@ export default [
   { id: 'spielzeugdieb', titel: 'Alte Bekannte', ausloeser: 'zeit', vorrat: true, ab: 5, bis: 12, um: '12:00', ohneKind: true, wenn: { skill: ['einbruch', 4] }, szenen: {
     start: { text: 'Eine Mutter aus der Kita zieht dich hinter den Fahrradständer. „Man sagt, du kannst Türen. Mein Sohn hat den Autoschlüssel verschluckt … geglaubt. Er liegt IM Auto.“', optionen: [
       { text: 'Ein Draht, ein Kaugummi, neunzig Sekunden', spiel: { art: 'zeitpunkt', schritte: ['Draht', 'Haken', 'Klack'], schwer: 2 }, skill: 'einbruch', dann: 'klack', sonst: 'alarm' }, { text: '„Ich weiß nicht, wovon Sie reden“', probe: ['ausreden', 4], dann: 'nein', sonst: 'klack' } ] },
-    klack: { text: 'Klack. Sie drückt dir einen Zwanziger und eine Dose Kekse in die Hand. In der Kita grüßt man dich jetzt mit einem Kopfnicken.', effekt: { geld: 20, ich: 16, freunde: 12, merke: 'schluesseldienst' }, ende: 'gut' },
+    klack: { text: 'Klack. Sie drückt dir einen Zwanziger und eine Dose Kekse in die Hand. In der Kita grüßt man dich jetzt mit einem Kopfnicken.', effekt: { ich: 16, freunde: 12, merke: 'schluesseldienst' }, ende: 'gut' },
     alarm: { text: 'Die Alarmanlage kennt nur ein Lied und spielt es in Dauerschleife. Du hast geholfen. Irgendwie.', effekt: { ruhe: -10 }, ende: 'schlecht' },
     nein: { text: 'Du gehst pfeifend davon. Deine Fingerspitzen kribbeln.', effekt: { ruhe: 8 }, ende: 'egal' } } },
 
   { id: 'ruf_eilt_voraus', titel: 'Der Hase und das Gesetz', ausloeser: 'zeit', vorrat: true, ab: 10, bis: 12, um: '10:00', ohneKind: true, wenn: { merke: 'meisterdieb' }, szenen: {
     start: { text: 'Die Kita hat deinen Zettel eingerahmt. Und eine Frage: Die neue Seitentür soll getestet werden. „Von jemandem mit Erfahrung.“ Bezahlt.', optionen: [
       { text: 'Annehmen. Beruflicher Wiedereinstieg!', probe: ['einbruch', 5], dann: 'job', sonst: 'sicher' }, { text: 'Ablehnen, mit Rücksicht auf den Hasen', dann: 'ehre' } ] },
-    job: { text: 'Elf Sekunden. „Zu leicht“, notierst du. Auf deiner Visitenkarte steht jetzt: Sicherheitsberatung, Schwerpunkt Kuscheltiere.', effekt: { geld: 90, ich: 22 }, ende: 'gut' },
-    sicher: { text: 'Die Tür hält. Glückwunsch an die Tür. Kaffee gab es trotzdem.', effekt: { geld: 30, ruhe: 5 }, ende: 'egal' },
+    job: { text: 'Elf Sekunden. „Zu leicht“, notierst du. Auf deiner Visitenkarte steht jetzt: Sicherheitsberatung, Schwerpunkt Kuscheltiere.', effekt: { ich: 22 }, ende: 'gut' },
+    sicher: { text: 'Die Tür hält. Glückwunsch an die Tür. Kaffee gab es trotzdem.', effekt: { ruhe: 5, ich: 5 }, ende: 'egal' },
     ehre: { text: 'Herr Möhrle nickt. Bilde dir das ruhig ein.', effekt: { ruhe: 10 }, ende: 'gut' } } },
 
   { id: 'behoerdenlegende', titel: 'Frau Lohmann ruft an', ausloeser: 'zeit', vorrat: true, ab: 6, bis: 12, um: '09:30', ohneKind: true, wenn: { skill: ['buerokratie', 5] }, szenen: {
     start: { text: 'Das Rathaus. Frau Lohmann, Zimmer 4.13. Diesmal braucht SIE Hilfe: Formular 88c verweist auf sich selbst. Das halbe Amt steht still.', optionen: [
       { text: 'Hingehen. Langsam. Mit Sonnenbrille.', dann: 'weg' }, { text: '„Bearbeitungszeit fünf bis fünfzehn Wochen“', probe: ['charme', 4], dann: 'rache', sonst: 'weg' } ] },
     weg: { gehe: 'rathaus', hinweis: 'Dem Rathaus helfen. Ja, wirklich.', dann: 'knoten' },
-    knoten: { text: 'Du ziehst eine einzige Büroklammer. Der Aktenturm atmet aus. Stempel erklingen. Ein Azubi weint.', effekt: { geld: 80, ich: 20, ruhe: 8, xp: { buerokratie: 2 } }, ende: 'gut' },
+    knoten: { text: 'Du ziehst eine einzige Büroklammer. Der Aktenturm atmet aus. Stempel erklingen. Ein Azubi weint.', effekt: { ich: 20, ruhe: 8, xp: { buerokratie: 2 } }, ende: 'gut' },
     rache: { text: 'Stille am anderen Ende. Dann, voller Respekt: „Touché.“', effekt: { ich: 26, ruhe: 10 }, ende: 'gut' } } },
 
   { id: 'impftermin', titel: 'Impftermin', ausloeser: 'zeit', vorrat: true, ab: 2, bis: 8, um: '09:30', szenen: {
@@ -176,7 +176,7 @@ export default [
     start: { text: '„Für Knut auch.“ Knut ist unsichtbar, 43 Jahre alt, Steuerberater und mag keine Paprika. {kind} besteht auf einem vierten Teller.', optionen: [
       { text: 'Knut nach der Steuererklärung fragen', probe: ['buerokratie', 4], absurd: true, dann: 'steuer', sonst: 'gekraenkt' }, { text: 'Knut höflich den Stuhl zurechtrücken', dann: 'stuhl' },
       { text: 'Fragen, wie es Knut in letzter Zeit so geht', probe: ['beruhigen', 3], dann: 'gefuehl', sonst: 'gekraenkt' } ] },
-    steuer: { text: '{kind} lauscht, nickt und übersetzt: „Kinderbetreuungskosten kann man absetzen.“ Das stimmt. Du bekommst 60 Euro wieder. Danke, Knut.', effekt: { geld: 60, ich: 8 }, ende: 'gut' },
+    steuer: { text: '{kind} lauscht, nickt und übersetzt: „Kinderbetreuungskosten kann man absetzen.“ Das stimmt. Du bekommst 60 Euro wieder. Danke, Knut.', effekt: { ruhe: 10, ich: 12 }, ende: 'gut' },
     stuhl: { text: 'Knut isst manierlich. Er ist der Einzige am Tisch, der nicht kleckert.', effekt: { naehe: 35, ruhe: 6 }, ende: 'gut' },
     gefuehl: { text: '„Knut hat manchmal Angst im Dunkeln“, sagt {kind} und malt mit dem Finger Kreise auf den Tisch. „Aber nur Knut.“ Am Abend stellst du ein Nachtlicht auf. Für Knut. {kind} bedankt sich in seinem Namen.', effekt: { naehe: 70, ruhe: 10, kxp: { mut: 3 } }, ende: 'gut' },
     gekraenkt: { text: '„Du hast dich auf Knut GESETZT!“ Gedenkminute. Danach will er Nachtisch.', effekt: { naehe: -15, ruhe: -5 }, ende: 'schlecht' } } },
@@ -198,7 +198,7 @@ export default [
   { id: 'foto', titel: 'Das Familienfoto', ausloeser: 'zeit', vorrat: true, ab: 4, bis: 12, um: '15:00', szenen: {
     start: { text: 'Einmal alle drauf, alle sauber, alle gucken. Für Oma. Die Fotografin hat 45 Minuten und keine eigenen Kinder.', optionen: [
       { text: 'Quietscheente hinter der Kamera', spiel: { art: 'zeitpunkt', schritte: ['Kämmen', 'Hinstellen', 'Klick!'], schwer: 1 }, skill: 'nerven', dann: 'bild', sonst: 'unscharf' }, { text: 'Vier Einzelfotos nehmen und zusammenkleben', probe: ['basteln', 4], dann: 'montage', sonst: 'unscharf' } ] },
-    bild: { text: 'Ein Bild von 212 ist perfekt. {partner} blinzelt zwar, aber es ist ein würdevolles Blinzeln.', effekt: { paar: 12, ich: 10, geld: -25 }, ende: 'gut' },
+    bild: { text: 'Ein Bild von 212 ist perfekt. {partner} blinzelt zwar, aber es ist ein würdevolles Blinzeln.', effekt: { paar: 12, ich: 10 }, ende: 'gut' },
     montage: { text: 'Oma lobt die Natürlichkeit. Du hast ihr nicht gesagt, dass dein Kopf vom Betriebsausflug ist.', effekt: { ich: 16 }, ende: 'gut' },
-    unscharf: { text: 'Alle unscharf, einer weint, im Hintergrund brennt etwas. Es wird das Lieblingsbild. Es ist das ehrlichste.', effekt: { paar: 8, ruhe: -5, geld: -25 }, ende: 'egal' } } },
+    unscharf: { text: 'Alle unscharf, einer weint, im Hintergrund brennt etwas. Es wird das Lieblingsbild. Es ist das ehrlichste.', effekt: { paar: 8, ruhe: -5 }, ende: 'egal' } } },
 ];

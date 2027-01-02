@@ -5,12 +5,11 @@ export const regeln = {
   beginnAb: 7.5 * 60,           // frühester Schichtbeginn
   schlussStart: 11.5 * 60,      // danach lohnt es sich nicht mehr: Fehltag
   dauer: { buero: 240, heim: 210 },
-  lohn: { buero: 85, heim: 65 },
   anruf: 0.35,                  // Chance, dass die Kita nach einer Stunde anruft
   ereignisse: 2,                // so viele Situationen pro Schicht
   gewinn: { buero: { ich: 16, freunde: 16, ruhe: -6 }, heim: { ich: 11, freunde: 5, ruhe: -6 } },
 };
-export const wirkung = { icon: 'laptop', gut: { ruhe: 3, ich: 5, geld: 8 }, schlecht: { ruhe: -7, ich: -3 } };
+export const wirkung = { icon: 'laptop', gut: { ruhe: 3, ich: 5 }, schlecht: { ruhe: -7, ich: -3 } };
 
 // Die Entscheidung am Morgen. ende: buero | heim | nein
 export const frage = {

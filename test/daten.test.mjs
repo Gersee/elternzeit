@@ -12,7 +12,7 @@ const { bande } = await lade('daten/geschwister.js'), { kind, partner } = await 
 const { iconNamen } = await lade('js/icons.js'), { arten } = await lade('js/minispiele.js'), { stadt, ausZeichen } = await lade('js/karte.js'), Z = await lade('js/zustand.js');
 const orte = stadt().orte, icons = new Set(typeof iconNamen === 'function' ? iconNamen() : iconNamen), qid = new Set(quests.map((q) => q.id)), sid = new Set(schau.map((s) => s.id)), fid = new Set(filme.map((f) => f.id).filter(Boolean));
 const skillOk = (s) => s.startsWith('bande:') ? s.slice(6) in bande : s.startsWith('kind:') ? s.slice(5) in kind : s.startsWith('partner:') ? s.slice(8) in partner : s in skills;
-const FELDER = new Set([...Object.keys(Z.BEDARF), ...Object.keys(Z.KINDBEDARF), ...Object.keys(Z.VORRAT), 'geld', 'zeit', 'xp', 'kxp', 'pxp', 'kind', 'teleport', 'merke', 'film', 'chaos', 'sek']);
+const FELDER = new Set([...Object.keys(Z.BEDARF), ...Object.keys(Z.KINDBEDARF), ...Object.keys(Z.VORRAT), 'zeit', 'xp', 'kxp', 'pxp', 'kind', 'teleport', 'merke', 'film', 'chaos', 'sek']);
 function effekt(e, wo) { for (const [k, v] of Object.entries(e || {})) { assert.ok(FELDER.has(k), `${wo}: unbekannter Effekt ${k}`); if (k === 'xp') for (const s in v) assert.ok(s in skills, `${wo}: ${s}`); if (k === 'kxp') for (const s in v) assert.ok(s in kind, `${wo}: ${s}`); if (k === 'pxp') for (const s in v) assert.ok(s in partner, `${wo}: ${s}`); if (k === 'teleport') assert.ok(orte[v], `${wo}: Ort ${v}`); if (k === 'film') assert.ok(fid.has(v), `${wo}: Film ${v}`); } }
 function szenen(sz, starts, wo, enden) {
   const gesehen = new Set(), offen = [...starts];

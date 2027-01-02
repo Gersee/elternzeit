@@ -129,7 +129,7 @@ const alter = (ab = 1, bis = 13) => ab === bis ? ALTER[ab - 1] : bis >= 13 ? ab 
 const liste = (a) => a.length ? a.join(', ') : '–';
 const tabelle = (kopf, zeilen) => [`| ${kopf.join(' | ')} |`, `| ${kopf.map(() => '---').join(' | ')} |`, ...zeilen.map((z) => `| ${z.join(' | ')} |`), ''].join('\n');
 const spanne = (w) => { const a = Math.min(...w), b = Math.max(...w); return a === b ? `${a}` : `${a} bis ${b}`; };
-const wirkungen = (e = {}) => liste(Object.entries(e).flatMap(([k, v]) => { const n = BEDARF[k] || KINDBEDARF[k] || VORRAT[k]; return n ? [`${n[0]} ${v > 0 ? '+' : '−'}${Math.abs(v)}`] : k === 'geld' ? [`Geld ${v > 0 ? '+' : '−'}${Math.abs(v)} €`] : []; }));
+const wirkungen = (e = {}) => liste(Object.entries(e).flatMap(([k, v]) => { const n = BEDARF[k] || KINDBEDARF[k] || VORRAT[k]; return n ? [`${n[0]} ${v > 0 ? '+' : '−'}${Math.abs(v)}`] : []; }));
 
 // ---- Was hilft, was steigt
 // Sammelt aus Szenen alle Skills (Proben und Minispiele) und alle festen Extrapunkte
@@ -253,7 +253,7 @@ const paarTeil = () => '**Deine Gesten**, freigeschaltet durch „Zu zweit bleib
   + '\n**Wenn das Telefon klingelt,** während der Partner mit dem Kind unterwegs ist:\n\n' + tabelle(['Anruf', 'Skills, die helfen'], [...anruf.gruende.map((g) => [kurz(g.text, 110), `${skillName(g.hilf[1])} (${g.hilf[2]}), ${skillName(g.vertraut[0])} (${g.vertraut[1]})`]), ['Anruf vom Babysitter am Abend zu zweit', `${skillName(abendanruf.hilf[1])} (${abendanruf.hilf[2]})`]]);
 const zeitTeil = () => '**Pausen.** „Glück“ sorgt dafür, dass seltener etwas dazwischenkommt. Was dabei steigt, steht bei den Skills. Zeit zu zweit zählt als Partnermoment.\n\n' + tabelle(['Pause', 'Dauer', 'Wirkung', 'Nur ohne Kind'], pausen.map((p) => [p.name, `${p.minuten} Minuten`, wirkungen(p.gewinn), p.ohneKind ? 'ja' : 'nein']))
   + '\n**Alltagskniffe** erscheinen erst ab dem nötigen Level. Jedes weitere Level erhöht die Chance auf ein Meisterstück mit anderthalbfacher Wirkung. Der Skill selbst steigt um 1:\n\n' + tabelle(['Kniff', 'Nötig', 'Alter', 'Wirkung', 'Steigt zusätzlich'], kniffe.map((k) => [k.name, `${skillName(k.skill)} ab Level ${k.level}`, alter(k.ab, k.bis), wirkungen(k.effekt), steigt(auswerten([], [k.effekt]))]))
-  + '\n**Ausflüge** mit dem Familienauto:\n\n' + tabelle(['Ausflug', 'Nötig', 'Alter', 'Kosten', 'Schauplatz'], ausfluege.map((a) => [a.name + (a.sonder ? ', nur am Schwimmbadtag' : ''), a.braucht[1] > 1 ? `${skillName(a.braucht[0])} ab Level ${a.braucht[1]}` : '–', alter(a.ab), a.kosten ? `${a.kosten} €` : 'kostenlos', liste([a.anfahrt, a.schauplatz].filter(Boolean).map(ortName))]));
+  + '\n**Ausflüge** mit dem Familienauto:\n\n' + tabelle(['Ausflug', 'Nötig', 'Alter', 'Schauplatz'], ausfluege.map((a) => [a.name + (a.sonder ? ', nur am Schwimmbadtag' : ''), a.braucht[1] > 1 ? `${skillName(a.braucht[0])} ab Level ${a.braucht[1]}` : '–', alter(a.ab), liste([a.anfahrt, a.schauplatz].filter(Boolean).map(ortName))]));
 function geschwisterTeil() {
   const h = skillName('bande:harmonie'), x = (n, wo, hilf, st) => [`**${dreh(n)}**`, wo, hilf, st], wege = (w) => hilft(ausWegen(w));
   return tabelle(KOPF, [...streite.map((q) => x(`Streit: ${q.titel}`, 'nach gemeinsamem Spielen', `${wege(q.wege)}, oder selbst klären lassen: ${h} (${selbst.wert})`, h)), ...fronten.map((q) => x(`Neue Baustelle: ${q.titel}`, 'zufällig', wege(q.wege), h)),

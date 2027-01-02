@@ -8,10 +8,10 @@ export default {
   // ---- Himmel und Verkehr
   sonne_aus: {
     wiederan: ['Eilmeldung: „Kurze Sonnenstörung. Die Stadtwerke sprechen von einem Wackelkontakt.“ Wachtmeisterin Brandt ruft an, rein privat: Ob du zufällig etwas über eine Haarnadel im Rathauskeller weißt? Du weißt nichts. Im Hintergrund ruft es: „WIR HABEN SIE ABER WIEDER ANGEMACHT!“', { ruhe: -8, ich: 10 }],
-    bleibtaus: ['Die Folgen: Sämtliche Hähne der Stadt haben gekündigt. Der Solarpark schickt eine Rechnung, adressiert an „die Person mit dem müden Kind“. Dafür schreiben dir elf fremde Eltern: „Danke. Können Sie das am Sonntag wieder machen?“', { geld: -25, freunde: 16 }],
-    springbrunnen: ['Das Rathaus bedankt sich für die „spontanen Wasserspiele“ und möchte wissen, wer sie bestellt hat. Die Pfütze reicht bis zum Bäcker. Dort schwimmt jetzt eine Ente und wird bedient.', { geld: -10, luft: 15 }],
+    bleibtaus: ['Die Folgen: Sämtliche Hähne der Stadt haben gekündigt. Der Solarpark schickt eine Rechnung, adressiert an „die Person mit dem müden Kind“. Dafür schreiben dir elf fremde Eltern: „Danke. Können Sie das am Sonntag wieder machen?“', { ruhe: -5, freunde: 16 }],
+    springbrunnen: ['Das Rathaus bedankt sich für die „spontanen Wasserspiele“ und möchte wissen, wer sie bestellt hat. Die Pfütze reicht bis zum Bäcker. Dort schwimmt jetzt eine Ente und wird bedient.', { luft: 15 }],
     laufen: ['{kind} hat die Sonnenbrille den Rest des Tages nicht abgesetzt. Auch nicht im Flur. Es gibt jetzt eine Beule am Türrahmen und den Satz: „Die Tür hat mich geblendet.“', { ruhe: -4, naehe: 20 }],
-    alu: ['Die Alufolie ist alle. Am Fenster klebt ein Zettel der Hausverwaltung: „Bitte keine Raumfahrt.“ Und der Empfang im ganzen Haus ist weg. Dafür ist es drinnen angenehm kühl.', { geld: -4, freunde: -4 }],
+    alu: ['Die Alufolie ist alle. Am Fenster klebt ein Zettel der Hausverwaltung: „Bitte keine Raumfahrt.“ Und der Empfang im ganzen Haus ist weg. Dafür ist es drinnen angenehm kühl.', { freunde: -4 }],
     sonst: ['Später ist die Sonne weg. Ganz von allein. {kind} nimmt das als Erledigung zur Kenntnis und gibt dir eine Liste mit: Wind leiser, Regen wärmer, Donnerstag kürzer.', { naehe: 20, ich: 4 }],
   },
   mond: {
@@ -33,10 +33,10 @@ export default {
     sonst: ['{kind} regelt den Verkehr nun zu Hause. Wer in die Küche will, braucht Grün. Grün ist gerade aus.', { ruhe: -4, hunger: -8, naehe: 15 }],
   },
   laternen_an: {
-    kasten: ['Aus dem All, heißt es, sei die Stadt heute kurz heller gewesen als Paris. Die Stromrechnung geht an alle. Im Bus schimpft ein Herr über „diese Hooligans“. {kind} schaut aus dem Fenster und summt.', { geld: -15, ich: 14, freunde: -4 }],
+    kasten: ['Aus dem All, heißt es, sei die Stadt heute kurz heller gewesen als Paris. Die Stromrechnung geht an alle. Im Bus schimpft ein Herr über „diese Hooligans“. {kind} schaut aus dem Fenster und summt.', { ich: 14, freunde: -4 }],
     kurzschluss: ['Beim Friseur sitzt noch immer jemand mit halbem Haarschnitt. In der Bäckerei gab es die Sahnetorte umsonst, bevor sie warm wurde. Du hast zwei Feinde und neunzehn Freunde gewonnen.', { freunde: 10, ruhe: -6 }],
     stadtwerke: ['Die Stadtwerke rufen zurück. Ob ihr sie wieder ausmachen dürft. Die Person am Telefon fragt nicht dich. {kind} überlegt lange und erteilt die Freigabe.', { naehe: 25, ich: 6 }],
-    umbau: ['Die Batterien sind leer. Siebzehn Passanten haben heute unter der dunklen Lampe gestanden und auf eure gewartet. Jemand hat Ersatzbatterien danebengelegt. Die falsche Größe. Es zählt trotzdem.', { freunde: 10, geld: -4 }],
+    umbau: ['Die Batterien sind leer. Siebzehn Passanten haben heute unter der dunklen Lampe gestanden und auf eure gewartet. Jemand hat Ersatzbatterien danebengelegt. Die falsche Größe. Es zählt trotzdem.', { freunde: 10 }],
     sonst: ['Am Laternenmast hängt ein gemaltes Schild: ein Mensch, eine Lampe, viele Ausrufezeichen. Die Stadt deutet es als Bürgerantrag. Es gibt ein Aktenzeichen.', { freunde: 6, naehe: 12 }],
   },
   stau_bitte: {
@@ -49,10 +49,10 @@ export default {
     angekommen: ['Das Loch ist noch offen. Auf dem Spielplatz ist ein zweiter Vater aufgetaucht, mit Tochter und Keks, und fragt höflich nach dem Klo. Ihr zeigt es ihm. Zwischen euren Sandkästen gibt es jetzt regelmäßigen Verkehr, und niemand hat den Zoll informiert.', { freunde: 20, ich: 8 }],
     schicht: ['Die Stadt hat ein Flatterband um euer Loch gezogen und ein Schild aufgestellt: „Hier entsteht etwas.“ Keiner weiß, was. Im Gemeinderat wird bereits über die Eröffnung gestritten.', { freunde: 10, luft: 10 }],
     papiere: ['{kind} lässt niemanden mehr ohne Pass ins Bad. {partner} wurde zweimal abgewiesen, das Foto sei zu alt. Ihr müsst einen neuen Termin beantragen.', { paar: 3, ruhe: -4 }],
-    sonst: ['{kind} verabschiedet sich von allen, denn morgen geht es nach China. Die Nachbarin weint ein bisschen und bestellt Tee. Du hast jetzt eine Lieferverpflichtung.', { freunde: 8, geld: -4 }],
+    sonst: ['{kind} verabschiedet sich von allen, denn morgen geht es nach China. Die Nachbarin weint ein bisschen und bestellt Tee. Du hast jetzt eine Lieferverpflichtung.', { freunde: 8 }],
   },
   bus_fernseher: {
-    eingestiegen: ['Der Fernseher läuft noch. In der Wiederholung seid ihr deutlich zu sehen, hinten links. Deine Mutter ruft an: „Ich hab euch im Fernsehen gesehen. Warst du beim Friseur?“ Außerdem kommt die Rechnung: zweimal Schwarzfahren, Kurzstrecke.', { geld: -12, freunde: 12, ich: 8 }],
+    eingestiegen: ['Der Fernseher läuft noch. In der Wiederholung seid ihr deutlich zu sehen, hinten links. Deine Mutter ruft an: „Ich hab euch im Fernsehen gesehen. Warst du beim Friseur?“ Außerdem kommt die Rechnung: zweimal Schwarzfahren, Kurzstrecke.', { freunde: 12, ich: 8 }],
     firma: ['Die Linie 7 hält seitdem immer vor eurem Haus. Es wurde so in den Fahrplan übernommen. Die Haltestelle heißt „{kind}“. Um fünf Uhr früh hupt es zweimal, zur Begrüßung.', { schlaf: -6, ich: 14, freunde: 8 }],
     karton: ['Die Sendung wurde verlängert. Alle paar Minuten ruft es aus dem Karton: „ICH BIN IM FERNSEHEN!“ Wer wegschaut, zahlt Gebühren. Du hast schon zwei Kekse überwiesen.', { ruhe: -4, naehe: 20 }],
     sonst: ['{kind} winkt dem Fernseher zum Abschied. Der Busfahrer schaut kurz her. Nur ganz kurz. Du sagst niemandem etwas davon.', { ruhe: -2, naehe: 15 }],
@@ -79,7 +79,7 @@ export default {
   abbiss: {
     eingebaut: ['Der Ruf deiner Werkstatt verbreitet sich. Auf dem Küchentisch liegen: ein halbes Brot, ein angebissener Apfel und ein Käse mit Zahnabdruck von {partner}. Alle mit Zettel. „Bitte bis morgen.“', { ruhe: -4, ich: 8, paar: 3 }],
     abdruck: ['Die Ermittlungen gehen weiter. {kind} vergleicht jetzt alle Bissspuren im Haus. Am Abend legt es dir ein Stück Schokolade vor, von ganz hinten im Schrank. „Das warst DU.“ Die Beweislage ist erdrückend.', { ruhe: -5, naehe: 18 }],
-    mond: ['{kind} hat den Kalender umgestellt. Heute war Vollmond, Halbmond und Neumond. Damit ist der Monat um. Es fragt, ob es jetzt Taschengeld gibt.', { geld: -2, naehe: 18 }],
+    mond: ['{kind} hat den Kalender umgestellt. Heute war Vollmond, Halbmond und Neumond. Damit ist der Monat um. Es fragt, ob es jetzt Taschengeld gibt.', { naehe: 18 }],
     sonst: ['Krümel. Auf dem Tisch, unter dem Tisch, in deinem linken Strumpf. Eine Ameise trägt einen davon quer durch die Küche. Er ist rund. {kind} nickt ihr zu.', { ruhe: -3, naehe: 10 }],
   },
   kraeuter: {
@@ -97,7 +97,7 @@ export default {
   eis_kalt: {
     muetze: ['Die Puppe friert. {kind} hat ihr die Mütze zurückgegeben, mit Vanille. Die Puppe klebt am Sofa. Das Sofa klebt an {partner}.', { ruhe: -4, paar: -2, naehe: 12 }],
     fieber: ['Im Tiefkühlfach liegt jetzt die halbe Küche, „zum Gesundwerden“: zwei Kartoffeln, die Fernbedienung, ein Hausschuh. Der Hausschuh ist stabil.', { ruhe: -3, ich: 6 }],
-    erfindung: ['Der Andrang im Café ist gewaltig. „Gelato caldo“, sagt der Besitzer, „mein Großvater dreht sich im Grab, aber vor Freude.“ Er schickt dir einen Gutschein. Und die Bitte, nichts weiter zu erfinden.', { geld: 8, freunde: 10 }],
+    erfindung: ['Der Andrang im Café ist gewaltig. „Gelato caldo“, sagt der Besitzer, „mein Großvater dreht sich im Grab, aber vor Freude.“ Er schickt dir einen Gutschein. Und die Bitte, nichts weiter zu erfinden.', { freunde: 10 }],
     rauswurf: ['Auf der Tafel vor dem Café steht: „Eis. KALT. Keine Diskussion.“ {kind} lässt sich das vorlesen und sagt: „Der war auch mal klein.“', { freunde: -4, naehe: 15 }],
     sonst: ['Dein Ärmel steht von allein. Darin: Vanille, drei Tropfen Stolz und eine Wespe, die das Ganze für ein Angebot hält.', { ruhe: -5 }],
   },
@@ -110,24 +110,24 @@ export default {
   },
   sternchennudeln: {
     fabrik: ['Ein Lastwagen parkt rückwärts ein. „Die Nudeln für das Kind.“ Vier Paletten. Sterne. Ihr habt jetzt bis ungefähr zur Volljährigkeit Sterne. {kind} probiert einen und sagt: „Ich mag eigentlich lieber Monde.“', { hunger: 20, ruhe: -10, freunde: 6 }],
-    geschnitzt: ['Du hast Blasen an der Messerhand und träumst im Stehen von Zacken. Im Abfluss sammelt sich ein kleines Universum aus Nudelresten. Der Klempner nennt es „Kunst“ und 60 Euro.', { geld: -60, ich: 4 }],
+    geschnitzt: ['Du hast Blasen an der Messerhand und träumst im Stehen von Zacken. Im Abfluss sammelt sich ein kleines Universum aus Nudelresten. Der Klempner nennt es „Kunst“ und 60 Euro.', { ruhe: -8, ich: 4 }],
     sonst: ['Auf dem Küchenboden klebt eine einzige Nudel. Ein Stern. Die ganze Familie steht im Kreis und überlegt, wer sie aufhebt. Niemand hat das Recht dazu.', { ruhe: -2, naehe: 12 }],
   },
   // ---- Körper und Würde
   haeufchen: {
-    zurueck: ['Die Brotdose. {partner} hat Hunger. {partner} öffnet den Kühlschrank. Du rufst „NEIN“ in einer Sprache, die es nicht gibt. Ihr esst heute auswärts. Die Gummistiefel bleiben draußen, du vorerst auch.', { paar: -8, geld: -25, hunger: 15 }],
+    zurueck: ['Die Brotdose. {partner} hat Hunger. {partner} öffnet den Kühlschrank. Du rufst „NEIN“ in einer Sprache, die es nicht gibt. Ihr esst heute auswärts. Die Gummistiefel bleiben draußen, du vorerst auch.', { paar: -8, ruhe: -4, hunger: 15 }],
     knete: ['{partner} hat es dreimal gewaschen, bevor {p:sie|er} merkte, dass es Knete ist. {p:Sie|Er} sagt nichts. {p:Sie|Er} sagt so laut nichts, dass es die Nachbarn hören.', { paar: -6, ich: 8 }],
     klaerwerk: ['Post vom Klärwerk: eine Urkunde für „besondere Verdienste“ und eine Einladung zum Tag der offenen Tür. {kind} zieht sich dafür schön an. Es möchte vielleicht jemanden wiedersehen.', { naehe: 20, freunde: 6 }],
     sonst: ['{kind} winkt auch fremden Spülungen hinterher. Auf der Kundentoilette, durch die Trennwand, sehr herzlich: „GUTE REISE!“ Die Person nebenan bedankt sich.', { ruhe: -4, freunde: 4, naehe: 12 }],
   },
   popel: {
     museum: ['Das Museum wächst. Neu in der Sammlung: ein Zehennagel, ein Fussel „aus der frühen Zeit“ und etwas, das selbst die Museumsleitung nicht benennen kann. Besucher werden gebeten, vor dem Essen zu kommen.', { ruhe: -4, ich: 6, freunde: -3 }],
-    ersatz: ['{kind} erzählt beim Bäcker, in voller Lautstärke, dass deiner größer war. Die Schlange dreht sich um. Alle schauen dir auf die Nase. Du kaufst vier Brötchen und deine Würde zurück, beides vom Vortag.', { geld: -3, freunde: -6, naehe: 12 }],
+    ersatz: ['{kind} erzählt beim Bäcker, in voller Lautstärke, dass deiner größer war. Die Schlange dreht sich um. Alle schauen dir auf die Nase. Du kaufst vier Brötchen und deine Würde zurück, beides vom Vortag.', { freunde: -6, naehe: 12 }],
     urteil: ['Das Urteil hat eine Lücke. {kind} hat sie gefunden, sie ist in der Nase von {partner}. Ihr geht in Revision.', { paar: 3, ruhe: -3 }],
     sonst: ['Du greifst unter die Tischkante, um den Stuhl heranzuziehen. Dort ist das Archiv. Es reicht weit zurück.', { ruhe: -6, xp: { flecken: 1 } }],
   },
   zahn_weg: {
-    brief: ['Antwort der Zahnfee, Abteilung Sonderfälle: genehmigt. Beigelegt ist ein Umschlag mit der Aufschrift „Falls er doch noch kommt“. Und eine Pinzette. Du beschließt, diesen Brief zu verlieren.', { naehe: 15, geld: -2, ruhe: -2 }],
+    brief: ['Antwort der Zahnfee, Abteilung Sonderfälle: genehmigt. Beigelegt ist ein Umschlag mit der Aufschrift „Falls er doch noch kommt“. Und eine Pinzette. Du beschließt, diesen Brief zu verlieren.', { naehe: 15, ruhe: -2 }],
     attest: ['Die Praxis ruft an. Seit heute stehen fünf Kinder im Wartezimmer und verlangen ein Attest über verschluckte Dinge. Einer hat „einen Dienstag“ angegeben. Man bittet dich, das nicht herumzuerzählen.', { freunde: 6, ruhe: -3 }],
     sonst: ['{kind} hat ab sofort eine Lücke und pfeift hindurch. Es kann nur einen Ton. Es ist ein hoher Ton. Der Hund von gegenüber steht vor der Tür und möchte wissen, was los ist.', { ruhe: -6, naehe: 15 }],
   },
@@ -140,8 +140,8 @@ export default {
   },
   gully: {
     deckel: ['Du hast geduscht. Zweimal. Der Besitzer des Eherings steht mit Blumen vor der Tür, umarmt dich und lässt sehr plötzlich wieder los. „Danke“, sagt er durch den Ärmel. Der Ring sitzt.', { freunde: 12, ich: 4, paar: -3 }],
-    feuerwehr: ['Ein Umschlag von der Stadt: „Einsatz Finger, ein Löschzug, acht Kräfte.“ Es ist keine Rechnung. Es ist ein Gruppenfoto. Die Rechnung kommt separat.', { geld: -20, naehe: 20 }],
-    sonst: ['{kind} prüft jeden Gully auf Bekannte. Die Strecke bis zum Bäcker hat neunzehn. Ihr wart lange unterwegs, und ein Herr hat Kleingeld neben euch gelegt.', { geld: 1, luft: 15, ruhe: -3 }],
+    feuerwehr: ['Ein Umschlag von der Stadt: „Einsatz Finger, ein Löschzug, acht Kräfte.“ Es ist keine Rechnung. Es ist ein Gruppenfoto. Die Rechnung kommt separat.', { naehe: 20 }],
+    sonst: ['{kind} prüft jeden Gully auf Bekannte. Die Strecke bis zum Bäcker hat neunzehn. Ihr wart lange unterwegs, und ein Herr hat Kleingeld neben euch gelegt.', { luft: 15, ruhe: -3 }],
   },
   ballon: {
     tower: ['Die Flugsicherung meldet sich: Günther wurde über Rotterdam gesichtet, Flughöhe stabil, Verhalten höflich. Zwei Linienmaschinen haben ihn vorgelassen. Man bittet, ihn künftig anzumelden.', { naehe: 20, ich: 8 }],
@@ -158,7 +158,7 @@ export default {
   waschmaschine: {
     angezogen: ['Der Rücken. Deiner. Und im Keller suchen vier Nachbarn die Waschmaschine, denn es war, wie sich herausstellt, gar nicht eure. Du bringst sie zurück, mit Wal, mit Entschuldigung und mit einer Sackkarre, die jetzt auch beliebt ist.', { schlaf: -8, freunde: -6, ich: 6 }],
     geoeffnet: ['Die Maschine hat sich gemerkt, dass man sie öffnen kann. Sie tut es jetzt von selbst. Mitten in der Nacht, sagt die Anleitung, sei das „kein Grund zur Beunruhigung“. Der Pulli ist übrigens wieder schmutzig.', { ruhe: -6 }],
-    ueberschwemmt: ['Es klingelt. Der Herr von unten, im Bademantel, mit Schirm. In seiner Küche regnet es, leicht nach Frühlingsfrische. „Der Boden war noch nie so sauber“, sagt er. Er sagt es ohne zu lächeln.', { geld: -30, freunde: -8 }],
+    ueberschwemmt: ['Es klingelt. Der Herr von unten, im Bademantel, mit Schirm. In seiner Küche regnet es, leicht nach Frühlingsfrische. „Der Boden war noch nie so sauber“, sagt er. Er sagt es ohne zu lächeln.', { ruhe: -6, freunde: -8 }],
     sonst: ['Der Pulli ist trocken. {kind} zieht ihn an, strahlt, umarmt dich und isst Tomatensoße. In dieser Reihenfolge. Die Maschine läuft wieder.', { naehe: 22, ruhe: -4 }],
   },
   hose_kurz: {
@@ -167,7 +167,7 @@ export default {
     sonst: ['Vor der Haustür: drei Kinder in genau derselben Aufmachung. Ihre Eltern schauen dich an. So entsteht Mode, und so entstehen Feindschaften.', { freunde: -3, ich: 8 }],
   },
   badeanzug_nass: {
-    regenzeug: ['Frau Schröder hat vom Balkon ein Foto gemacht. Die Zeitung hat es genommen. Überschrift: „Sicherheit geht vor.“ Ihr habt eine Anfrage von einem Hersteller für Ölzeug und eine von einem Arzt.', { freunde: 8, geld: 10, ruhe: -2 }],
+    regenzeug: ['Frau Schröder hat vom Balkon ein Foto gemacht. Die Zeitung hat es genommen. Überschrift: „Sicherheit geht vor.“ Ihr habt eine Anfrage von einem Hersteller für Ölzeug und eine von einem Arzt.', { freunde: 8, ruhe: -2 }],
     trocken: ['Irgendwer hat Wasser ins Becken gelassen. {kind} steht empört davor: „Wer hat das KAPUTT gemacht?“ Es war der Regen. Es folgt eine Beschwerde nach oben.', { naehe: 15, luft: 10 }],
     sonst: ['Der Badeanzug tropft. Auf den Boden, auf die Post, auf die Steuererklärung. Das Finanzamt wird Fragen haben. {kind} hat die Antwort: „Der hatte Durst.“', { ruhe: -5, naehe: 15 }],
   },
@@ -185,19 +185,19 @@ export default {
   },
   // ---- Menschen und Tiere
   geburtstag_jetzt: {
-    verlegt: ['Die Verlegung hat Folgen: {kind} ist jetzt laut Ausweis vier Monate älter als gestern. Die Krankenkasse gratuliert, das Kindergeld ist verwirrt, und Oma hat den echten Termin auch gebucht. Ihr feiert zweimal. Selbstverständlich.', { geld: -15, freunde: 10, naehe: 15 }],
+    verlegt: ['Die Verlegung hat Folgen: {kind} ist jetzt laut Ausweis vier Monate älter als gestern. Die Krankenkasse gratuliert, das Kindergeld ist verwirrt, und Oma hat den echten Termin auch gebucht. Ihr feiert zweimal. Selbstverständlich.', { freunde: 10, naehe: 15 }],
     klingel: ['Der Mann mit dem Akkordeon ist noch da. Er kennt elf Strophen. Niemand weiß, wer ihn eingeladen hat. Er auch nicht.', { ruhe: -8, freunde: 8 }],
     urkunde: ['{kind} legt die Urkunde überall vor. Beim Bäcker gab es dafür ein Brötchen, in der Bücherei Hausverbot auf Probe. Im Rathaus wird an einer neuen Urkunde gearbeitet: „Hiermit wird bestätigt, dass jetzt Ruhe ist.“', { hunger: 10, ruhe: -3 }],
     sonst: ['{kind} hat eine Liste diktiert, was es morgen zum Geburtstag möchte. Morgen ist auch keiner. Der Punkt „Hubschrauber“ ist doppelt unterstrichen.', { ruhe: -4, naehe: 15 }],
   },
   nicht_auf_dem_foto: {
     zeitreise: ['Im Album haben sich Kleinigkeiten verändert. Auf dem Hochzeitsbild hält jemand mit Schokomund die Ringe. Auf deinem Abschlussfoto winkt es aus der dritten Reihe. Deine Mutter sagt: „Natürlich war das Kind dabei. Das war doch immer dabei.“', { naehe: 30, ich: 10, freunde: 6 }],
-    gemalt: ['{kind} ergänzt jetzt alle Bilder, auf denen es fehlt. Die Großeltern, den Kalender, den Personalausweis von {partner}. Der Ausweis wird teuer.', { geld: -37, naehe: 15, paar: -2 }],
+    gemalt: ['{kind} ergänzt jetzt alle Bilder, auf denen es fehlt. Die Großeltern, den Kalender, den Personalausweis von {partner}. Der Ausweis wird teuer.', { ruhe: -4, naehe: 15, paar: -2 }],
     fotograf: ['{kind} verlangt Honorar für das alte Foto. Drei Gummibärchen pro Betrachter, rückwirkend. Ihr rechnet aus, was Oma schuldet. Es ist ein Eimer.', { ich: 6, naehe: 15 }],
     sonst: ['{kind} hat das Foto von der Wand genommen und trägt es mit sich herum. Es erklärt dem Postboten: „Da warten die auf mich.“ Der Postbote muss kurz etwas in seiner Tasche suchen.', { naehe: 28, freunde: 6 }],
   },
   nachtschule: {
-    unterricht: ['Frau Lindner von der 1b ruft an. An ihrer Tafel steht: „Ich war hier.“ Das R sei falsch herum. Ob sie die Note gleich durchgeben dürfe? Es ist eine Eins. Die Rechnung für das Fenster ist eine Vier vor dem Komma.', { geld: -4, naehe: 20, ich: 10 }],
+    unterricht: ['Frau Lindner von der 1b ruft an. An ihrer Tafel steht: „Ich war hier.“ Das R sei falsch herum. Ob sie die Note gleich durchgeben dürfe? Es ist eine Eins. Die Rechnung für das Fenster ist eine Vier vor dem Komma.', { naehe: 20, ich: 10 }],
     stuehle: ['Der Hausmeister hat {kind} auf die Liste der Ehrenamtlichen gesetzt. Gesucht wird noch jemand für die Elternvertretung. Es gab nur einen Vorschlag. Herzlichen Glückwunsch, {ich}.', { freunde: 8, ruhe: -8 }],
     schlafkunde: ['{kind} murmelt etwas im Schlaf. Du beugst dich darüber. „Hausaufgaben“, sagt es. Du hast jetzt welche: einen Hund malen. Abgabe morgen.', { ruhe: -2, naehe: 18 }],
     sonst: ['Der Ranzen ist gepackt, für morgen früh: eine Zahnbürste, drei Steine, dein Autoschlüssel. Du suchst ihn lange. Du suchst ihn sehr lange.', { ruhe: -6, naehe: 10 }],
@@ -232,9 +232,9 @@ export default {
     sonst: ['Es kratzt an der Tür. Du öffnest. Auf der Fußmatte sitzt ein Kaninchen. Niemandem gehört es, niemand hat es bestellt, und es schaut an dir vorbei ins Wohnzimmer. „DA BIST du ja“, sagt {kind}.', { ruhe: -6, naehe: 30 }],
   },
   imaginaer: {
-    steuer: ['Das Finanzamt hat eine Rückfrage: Knut sei in keiner Datenbank. {kind} diktiert die Antwort: „Der ist schüchtern.“ Man gewährt eine Frist. Für Knut.', { geld: -10, ich: 8 }],
+    steuer: ['Das Finanzamt hat eine Rückfrage: Knut sei in keiner Datenbank. {kind} diktiert die Antwort: „Der ist schüchtern.“ Man gewährt eine Frist. Für Knut.', { ich: 8 }],
     gefuehl: ['Das Nachtlicht für Knut brennt. Darunter liegt {kind}, ganz nah dran. „Knut hat gesagt, es ist gut so.“ Du richtest Knut aus, dass er jederzeit etwas sagen kann.', { naehe: 28, ruhe: 6 }],
-    sonst: ['Knut braucht jetzt auch eine Zahnbürste, einen Fahrradhelm und einen Platz im Auto. Zwischen euch im Bett liegt ebenfalls jemand. Man sieht ihn nicht, aber er nimmt viel Decke.', { schlaf: -5, geld: -6, naehe: 15 }],
+    sonst: ['Knut braucht jetzt auch eine Zahnbürste, einen Fahrradhelm und einen Platz im Auto. Zwischen euch im Bett liegt ebenfalls jemand. Man sieht ihn nicht, aber er nimmt viel Decke.', { schlaf: -5, naehe: 15 }],
   },
   muellmann: {
     hochzeit: ['Die Flitterwochen: zwei Runden um den Block, hinten auf dem Trittbrett. {kind} kommt zurück, riecht nach Ehe und möchte wissen, wann die Tonnen dich besuchen dürfen. Sie dürfen dienstags.', { luft: 20, naehe: 15, ruhe: -3 }],
@@ -248,13 +248,13 @@ export default {
   },
   umkehren: {
     schroeder: ['Die Polizei steht bei Frau Schröder. Sie hat angeboten, auch die Wache aufzumachen, falls mal jemand den Schlüssel vergisst. Man hat es ausprobiert. Vierzehn Sekunden.', { freunde: 12, ich: 8 }],
-    kevin: ['Kevin hat Ansprüche. Er möchte auch eine Zahnbürste, auch eine Geschichte und auch auf der guten Seite liegen. Ihr habt heute ein Hasenproblem gelöst. Jetzt habt ihr zwei.', { ruhe: -3, geld: -5, naehe: 15 }],
-    irre: ['Die Tankstelle auf halber Strecke schickt euch eine Stammkundenkarte. Die Frau an der Kasse hatte euch heute dreimal. Sie hat sich Sorgen gemacht. Und Kaffee.', { geld: -18, schlaf: 6, freunde: 6 }],
+    kevin: ['Kevin hat Ansprüche. Er möchte auch eine Zahnbürste, auch eine Geschichte und auch auf der guten Seite liegen. Ihr habt heute ein Hasenproblem gelöst. Jetzt habt ihr zwei.', { ruhe: -3, naehe: 15 }],
+    irre: ['Die Tankstelle auf halber Strecke schickt euch eine Stammkundenkarte. Die Frau an der Kasse hatte euch heute dreimal. Sie hat sich Sorgen gemacht. Und Kaffee.', { schlaf: 6, freunde: 6 }],
     sonst: ['Im Auto liegen jetzt: ein Zettel am Lenkrad, ein Zettel am Spiegel, ein Zettel im Handschuhfach. Auf allen steht: HASE? {partner} hat noch einen in deinem Portemonnaie versteckt.', { paar: 6, ruhe: 3 }],
   },
   schnee: {
-    federn: ['Die Federn sind überall. Im Kaffee, im Router, im Zeugnis der Nachbarin. Ihr habt keine Kissen mehr und schlaft auf gefalteten Handtüchern. Aber alle träumen vom Winter.', { schlaf: -8, naehe: 15, geld: -20 }],
-    seife: ['Es hat geregnet. Der Hang schäumt jetzt bis zur Hauptstraße. Ein Radfahrer kam sauberer unten an, als er oben losgefahren ist. Das Gartenamt dankt und bittet, es zu lassen.', { freunde: 6, geld: -10 }],
+    federn: ['Die Federn sind überall. Im Kaffee, im Router, im Zeugnis der Nachbarin. Ihr habt keine Kissen mehr und schlaft auf gefalteten Handtüchern. Aber alle träumen vom Winter.', { schlaf: -8, naehe: 15 }],
+    seife: ['Es hat geregnet. Der Hang schäumt jetzt bis zur Hauptstraße. Ein Radfahrer kam sauberer unten an, als er oben losgefahren ist. Das Gartenamt dankt und bittet, es zu lassen.', { freunde: 6 }],
     hang: ['Die Katzen. Alle. Sie kommen aus drei Stadtteilen und folgen dem Schlitten. Der steht jetzt im Keller, und der Keller ist voller Hoffnung.', { ruhe: -5, naehe: 12 }],
     sonst: ['In der Straße hat jemand ein Schild aufgehängt: „Winterdienst eingeschränkt.“ Es ist ein guter Scherz. {kind} nimmt ihn ernst und streut Salz. Das gute.', { ruhe: -3, naehe: 10 }],
   },
@@ -270,11 +270,11 @@ export default {
   },
   pinguin: {
     zurueck: ['Der Zoo meldet einen Rekord: 24 Pinguine, am Morgen waren es 23. Man spricht von einem Wunder. Auf deiner Jacke ist ein Fleck, der nach Hering riecht und nach Wahrheit.', { ich: 8, ruhe: -3 }],
-    pate: ['Der erste Hering ist fällig. Er kommt, per Post, an die falsche Adresse: eure. Ein Pate zahlt, erklärt dir die Urkunde, auch wenn er nicht gefragt wurde.', { geld: -8, naehe: 12 }],
+    pate: ['Der erste Hering ist fällig. Er kommt, per Post, an die falsche Adresse: eure. Ein Pate zahlt, erklärt dir die Urkunde, auch wenn er nicht gefragt wurde.', { naehe: 12 }],
     sonst: ['Im Bad liegt noch eine Feder, klein und schwarz. {kind} hat sie in ein Glas gestellt. Und in der Wanne ist, genau auf Schnabelhöhe, ein Kreis an die Kacheln gehaucht.', { naehe: 22, ruhe: -2 }],
   },
   weiterflug: {
-    singapur: ['Die Kreditkarte hat eine Frage. Ob du heute wirklich „1 Löwe, Hin- und Rückflug“ gebucht hast. Du sagst ja. Langes Tippen. „Ich hab auch Kinder“, sagt die Stimme und erstattet die Gebühr. Nur die Gebühr.', { geld: -60, ich: 10 }],
+    singapur: ['Die Kreditkarte hat eine Frage. Ob du heute wirklich „1 Löwe, Hin- und Rückflug“ gebucht hast. Du sagst ja. Langes Tippen. „Ich hab auch Kinder“, sagt die Stimme und erstattet die Gebühr. Nur die Gebühr.', { ruhe: -6, ich: 10 }],
     rotterdam: ['Aus Rotterdam kommt eine Mail: Du hast im Flugzeug deine Jacke vergessen. Sie wird nachgeschickt. Über Singapur.', { ruhe: -6, ich: 6 }],
     sonst: ['Der Löwe hat jetzt mehr Meilen als du. Er hat Status. Beim nächsten Flug darf er in die Lounge. Eine Begleitperson ist gestattet, sofern sie sich benimmt.', { ich: 8, naehe: 15 }],
   },

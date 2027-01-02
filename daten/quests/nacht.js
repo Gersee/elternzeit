@@ -48,5 +48,5 @@ export default [
       { text: 'Schuldschein der Zahnfee, mit Siegel', probe: ['buerokratie', 5], dann: 'schein', sonst: 'fuenfzig' }, { text: 'Das Sparschwein des Kindes anzapfen', probe: ['einbruch', 5], dann: 'schwein', sonst: 'fuenfzig' } ] },
     schein: { text: '„Einzulösen ab 9 Uhr, zzgl. Glitzer.“ {kind} ist beeindruckt, dass Feen Briefköpfe haben.', effekt: { ich: 12, naehe: 15 }, ende: 'gut' },
     schwein: { text: 'Du bestiehlst dein Kind, um es zu beschenken. Volkswirtschaftlich ist das ein Nullsummenspiel mit Feenstaub.', effekt: { naehe: 20, xp: { einbruch: 2 } }, ende: 'gut' },
-    fuenfzig: { text: '„FÜNFZIG EURO!“ Um sieben Uhr weiß es die ganze Straße. Der Elternchat hat 212 neue Nachrichten.', effekt: { geld: -50, ruhe: -8 }, ende: 'schlecht' } } },
+    fuenfzig: { text: '„FÜNFZIG EURO!“ Um sieben Uhr weiß es die ganze Straße. Der Elternchat hat 212 neue Nachrichten.', effekt: { ruhe: -16 }, ende: 'schlecht' } } },
 ];

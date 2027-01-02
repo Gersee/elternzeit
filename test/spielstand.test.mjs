@@ -86,3 +86,6 @@ test('Weggefallene Quests, Szenen und Bücher bringen das Spiel nicht zum Abstur
   const d = JSON.parse(staende['1.5.0']), s = lade({ ...d, quests: [{ id: 'gibtsnicht', ab: 1 }, d.quests[0]], quest: { id: d.quest.id, szene: 'gibtsnicht' }, buch: { nr: 999, x: 1, y: 1 } });
   assert.deepEqual(s.quests, [d.quests[0], { id: d.quest.id, ab: 0 }]); assert.equal(s.quest, null); assert.equal(s.buch, null); assert.equal(lade({ ...d, quest: { id: 'gibtsnicht', szene: 'x' } }).quest, null);
 });
+test('Geld ruht: Der Wert bleibt in alten Ständen erhalten, und nichts verändert ihn', () => {
+  for (const [v, roh] of Object.entries(staende)) { const s = lade(roh); assert.equal(s.geld, JSON.parse(roh).geld, v); Z.G.S = s; Z.wirke({ ruhe: -5, ich: 5 }); assert.equal(s.geld, JSON.parse(roh).geld, v); }
+});

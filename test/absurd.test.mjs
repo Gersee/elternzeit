@@ -21,7 +21,7 @@ test('Jede hat einen absurden und einen vernünftigen Weg, und beides hängt auc
 });
 test('Alles hat Folgen: jeder Ausgang hat ein Nachspiel, kein Eintrag läuft ins Leere', () => {
   assert.deepEqual(Object.keys(nachspiele).sort(), [...ids].sort());
-  const erlaubt = new Set([...Object.keys(Z.BEDARF), ...Object.keys(Z.KINDBEDARF), ...Object.keys(Z.VORRAT), 'geld', 'xp', 'kxp']);
+  const erlaubt = new Set([...Object.keys(Z.BEDARF), ...Object.keys(Z.KINDBEDARF), ...Object.keys(Z.VORRAT), 'xp', 'kxp']);
   for (const q of l) {
     assert.ok(nachspiele[q.id].sonst, q.id); for (const k of Object.keys(nachspiele[q.id])) assert.ok(k === 'sonst' || q.szenen[k]?.ende, `${q.id}/${k}`);
     for (const [k, s] of Object.entries(q.szenen)) if (s.ende) { const [text, e] = folgeVon(q.id, k); assert.ok(text.length > 40); assert.ok(Object.keys(e).length, `${q.id}/${k}: ohne Folge`); for (const x in e) assert.ok(erlaubt.has(x), `${q.id}/${k}: ${x}`); assert.doesNotMatch(text.replace(/\{(ich|kind|partner|w:[^}]*|p:[^}]*)\}/g, ''), /[{}]/); }

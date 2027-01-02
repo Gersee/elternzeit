@@ -20,8 +20,8 @@ export default [
     kauf: { text: 'Im Regal steht noch genau eine Packung. Auf der anderen Seite streckt ein Vater mit Augenringen die Hand aus. Ihr seht euch an.', optionen: [
       { text: 'Augenringe vergleichen', probe: ['charme', 2], dann: 'sieg', sonst: 'teilen' },
       { text: 'Die Packung ehrlich teilen', dann: 'teilen' } ] },
-    sieg: { text: 'Er sieht deine, salutiert und zieht die Hand zurück. „Woche zwei?“, fragt er leise. Du nickst.', effekt: { tuecher: 10, geld: -4, xp: { charme: 1 } }, ende: 'gut' },
-    teilen: { text: 'Ihr teilt gerecht, Tuch für Tuch, neben der Kasse. Fünf für dich, fünf für ihn. So entstehen Freundschaften und Lieferketten.', effekt: { tuecher: 5, geld: -2, ich: 5 }, ende: 'gut' } } },
+    sieg: { text: 'Er sieht deine, salutiert und zieht die Hand zurück. „Woche zwei?“, fragt er leise. Du nickst.', effekt: { tuecher: 10, xp: { charme: 1 } }, ende: 'gut' },
+    teilen: { text: 'Ihr teilt gerecht, Tuch für Tuch, neben der Kasse. Fünf für dich, fünf für ihn. So entstehen Freundschaften und Lieferketten.', effekt: { tuecher: 5, ich: 5 }, ende: 'gut' } } },
 
   { id: 'besuch', titel: 'Nur mal kurz gucken', ausloeser: 'zeit', vorrat: true, ab: 1, bis: 3, um: '14:00', ohneKind: true, szenen: {
     start: { text: 'Es klingelt. Tante Renate, Onkel Dieter und ein Hund. „Wir wollten nur mal kurz gucken!“ Sie haben Übernachtungsgepäck.', optionen: [
@@ -48,9 +48,9 @@ export default [
       { text: 'Paragraf 26 Absatz 2 zitieren', probe: ['buerokratie', 3], dann: 'sieg', sonst: 'warten' },
       { text: 'Babyfoto zeigen', probe: ['charme', 3], dann: 'foto', sonst: 'warten' },
       { text: 'Einfach warten. Du hast Zeit. (Du hast keine Zeit.)', dann: 'warten' } ] },
-    sieg: { text: 'Stille. Im Flur fällt ein Stempel zu Boden. „Sie … haben die Fußnote gelesen“, flüstert Frau Lohmann und bewilligt alles.', effekt: { geld: 220, ruhe: 12, xp: { buerokratie: 2 } }, ende: 'gut' },
-    foto: { text: '„Och nein. Die kleinen Füße!“ Der Stempel saust herab. Dann zeigt sie dir 90 Bilder ihrer Enkel. Fairer Preis.', effekt: { geld: 180, zeit: 30 }, ende: 'gut' },
-    warten: { text: 'Bearbeitungszeit: fünf bis fünfzehn Wochen, oder bis zum Abitur. Eine kleine Vorauszahlung gibt es, für den guten Willen.', effekt: { geld: 60, ruhe: -10, zeit: 45, xp: { buerokratie: 1 } }, ende: 'egal' } } },
+    sieg: { text: 'Stille. Im Flur fällt ein Stempel zu Boden. „Sie … haben die Fußnote gelesen“, flüstert Frau Lohmann und bewilligt alles.', effekt: { ruhe: 20, ich: 12, xp: { buerokratie: 2 } }, ende: 'gut' },
+    foto: { text: '„Och nein. Die kleinen Füße!“ Der Stempel saust herab. Dann zeigt sie dir 90 Bilder ihrer Enkel. Fairer Preis.', effekt: { ruhe: 16, zeit: 30 }, ende: 'gut' },
+    warten: { text: 'Bearbeitungszeit: fünf bis fünfzehn Wochen, oder bis zum Abitur. Eine kleine Vorauszahlung gibt es, für den guten Willen.', effekt: { ruhe: -10, zeit: 45, xp: { buerokratie: 1 } }, ende: 'egal' } } },
 
   { id: 'windelgate', titel: 'Windelgate', ausloeser: 'aktion:fuettern', vorrat: true, ab: 1, bis: 2, um: '09:00', szenen: {
     start: { text: 'Ein Geräusch. Tief, lang, mit Nachhall. {kind} lächelt selig. Es ist am Rücken hochgekommen. Bis zum Kragen. Physiker würden Fragen stellen.', effekt: { windel: -90 }, optionen: [
@@ -102,11 +102,11 @@ export default [
 
   { id: 'schlafcoach', titel: 'Der Schlafcoach', ausloeser: 'zeit', vorrat: true, ab: 2, bis: 6, um: '15:30', ohneKind: true, szenen: {
     start: { text: 'Eine Anzeige verfolgt dich: „Dein Baby schläft durch in 3 Nächten. Garantiert.*“ Das Sternchen führt zu einem weiteren Sternchen.', optionen: [
-      { text: '49 Euro zahlen. Du würdest gerade alles zahlen.', dann: 'zahlen', effekt: { geld: -49 } },
+      { text: '49 Euro zahlen. Du würdest gerade alles zahlen.', dann: 'zahlen', effekt: { ruhe: -6 } },
       { text: 'Die Sternchen bis zum Ende verfolgen', probe: ['buerokratie', 3], dann: 'stern', sonst: 'tief' },
-      { text: 'Wegklicken und das Geld in Schokolade anlegen', dann: 'schoko', effekt: { geld: -6 } } ] },
+      { text: 'Wegklicken und das Geld in Schokolade anlegen', dann: 'schoko' } ] },
     zahlen: { text: 'Der Kurs besteht aus einem PDF. Darin steht: „Geduld“. In einer sehr schönen Schrift. Ein Trick mit der Türklinke ist aber wirklich gut.', effekt: { xp: { einschlafen: 6 } }, ende: 'egal' },
-    stern: { text: '„*Garantie gilt für Babys ab 14 Jahren.“ Du schickst einen Screenshot an die Verbraucherzentrale und fühlst dich lebendig.', effekt: { ich: 14, geld: 20, xp: { buerokratie: 2 } }, ende: 'gut' },
+    stern: { text: '„*Garantie gilt für Babys ab 14 Jahren.“ Du schickst einen Screenshot an die Verbraucherzentrale und fühlst dich lebendig.', effekt: { ich: 14, xp: { buerokratie: 2 } }, ende: 'gut' },
     tief: { text: 'Vierzig Minuten später bist du in einem Forum von 2006 und streitest mit „Sonnenmami77“. Sie antwortet noch.', effekt: { ruhe: -8, zeit: 40 }, ende: 'schlecht' },
     schoko: { text: 'Die beste Investition des Quartals.', effekt: { ruhe: 12, ich: 6 }, ende: 'gut' } } },
 

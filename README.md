@@ -42,7 +42,7 @@ Alles, was erzählt oder ausbalanciert wird, liegt in `daten/`. Jede Datei erkl�
 
 | Datei | Inhalt |
 | --- | --- |
-| `einstellungen.js` | Balance: Tempo, Verluste, Geld, Nachwuchs, Obergrenze für absurde Situationen |
+| `einstellungen.js` | Balance: Tempo, Verluste, Nachwuchs, Obergrenze für absurde Situationen |
 | `kapitel.js` | Tage, Alter, feste Quests, Weihnachten und Geburtstag |
 | `alltag.js`, `pausen.js` | Wickeln, Kochen, Trösten … (auch, was sie ab wann erschwert) und Zeit für dich |
 | `quests/*.js` | Alle Quests, Format in `quests/index.js`, absurde Situationen in `quests/unmoeglich.js` und `quests/absurdes.js`, Elternkräfte in `quests/elternkraft.js` |

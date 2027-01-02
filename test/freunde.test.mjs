@@ -10,7 +10,7 @@ const { default: skills } = await import('../daten/skills.js'), { default: cfg }
 const { kind } = await import('../daten/familie.js'), { iconNamen } = await import('../js/icons.js'), { stadt } = await import('../js/karte.js'), { ueberraschungen } = await import('../daten/beziehung.js');
 const { arten } = await import('../js/minispiele.js');
 const { G } = Z, fig = (name) => Z.saubereFigur({ name }), neu = (tag = '7') => { const s = Z.neu(fig('A'), fig('B'), fig('Kim')); s.kap = s.plan.indexOf(tag); G.kapitel = Z.tagDaten(s); for (const k in s.xp) s.xp[k] = 0; for (const k in s.kxp) s.kxp[k] = 0; return s; }, orte = stadt().orte, lv = (l) => cfg.levelXp[l - 1];
-const FELDER = new Set([...Object.keys(Z.BEDARF), ...Object.keys(Z.KINDBEDARF), ...Object.keys(Z.VORRAT), 'geld', 'zeit', 'xp', 'kxp', 'pxp']), skillOk = (k) => k.startsWith('kind:') ? k.slice(5) in kind : k in skills;
+const FELDER = new Set([...Object.keys(Z.BEDARF), ...Object.keys(Z.KINDBEDARF), ...Object.keys(Z.VORRAT), 'zeit', 'xp', 'kxp', 'pxp']), skillOk = (k) => k.startsWith('kind:') ? k.slice(5) in kind : k in skills;
 const effekt = (e, w) => { for (const k in e) assert.ok(FELDER.has(k), `${w}: ${k}`); for (const k in e.kxp || {}) assert.ok(k in kind, w); }, wege = (l, w) => { assert.ok(l.length >= 2, w); for (const [t, s, n, ja, nein] of l) assert.ok(t && ja && nein && skillOk(s) && (n?.art ? arten.includes(n.art) : n >= 1 && n <= 10), `${w}: ${t}`); };
 
 // ---- Suchspiel
