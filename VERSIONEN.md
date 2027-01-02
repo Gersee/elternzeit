@@ -3,6 +3,17 @@
 Was in welcher Version neu ist, das Neueste zuerst. Aufbau der Nummer: große Umbauten . neue Funktionen . Korrekturen.
 Bis 1.4.0 wurden die Nummern nachträglich aus der Git-Historie vergeben, im Spiel sichtbar sind sie ab 1.5.0.
 
+## 1.15.0 (2027-01-02)
+
+- Zoo, „Das ist ein … äh“: Statt Antworten zum Antippen tippst du die fehlenden Buchstaben jetzt selbst, auf dem Bildschirm oder der Tastatur. Der Matsch verdeckt fast das ganze Schild, oft passen mehrere Tiere, und nur der Hinweis deines Kindes verrät das richtige. Dazu zehn neue Tiere
+- Mehrere Minispiele sind ein ganzes Stück schwerer, vor allem auf niedrigem Level:
+  - „Wessen Stiefel?“: sechs Paare statt fünf, kürzer merken, weniger Zeit, und es wird ständig umgeräumt
+  - „Ich sehe was, was du nicht siehst“: nach zwei Treffern zählt Farbe und Ding, also „ein rotes Haus“. Zehn statt acht, und die Landschaft fliegt
+  - „Lichterkette“: mehr Birnen und Kabel quer durch die Kette
+  - „Der Turm“: sieben Dinge, das Essen schwingt immer schneller, und schief Gestapeltes rächt sich
+  - „Guck mal da!“: Die letzten zwei Dinge wirken nicht mehr, und das musst du dir selbst merken
+  - „Schneeballschlacht“: Dein Kind ist flinker, wirft öfter und merkt schneller, wenn du es übertreibst
+
 ## 1.14.0 (2027-01-02)
 
 - Zwölf neue Minispiele, damit sind es 33. Jeder Schauplatz hat jetzt ein eigenes, das es nur dort gibt

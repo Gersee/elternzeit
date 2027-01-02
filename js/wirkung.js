@@ -36,22 +36,22 @@ export const werte = {
   kiste: (l, s = 0) => ({ teile: 12, zeit: 21 + l * 1.3 - s * 2 }),
   leiser: (l, s = 0) => ({ band: 0.14 + l * 0.011 - s * 0.02, zeit: 27 + l }),
   unddann: (l, s = 0) => ({ fragen: kl(5 - (l >= 4) - (l >= 7) - (l >= 10) + s, 2, 6), zeit: 6 + l * 0.5 - s * 0.5 }),
-  guckmal: (l, s = 0) => ({ blick: 0.34 - l * 0.013 + s * 0.02, zeit: 20 }),
+  guckmal: (l, s = 0) => ({ blick: 0.44 - l * 0.02 + s * 0.02, zeit: 20 }),
   burg: (l, s = 0) => ({ halt: l * 0.022 - s * 0.05, pause: 10 + l * 0.2 }), // halt: so viel von jeder Welle stecken die Türme weg
-  schneeball: (l, s = 0) => ({ warnung: 0.72 + l * 0.06 - s * 0.08, zeit: 27 }),
+  schneeball: (l, s = 0) => ({ warnung: 0.42 + l * 0.05 - s * 0.08, zeit: 27 }),
   rodeln: (l, s = 0) => ({ lenkung: 2.4 + l * 0.6 - s * 0.8, strecke: 1450, platz: 36 + l * 1.5 }), // lenkung: wie schnell der Schlitten reagiert, platz: Abstand der Hindernisse
   // Nur an einem Ort, siehe drinnenspiele.js und unterwegsspiele.js
-  stiefel: (l, s = 0) => ({ zeigen: 2.6 + l * 0.35 - s * 0.3, zeit: 26 + l * 1.5, paare: 5 }), // zeigen: Sekunden zum Merken
+  stiefel: (l, s = 0) => ({ zeigen: 1.6 + l * 0.3 - s * 0.2, zeit: 21 + l * 1.7, paare: 6, tausch: 4.5 + l * 0.3 }), // zeigen: Sekunden zum Merken
   psst: (l, s = 0) => ({ luft: 0.95 + l * 0.09 - s * 0.12, zeit: 24 }), // luft: Sekunden vom Aufstehen bis zum Ruf
   glas: (l, s = 0) => ({ wackeln: 0.3 - l * 0.011 + s * 0.03, zeit: 22 }),
   strophen: (l, s = 0) => ({ fenster: 0.17 + l * 0.011 - s * 0.02, krabbeln: 21 - l * 0.8 + s * 2, zeit: 25 }), // fenster: so weit darf ein Klatscher danebenliegen
   monster: (l, s = 0) => ({ schein: 17 + l, leuchten: 2 - l * 0.09 + s * 0.15, zeit: 40 }),
-  kette: (l, s = 0) => ({ birnen: kl(9 - (l >= 4) - (l >= 8) + s, 6, 10), zeit: 32 + l * 2 }),
-  turm: (l, s = 0) => ({ schwung: 104 - l * 4 + s * 8, kippt: 4.4 - l * 0.22 + s * 0.2, weg: 8 }), // schwung: Tempo des Essens, kippt: wie stark der Turm nachgibt
+  kette: (l, s = 0) => ({ birnen: kl(10 - (l >= 4) - (l >= 8) + s, 8, 12), querkabel: 3 - (l >= 6), zeit: 40 + l * 2.5 }),
+  turm: (l, s = 0) => ({ schwung: 122 - l * 5 + s * 8, mitte: 10 + l * 0.6, kippt: 5.6 - l * 0.28 + s * 0.2, weg: 9 }), // schwung: Tempo des Essens, kippt: wie stark der Turm nachgibt
   auge: (l, s = 0) => ({ kribbeln: 0.84 - l * 0.026 + s * 0.03, tempo: 0.27, zeit: 30 }), // kribbeln: ab so viel Gefahr meldet sich der Nacken
   schlange: (l, s = 0) => ({ greift: 6 + l * 0.8 - s, tempo: 47 - l * 0.6 + s * 3, zeit: 32 + l }),
-  sehen: (l, s = 0) => ({ tempo: 78 - l * 3 + s * 4, zeit: 27 + l * 0.5 }),
-  zootier: (l, s = 0) => ({ koepfe: kl(4 - (l >= 4) - (l >= 8) + s, 2, 5), zeit: 5 + l * 0.35 - s * 0.4, fragen: 5 }),
+  sehen: (l, s = 0) => ({ tempo: 98 - l * 4 + s * 4, zeit: 20 + l * 1.5 }),
+  zootier: (l, s = 0) => ({ verdeckt: 0.78 - l * 0.03 + s * 0.04, zeit: 9 + l * 0.8 - s, fragen: 4 }), // verdeckt: Anteil der Buchstaben, zeit: dazu 0,8 s pro Buchstabe
   tauchen: (l, s = 0) => ({ luft: 3.3 + l * 0.38 - s * 0.3, zeit: 32 }),
   querbett: (l, s = 0) => ({ luft: Math.max(2, 3 + Math.floor(l / 2) - s), tipp: 80 - l * 5 + s * 10 }), // luft: so viele Handgriffe mehr als nötig, tipp: Sekunden, bis die Lösung blinkt
 };
@@ -84,11 +84,11 @@ const LESBAR = {
   strophen: (w) => [['Klatscher zählt bis', `${zahl(w.fenster, 2)} s daneben`], ['Krabbeltempo', `${zahl(w.krabbeln)}`]],
   monster: (w) => [['Lichtkegel', `${w.schein}`], ['Anleuchten', `${zahl(w.leuchten, 2)} s`]],
   kette: (w) => [['Birnen an der Kette', `${w.birnen}`], ['Zeit zum Entwirren', `${w.zeit} s`]],
-  turm: (w) => [['Essen schwingt', `${Math.round(w.schwung)}`], ['Turm kippt', `${zahl(w.kippt, 2)}`]],
+  turm: (w) => [['Essen schwingt', `${Math.round(w.schwung)}`], ['Teller trifft man bis', `${zahl(w.mitte)} daneben`], ['Turm kippt', `${zahl(w.kippt, 2)}`]],
   auge: (w) => [['Nacken kribbelt ab', `${Math.round(w.kribbeln * 100)} % Gefahr`]],
   schlange: (w) => [['Kinder kommen mit ab', `${zahl(w.greift + 7)} Schritten`]],
   sehen: (w) => [['Landschaft zieht vorbei', `${Math.round(w.tempo)}`]],
-  zootier: (w) => [['Köpfe vor dem Schild', `${w.koepfe}`], ['Zeit pro Antwort', `${zahl(w.zeit)} s`]],
+  zootier: (w) => [['Vom Schild verdeckt', `${Math.round(w.verdeckt * 100)} %`], ['Zeit zum Nachdenken', `${zahl(w.zeit)} s`]],
   tauchen: (w) => [['Luft reicht', `${zahl(w.luft)} s`]],
   querbett: (w) => [['Handgriffe Spielraum', `${w.luft}`], ['Tipp nach', `${w.tipp} s`]],
 };

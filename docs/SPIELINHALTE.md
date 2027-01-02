@@ -197,10 +197,10 @@ Dreimal ein Bild wählen, daraus wird eine Gutenachtgeschichte. Danach fragt das
 
 ### Guck mal da!
 
-An der Kasse wandert der Blick des Kindes zu den Süßigkeiten. Auf Ballon, Hund oder Opa tippen, bevor er ankommt. Nichts wirkt zweimal hintereinander.
+An der Kasse wandert der Blick des Kindes zu den Süßigkeiten. Auf Ballon, Hund oder Opa tippen, bevor er ankommt. Die letzten zwei Dinge wirken nicht noch mal, das muss man sich merken.
 
 - **Skills, die helfen:** Ablenken (1×). Dazu immer: Kind: Geduld
-- **Was ein höheres Level bringt (Level 1 → 10):** Der Blick wandert 32,70 % pro Sekunde → 21,00 % pro Sekunde
+- **Was ein höheres Level bringt (Level 1 → 10):** Der Blick wandert 42,00 % pro Sekunde → 24,00 % pro Sekunde
 - **Skills, die steigen:** der eingesetzte Skill, +3 bei Erfolg und +1, wenn es schiefgeht
 - **Kommt vor in:** Schauplatz „Supermarkt“: beim Bezahlen, ab 1 Jahr
 - **Name im Code:** `guckmal`
@@ -220,7 +220,7 @@ Eimer auf die drei Türme ziehen und den Graben ausheben. Drei Wellen kommen, je
 Ziehen, zielen, loslassen und rechtzeitig ducken. Gewinnst du zu hoch, kippt die Laune. Am besten gewinnt das Kind knapp.
 
 - **Skills, die helfen:** Fangreflex (1×)
-- **Was ein höheres Level bringt (Level 1 → 10):** Zeit zum Ducken 0,78 s → 1,32 s
+- **Was ein höheres Level bringt (Level 1 → 10):** Zeit zum Ducken 0,47 s → 0,92 s
 - **Skills, die steigen:** der eingesetzte Skill, +3 bei Erfolg und +1, wenn es schiefgeht. Außerdem Kind: Mut +1 (Schneetag: Schneeballschlacht, ab 2 Jahre). Außerdem Kind: Albernheit +1 (Schneetag: Schneeballschlacht, ab 2 Jahre)
 - **Kommt vor in:** Schneetag: Schneeballschlacht, ab 2 Jahre
 - **Name im Code:** `schneeball`
@@ -237,10 +237,10 @@ Den Schlitten um Bäume, Hunde und Väter lenken. Das Kind lehnt sich mit, meist
 
 ### Wessen Stiefel?
 
-Memory mit 20 Gummistiefeln. Kurz merken, dann fünf Paare aufdecken. Andere Kinder vertauschen zwischendurch zwei, das eigene zeigt manchmal auf den passenden.
+Memory mit 20 Gummistiefeln. Kurz merken, dann sechs Paare aufdecken. Andere Kinder vertauschen ständig zwei, das eigene zeigt manchmal auf den passenden.
 
 - **Skills, die helfen:** Spürnase (1×). Dazu immer: Kind: Selber machen
-- **Was ein höheres Level bringt (Level 1 → 10):** Zeit zum Merken 3,0 s → 6,1 s, Zeit zum Suchen 27,5 s → 41,0 s
+- **Was ein höheres Level bringt (Level 1 → 10):** Zeit zum Merken 1,9 s → 4,6 s, Zeit zum Suchen 22,7 s → 38,0 s
 - **Skills, die steigen:** der eingesetzte Skill, +3 bei Erfolg und +1, wenn es schiefgeht. Außerdem Kind: Selber machen +1 (Schauplatz „Kita-Garderobe“: Rechter Gummistiefel)
 - **Kommt vor in:** Schauplatz „Kita-Garderobe“: Rechter Gummistiefel
 - **Name im Code:** `stiefel`
@@ -287,20 +287,20 @@ Mit der Taschenlampe im dunklen Zimmer vier Augenpaare suchen und so lange anleu
 
 ### Lichterkette
 
-Birnen verschieben, bis sich kein Kabel mehr kreuzt. Danach die eine dunkle Birne finden und antippen.
+Eine Kette mit zusätzlichen Querkabeln: Birnen verschieben, bis sich kein Kabel mehr kreuzt. Danach die eine dunkle Birne finden und antippen.
 
 - **Skills, die helfen:** Entspanntheit (1×)
-- **Was ein höheres Level bringt (Level 1 → 10):** Birnen an der Kette 9 → 7, Zeit zum Entwirren 34 s → 52 s
+- **Was ein höheres Level bringt (Level 1 → 10):** Birnen an der Kette 10 → 8, Zeit zum Entwirren 42.5 s → 65 s
 - **Skills, die steigen:** der eingesetzte Skill, +3 bei Erfolg und +1, wenn es schiefgeht
 - **Kommt vor in:** Schauplatz „Kurz vor der Bescherung“: Lichterkette entwirren
 - **Name im Code:** `kette`
 
 ### Der Turm
 
-Sechs Dinge möglichst mittig auf einen Teller stapeln, der sich mit jedem schiefen Stück neigt. Danach einhändig zum Tisch und links und rechts gegenhalten.
+Sieben Dinge möglichst mittig auf einen Teller stapeln, der sich mit jedem schiefen Stück neigt. Das Essen schwingt dabei immer schneller. Danach einhändig zum Tisch und links und rechts gegenhalten.
 
 - **Skills, die helfen:** Einhändigkeit (1×). Dazu immer: Kind: Probieren
-- **Was ein höheres Level bringt (Level 1 → 10):** Essen schwingt 100 → 64, Turm kippt 4,18 → 2,20
+- **Was ein höheres Level bringt (Level 1 → 10):** Essen schwingt 117 → 72, Teller trifft man bis 10,6 daneben → 16,0 daneben, Turm kippt 5,32 → 2,80
 - **Skills, die steigen:** der eingesetzte Skill, +3 bei Erfolg und +1, wenn es schiefgeht. Außerdem Kind: Probieren +1 (Schauplatz „Hotelbuffet“: Teller für [Partner])
 - **Kommt vor in:** Schauplatz „Hotelbuffet“: Teller für [Partner]
 - **Name im Code:** `turm`
@@ -327,20 +327,20 @@ Sieben Kinder einsammeln. Die Reihe hinter einem wird immer länger, und man dar
 
 ### Ich sehe was, was du nicht siehst
 
-Die Landschaft zieht am Autofenster vorbei. Achtmal etwas in der gesuchten Farbe antippen, bevor es weg ist. Dauert es zu lange, überlegt es sich das Kind anders.
+Die Landschaft zieht am Autofenster vorbei. Zehnmal das Gesuchte antippen, bevor es weg ist: erst nur eine Farbe, dann Farbe und Ding, also „ein rotes Haus“. Dauert es zu lange, überlegt es sich das Kind anders.
 
 - **Skills, die helfen:** Ablenken (1×). Dazu immer: Kind: Geduld
-- **Was ein höheres Level bringt (Level 1 → 10):** Landschaft zieht vorbei 75 → 48
+- **Was ein höheres Level bringt (Level 1 → 10):** Landschaft zieht vorbei 94 → 58
 - **Skills, die steigen:** der eingesetzte Skill, +3 bei Erfolg und +1, wenn es schiefgeht. Außerdem Kind: Geduld +1 (Schauplatz „Autofahrt“, unterwegs im Geschehen, ab 1½ Jahre)
 - **Kommt vor in:** Schauplatz „Autofahrt“, unterwegs im Geschehen, ab 1½ Jahre
 - **Name im Code:** `sehen`
 
 ### Das ist ein … äh
 
-Köpfe verdecken das Schild, das Kind fragt. Aus den sichtbaren Buchstaben schnell das richtige von drei Tieren wählen, fünfmal. Beim zweiten Fehler fragt es jemand anderen.
+Matsch verdeckt die meisten Buchstaben auf dem Schild. Die fehlenden muss man tippen, viermal. Oft passen mehrere Tiere, nur der Hinweis des Kindes verrät das richtige. Falsches kostet Zeit, beim zweiten ungelösten Schild fragt es jemand anderen.
 
 - **Skills, die helfen:** Gefährliches Halbwissen (1×)
-- **Was ein höheres Level bringt (Level 1 → 10):** Köpfe vor dem Schild 4 → 2, Zeit pro Antwort 5,3 s → 8,5 s
+- **Was ein höheres Level bringt (Level 1 → 10):** Vom Schild verdeckt 75 % → 48 %, Zeit zum Nachdenken 9,8 s → 17,0 s
 - **Skills, die steigen:** der eingesetzte Skill, +3 bei Erfolg und +1, wenn es schiefgeht. Außerdem Kind: Mut +1 (Schauplatz „Zoo“: Löwe (schläft))
 - **Kommt vor in:** Schauplatz „Zoo“: Löwe (schläft)
 - **Name im Code:** `zootier`
@@ -637,11 +637,11 @@ Die Zahlen sagen, in wie vielen Quests, Tagesquests, spontanen Situationen und s
 | **Machtbürokratie** | Du liest Fußnoten. Die Fußnoten haben Angst. | Zeit pro Frage: 9,8 s → 17,0 s<br>Schaltet frei: Den Antrag auf dem Klo ausfüllen (Level 4) | 20 | 2 | 4 | 2 | Ratgeber „Verwaltungsrecht für Übermüdete“ (+5) |
 | **Hausapotheke** | Fieber messen am bewegten Objekt. | bessere Chance bei Proben | 8 | – | 3 | 3 | Ratgeber „Der Wal hat Husten: Hausmittel von A bis Zwiebel“ (+5) |
 | **Basteln** | Heißkleber ist eine Lebenseinstellung. | Ziehtempo ohne Reißen: 118 → 235<br>Zeit: 28 s → 37 s<br>Schaltet frei: Aus dem Karton wird eine Rakete (Level 4) | 20 | 1 | 4 | 6 | Ratgeber „Heißkleber: Fluch und Segen“ (+5) |
-| **Entspanntheit** | Wer entspannt bleibt, hat mehr vom Tag: Die Uhr läuft mit jedem Level ein klein wenig langsamer. | Die Uhr läuft: noch ganz normal → 18 % langsamer<br>Am Handy hängen bleiben: 50 % → 5 %<br>Birnen an der Kette: 9 → 7<br>Zeit zum Entwirren: 34 s → 52 s | 3 | – | 5 | 7 | gelungene Treffen und Schneeaktionen, entspannter Besuch (+1)<br>gelungene spontane Situationen (+1), Pausen zu Ende bringen (+1, ohne Kind +2) |
+| **Entspanntheit** | Wer entspannt bleibt, hat mehr vom Tag: Die Uhr läuft mit jedem Level ein klein wenig langsamer. | Die Uhr läuft: noch ganz normal → 18 % langsamer<br>Am Handy hängen bleiben: 50 % → 5 %<br>Birnen an der Kette: 10 → 8<br>Zeit zum Entwirren: 42.5 s → 65 s | 3 | – | 5 | 7 | gelungene Treffen und Schneeaktionen, entspannter Besuch (+1)<br>gelungene spontane Situationen (+1), Pausen zu Ende bringen (+1, ohne Kind +2) |
 | **Logistik** | Jedes Level macht dich ein wenig schneller zu Fuß. | Zu Fuß schneller: 2 % → 20 %<br>Schnee bremst dich: 15 % → 4 %<br>Alles allein aufräumen: 38 Minuten → 15.5 Minuten<br>Spielraum im vollen Bett: 3 Handgriffe → 8 Handgriffe<br>Schaltet frei: Die Wickeltasche neu packen (Level 4) | 9 | 3 | 5 | 13 | Aufräumen (+2, sonst +1)<br>Abends das volle Bett umsortieren (+3, sonst +1) |
 | **Nerven aus Stahl** | Geschrei kostet pro Level weniger Ruhe. | Geschrei kostet: 7 % weniger Ruhe → 70 % weniger Ruhe<br>Luft reicht: 3,7 s → 7,1 s<br>Schaltet frei: Drei Minuten auf dem Wannenrand (Level 4) | 16 | 6 | 6 | 22 | Ratgeber „Atmen. Ein Praxisbuch“ (+5) |
 | **Glück** | Einfach nichts tun und hoffen. Unterschätzt. | Gestörte Pausen: 1,5 % seltener → 15,0 % seltener | 3 | 3 | 4 | 11 | – |
-| **Ablenken** | „Oh, guck mal da!“ Da ist nichts. Aber es guckt. | Der Blick wandert: 32,70 % pro Sekunde → 21,00 % pro Sekunde<br>Kind stört seltener beim Telefonieren<br>Schaltet frei: Farben suchen an der Kasse (Level 4) | 7 | 6 | 11 | 12 | Telefonieren, während ein Kind da ist (+1) |
+| **Ablenken** | „Oh, guck mal da!“ Da ist nichts. Aber es guckt. | Der Blick wandert: 42,00 % pro Sekunde → 24,00 % pro Sekunde<br>Kind stört seltener beim Telefonieren<br>Schaltet frei: Farben suchen an der Kasse (Level 4) | 7 | 6 | 11 | 12 | Telefonieren, während ein Kind da ist (+1) |
 | **Geschichten erfinden** | Es war einmal. Und dann? Und dann? Und DANN? | Rückfragen: 5 → 2<br>Zeit pro Antwort: 6,5 s → 11,0 s<br>Schaltet frei: Eine Geschichte aus dem Hut ziehen (Level 4) | 11 | 4 | 11 | 11 | Gutenachtgeschichte erfinden (+3, sonst +1) |
 | **Gefährliches Halbwissen** | Antworten auf alles. Manche stimmen. | Schaltet frei: Vortrag über Enten (Level 4) | 7 | 1 | 7 | 3 | – |
 | **Haltung bewahren** | Würde ist, wenn man trotzdem bezahlt und freundlich nickt. | Lachdruck steigt um: 29,6 pro Sekunde → 17,0 pro Sekunde<br>Seitenwechsel nach: 1,09 s → 1,45 s | 12 | 7 | 14 | 19 | Familienregeln am Spielteppich festlegen (+1)<br>bei Quatsch ernst bleiben (+2, sonst +1) |
@@ -658,7 +658,7 @@ Die Zahlen sagen, in wie vielen Quests, Tagesquests, spontanen Situationen und s
 | Skill | Beschreibung | Was er bringt (Level 1 → 10) | Quests | Tagesquests | Spontan | Sonst | Steigt auch durch |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | **Eisenmagen** | Kalt, bitter, angebissen, vom Boden: Hauptsache, es bringt den Magen auf Vordermann. | Kaltes und Bitteres wirkt zu: 41 % → 95 % | 1 | 3 | 3 | 1 | kalten Kaffee oder bitteren Tee trinken (+1 bis +2) |
-| **Einhändigkeit** | Auf dem einen Arm das Kind. Der andere regelt den Rest der Welt. | Alltag mit Kind auf dem Arm: 3 % schneller → 30 % schneller<br>Essen schwingt: 100 → 64<br>Turm kippt: 4,18 → 2,20<br>ab Level 4 zwei Kinder auf einmal trösten | 2 | 6 | 3 | 3 | Alltagsaufgaben mit Kind dabei (30 % Chance auf +1) |
+| **Einhändigkeit** | Auf dem einen Arm das Kind. Der andere regelt den Rest der Welt. | Alltag mit Kind auf dem Arm: 3 % schneller → 30 % schneller<br>Essen schwingt: 117 → 72<br>Teller trifft man bis: 10,6 daneben → 16,0 daneben<br>Turm kippt: 5,32 → 2,80<br>ab Level 4 zwei Kinder auf einmal trösten | 2 | 6 | 3 | 3 | Alltagsaufgaben mit Kind dabei (30 % Chance auf +1) |
 | **Elternradar** | Du hörst eine Bonbontüte durch zwei Wände. Und du hörst, wenn du nichts hörst. | Zwischenfälle kommen: 4 % später → 40 % später<br>Nacken kribbelt ab: 81 % Gefahr → 58 % Gefahr | 1 | 3 | 4 | 1 | – |
 | **Sekundenschlaf** | Du schläfst im Stehen, im Sitzen und mitten im Gespräch. Erholt davon bist du nicht. Aber es zählt. | Du wirst: 2,5 % langsamer müde → 25,0 % langsamer müde<br>Schaltet frei: Dich kurz dazulegen (Level 4) | 2 | 3 | 2 | 1 | ungestört hinlegen (+1) |
 | **Fangreflex** | Glas, Löffel, Kind: Du fängst es, bevor es weiß, dass es fällt. | Schlitten gehorcht: 30 → 84<br>Platz zwischen den Hindernissen: 38 → 51 | 3 | 6 | 4 | 5 | – |

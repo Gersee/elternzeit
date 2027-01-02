@@ -17,9 +17,9 @@ export function pausiere() {
 }
 export function weiter() { if (!G.pausiert) return; $('pausebild').close(); G.pausiert = false; ton('klick'); }
 export const pauseKnopf = () => el('button', { class: 'pauseknopf', type: 'button', 'aria-label': 'Spiel pausieren', onclick: (e) => { e.stopPropagation(); pausiere(); } }, iconEl('pause', 28));
-// P schaltet um. Während der Pause bekommt das Spiel darunter keine Tastendrücke, auch Minispiele nicht
+// P schaltet um, außer wenn gerade Buchstaben getippt werden (G.schreibt). Während der Pause bekommt das Spiel darunter keine Tastendrücke, auch Minispiele nicht
 export function pauseStart() {
   addEventListener('keydown', (e) => {
-    if (e.code === 'KeyP' && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey) { if (G.pausiert) weiter(); else if (!pausiere()) return; e.preventDefault(); e.stopImmediatePropagation(); } else if (G.pausiert) e.stopImmediatePropagation();
+    if (e.code === 'KeyP' && !(G.schreibt && !G.pausiert) && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey) { if (G.pausiert) weiter(); else if (!pausiere()) return; e.preventDefault(); e.stopImmediatePropagation(); } else if (G.pausiert) e.stopImmediatePropagation();
   }, true);
 }

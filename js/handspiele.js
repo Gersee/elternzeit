@@ -21,19 +21,19 @@ export function flaeche(titel, hinweis, zeit, aufbau, greifen = false) {
     c.style.cssText = 'width:100%;aspect-ratio:170/132;max-height:52dvh;object-fit:contain;touch-action:none;display:block;image-rendering:pixelated;margin:auto';
     oeffne(el('div', { class: 'spiel', tabindex: -1, autofocus: true }, el('h2', {}, titel), pauseKnopf(), spielKopf(), info, c, el('div', { class: 'uhrband' }, band)), titel);
     x.scale(3, 3); x.imageSmoothingEnabled = false;
-    const p = (a, b, w, h, f) => { x.fillStyle = f; x.fillRect(a, b, w, h); }, z = { x: B / 2, y: H - 20, unten: false, tasten: new Set(), tipp: null, druck: '' }, tasten = z.tasten, sag = (t) => { info.textContent = t; };
+    const p = (a, b, w, h, f) => { x.fillStyle = f; x.fillRect(a, b, w, h); }, z = { x: B / 2, y: H - 20, unten: false, tasten: new Set(), tipp: null, druck: '', brief: [] }, tasten = z.tasten, sag = (t) => { info.textContent = t; };
     const ort = (e) => { const r = c.getBoundingClientRect(), s = Math.min(r.width / B, r.height / H); z.x = klemme((e.clientX - r.left - (r.width - B * s) / 2) / s, 0, B); z.y = klemme((e.clientY - r.top - (r.height - H * s) / 2) / s, 0, H); };
     c.addEventListener('pointerdown', (e) => { e.preventDefault(); z.unten = true; z.taste = false; ort(e); z.tipp = { x: z.x, y: z.y }; try { c.setPointerCapture(e.pointerId); } catch { /* egal */ } });
     c.addEventListener('pointermove', (e) => { if (z.unten || e.pointerType === 'mouse') ort(e); }); c.addEventListener('pointerup', () => { z.unten = false; }); c.addEventListener('pointercancel', () => { z.unten = false; });
-    const td = (e) => { if (e.code.startsWith('Arrow') || e.code === 'Space') { e.preventDefault(); if (!e.repeat) z.druck = e.code; tasten.add(e.code); } }, tu = (e) => tasten.delete(e.code);
+    const td = (e) => { if (z.schreibt && !G.pausiert && !e.ctrlKey && !e.metaKey && (e.key === 'Backspace' || /^[a-zäöü]$/i.test(e.key))) { e.preventDefault(); e.stopPropagation(); z.brief.push(e.key === 'Backspace' ? '⌫' : e.key.toUpperCase()); return; } if (e.code.startsWith('Arrow') || e.code === 'Space') { e.preventDefault(); if (!e.repeat) z.druck = e.code; tasten.add(e.code); } }, tu = (e) => tasten.delete(e.code);
     document.addEventListener('keydown', td, true); document.addEventListener('keyup', tu, true);
     const tick = aufbau(p, x, sag); let rest = zeit, t0 = performance.now(), an = true;
     const bild = async (t) => {
       if (!an) return; const dt = Math.min(0.05, (t - t0) / 1000); t0 = t; if (G.pausiert) return void requestAnimationFrame(bild); rest -= dt; band.style.width = klemme(rest / zeit * 100) + '%';
       const v = 95 * dt; if (greifen && (tasten.size || z.taste)) { z.taste ||= true; z.unten = tasten.has('Space'); } if (tasten.size) { if (!greifen) z.unten = true; if (tasten.has('ArrowLeft')) z.x -= v; if (tasten.has('ArrowRight')) z.x += v; if (tasten.has('ArrowUp')) z.y -= v; if (tasten.has('ArrowDown')) z.y += v; z.x = klemme(z.x, 0, B); z.y = klemme(z.y, 0, H); }
-      let e = tick(dt, z, rest / zeit); z.tipp = null; z.druck = ''; if (e === undefined && rest <= 0) e = false;
+      let e = tick(dt, z, rest / zeit); G.schreibt = !!z.schreibt; z.tipp = null; z.druck = ''; if (e === undefined && rest <= 0) e = false;
       if (e === undefined) return requestAnimationFrame(bild);
-      an = false; document.removeEventListener('keydown', td, true); document.removeEventListener('keyup', tu, true); sag(z.schluss || (e ? 'Geschafft!' : 'Das war wohl nichts.')); ton(e ? 'gut' : 'schlecht'); vibriere(e ? 20 : 80); await warte(700); schliesse(); fertig(e);
+      an = false; G.schreibt = false; document.removeEventListener('keydown', td, true); document.removeEventListener('keyup', tu, true); sag(z.schluss || (e ? 'Geschafft!' : 'Das war wohl nichts.')); ton(e ? 'gut' : 'schlecht'); vibriere(e ? 20 : 80); await warte(700); schliesse(); fertig(e);
     };
     requestAnimationFrame(bild);
   });

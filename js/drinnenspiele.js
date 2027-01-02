@@ -16,8 +16,10 @@ export const leben = (x, n, von, a, b, icon = 'herz') => { for (let i = 0; i < v
 
 // Lichterkette: Wie oft kreuzen sich die Kabel? punkte = [{ x, y }], jedes ist mit dem nächsten verbunden, das letzte mit dem ersten
 const quer = (a, b, c) => (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
-export function kreuzungen(l) {
-  const n = l.length, aus = []; for (let i = 0; i < n; i++) for (let j = i + 2; j < n; j++) { if (i === 0 && j === n - 1) continue; const a = l[i], b = l[i + 1], c = l[j], d = l[(j + 1) % n]; if (quer(a, b, c) * quer(a, b, d) < 0 && quer(c, d, a) * quer(c, d, b) < 0) aus.push([i, j]); } return aus;
+// extra = weitere Kabel quer durch die Kette, [[von, nach]]. Liefert Paare von Kabelnummern, erst die Kette, dann die extra
+export const kabel = (n, extra = []) => [...Array.from({ length: n }, (_, i) => [i, (i + 1) % n]), ...extra];
+export function kreuzungen(l, extra) {
+  const k = kabel(l.length, extra), aus = []; for (let i = 0; i < k.length; i++) for (let j = i + 1; j < k.length; j++) { if (k[i].some((q) => k[j].includes(q))) continue; const [a, b] = k[i].map((q) => l[q]), [c, d] = k[j].map((q) => l[q]); if (quer(a, b, c) * quer(a, b, d) < 0 && quer(c, d, a) * quer(c, d, b) < 0) aus.push([i, j]); } return aus;
 }
 
 // Keine Birne liegt auf einer anderen, sonst fände man die dunkle nicht: rückt auf den nächsten freien Platz
@@ -29,9 +31,9 @@ export function platz(l, i) {
 export const DRINNEN = {
   // ---- Wessen Stiefel?: Memory mit Sohlen. Andere Kinder räumen zwischendurch um
   stiefel(o, lvl, schwer) {
-    const { zeigen, zeit, paare } = werte.stiefel(lvl, schwer), selbst = level('kind:selbst'), F = ['#ffc93c', '#e5484d', '#4f9fd8', '#6bb04a', '#9277c9'];
+    const { zeigen, zeit, paare, tausch } = werte.stiefel(lvl, schwer), selbst = level('kind:selbst'), F = ['#ffc93c', '#e5484d', '#4f9fd8', '#6bb04a', '#9277c9'];
     return { hinweis: `Merk dir, wo was steht! Such ${paare} Paare.`, zeit: zeit + zeigen, aufbau: (p, x, sag) => {
-      const s = { l: mische(Array.from({ length: 20 }, (_, i) => i % 10)).map((art) => ({ art, offen: 0, weg: false, dx: 0, dy: 0 })), auf: [], paare: 0, lauf: 0, sperre: 0, tausch: 7, wo: 7, wer: 0, tipp: -1 }, ORT = (i) => [20 + (i % 5) * 32.5, 32 + Math.floor(i / 5) * 29];
+      const s = { l: mische(Array.from({ length: 20 }, (_, i) => i % 10)).map((art) => ({ art, offen: 0, weg: false, dx: 0, dy: 0 })), auf: [], paare: 0, lauf: 0, sperre: 0, tausch, wo: 7, wer: 0, tipp: -1 }, ORT = (i) => [20 + (i % 5) * 32.5, 32 + Math.floor(i / 5) * 29];
       const nimm = (i) => { const q = s.l[i]; if (!q || q.weg || s.sperre > 0 || s.auf.includes(i) || s.lauf < zeigen) return; s.auf.push(i); q.offen = 1; s.tipp = -1; ton('klick');
         if (s.auf.length === 1) { const j = s.l.findIndex((r, k) => k !== i && r.art === q.art && !r.weg); if (Math.random() < selbst * 0.05) { s.tipp = j; sag(fuelle('{kind} zeigt: „DA ist der andere!“')); } return; }
         const [a, b] = s.auf; if (s.l[a].art === s.l[b].art) { s.l[a].weg = s.l[b].weg = true; s.auf = []; s.paare++; ton('treffer'); vibriere(12); sag(wahl(['Ein Paar! Ein echtes!', 'Passt. Sogar dasselbe Kind.', 'Links UND rechts. Unfassbar.'])); } else { s.sperre = 0.75; ton('daneben'); } };
@@ -39,7 +41,7 @@ export const DRINNEN = {
         s.lauf += dt; const merkt = s.lauf < zeigen;
         if (s.sperre > 0 && (s.sperre -= dt) <= 0) { for (const i of s.auf) s.l[i].offen = 0; s.auf = []; }
         // Ein Kind vertauscht zwei Stiefel, gut sichtbar
-        if (!merkt && !s.auf.length && (s.tausch -= dt) <= 0) { s.tausch = zwischen(8, 11); const da = mische(s.l.map((q, i) => i).filter((i) => !s.l[i].weg)); if (da.length > 4) { const [a, b] = da, [ax, ay] = ORT(a), [bx, by] = ORT(b); [s.l[a], s.l[b]] = [s.l[b], s.l[a]]; Object.assign(s.l[a], { dx: bx - ax, dy: by - ay }); Object.assign(s.l[b], { dx: ax - bx, dy: ay - by }); s.wer = Math.floor(Math.random() * GAESTE.length); sag(`${GAESTE[s.wer].name} probiert zwei Stiefel an und stellt sie falsch zurück.`); ton('hinweis'); } }
+        if (!merkt && !s.auf.length && (s.tausch -= dt) <= 0) { s.tausch = zwischen(tausch, tausch + 2); const da = mische(s.l.map((q, i) => i).filter((i) => !s.l[i].weg)); if (da.length > 4) { const [a, b] = da, [ax, ay] = ORT(a), [bx, by] = ORT(b); [s.l[a], s.l[b]] = [s.l[b], s.l[a]]; Object.assign(s.l[a], { dx: bx - ax, dy: by - ay }); Object.assign(s.l[b], { dx: ax - bx, dy: ay - by }); s.wer = Math.floor(Math.random() * GAESTE.length); sag(`${GAESTE[s.wer].name} probiert zwei Stiefel an und stellt sie falsch zurück.`); ton('hinweis'); } }
         for (const q of s.l) { const f = Math.exp(-dt * 3.2); q.dx *= f; q.dy *= f; }
         if (z.tipp) { const i = s.l.findIndex((_, k) => { const [a, b] = ORT(k); return Math.abs(a - z.tipp.x) < 16 && Math.abs(b - z.tipp.y) < 14; }); if (i >= 0) { s.wo = i; nimm(i); } }
         if (z.druck === 'Space') nimm(s.wo); else if (z.druck) { s.taste = true; const d = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -5, ArrowDown: 5 }[z.druck] || 0; s.wo = (s.wo + d + 20) % 20; }
@@ -151,17 +153,18 @@ export const DRINNEN = {
 
   // ---- Lichterkette: Birnen verschieben, bis sich kein Kabel mehr kreuzt. Danach fehlt natürlich eine
   kette(o, lvl, schwer) {
-    const { birnen, zeit } = werte.kette(lvl, schwer), F = ['#e5484d', '#ffc93c', '#6bb04a', '#4f9fd8', '#9277c9'];
+    const { birnen, querkabel, zeit } = werte.kette(lvl, schwer), F = ['#e5484d', '#ffc93c', '#6bb04a', '#4f9fd8', '#9277c9'];
     return { hinweis: 'Zieh die Birnen auseinander, bis sich kein Kabel mehr kreuzt.', zeit, greifen: true, aufbau: (p, x, sag) => {
-      const kreis = (i) => ({ x: 85 + Math.cos(i / birnen * 6.283) * 62, y: 68 + Math.sin(i / birnen * 6.283) * 44 }); let l; do { const r = mische(Array.from({ length: birnen }, (_, i) => i)); l = r.map(kreis).map((q) => ({ x: q.x + zwischen(-5, 5), y: q.y + zwischen(-4, 4) })); } while (kreuzungen(l).length < 4);
-      const s = { l, hand: -1, lauf: 0, rest: 9, dunkel: -1, klar: false, kreis }; s.rest = kreuzungen(l).length;
+      const kreis = (i) => ({ x: 85 + Math.cos(i / birnen * 6.283) * 62, y: 68 + Math.sin(i / birnen * 6.283) * 44 }); const extra = []; for (let v = 0; v < 400 && extra.length < querkabel; v++) { const a = Math.floor(Math.random() * birnen), b = (a + 2 + Math.floor(Math.random() * (birnen - 3))) % birnen, neu = [Math.min(a, b), Math.max(a, b)], ring = Array.from({ length: birnen }, (_, i) => kreis(i)); if (neu[1] - neu[0] < 2 || (neu[0] === 0 && neu[1] === birnen - 1) || extra.some((e) => e.join() === neu.join()) || extra.filter((e) => e.some((q) => neu.includes(q))).length > 1 || kreuzungen(ring, [...extra, neu]).length) continue; extra.push(neu); }
+      let l; do { const r = mische(Array.from({ length: birnen }, (_, i) => i)); l = r.map(kreis).map((q) => ({ x: q.x + zwischen(-5, 5), y: q.y + zwischen(-4, 4) })); } while (kreuzungen(l, extra).length < birnen);
+      const s = { l, hand: -1, lauf: 0, rest: 9, dunkel: -1, klar: false, kreis }; s.rest = kreuzungen(l, extra).length; s.extra = extra;
       const linie = (a, b, f) => { const n = Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / 1.5); for (let i = 0; i <= n; i++) p(Math.round(a.x + (b.x - a.x) * i / n) - 1, Math.round(a.y + (b.y - a.y) * i / n) - 1, 2, 2, f); };
       const tick = (dt, z) => {
         s.lauf += dt; const frisch = z.unten && !s.war; s.war = z.unten; const nah = s.l.map((q, i) => [Math.hypot(q.x - z.x, q.y - z.y), i]).sort((a, b) => a[0] - b[0])[0];
         if (frisch && nah[0] < 16) { if (s.klar) { if (nah[1] === s.dunkel) { z.schluss = 'Sie leuchtet! Alle! Gleichzeitig!'; return true; } ton('klick'); sag('Die leuchtet schon. Die dunkle!'); } else { s.hand = nah[1]; ton('klick'); } }
-        if (s.hand >= 0) { if (z.unten) Object.assign(s.l[s.hand], { x: klemme(z.x, 8, 162), y: klemme(z.y, 12, 122) }); else { platz(s.l, s.hand); s.hand = -1; const n = kreuzungen(s.l).length; if (n < s.rest) { ton('treffer'); vibriere(10); sag(n ? `Noch ${n} Kreuzung${n > 1 ? 'en' : ''}.` : ''); } else if (n > s.rest) sag('Jetzt ist es schlimmer. Wie jedes Jahr.'); s.rest = n; if (!n) { s.klar = true; s.dunkel = Math.floor(Math.random() * birnen); ton('gut'); sag('Entwirrt! Stecker rein … eine Birne ist locker. Tipp sie an!'); } } }
-        const k = kreuzungen(s.l), rot = new Set(k.flat()); p(0, 0, B, H, '#4a3140'); for (let i = 0; i < 9; i++) p(0, i * 16, B, 1, '#573a4b'); for (let i = 0; i < 12; i++) p((i * 41) % B, (i * 59) % H, 3, 1, '#3b7a3a');
-        s.l.forEach((q, i) => linie(q, s.l[(i + 1) % birnen], rot.has(i) ? '#e5706b' : '#4f8f4d')); s.l.forEach((q, i) => { const an = s.klar && i !== s.dunkel, f = s.klar && !an ? '#4d4655' : F[i % 5]; if (an) { x.globalAlpha = 0.25 + Math.sin(s.lauf * 5 + i) * 0.1; p(q.x - 11, q.y - 11, 22, 22, f); x.globalAlpha = 1; } p(q.x - 6, q.y - 6, 12, 12, DUNKEL); p(q.x - 5, q.y - 5, 10, 10, f); p(q.x - 3, q.y - 4, 3, 3, '#ffffffbb'); if (s.hand === i) { p(q.x - 9, q.y + 8, 18, 2, '#fff6dc'); } });
+        if (s.hand >= 0) { if (z.unten) Object.assign(s.l[s.hand], { x: klemme(z.x, 8, 162), y: klemme(z.y, 12, 122) }); else { platz(s.l, s.hand); s.hand = -1; const n = kreuzungen(s.l, extra).length; if (n < s.rest) { ton('treffer'); vibriere(10); sag(n ? `Noch ${n} Kreuzung${n > 1 ? 'en' : ''}.` : ''); } else if (n > s.rest) sag('Jetzt ist es schlimmer. Wie jedes Jahr.'); s.rest = n; if (!n) { s.klar = true; s.dunkel = Math.floor(Math.random() * birnen); ton('gut'); sag('Entwirrt! Stecker rein … eine Birne ist locker. Tipp sie an!'); } } }
+        const k = kreuzungen(s.l, extra), rot = new Set(k.flat()); p(0, 0, B, H, '#4a3140'); for (let i = 0; i < 9; i++) p(0, i * 16, B, 1, '#573a4b'); for (let i = 0; i < 12; i++) p((i * 41) % B, (i * 59) % H, 3, 1, '#3b7a3a');
+        kabel(birnen, extra).forEach(([a, b], i) => linie(s.l[a], s.l[b], rot.has(i) ? '#e5706b' : '#4f8f4d')); s.l.forEach((q, i) => { const an = s.klar && i !== s.dunkel, f = s.klar && !an ? '#4d4655' : F[i % 5]; if (an) { x.globalAlpha = 0.25 + Math.sin(s.lauf * 5 + i) * 0.1; p(q.x - 11, q.y - 11, 22, 22, f); x.globalAlpha = 1; } p(q.x - 6, q.y - 6, 12, 12, DUNKEL); p(q.x - 5, q.y - 5, 10, 10, f); p(q.x - 3, q.y - 4, 3, 3, '#ffffffbb'); if (s.hand === i) { p(q.x - 9, q.y + 8, 18, 2, '#fff6dc'); } });
         if (z.taste) { p(z.x - 1, z.y - 6, 2, 12, '#fff'); p(z.x - 6, z.y - 1, 12, 2, '#fff'); } schrift(x, s.klar ? 'Welche ist dunkel?' : `Kreuzungen: ${k.length}`, 6, 10, '#fff6dc', 9);
       }; tick.s = s; return tick;
     } };
@@ -169,25 +172,25 @@ export const DRINNEN = {
 
   // ---- Der Turm: Essen auf einen kippligen Teller stapeln, dann einhändig zurück zum Tisch
   turm(o, lvl, schwer) {
-    const { schwung, kippt, weg } = werte.turm(lvl, schwer), mag = level('kind:essen'), ESSEN = ['platte', 'pommes', 'keks', 'gurke', 'kaese', 'tomaten', 'nudel', 'banane'];
-    return { hinweis: 'Tippen lässt fallen. Stapel sechs Dinge, möglichst mittig!', zeit: 24 + weg, aufbau: (p, x, sag) => {
-      const ZIEL = 6, s = { l: [], lauf: 0, hx: 30, hv: schwung, fall: null, art: 'pommes', neig: 0, v: 0, geht: false, weg: 0, fehler: 0, wo: 0, stoss: 2.5, kindt: 5 }, oben = () => 92 - s.l.length * 11, mitte = () => s.l.reduce((n, q) => n + q.dx, 0) / Math.max(1, s.l.length);
+    const { schwung, kippt, weg, mitte: TREFF } = werte.turm(lvl, schwer), mag = level('kind:essen'), ESSEN = ['platte', 'pommes', 'keks', 'gurke', 'kaese', 'tomaten', 'nudel', 'banane'];
+    return { hinweis: 'Tippen lässt fallen. Stapel sieben Dinge, möglichst mittig! Es schwingt immer schneller.', zeit: 26 + weg, aufbau: (p, x, sag) => {
+      const ZIEL = 7, s = { l: [], lauf: 0, hx: 30, hv: schwung, fall: null, art: 'pommes', neig: 0, v: 0, geht: false, weg: 0, fehler: 0, wo: 0, stoss: 2.5, kindt: 5 }, oben = () => 94 - s.l.length * 9.5, mitte = () => s.l.reduce((n, q) => n + q.dx, 0) / Math.max(1, s.l.length);
       const naechstes = () => { s.art = wahl(ESSEN.slice(1).filter((e) => e !== s.art)); }; naechstes();
       const tick = (dt, z) => {
         s.lauf += dt;
         if (!s.geht) {
-          s.hx += s.hv * dt; if (s.hx > 142) s.hv = -Math.abs(s.hv); if (s.hx < 28) s.hv = Math.abs(s.hv); s.neig += (mitte() / 15 - s.neig) * Math.min(1, dt * 3);
+          s.hx += s.hv * (1 + s.l.length * 0.07) * dt; if (s.hx > 142) s.hv = -Math.abs(s.hv); if (s.hx < 28) s.hv = Math.abs(s.hv); s.neig += (mitte() / 9 * (0.5 + s.l.length / ZIEL * 0.5) - s.neig) * Math.min(1, dt * 3);
           if ((z.tipp || z.druck) && !s.fall) { s.fall = { x: s.hx, y: 20, art: s.art }; ton('klick'); naechstes(); }
-          if (s.fall) { s.fall.y += 190 * dt; if (s.fall.y >= oben()) { const dx = s.fall.x - 85; if (Math.abs(dx) < 20) { s.l.push({ art: s.fall.art, dx }); ton('treffer'); vibriere(8); if (Math.abs(dx) < 6) sag(wahl(['Perfekt. Wie im Katalog.', 'Sitzt. Der Koch nickt.'])); } else { s.fehler++; ton('daneben'); vibriere(40); sag(wahl(['Platsch. Weiße Tischdecke. Gewesen.', 'Das liegt jetzt beim Nachbartisch.'])); } s.fall = null; } }
+          if (s.fall) { s.fall.y += 190 * dt; if (s.fall.y >= oben()) { const dx = s.fall.x - 85; if (Math.abs(dx) < TREFF) { s.l.push({ art: s.fall.art, dx }); ton('treffer'); vibriere(8); if (Math.abs(dx) < 4) sag(wahl(['Perfekt. Wie im Katalog.', 'Sitzt. Der Koch nickt.'])); } else { s.fehler++; ton('daneben'); vibriere(40); sag(wahl(['Platsch. Weiße Tischdecke. Gewesen.', 'Das liegt jetzt beim Nachbartisch.'])); } s.fall = null; } }
           s.kindt -= dt; if (s.kindt <= 0) { s.kindt = zwischen(5, 7); if (s.l.length > 1 && Math.random() < 0.2 + mag * 0.05) { const i = s.l.reduce((m, q, k) => Math.abs(q.dx) > Math.abs(s.l[m].dx) ? k : m, 0), q = s.l[i]; q.dx *= 0.3; sag(fuelle('{kind} probiert etwas und rückt es gerade. „Schmeckt!“')); ton('gut'); } else sag(fuelle('{kind}: „Ist da GRÜNES dran?“')); }
           if (s.fehler >= 3 || Math.abs(s.neig) > 1) { z.schluss = 'Der Turm war kurz ein Bogen.'; return false; }
           if (s.l.length >= ZIEL && !s.fall) { s.geht = true; s.v = s.neig * 0.3; s.neig *= 0.6; ton('hinweis'); sag('Und jetzt zum Tisch! Links und rechts gegenhalten.'); }
         } else {
           const r = z.tasten.has('ArrowLeft') ? -1 : z.tasten.has('ArrowRight') ? 1 : z.unten && !z.tasten.size ? (z.x < B / 2 ? -1 : 1) : 0; s.hand = r; s.stoss -= dt; if (s.stoss <= 0) { s.stoss = zwischen(1.6, 2.6); s.v += wahl([-1, 1]) * zwischen(0.5, 0.8); sag(fuelle(wahl(['Ein Kind auf einem Roller. DRINNEN.', '{kind} hängt sich an dein Bein.', '„Entschuldigung, ist hier noch frei?“', 'Eine Stufe. Seit wann ist da eine Stufe?']))); }
-          s.v += (s.neig * kippt + r * 2.6) * dt; s.v *= 1 - dt * 0.9; s.neig += s.v * dt; s.weg += dt; if (Math.abs(s.neig) > 1) { z.schluss = 'Sechs Gänge. Alle auf einmal. Auf dem Teppich.'; return false; } if (s.weg >= weg) { z.schluss = 'Abgestellt. Der Saal atmet aus.'; return true; }
+          s.v += (s.neig * kippt + r * 2.6) * dt; s.v *= 1 - dt * 0.9; s.neig += s.v * dt; s.weg += dt; if (Math.abs(s.neig) > 1) { z.schluss = 'Sieben Gänge. Alle auf einmal. Auf dem Teppich.'; return false; } if (s.weg >= weg) { z.schluss = 'Abgestellt. Der Saal atmet aus.'; return true; }
         }
         const lauf = s.geht ? s.weg * 40 : 0; p(0, 0, B, H, '#f0e2c6'); for (let i = -1; i < 7; i++) { const a = i * 34 - lauf % 34; p(a, 26, 20, 26, '#dfcaa0'); p(a + 2, 28, 16, 22, '#bcd7e8'); } p(0, 100, B, 32, '#a8434a'); for (let i = -1; i < 9; i++) p(i * 24 - lauf % 24, 112, 10, 10, '#b9525a');
-        const k = s.neig * 0.42, biegt = (h) => 85 + Math.sin(k) * h + (s.hand || 0) * 2; p(80, 104, 10, 28, G.S.ich.haut); p(76, 120, 18, 12, G.S.ich.oben); for (let i = -22; i <= 22; i += 2) p(85 + i, 101 + i * Math.sin(k) * 0.5, 2, 4, Math.abs(i) > 18 ? '#c9d4d8' : '#ffffff'); s.l.forEach((q, i) => zeig(x, q.art, biegt(8 + i * 11) + q.dx, 94 - i * 11 + q.dx * Math.sin(k) * 0.4, 1.7));
+        const k = s.neig * 0.42, biegt = (h) => 85 + Math.sin(k) * h + (s.hand || 0) * 2; p(80, 104, 10, 28, G.S.ich.haut); p(76, 120, 18, 12, G.S.ich.oben); for (let i = -22; i <= 22; i += 2) p(85 + i, 101 + i * Math.sin(k) * 0.5, 2, 4, Math.abs(i) > 18 ? '#c9d4d8' : '#ffffff'); s.l.forEach((q, i) => zeig(x, q.art, biegt(8 + i * 9.5) + q.dx, 94 - i * 9.5 + q.dx * Math.sin(k) * 0.4, 1.7));
         if (!s.geht) { p(0, 7, B, 2, '#8a5a34'); p(s.hx - 1, 8, 2, 5, DUNKEL); if (!s.fall) zeig(x, s.art, s.hx, 20, 1.7); else zeig(x, s.fall.art, s.fall.x, s.fall.y, 1.7); schrift(x, `${s.l.length} von ${ZIEL}`, 42, 128, '#fff6dc', 9); leben(x, 3 - s.fehler, 3, 128, 124); } else { balken(p, 50, 8, 70, 6, s.weg / weg, '#6bb04a'); schrift(x, 'Tisch', 52, 13, DUNKEL, 6); for (const [q, t, a] of [[-1, '◀', 4], [1, '▶', 136]]) { p(a, 110, 30, 18, DUNKEL); p(a + 1, 111, 28, 16, s.hand === q ? '#ffc93c' : '#fff6dc'); schrift(x, t, a + 15, 122, DUNKEL, 9, true); } }
         kind(x, s.geht ? 52 : 26, 130, 1.1, s.geht ? 3 : 0, s.geht ? Math.floor(s.lauf * 6) % 3 : 0);
       }; tick.s = s; return tick;
