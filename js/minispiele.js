@@ -8,6 +8,8 @@
 //   querbett    alle ins Bett drehen und schieben            { kinder: [Nummern] }, siehe querbett.js
 //   lachen, kiste, leiser, guckmal, unddann   Quatsch, Aufräumen, Wut, Kasse, Gutenachtgeschichte, siehe chaosspiele.js
 //   burg, schneeball, rodeln   nur an besonderen Orten, siehe draussenspiele.js
+//   stiefel, psst, glas, strophen, monster, kette, turm   nur an einem Ort, siehe drinnenspiele.js
+//   auge, schlange, sehen, zootier, tauchen   nur an einem Ort, siehe unterwegsspiele.js
 //   formular    knifflige Fragen auf Zeit                    { satz: Name aus daten/formulare.js }
 import formulare from '../daten/formulare.js';
 import { el, oeffne, schliesse, warte } from './ui.js';
@@ -19,6 +21,8 @@ import { HAND, flaeche } from './handspiele.js';
 import { querbett } from './querbett.js';
 import { CHAOS, unddann } from './chaosspiele.js';
 import { DRAUSSEN } from './draussenspiele.js';
+import { DRINNEN } from './drinnenspiele.js';
+import { UNTERWEGS } from './unterwegsspiele.js';
 import { werte } from './wirkung.js';
 import { spielKopf, setzeSpielKopf } from './ui.js';
 
@@ -119,6 +123,6 @@ const SPIELE = {
   },
 };
 Object.assign(SPIELE, HAND, { querbett, unddann });
-for (const [art, plan] of Object.entries({ ...CHAOS, ...DRAUSSEN })) SPIELE[art] = (titel, o, lvl, schwer) => { const q = plan(o, lvl, schwer); return flaeche(titel, fuelle(q.hinweis), q.zeit, q.aufbau, q.greifen); };
+for (const [art, plan] of Object.entries({ ...CHAOS, ...DRAUSSEN, ...DRINNEN, ...UNTERWEGS })) SPIELE[art] = (titel, o, lvl, schwer) => { const q = plan(o, lvl, schwer); return flaeche(titel, fuelle(q.hinweis), q.zeit, q.aufbau, q.greifen); };
 export const arten = Object.keys(SPIELE);
 export function minispiel(titel, o, lvl, skill) { setzeSpielKopf(skill, lvl, o); return SPIELE[o.art](titel, o, lvl, o.schwer || 0); }

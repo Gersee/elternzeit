@@ -3,6 +3,23 @@
 Was in welcher Version neu ist, das Neueste zuerst. Aufbau der Nummer: große Umbauten . neue Funktionen . Korrekturen.
 Bis 1.4.0 wurden die Nummern nachträglich aus der Git-Historie vergeben, im Spiel sichtbar sind sie ab 1.5.0.
 
+## 1.14.0 (2027-01-02)
+
+- Zwölf neue Minispiele, damit sind es 33. Jeder Schauplatz hat jetzt ein eigenes, das es nur dort gibt
+- Spielplatz, „Nur ein Auge“: Halten heißt reden, loslassen heißt hinschauen. Irgendwann kribbelt der Nacken
+- Kita-Garderobe, „Wessen Stiefel?“: Memory mit 20 Gummistiefeln, und andere Kinder räumen um
+- Puppentheater, „Psst!“: Zwischenrufe verhindern, bis das Krokodil kommt. Dann müssen alle schreien
+- Schnitzeljagd, „Alle hinter mir her“: Sieben Kinder einsammeln, ohne in die eigene Reihe zu laufen
+- Jonas und Kim, „Alles aus Glas“: Vasen festhalten und dabei weiterlächeln
+- Krabbelgruppe, „Alle Strophen“: im Takt klatschen und Babys zurück auf die Decke schieben
+- Abendbegleitung, „Monsterkontrolle“: mit der Taschenlampe leuchten, bis das Monster ein Schuh ist
+- Bescherung, „Lichterkette“: entwirren, bis sich kein Kabel mehr kreuzt. Dann fehlt eine Birne
+- Autofahrt, „Ich sehe was, was du nicht siehst“: das Richtige antippen, bevor es vorbei ist, ab 1½ Jahren
+- Zoo, „Das ist ein … äh“: halb verdeckte Schilder und eine glaubwürdige Antwort
+- Hotelbuffet, „Der Turm“: Essen stapeln und einhändig zum Tisch balancieren
+- Schwimmbad, „Ringe tauchen“: fünf Ringe holen und rechtzeitig Luft schnappen
+- Auch wenn ein Spiel schiefgeht, geht der Ausflug weiter. Gelingt es, lernt oft auch dein Kind etwas dazu
+
 ## 1.13.0 (2027-01-02)
 
 - Acht neue Minispiele, damit sind es 21

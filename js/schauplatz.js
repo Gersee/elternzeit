@@ -22,8 +22,8 @@ async function ablauf(id) {
   const vorher = G.halt; G.halt++; // draußen bleibt alles stehen, hier drin läuft es
   await blende(d.titel, d.art === 'fahrt' ? 'Anschnallen.' : 'Die Uhr steht. Der Stress nicht.', 1300);
   await dialog({ titel: d.titel, text: d.auftrag, icon: d.art === 'fahrt' ? 'auto' : 'ausruf', optionen: [{ text: 'Los!' }] });
-  const s = G.schau = { d, rest: d.sekunden + (d.gewinn === 'zeit' ? 0 : Math.min(8, level('logistik'))), chaos: 0, gesehen: new Set(), xpFang: 0, fertig: null, redet: null, laeuft: false, zeit: 0 };
-  if (d.art === 'fahrt') Object.assign(s, { auto: 0, strasse: 0, verkehr: [], naechstes: 1, snack: 0, ruf: 4, wackel: 0, ereignisse: [...d.ereignisse] });
+  const s = G.schau = { d, rest: d.sekunden + (d.gewinn === 'zeit' ? 0 : Math.min(8, level('logistik'))), chaos: 0, gesehen: new Set(), xpFang: 0, fertig: null, redet: null, laeuft: false, zeit: 0, ereignisse: [...(d.ereignisse || [])] };
+  if (d.art === 'fahrt') Object.assign(s, { auto: 0, strasse: 0, verkehr: [], naechstes: 1, snack: 0, ruf: 4, wackel: 0 });
   else {
     const { karte, marken } = ausZeichen(d); s.karte = karte; s.p = { ...marken.P, r: 0 };
     s.ziele = d.ziele.map((z) => ({ ...z, ...marken[z.zeichen], ok: false, stand: 0 })); s.pfeil = schauZiel; s.lock = d.verlockungen.map((l) => ({ ...l, ...marken[l.zeichen], sperre: 0 })); s.aus = marken.A && { ...marken.A, name: d.ausgang };
@@ -64,7 +64,7 @@ export function tick(dt, bewegung) {
   if (s.chaos >= 100) return s.fertig('schlecht');
   if (s.rest <= 0) return s.fertig(s.d.gewinn === 'zeit' ? 'gut' : 'schlecht');
   if (s.d.art === 'fahrt') return fahrt(s, dt, bewegung);
-  for (const k of s.kinder) kind(s, k, dt);
+  for (const k of s.kinder) kind(s, k, dt); ereignis(s);
   if (s.redet) {
     const z = s.redet; if (!ist(s.p, z, 30)) { s.redet = null; return; }
     z.stand += dt * (s.kinder.some((k) => k.ziel && k.eigen) ? 0.35 : 1) * (z.skill ? 0.95 + level(z.skill) * 0.05 : 1);
@@ -111,11 +111,18 @@ function fange(s, k) {
   k.ziel = null; k.bei = k.folgt * (0.8 + level(k.skill) * 0.1); k.will = k.lust; k.blase = { text: k.spruch?.length ? fuelle(wahl(k.spruch)) : wahl(['Na gut.', 'Menno.', 'Okaaay.', 'Aber nur kurz!']), t: 1.8 }; ton('treffer');
   if (s.xpFang < 3) { s.xpFang++; lerne(k.skill, 1); }
 }
+// Minispiel mitten im Geschehen. Danach geht es mit der Szene dann oder sonst weiter, wenn es sie gibt. Liefert true | false
+async function spielen(s, z) {
+  G.halt++; const ok = await minispiel(fuelle(z.spiel.titel || z.name), z.spiel, level(z.skill), z.skill); G.halt--; lerne(z.skill, (z.punkte || [2, 1])[ok ? 0 : 1]);
+  const sz = ok ? z.dann : z.sonst; if (sz) await szene(s, sz); return ok;
+}
+// Was auf die Sekunde genau passiert: eine Szene oder ein Minispiel
+function ereignis(s) { const e = s.ereignisse[0]; if (!e || s.zeit <= e.nach) return; s.ereignisse.shift(); if (fokusKind().stufe < (e.ab || 1)) return; if (e.spiel) spielen(s, e); else szene(s, e.szene); }
 async function erledige(s, z) {
   if (!z.dauer && !z.szene && !z.spiel) z.dauer = 1.8; // auch Einpacken dauert
   if (z.dauer) { s.redet = z; return; }
   if (z.szene) { const e = await szene(s, z.szene); if (e === 'flucht') return; }
-  if (z.spiel) { G.halt++; const ok = await minispiel(z.name, z.spiel, level(z.skill), z.skill); G.halt--; lerne(z.skill, (z.punkte || [2, 1])[ok ? 0 : 1]); const sz = ok ? z.dann : z.sonst; if (sz) await szene(s, sz); else if (!ok) { s.chaos = klemme(s.chaos + 15); melde('schlecht', 'Wieder wach', 'Noch mal von vorn.', 1600); return; } }
+  if (z.spiel && !await spielen(s, z) && !z.sonst) { s.chaos = klemme(s.chaos + 15); melde('schlecht', 'Wieder wach', 'Noch mal von vorn.', 1600); return; }
   geschafft(s, z);
 }
 // Vor dem Ausgang kann noch etwas kommen, etwa die Schlange an der Kasse. Danach geht es hinaus, so oder so
@@ -138,5 +145,5 @@ function fahrt(s, dt, b) {
   for (const v of s.verkehr) { v.y += v.v * dt; const l = v.lkw ? 40 : 28; if (!v.hit && Math.abs(v.x - s.auto) < 17 && Math.abs(v.y - 40) < l * 0.5 + 13) { v.hit = true; v.v = -60; s.chaos = klemme(s.chaos + 20); ton('hupe'); vibriere(70); melde('schlecht', 'Vollbremsung!', wahl(['„NOCH MAL!“', 'Die Reiswaffeln sind jetzt vorne.', 'Der Schnuller ist unter dem Bremspedal.']), 1500); } }
   s.verkehr = s.verkehr.filter((v) => v.y < 260 && v.y > -260);
   s.ruf -= dt; if (s.ruf <= 0) { s.ruf = 5 + Math.random() * 3; s.blase = { text: wahl(s.d.rufe), t: 2.6 }; s.chaos = klemme(s.chaos + 6); } if (s.blase && (s.blase.t -= dt) < 0) s.blase = null;
-  const e = s.ereignisse[0]; if (e && s.zeit > e.nach) { s.ereignisse.shift(); szene(s, e.szene); }
+  ereignis(s);
 }

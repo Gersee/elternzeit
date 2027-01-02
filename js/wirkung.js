@@ -40,6 +40,19 @@ export const werte = {
   burg: (l, s = 0) => ({ halt: l * 0.022 - s * 0.05, pause: 10 + l * 0.2 }), // halt: so viel von jeder Welle stecken die Türme weg
   schneeball: (l, s = 0) => ({ warnung: 0.72 + l * 0.06 - s * 0.08, zeit: 27 }),
   rodeln: (l, s = 0) => ({ lenkung: 2.4 + l * 0.6 - s * 0.8, strecke: 1450, platz: 36 + l * 1.5 }), // lenkung: wie schnell der Schlitten reagiert, platz: Abstand der Hindernisse
+  // Nur an einem Ort, siehe drinnenspiele.js und unterwegsspiele.js
+  stiefel: (l, s = 0) => ({ zeigen: 2.6 + l * 0.35 - s * 0.3, zeit: 26 + l * 1.5, paare: 5 }), // zeigen: Sekunden zum Merken
+  psst: (l, s = 0) => ({ luft: 0.95 + l * 0.09 - s * 0.12, zeit: 24 }), // luft: Sekunden vom Aufstehen bis zum Ruf
+  glas: (l, s = 0) => ({ wackeln: 0.3 - l * 0.011 + s * 0.03, zeit: 22 }),
+  strophen: (l, s = 0) => ({ fenster: 0.17 + l * 0.011 - s * 0.02, krabbeln: 21 - l * 0.8 + s * 2, zeit: 25 }), // fenster: so weit darf ein Klatscher danebenliegen
+  monster: (l, s = 0) => ({ schein: 17 + l, leuchten: 2 - l * 0.09 + s * 0.15, zeit: 40 }),
+  kette: (l, s = 0) => ({ birnen: kl(9 - (l >= 4) - (l >= 8) + s, 6, 10), zeit: 32 + l * 2 }),
+  turm: (l, s = 0) => ({ schwung: 104 - l * 4 + s * 8, kippt: 4.4 - l * 0.22 + s * 0.2, weg: 8 }), // schwung: Tempo des Essens, kippt: wie stark der Turm nachgibt
+  auge: (l, s = 0) => ({ kribbeln: 0.84 - l * 0.026 + s * 0.03, tempo: 0.27, zeit: 30 }), // kribbeln: ab so viel Gefahr meldet sich der Nacken
+  schlange: (l, s = 0) => ({ greift: 6 + l * 0.8 - s, tempo: 47 - l * 0.6 + s * 3, zeit: 32 + l }),
+  sehen: (l, s = 0) => ({ tempo: 78 - l * 3 + s * 4, zeit: 27 + l * 0.5 }),
+  zootier: (l, s = 0) => ({ koepfe: kl(4 - (l >= 4) - (l >= 8) + s, 2, 5), zeit: 5 + l * 0.35 - s * 0.4, fragen: 5 }),
+  tauchen: (l, s = 0) => ({ luft: 3.3 + l * 0.38 - s * 0.3, zeit: 32 }),
   querbett: (l, s = 0) => ({ luft: Math.max(2, 3 + Math.floor(l / 2) - s), tipp: 80 - l * 5 + s * 10 }), // luft: so viele Handgriffe mehr als nötig, tipp: Sekunden, bis die Lösung blinkt
 };
 const zahl = (v, n = 1) => v.toFixed(n).replace('.', ',');
@@ -65,6 +78,18 @@ const LESBAR = {
   burg: (w) => [['Türme halten', `${zahl(w.halt * 100)} % der Welle aus`], ['Zeit zwischen den Wellen', `${zahl(w.pause)} s`]],
   schneeball: (w) => [['Zeit zum Ducken', `${zahl(w.warnung, 2)} s`]],
   rodeln: (w) => [['Schlitten gehorcht', `${Math.round(w.lenkung * 10)}`], ['Platz zwischen den Hindernissen', `${Math.round(w.platz)}`]],
+  stiefel: (w) => [['Zeit zum Merken', `${zahl(w.zeigen)} s`], ['Zeit zum Suchen', `${zahl(w.zeit)} s`]],
+  psst: (w) => [['Zeit bis zum Zwischenruf', `${zahl(w.luft, 2)} s`]],
+  glas: (w) => [['Es wackelt', `${zahl(w.wackeln * 100)} % pro Sekunde`]],
+  strophen: (w) => [['Klatscher zählt bis', `${zahl(w.fenster, 2)} s daneben`], ['Krabbeltempo', `${zahl(w.krabbeln)}`]],
+  monster: (w) => [['Lichtkegel', `${w.schein}`], ['Anleuchten', `${zahl(w.leuchten, 2)} s`]],
+  kette: (w) => [['Birnen an der Kette', `${w.birnen}`], ['Zeit zum Entwirren', `${w.zeit} s`]],
+  turm: (w) => [['Essen schwingt', `${Math.round(w.schwung)}`], ['Turm kippt', `${zahl(w.kippt, 2)}`]],
+  auge: (w) => [['Nacken kribbelt ab', `${Math.round(w.kribbeln * 100)} % Gefahr`]],
+  schlange: (w) => [['Kinder kommen mit ab', `${zahl(w.greift + 7)} Schritten`]],
+  sehen: (w) => [['Landschaft zieht vorbei', `${Math.round(w.tempo)}`]],
+  zootier: (w) => [['Köpfe vor dem Schild', `${w.koepfe}`], ['Zeit pro Antwort', `${zahl(w.zeit)} s`]],
+  tauchen: (w) => [['Luft reicht', `${zahl(w.luft)} s`]],
   querbett: (w) => [['Handgriffe Spielraum', `${w.luft}`], ['Tipp nach', `${w.tipp} s`]],
 };
 // Deeskalation: um so viele Minuten ist ein Wutanfall eher vorbei, und so viel länger dauert es, bis er ansteckt
@@ -81,13 +106,13 @@ export const thermoChance = (l) => l < tasse.thermo ? 0 : (l - tasse.thermo + 1)
 export const freischaltungen = (id) => [...(id === 'beziehung' ? gesten.map((g) => [g.level, g.name]) : []), ...kniffe.filter((k) => k.skill === id).map((k) => [k.level, k.name]), ...rituale.filter((q) => 'bande:' + q.von === id).map((q) => [q.ab, `Ritual „${q.name}“`]), ...(id === 'zubereiten' ? [[tasse.thermo, 'Deckel drauf']] : [])].sort((a, b) => a[0] - b[0]);
 const EIGEN = {
   logistik: (l) => [['Zu Fuß schneller', `${l * 2} %`], ['Schnee bremst dich', `${Math.round((1 - schneeTempo(l)) * 100)} %`], ['Alles allein aufräumen', `${aufraeumZeit(l)} Minuten`], ['Spielraum im vollen Bett', `${werte.querbett(l).luft} Handgriffe`]],
-  entspanntheit: (l) => [['Die Uhr läuft', l > 1 ? `${Math.round((1 - uhrFaktor(l)) * 100)} % langsamer` : 'noch ganz normal'], ['Am Handy hängen bleiben', `${Math.round(Math.max(verdaddeln.min, verdaddeln.basis - (l - 1) * verdaddeln.proLevel) * 100)} %`]],
+  entspanntheit: (l) => [['Die Uhr läuft', l > 1 ? `${Math.round((1 - uhrFaktor(l)) * 100)} % langsamer` : 'noch ganz normal'], ['Am Handy hängen bleiben', `${Math.round(Math.max(verdaddeln.min, verdaddeln.basis - (l - 1) * verdaddeln.proLevel) * 100)} %`], ...lesbar('kette', l)],
   deeskalation: (l) => [...lesbar('leiser', l), ['Wutanfälle legen sich', `nach ${Math.round(bund.wut.vorbei - wutKuerzer(l))} Minuten`], ['Geschwister halten durch', `${Math.round(wutFrist(l))} Minuten länger`]],
-  nerven: (l) => [['Geschrei kostet', `${l * 7} % weniger Ruhe`]],
+  nerven: (l) => [['Geschrei kostet', `${l * 7} % weniger Ruhe`], ...lesbar('tauchen', l)],
   glueck: (l) => [['Gestörte Pausen', `${zahl(l * 1.5)} % seltener`]],
   magen: (l) => [['Kaltes und Bitteres wirkt zu', `${35 + l * 6} %`]],
-  einhand: (l) => [['Alltag mit Kind auf dem Arm', `${l * 3} % schneller`]],
-  radar: (l) => [['Zwischenfälle kommen', `${l * 4} % später`]],
+  einhand: (l) => [['Alltag mit Kind auf dem Arm', `${l * 3} % schneller`], ...lesbar('turm', l)],
+  radar: (l) => [['Zwischenfälle kommen', `${l * 4} % später`], ...lesbar('auge', l)],
   sekundenschlaf: (l) => [['Du wirst', `${zahl(l * 2.5)} % langsamer müde`]],
   beziehung: (l) => [['Überraschungen für dich', `${zahl(zwei.chance.proStufe * 50 * l)} % wahrscheinlicher`], ['Gut Gemeintes geht schief', `${zahl(zwei.panne.proDu * 100 * l)} % seltener`]],
   zubereiten: (l) => [['Jede Tasse erholt', `${Math.round((trankFaktor(l) - 1) * 100)} % mehr`], ['Kleines Kunstwerk', `${Math.round(l * tasse.kunst * 100)} %`], ['Deckel rettet die Wärme', `${Math.round(thermoChance(l) * 100)} %`]],
@@ -101,8 +126,11 @@ const EIGEN = {
   'partner:sehen': (l) => [['Hilft ungefragt', `${6 + l * 7} % Chance`]],
 };
 for (const k of ['wickeln', 'kochen', 'einschlafen']) EIGEN['partner:' + k] = (l) => [['Übernimmt allein', `${Math.round(50 + l * 14)} Minuten, wenn alles so sitzt`]];
+const chance = (l) => ['Chance bei schweren Proben', `${Math.round(Math.max(8, Math.min(95, 55 + (l - 5) * 12)))} %`];
+// Skills, die vor allem in Proben zählen und dazu ein Minispiel haben
+for (const [id, art] of [['charme', 'schlange'], ['ausreden', 'monster'], ['halbwissen', 'zootier']]) EIGEN[id] = (l) => [chance(l), ...lesbar(art, l)];
 // Wirkung eines Skills auf diesem Level
-export function wirkungVon(id, l) { id = id.replace(/^kind\d:/, 'kind:'); return EIGEN[id]?.(l) || (ART[id] ? lesbar(ART[id], l) : [['Chance bei schweren Proben', `${Math.round(Math.max(8, Math.min(95, 55 + (l - 5) * 12)))} %`]]); }
+export function wirkungVon(id, l) { id = id.replace(/^kind\d:/, 'kind:'); return EIGEN[id]?.(l) || (ART[id] ? lesbar(ART[id], l) : [chance(l)]); }
 // Was erschwert eine Alltagsaufgabe gerade? Erster passender Eintrag aus alltag.js, sonst null
 export function erschwernis(a, stufe, flags = {}) {
   return (a.erschwert || []).find((e) => stufe >= (e.ab ?? 1) && stufe <= (e.bis ?? 13) && (!e.wenn || flags[e.wenn]) && (!e.ausser || !flags[e.ausser])) || null;

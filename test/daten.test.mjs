@@ -1,5 +1,6 @@
 // Prüft die Inhalte in daten/: Jeder Verweis muss stimmen. Nach jeder Änderung an Texten oder Quests laufen lassen.
 import test from 'node:test';
+import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 globalThis.localStorage = { getItem: () => null, setItem() {}, removeItem() {} };
 globalThis.document = { createElement: () => ({ getContext: () => new Proxy({}, { get: () => () => {}, set: () => true }) }), getElementById: () => null, hidden: false, addEventListener() {} };
@@ -34,10 +35,11 @@ test('Stationen in der Stadt sind zu Fuß erreichbar', () => { const k = stadt()
 test('Schauplätze: Karten, Ziele, Szenen', () => {
   for (const d of schau) {
     for (const e of ['gut', 'schlecht', 'flucht']) if (d.ergebnis[e]) { assert.ok(d.ergebnis[e].text); effekt(d.ergebnis[e].effekt, d.id); if (d.ergebnis[e].folge) assert.ok(qid.has(d.ergebnis[e].folge)); }
-    if (d.art === 'fahrt') { szenen(d.szenen, d.ereignisse.map((e) => e.szene), d.id, ['weiter', 'flucht']); continue; }
+    const mitten = d.ereignisse || []; for (const e of mitten) if (e.spiel) { spiel(e.spiel, d.id); assert.ok(e.name && e.skill in skills && d.szenen[e.dann] && d.szenen[e.sonst] && e.punkte.length === 2 && e.nach < d.sekunden, `${d.id}: ${e.name}`); } const gleich = mitten.flatMap((e) => [e.szene, e.dann, e.sonst]).filter(Boolean);
+    if (d.art === 'fahrt') { szenen(d.szenen, gleich, d.id, ['weiter', 'flucht']); continue; }
     const { karte, marken } = ausZeichen(d), b = d.karte[0].length; d.karte.forEach((r, i) => assert.equal(r.length, b, `${d.id} Zeile ${i}`)); assert.ok(marken.P, d.id); d.kinder.forEach((k) => assert.ok(k in kinder, k)); if (d.ausgang) assert.ok(marken.A, d.id);
     for (const z of [...d.ziele, ...d.verlockungen]) { const m = marken[z.zeichen]; assert.ok(m, `${d.id}: ${z.zeichen}`); assert.ok(icons.has(z.bild), `${d.id}: ${z.bild}`); assert.ok(karte.weg(marken.P.x, marken.P.y, m.x, m.y), `${d.id}: ${z.name} nicht erreichbar`); if (z.spiel) { spiel(z.spiel, d.id); assert.ok(z.skill in skills); if (z.dann) assert.ok(d.szenen[z.dann] && d.szenen[z.sonst], `${d.id}: ${z.name}`); } } if (d.amAusgang) { const q = d.amAusgang; assert.ok(d.ausgang && q.name && q.gut && q.schlecht && q.ab >= 1, d.id); spiel(q.spiel, d.id); assert.ok(q.skill in skills); assert.equal(q.punkte.length, 2); effekt(q.effektSchlecht, d.id); }
-    szenen(d.szenen, [...d.ziele, ...d.verlockungen].flatMap((z) => [z.szene, z.dann, z.sonst]).filter(Boolean), d.id, ['weiter', 'flucht']);
+    szenen(d.szenen, [...d.ziele, ...d.verlockungen].flatMap((z) => [z.szene, z.dann, z.sonst]).filter(Boolean).concat(gleich), d.id, ['weiter', 'flucht']);
   }
 });
 test('Filme und Herzmomente', () => {
@@ -54,3 +56,7 @@ test('Spielstand: kaputte und manipulierte Daten', () => {
   const l = Z.laden(); assert.doesNotMatch(l.ich.name, /[<>]/); assert.match(l.ich.haar, /^#/); assert.equal(l.b.schlaf, 55); assert.equal(l.plan.length, 15); assert.ok(l.typ in typen); assert.ok(l.herz <= 100); assert.deepEqual(l.album, ['finger']);
 });
 test('Zwanzig Spiele sind zwanzig verschiedene Spiele', () => { const f = { name: 'A', w: true, haut: '#ffffff', haar: '#000000', oben: '#111111', hose: '#222222' }, s = new Set(); for (let i = 0; i < 20; i++) { const n = Z.neu(f, f, f); s.add([n.typ, n.eigen.sort(), n.plan].join()); } assert.ok(s.size >= 17); });
+
+test('Schauplätze: keine Szene steht doppelt in der Datei, sonst verdeckt eine die andere', () => {
+  let ort = '', da = new Set(); for (const z of readFileSync(new URL('../daten/schauplaetze.js', import.meta.url), 'utf8').split('\n')) { const o = z.match(/\bid: '(\w+)', /), s = z.match(/^      (\w+): \{ /); if (o && !s) { ort = o[1]; da = new Set(); } if (s) { assert.ok(!da.has(s[1]), `${ort}: ${s[1]}`); da.add(s[1]); } }
+});

@@ -6,6 +6,8 @@
 //              Ziffern = Ziele, kleine Buchstaben = Verlockungen (beide unten beschrieben)
 // ziele      { zeichen, name, bild, tun, szene?, kinder?: so viele müssen dabei sein, dauer?: Sekunden stehen bleiben, skill?: macht es pro Level 5 % schneller }
 //            spiel: { art } statt dauer, skill macht es leichter, punkte: [geschafft, nicht geschafft], sonst [2, 1]. Mit dann / sonst geht es danach in einer Szene weiter, geschafft oder nicht. Ohne sonst muss man es noch mal versuchen
+//            spiel.titel = Überschrift im Spiel, sonst der Name des Ziels
+// ereignisse { nach: Sekunden, szene } oder { nach, ab?: Kapitel, name, spiel, skill, punkte, dann, sonst }, auch ohne Fahrt
 // amAusgang  Minispiel, bevor es durch den Ausgang geht: { ab: Kapitel, name, spiel, skill, punkte, gut, schlecht, effektSchlecht }
 // verlockungen { zeichen, name, bild, ruf, chaos, szene? }   zieht Kinder an. Kommt eines an, steigt das Chaos.
 // gross      optional: Bild größer malen (Standard 1.8)
@@ -88,13 +90,15 @@ export default [
     kinder: ['leopold', 'mia', 'anton'],
     ziele: [
       { zeichen: '1', name: 'Rutsche', bild: 'rutsche', tun: 'Auffangen', kinder: 1, eigenes: true }, { zeichen: '2', name: 'Schaukel', bild: 'schaukel', tun: 'Anschubsen', kinder: 1, eigenes: true },
-      { zeichen: '3', name: 'Sandburg', bild: 'burg', tun: 'Bauen', kinder: 1, eigenes: true }, { zeichen: '4', name: 'Gespräch auf der Bank', bild: 'reden', tun: 'Reden', dauer: 6, effekt: { freunde: 26 } } ],
+      { zeichen: '3', name: 'Sandburg', bild: 'burg', tun: 'Bauen', kinder: 1, eigenes: true }, { zeichen: '4', name: 'Gespräch auf der Bank', bild: 'reden', tun: 'Reden', spiel: { art: 'auge', titel: 'Nur ein Auge' }, skill: 'radar', punkte: [3, 1], dann: 'gespraech', sonst: 'plumps' } ],
     verlockungen: [
       { zeichen: 'p', name: 'Pfütze', bild: 'pfuetze', ruf: 'Pfützeeee!', chaos: 14 },
       { zeichen: 'e', name: 'Fremde Schaufel', bild: 'schaufel', ruf: 'MEINE Schaufel!', chaos: 16, szene: 'schaufel' },
       { zeichen: 'k', name: 'Hundekeks', bild: 'keks', ruf: 'Oh, ein Keks.', chaos: 18, szene: 'keks' },
       { zeichen: 'g', name: 'Offenes Tor', bild: 'tor', ruf: 'Tschühüüüs!', chaos: 24 } ],
     szenen: {
+      gespraech: { text: 'Ein Gespräch mit Anfang, Mitte und Ende. Ihr habt beide kurz vergessen, wie das geht. {kind} winkt von oben.', effekt: { freunde: 26, kxp: { mut: 1 } }, ende: 'weiter' },
+      plumps: { text: '„Wo waren wir?“ Niemand weiß es mehr. Ihr pustet abwechselnd auf ein Knie.', effekt: { freunde: 10, chaos: 8 }, ende: 'weiter' },
       schaufel: { text: 'Zwei Kinder, eine rote Schaufel. Drei weitere Schaufeln liegen unbeachtet daneben. Die anderen Eltern sehen interessiert zu, was du jetzt tust.', optionen: [
         { text: 'Friedensverhandlung mit Eieruhr', probe: ['verhandeln', 4], dann: 'frieden', sonst: 'krieg' }, { text: '{kind} selbst machen lassen', probe: ['kind:mut', 3], dann: 'selbst', sonst: 'krieg' }, { text: 'Sehr laut von der BLAUEN Schaufel schwärmen', probe: ['ausreden', 4], dann: 'blau', sonst: 'krieg' } ] },
       frieden: { text: 'Drei Minuten du, drei Minuten ich. Das Abkommen hält länger als manches aus Genf.', effekt: { chaos: -20, kxp: { geduld: 2 } }, ende: 'weiter' },
@@ -128,13 +132,15 @@ export default [
     kinder: ['emil', 'lotte', 'frida', 'mats'],
     ziele: [
       { zeichen: '1', name: 'Linker Gummistiefel', bild: 'schuh', tun: 'Finden' }, { zeichen: '2', name: 'Matschhose', bild: 'hose', tun: 'Finden' }, { zeichen: '3', name: 'Mütze (Regenbogenfrösche)', bild: 'muetze', tun: 'Finden' },
-      { zeichen: '4', name: 'Kunstwerk, noch nass', bild: 'bild', tun: 'Tragen' }, { zeichen: '5', name: 'Rechter Gummistiefel', bild: 'schuh', tun: 'Finden' } ],
+      { zeichen: '4', name: 'Kunstwerk, noch nass', bild: 'bild', tun: 'Tragen' }, { zeichen: '5', name: 'Rechter Gummistiefel', bild: 'schuh', tun: 'Finden', spiel: { art: 'stiefel', titel: 'Wessen Stiefel?' }, skill: 'spuernase', punkte: [3, 1], dann: 'paar', sonst: 'fremd' } ],
     ausgang: 'Ausgang',
     verlockungen: [
       { zeichen: 'b', name: 'Bauteppich', bild: 'kloetze', ruf: 'Nur noch fertig bauen!', chaos: 10 },
       { zeichen: 'm', name: 'Matschtisch', bild: 'pfuetze', ruf: 'Matsch!', chaos: 18, szene: 'matsch' },
       { zeichen: 'l', name: 'Feuermelder', bild: 'alarm', ruf: 'Was macht der Knopf?', chaos: 26, szene: 'knopf' } ],
     szenen: {
+      paar: { text: 'Links. Rechts. Gleiche Farbe, gleiche Größe, beide trocken. {kind} zieht sie allein an. Falsch herum, aber allein.', effekt: { chaos: -10, kxp: { selbst: 1 } }, ende: 'weiter' },
+      fremd: { text: 'Einer ist gelb, einer ist Mats seiner. Morgen tauscht ihr zurück. Wie gestern.', effekt: { chaos: 8 }, ende: 'weiter' },
       matsch: { text: 'Frisch angezogen, direkt in den Matschtisch. Bis zu den Ellenbogen. Die Erzieherin sagt: „Er war eigentlich schon sauber.“ Der Tisch, meint sie.', optionen: [
         { text: '„Zieh dich mal alleine um“', probe: ['kind:selbst', 3], dann: 'allein', sonst: 'nochmal' }, { text: 'So mitnehmen. Trocknet.', dann: 'mitnehmen' } ] },
       allein: { text: 'Es dauert, aber: Arme in den Ärmeln! Kopf im Kopfloch! Hose auf den Armen! Fast!', effekt: { chaos: -20, kxp: { selbst: 3 } }, ende: 'weiter' },
@@ -166,12 +172,15 @@ export default [
       '####################'],
     kinder: ['leopold', 'mia', 'anton', 'frida'],
     ziele: [],
+    ereignisse: [{ nach: 22, name: 'Psst!', spiel: { art: 'psst' }, skill: 'haltung', punkte: [3, 1], dann: 'saalstill', sonst: 'saallaut' }],
     verlockungen: [
       { zeichen: 'v', name: 'Vorhang', bild: 'vorhang', ruf: 'Da ist ein Mann drin!', chaos: 20, szene: 'mann' },
       { zeichen: 'h', name: 'Kasper', bild: 'kasper', ruf: 'DAS KROKODIL IST HINTER DIR!', chaos: 14, szene: 'krokodil' },
       { zeichen: 'c', name: 'Popcorn', bild: 'popcorn', ruf: 'Popcooorn!', chaos: 10 },
       { zeichen: 'n', name: 'Lichtschalter', bild: 'alarm', ruf: 'Licht an! Licht aus!', chaos: 18 } ],
     szenen: {
+      saalstill: { text: 'Sechzig Kinder, und man hört den Teppich. {kind} legt den Finger an die Lippen und sieht dich streng an.', effekt: { chaos: -25, kxp: { geduld: 1 } }, ende: 'weiter' },
+      saallaut: { text: 'Das halbe Publikum ruft jetzt Dinge. Manche gehören zum Stück.', effekt: { chaos: 10 }, ende: 'weiter' },
       mann: { text: 'Der Vorhang ist weg. Dahinter kniet Herr Pohl, 58, mit einem Krokodil an der Hand. Sechzig Kinder erkennen in diesem Moment das Wesen der Illusion.', optionen: [
         { text: '„Das ist der Hausmeister vom Krokodil“', probe: ['ausreden', 5], dann: 'meister', sonst: 'illusion' }, { text: 'Den Vorhang sehr langsam wieder schließen', probe: ['glueck', 4], dann: 'zu', sonst: 'illusion' } ] },
       meister: { text: '„Aaaah“, sagen sechzig Kinder. Herr Pohl nickt dir zu. Er wird dich in sein Abendgebet einschließen.', effekt: { chaos: -25 }, ende: 'weiter' },
@@ -206,7 +215,7 @@ export default [
       'YYYYYYYYYYYYYYYYYYYYYYYYYY'],
     kinder: ['leopold', 'mia', 'emil', 'frida', 'anton', 'lotte'],
     ziele: [
-      { zeichen: '1', name: 'Hinweis am Busch', bild: 'karte', tun: 'Rätsel lösen', kinder: 3 }, { zeichen: '2', name: 'Der hohle Baum', bild: 'karte', tun: 'Rätsel lösen', kinder: 4 },
+      { zeichen: '1', name: 'Hinweis am Busch', bild: 'karte', tun: 'Rätsel lösen', kinder: 3 }, { zeichen: '2', name: 'Der hohle Baum', bild: 'karte', tun: 'Gänsemarsch!', kinder: 4, spiel: { art: 'schlange', titel: 'Alle hinter mir her' }, skill: 'charme', punkte: [3, 1], dann: 'reihe', sonst: 'haufen' },
       { zeichen: '3', name: 'Die Pirateninsel (Parkbank)', bild: 'karte', tun: 'Entern', kinder: 4, szene: 'pirat' }, { zeichen: '4', name: 'Der Schatz', bild: 'truhe', tun: 'Ausgraben', kinder: 5 } ],
     ausgang: 'Heimweg',
     verlockungen: [
@@ -226,6 +235,8 @@ export default [
       alle: { text: 'Der Klassiker. Leopold runzelt die Stirn. „Statistisch gesehen …“ Weiter, schnell weiter!', effekt: { chaos: -15 }, ende: 'weiter' },
       station: { text: '„Das Losungswort?“, fragt er mit Piratenstimme. Dieser Mann bekommt einen Platz in deinem Testament.', effekt: { chaos: -30, ich: 8 }, ende: 'weiter' },
       meuterei: { text: 'Meuterei. Sie wählen einen neuen Kapitän. Es ist Mats. Mats war gar nicht eingeladen.', effekt: { chaos: 20, ruhe: -6 }, ende: 'weiter' },
+      reihe: { text: 'Sieben Kinder in einer Reihe. Eine Spaziergängerin fragt, ob du das beruflich machst.', effekt: { chaos: -20, kxp: { mut: 1 } }, ende: 'weiter' },
+      haufen: { text: 'Aus der Reihe ist ein Haufen geworden. Er bewegt sich, das zählt.', effekt: { chaos: 8 }, ende: 'weiter' },
       pirat: { text: 'Lotte will Kapitänin sein. Mia auch. Leopold weist darauf hin, dass Piraten demokratisch wählten.', optionen: [
         { text: 'Rotierendes Kapitänsamt, alle 30 Sekunden', probe: ['verhandeln', 5], dann: 'rotation', sonst: 'zank' }, { text: '{kind} entscheiden lassen, ist ja der Geburtstag', probe: ['kind:mut', 4], dann: 'entscheid', sonst: 'zank' } ] },
       rotation: { text: 'Es funktioniert besser als in den meisten Vereinen.', effekt: { chaos: -15 }, ende: 'weiter' },
@@ -252,12 +263,14 @@ export default [
       '####################'],
     kinder: [],
     ziele: [
-      { zeichen: '1', name: 'Jonas: „Und, was machst du so den ganzen Tag?“', bild: 'jonas', tun: 'Reden', dauer: 5, szene: 'jonas' }, { zeichen: '2', name: 'Kim: „Kommt doch mit nach Lissabon!“', bild: 'kim', tun: 'Reden', dauer: 5, szene: 'kim' }, { zeichen: '3', name: 'Häppchen, warm, im Sitzen', bild: 'topf', tun: 'Essen', dauer: 4, effekt: { ich: 8 } } ],
+      { zeichen: '1', name: 'Jonas: „Und, was machst du so den ganzen Tag?“', bild: 'jonas', tun: 'Reden', dauer: 5, szene: 'jonas' }, { zeichen: '2', name: 'Kim: „Kommt doch mit nach Lissabon!“', bild: 'kim', tun: 'Reden', dauer: 5, szene: 'kim' }, { zeichen: '3', name: 'Häppchen, warm, im Sitzen', bild: 'topf', tun: 'Essen', spiel: { art: 'glas', titel: 'Alles aus Glas' }, skill: 'reflexe', punkte: [3, 1], dann: 'heil', sonst: 'geklirrt' } ],
     ausgang: null,
     verlockungen: [
       { zeichen: 'o', name: 'Weißes Sofa', bild: 'schoko', ruf: 'Hüpfen!', chaos: 20, szene: 'sofa' }, { zeichen: 'p', name: 'Kaktus', bild: 'kaktus', ruf: 'Ei, streicheln.', chaos: 14 },
       { zeichen: 'v', name: 'Vase, Einzelstück', bild: 'vase', ruf: 'Ball!', chaos: 26, szene: 'vase' }, { zeichen: 'r', name: 'Plattensammlung', bild: 'platte', ruf: 'Frisbee!', chaos: 18 }, { zeichen: 'z', name: 'Saugroboter', bild: 'robo', ruf: 'Hü-hott!', chaos: 8 } ],
     szenen: {
+      heil: { text: 'Drei Häppchen, alle Vasen, ein Lächeln. Kim sagt: „Mit euch ist es so entspannt!“ Dein Hemd ist durchgeschwitzt.', effekt: { ich: 8, chaos: -10, kxp: { geduld: 1 } }, ende: 'weiter' },
+      geklirrt: { text: '„Scherben bringen Glück“, sagt Jonas. Er fegt sehr lange.', effekt: { ich: 4, chaos: 10 }, ende: 'weiter' },
       jonas: { text: '„Du bist ja jetzt zu Hause. Voll entspannt, oder? Ich bin total im Stress, ich hab Montag Pilates.“ Dein linkes Augenlid zuckt.', optionen: [
         { text: 'Ihm wortlos das Kind auf den Arm setzen', probe: ['kind:mut', 2], dann: 'arm', sonst: 'klette' }, { text: 'Lachen. Etwas zu lange.', probe: ['nerven', 4], dann: 'lachen', sonst: 'klette' }, { text: 'Einen ganzen Tag schildern, minutengenau', probe: ['charme', 4], dann: 'protokoll', sonst: 'klette' } ] },
       arm: { text: 'Zwanzig Sekunden. Dann flüstert Jonas: „Es ist … sehr aktiv. Ist das immer an?“ Er holt dir ein Stück Kuchen. Zwei.', effekt: { freunde: 22, ich: 10, chaos: -10, kxp: { mut: 2 } }, ende: 'weiter' },
@@ -301,13 +314,15 @@ export default [
       '##################'],
     kinder: ['leopold', 'mia', 'emil'],
     ziele: [
-      { zeichen: '1', name: 'Begrüßungslied, alle Strophen', bild: 'reden', tun: 'Singen', kinder: 3 }, { zeichen: '2', name: 'Kaffee', bild: 'kaffee', tun: 'Trinken', dauer: 4, effekt: { schlaf: 8 } },
+      { zeichen: '1', name: 'Begrüßungslied, alle Strophen', bild: 'reden', tun: 'Singen', kinder: 3, spiel: { art: 'strophen', titel: 'Alle Strophen' }, skill: 'multitasking', punkte: [3, 1], dann: 'chor', sonst: 'summen' }, { zeichen: '2', name: 'Kaffee', bild: 'kaffee', tun: 'Trinken', dauer: 4, effekt: { schlaf: 8 } },
       { zeichen: '3', name: 'Mit den anderen reden', bild: 'reden', tun: 'Reden', dauer: 6, effekt: { freunde: 28 } } ],
     ausgang: null,
     verlockungen: [
       { zeichen: 'u', name: 'Steckdose, gesichert', bild: 'dose', ruf: 'Da! Da!', chaos: 18, szene: 'dose' }, { zeichen: 'x', name: 'Straßenschuhe', bild: 'schuh', ruf: 'Mjam.', chaos: 14, szene: 'schuh' },
       { zeichen: 'y', name: 'Zimmerpalme', bild: 'kaktus', ruf: 'Ba!', chaos: 14 }, { zeichen: 'o', name: 'Fremder Schnuller', bild: 'schnuller', ruf: 'Hehe.', chaos: 10 } ],
     szenen: {
+      chor: { text: 'Vierzehn Strophen, jedes Kind beim richtigen Namen, alle Babys auf der Decke. Die Leiterin fragt, ob du donnerstags auch kannst.', effekt: { chaos: -20, freunde: 6 }, ende: 'weiter' },
+      summen: { text: 'Am Ende summen alle. Ein Baby singt lauter als der Chor. Es hat recht.', effekt: { chaos: 8 }, ende: 'weiter' },
       dose: { text: '1200 Euro Spielzeug liegen auf der Matte. {kind} studiert die einzige Steckdose im Raum, kindersicher seit 1994, mit der Miene eines Elektrikermeisters.', optionen: [
         { text: 'Einen Kochlöffel anbieten', probe: ['improvisation', 3], dann: 'loeffel', sonst: 'zurueck' }, { text: '„Nein“, ruhig und bestimmt', probe: ['nerven', 4], dann: 'nein', sonst: 'zurueck' } ] },
       loeffel: { text: 'Der Kochlöffel ist das beste Spielzeug der Welt. Die Hersteller sollen das nie erfahren.', effekt: { chaos: -20 }, ende: 'weiter' },
@@ -353,6 +368,7 @@ export default [
       selbst: { text: 'Es wählt die Gießkanne. In Ordnung. Alles ist in Ordnung.', effekt: { chaos: -15, kxp: { selbst: 2 } }, ende: 'weiter' },
       falsch: { text: 'Falscher Becher. Falsches Wasser. Falscher Planet.', effekt: { chaos: 14, sek: -6 }, ende: 'weiter' },
       monster: { text: '„Hast du unterm Bett geguckt? Richtig? Mit Licht?“ Du liegst auf dem Bauch und siehst: Staub, eine Socke, dich selbst.', optionen: [
+        { text: 'Monsterkontrolle mit Taschenlampe', spiel: { art: 'monster' }, skill: 'ausreden', punkte: [3, 1], dann: 'zusammen', sonst: 'angst' },
         { text: '„Hier ist nur Uwe, und Uwe hat Feierabend“', probe: ['ausreden', 4], dann: 'uwe', sonst: 'angst' }, { text: '„Wir gucken zusammen“', probe: ['kind:mut', 3], dann: 'zusammen', sonst: 'angst' } ] },
       uwe: { text: '„Gute Nacht, Uwe“, sagt {kind}. Etwas unter dem Bett sagt nichts. Gut so.', effekt: { chaos: -15 }, ende: 'weiter' },
       zusammen: { text: 'Hand in Hand, Taschenlampe an. „Da ist ja gar nix.“ Fast ein bisschen enttäuscht.', effekt: { chaos: -20, naehe: 15, kxp: { mut: 3 } }, ende: 'weiter' },
@@ -390,7 +406,7 @@ export default [
       '####################'],
     kinder: ['leopold'],
     ziele: [
-      { zeichen: '1', name: 'Lichterkette entwirren', bild: 'stern', tun: 'Entwirren', dauer: 4 }, { zeichen: '2', name: 'Weihnachtsplatte auflegen', bild: 'platte', tun: 'Auflegen', szene: 'lied' },
+      { zeichen: '1', name: 'Lichterkette entwirren', bild: 'stern', tun: 'Entwirren', spiel: { art: 'kette', titel: 'Lichterkette' }, skill: 'entspanntheit', punkte: [3, 1], dann: 'leuchtet', sonst: 'knoten' }, { zeichen: '2', name: 'Weihnachtsplatte auflegen', bild: 'platte', tun: 'Auflegen', szene: 'lied' },
       { zeichen: '3', name: 'Geschenke holen', bild: 'truhe', tun: 'Schleppen', dauer: 3 }, { zeichen: '4', name: 'Glöckchen läuten', bild: 'glocke', tun: 'Klingeling' } ],
     ausgang: null,
     verlockungen: [
@@ -398,6 +414,8 @@ export default [
       { zeichen: 'g', name: 'Das größte Paket', bild: 'truhe', ruf: 'Ist das MEINS?', chaos: 14, szene: 'paket' },
       { zeichen: 'k', name: 'Plätzchenteller', bild: 'keks', ruf: 'Ein Bagger-Keks!', chaos: 10 } ],
     szenen: {
+      leuchtet: { text: 'Entwirrt, festgedreht, an. Du stehst im bunten Licht und atmest einmal ganz langsam aus.', effekt: { ruhe: 6, chaos: -8 }, ende: 'weiter' },
+      knoten: { text: 'Du hängst sie als Knäuel auf. Tante Renate findet es „modern“.', effekt: { chaos: 5 }, ende: 'weiter' },
       lied: { text: 'Tante Renate stimmt an, zwei Töne zu hoch. Alle sehen dich an. Strophe zwei. Niemand kennt Strophe zwei.', optionen: [
         { text: 'Mit voller Überzeugung „La la la“', probe: ['improvisation', 3], dann: 'lala', sonst: 'brumm' }, { text: 'Leise mitbrummen', dann: 'brumm' } ] },
       lala: { text: '{kind} übernimmt dein „La la la“ und singt es bis Silvester. Tante Renate wischt sich eine Träne weg. „Fast wie im Chor.“', effekt: { chaos: -20, ich: 6 }, ende: 'weiter' },
@@ -419,8 +437,10 @@ export default [
   { id: 'autofahrt', titel: 'Autofahrt', art: 'fahrt', auftrag: 'Sicher ankommen. Die Rückbank ist lauter als der Motor. Reich Reiswaffeln nach hinten, bevor das Chaos voll ist.', sekunden: 55, minuten: 60, gewinn: 'zeit',
     snack: 'Reiswaffel reichen',
     rufe: ['Sind wir bald da?', 'Ich muss mal.', 'Mir ist langweilig.', 'Mir ist schlecht.', 'Er guckt aus MEINEM Fenster!', 'NOCH MAL das Lied!', 'Ich hab den Schuh ausgezogen. Er ist weg.', 'Wie lange noch? Und jetzt?'],
-    ereignisse: [{ nach: 14, szene: 'lied' }, { nach: 34, szene: 'pipi' }],
+    ereignisse: [{ nach: 14, szene: 'lied' }, { nach: 25, ab: 6, name: 'Ich sehe was, was du nicht siehst', spiel: { art: 'sehen' }, skill: 'ablenken', punkte: [3, 1], dann: 'gesehen', sonst: 'schuhblau' }, { nach: 38, szene: 'pipi' }],
     szenen: {
+      gesehen: { text: 'Zwölf Kilometer ohne ein einziges „Wann sind wir da?“. {partner} schreibt sich das Datum auf.', effekt: { chaos: -28, kxp: { geduld: 1 } }, ende: 'weiter' },
+      schuhblau: { text: '„Es war MEIN Schuh!“ Der Schuh ist blau. Gesucht war rot. Diskutieren zwecklos.', effekt: { chaos: 8 }, ende: 'weiter' },
       lied: { text: '„Noch mal!“ Das Baggerlied läuft zum 23. Mal. {partner} blickt aus dem Fenster wie jemand in einem Musikvideo.', optionen: [
         { text: '„Das Radio ist müde“', probe: ['ausreden', 4], dann: 'ruhe', sonst: 'laut' }, { text: 'Mitsingen. Zweite Stimme.', probe: ['nerven', 4], dann: 'chor', sonst: 'laut' } ] },
       ruhe: { text: '„Pssst“, flüstert {kind} dem Armaturenbrett zu und deckt es mit einer Jacke zu.', effekt: { chaos: -30 }, ende: 'weiter' },
@@ -454,7 +474,7 @@ export default [
       'YYYYYYYYYYYYYYYYYYYYYYYY'],
     kinder: ['leopold', 'frida'],
     ziele: [
-      { zeichen: '1', name: 'Löwe (schläft)', bild: 'loewe', tun: 'Hochheben', kinder: 1, eigenes: true }, { zeichen: '2', name: 'Pinguine', bild: 'pinguin', tun: 'Hochheben', kinder: 1, eigenes: true },
+      { zeichen: '1', name: 'Löwe (schläft)', bild: 'loewe', tun: 'Erklären', kinder: 1, eigenes: true, spiel: { art: 'zootier', titel: 'Das ist ein … äh' }, skill: 'halbwissen', punkte: [3, 1], dann: 'weise', sonst: 'leopold' }, { zeichen: '2', name: 'Pinguine', bild: 'pinguin', tun: 'Hochheben', kinder: 1, eigenes: true },
       { zeichen: '3', name: 'Elefant', bild: 'elefant', tun: 'Hochheben', kinder: 1, eigenes: true, szene: 'elefant' }, { zeichen: '4', name: 'Einmal kurz hinsetzen', bild: 'bank', tun: 'Sitzen', dauer: 5, effekt: { ruhe: 12 } } ],
     ausgang: null,
     verlockungen: [
@@ -465,6 +485,8 @@ export default [
         { text: '„Oh! Ist der Tiger etwa eine Riesentaube?“', probe: ['ausreden', 4], dann: 'tiger', sonst: 'taubenfan' }, { text: 'Na gut. Schöne Taube.', dann: 'taubenfan' } ] },
       tiger: { text: '{kind} dreht sich um. Der Tiger auch. Drei Sekunden echte Magie, 32 Euro wert.', effekt: { chaos: -20, luft: 10 }, ende: 'weiter' },
       taubenfan: { text: 'Sie heißt Bernd. Ihr macht 14 Fotos von Bernd. Vom Tiger keins.', effekt: { sek: -7, naehe: 8 }, ende: 'weiter' },
+      weise: { text: 'Der Löwe schläft weiter. {kind} erklärt inzwischen einer fremden Familie das Erdferkel. Mit deinen Worten.', effekt: { chaos: -15, ich: 6, kxp: { mut: 1 } }, ende: 'weiter' },
+      leopold: { text: '„Streng genommen“, sagt ein fremder Junge, und dann hört er nicht mehr auf. {kind} hängt an seinen Lippen.', effekt: { chaos: 6, ruhe: -3 }, ende: 'weiter' },
       elefant: { text: 'Der Elefant erledigt sein Geschäft. Etwa vierzig Kilo. {kind} ruft über den ganzen Platz: „{w:MAMA|PAPA}, DER BRAUCHT EINE GRÖSSERE WINDEL ALS DU!“', optionen: [
         { text: 'Würdevoll nicken', probe: ['nerven', 4], dann: 'nicken', sonst: 'rot' }, { text: 'Fachlich antworten: Größe 9, mit Bündchen', probe: ['wickeln', 5], dann: 'fach', sonst: 'rot' } ] },
       nicken: { text: 'Ein Schulausflug applaudiert. Du verbeugst dich.', effekt: { ruhe: 8 }, ende: 'weiter' },
@@ -540,12 +562,14 @@ export default [
       '####################'],
     kinder: ['leopold', 'frida', 'emil'],
     ziele: [
-      { zeichen: '1', name: 'Pommes für {kind}', bild: 'pommes', tun: 'Auftun' }, { zeichen: '2', name: 'Eine Gurkenscheibe, symbolisch', bild: 'gurke', tun: 'Auftun', szene: 'gurke' }, { zeichen: '3', name: 'Teller für {partner}', bild: 'nudel', tun: 'Auftun' },
+      { zeichen: '1', name: 'Pommes für {kind}', bild: 'pommes', tun: 'Auftun' }, { zeichen: '2', name: 'Eine Gurkenscheibe, symbolisch', bild: 'gurke', tun: 'Auftun', szene: 'gurke' }, { zeichen: '3', name: 'Teller für {partner}', bild: 'nudel', tun: 'Stapeln', spiel: { art: 'turm', titel: 'Der Turm' }, skill: 'einhand', punkte: [3, 1], dann: 'serviert', sonst: 'rutsch' },
       { zeichen: '4', name: 'Selbst essen. Im Sitzen.', bild: 'topf', tun: 'Essen', dauer: 6, effekt: { ich: 14 } } ],
     ausgang: null,
     verlockungen: [
       { zeichen: 'b', name: 'Schokobrunnen', bild: 'schoko', ruf: 'Da kann man DUSCHEN!', chaos: 26, szene: 'brunnen' }, { zeichen: 'h', name: 'Tischdecke', bild: 'tuch', ruf: 'Zaubertrick!', chaos: 20 }, { zeichen: 'k', name: 'Rezeptionsklingel', bild: 'glocke', ruf: 'Pling! Pling! Pling!', chaos: 12 } ],
     szenen: {
+      serviert: { text: '{partner} sieht den Turm, dann dich, dann den Turm. {kind} nimmt von ganz oben etwas Grünes. Und kaut.', effekt: { paar: 6, chaos: -12, kxp: { essen: 1 } }, ende: 'weiter' },
+      rutsch: { text: 'Der Teppich hat jetzt ein Muster. {partner} bekommt eine Banane. „Danke, Schatz.“', effekt: { chaos: 10 }, ende: 'weiter' },
       gurke: { text: 'Eine Gurkenscheibe. Fürs Gewissen. {kind} hat sie aus zwölf Metern Entfernung gesehen.', optionen: [
         { text: '„Die ist nur zum Angucken“', probe: ['kind:essen', 4], dann: 'isst', sonst: 'nein' }, { text: 'Als Auge auf ein Pommesgesicht legen', probe: ['basteln', 4], dann: 'isst', sonst: 'nein' } ] },
       isst: { text: 'Gegessen. Einfach so. Ihr seht euch an, {partner} und du, und sagt kein Wort. Nichts kaputt machen.', effekt: { chaos: -15, kxp: { essen: 3 } }, ende: 'weiter' },
@@ -632,6 +656,7 @@ export default [
       wuerde: { text: 'Du winkst wie die Königin. Alle winken zurück. Ein Mann verbeugt sich.', effekt: { chaos: -15, ich: 5 }, ende: 'weiter' },
       offen: { text: 'Du hältst dir vor, was da ist: einen Schwimmflügel. Er ist nicht aufgepustet.', effekt: { chaos: 10, ruhe: -5 }, ende: 'weiter' },
       ringe: { text: 'Der rote Ring liegt unten. {kind} holt Luft, bis die Backen rund sind, und sieht dich an. „Du lässt nicht los.“', optionen: [
+        { text: 'Du zuerst: alle Ringe tauchen', spiel: { art: 'tauchen' }, skill: 'nerven', punkte: [3, 1], dann: 'ring', sonst: 'prust' },
         { text: '„Ich halte dich. Bis du loslässt“', probe: ['kind:mut', 4], dann: 'ring', sonst: 'prust' }, { text: 'Erst du, dann {kind}', probe: ['nerven', 4], dann: 'ring', sonst: 'prust' }, { text: 'Der Ring ist ein Schatz, und hier kommen Piraten', probe: ['erzaehlen', 4], dann: 'ring', sonst: 'prust' } ] },
       ring: { text: 'Zwei Füße, Blasen, Stille. Dann ein Ring. Darunter ein Arm. Darunter ein Strahlen, das bis ans Hallendach reicht.', effekt: { chaos: -25, naehe: 15, ruhe: 5, kxp: { mut: 3 } }, ende: 'weiter' },
       prust: { text: 'Viel Wasser, innen wie außen. „Der Ring wollte noch nicht.“ Ihr grüßt ihn von oben.', effekt: { chaos: 10, naehe: 8, kxp: { mut: 1 } }, ende: 'weiter' },
