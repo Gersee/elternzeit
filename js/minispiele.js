@@ -5,6 +5,7 @@
 //   merken      Reihenfolge ansehen und nachtippen           { symbole: [4 Icon-Namen] }
 //   schleichen  gedrückt halten, bei offenen Augen loslassen { text }
 //   zaehne, loeffel, anziehen, tesafilm   mit dem Finger, siehe handspiele.js
+//   querbett    alle ins Bett drehen und schieben            { kinder: [Nummern] }, siehe querbett.js
 //   formular    knifflige Fragen auf Zeit                    { satz: Name aus daten/formulare.js }
 import formulare from '../daten/formulare.js';
 import { el, oeffne, schliesse, warte } from './ui.js';
@@ -13,6 +14,7 @@ import { ton, vibriere } from './ton.js';
 import { G, klemme } from './zustand.js';
 import { pauseKnopf } from './pause.js';
 import { HAND } from './handspiele.js';
+import { querbett } from './querbett.js';
 import { werte } from './wirkung.js';
 import { spielKopf, setzeSpielKopf } from './ui.js';
 
@@ -112,6 +114,6 @@ const SPIELE = {
     });
   },
 };
-Object.assign(SPIELE, HAND);
+Object.assign(SPIELE, HAND, { querbett });
 export const arten = Object.keys(SPIELE);
 export function minispiel(titel, o, lvl, skill) { setzeSpielKopf(skill, lvl, o); return SPIELE[o.art](titel, o, lvl, o.schwer || 0); }

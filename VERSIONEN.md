@@ -3,6 +3,14 @@
 Was in welcher Version neu ist, das Neueste zuerst. Aufbau der Nummer: große Umbauten . neue Funktionen . Korrekturen.
 Bis 1.4.0 wurden die Nummern nachträglich aus der Git-Historie vergeben, im Spiel sichtbar sind sie ab 1.5.0.
 
+## 1.11.0 (2027-01-02)
+
+- Neues Minispiel „Quer im Bett“: Ab und zu willst du abends ins Bett, und da liegt schon ein Kind. Quer. Dann heißt es drehen und schieben wie beim Kofferraumpacken, bis Kind, Partner, du und alle Kuscheltiere hineinpassen
+- Tippen dreht, Ziehen verschiebt. Eine Uhr gibt es nicht, aber mit jedem Handgriff am Kind schläft es leichter. Wird es wach, war es das mit der Nacht
+- Kinder schlafen als Pfeil, Banane, Seestern, Blitz, Haken oder Brett. Mit zwei und drei Kindern wird das Bett breiter und trotzdem voller
+- Jedes Bett geht auf. „Logistik“ gibt dir mehr Spielraum, und wenn du lange grübelst, blinkt ein Tipp. Oder du nimmst gleich das Sofa
+- Kommt nachts ein schreiendes Kind zu euch, liegt es danach wirklich quer
+
 ## 1.10.0 (2027-01-01)
 
 - Ab dem zweiten Kind wird es ein anderes Spiel. Getreu dem Motto: Es wird nie besser, nur anders
